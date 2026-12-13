@@ -33,6 +33,9 @@ SITE_NAME = os.environ.get("SITE_NAME", "Telugu Panchangam")
 BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 YEAR = int(os.environ.get("YEAR", "2027"))
+# Public analytics IDs (they appear in every page's HTML). Set GA_ID= or CF_BEACON= empty to build without them.
+GA_ID = "G-BXFX268ZMS"
+CF_BEACON = "acfa6fdef0894ca8a5049323c83ccf9d"
 START = date(YEAR - 1, 12, 1)
 END = date(YEAR + 1, 1, 31)
 
@@ -86,7 +89,8 @@ def main() -> None:
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     g = dict(pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
              cities=CITIES, samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
-             ads_client=os.environ.get("ADS_CLIENT", ""))
+             ads_client=os.environ.get("ADS_CLIENT", ""),
+             ga_id=os.environ.get("GA_ID", GA_ID), cf_beacon=os.environ.get("CF_BEACON", CF_BEACON))
 
     def write(rel: str, html: str) -> None:
         p = OUT / rel
@@ -217,6 +221,7 @@ def main() -> None:
     page("404.html", "404.html")
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
+    shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
