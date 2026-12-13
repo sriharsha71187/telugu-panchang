@@ -8,6 +8,7 @@
     <h1 class="page-title page-title--s">{{ en }} {{ year }} <span class="te" lang="te">{{ te }}</span></h1>
     <p class="lead gap-md">{{ info }}</p>
     {% if differs %}<p class="note gap-md">The date is not the same in every city this year. Check yours below.</p>{% endif %}
+    {% if guide %}<p class="gap-md"><a href="{{ base }}/guides/{{ guide.slug }}.html">Read the guide: {{ guide.title }}</a></p>{% endif %}
     {{ ad('leader', 'festival-top') }}
     <div class="sheet gap-lg">
       <table><thead><tr><th>City</th><th class="num">Date</th></tr></thead><tbody>

@@ -1,0 +1,23 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad %}
+{% from "guides/_m.html" import city_dates, same_or_split, city_list %}
+{% set rows = f.fest['maha-shivaratri'] %}{% set h = f.hyd['maha-shivaratri'] %}
+{% set sp = (f.splits|selectattr('name', 'equalto', 'Maha Shivaratri')|list) %}
+{% block lead %}Maha Shivaratri {{ year }} {{ same_or_split(rows) }}. In Hyderabad it is {{ h.date|long }}. The festival follows the tithi at midnight, and in {{ year }} the deciding moment lands in the middle of the North American night.{% endblock %}
+{% block article %}
+<h2>Maha Shivaratri {{ year }} by city</h2>
+{{ city_dates(rows, base, h) }}
+{% if sp %}<p>{% for g in sp[0].groups %}<strong>{{ g.date|long }}:</strong> {{ city_list(g.cities) }}.{{ ' ' if not loop.last }}{% endfor %}</p>{% endif %}
+<h2>The midnight rule</h2>
+<p>Maha Shivaratri is Magha Krishna Chaturdashi in the Telugu calendar. The main worship is at Nishita kalam, the short window around local midnight, so the festival is kept on the night when Chaturdashi covers that window.</p>
+<p>In {{ year }}, Chaturdashi begins at the same instant everywhere: 12:34 AM on March 6 in Dallas, which is 10:34 PM on March 5 in San Jose. In San Jose, Chaturdashi has already started when the midnight window opens on the night of March 5, so that is Shivaratri. In Dallas it starts halfway through that night’s midnight window, so the night that Chaturdashi fully covers is March 6. This year the line falls between clocks seven and six hours behind UTC: the Pacific cities, Phoenix and Vancouver keep the earlier night, and the Central and Eastern cities keep the later one.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Keeping Shivaratri</h2>
+<ul>
+<li><strong>Fasting:</strong> many keep an upavasam through the day, and some take only fruit and milk.</li>
+<li><strong>Jagaram:</strong> staying awake through the night with bhajans, Shiva stotrams and abhishekam in the four jamams (quarters) of the night.</li>
+<li><strong>Abhishekam:</strong> with milk, water, honey and bilva leaves. Bilva is hard to find fresh in North America; temples often have it, and dried bilva is sold in Indian stores.</li>
+<li><strong>Temple timings:</strong> North American temples usually hold abhishekams through the evening and night on their own calculated date. If your temple’s date differs from the table, follow the temple for the night vigil.</li>
+</ul>
+<p>Family on the other coast? They may be keeping Shivaratri on a different night this year. See every <a href="{{ base }}/guides/festival-dates-by-city-{{ year }}.html">{{ year }} date that differs by city</a>.</p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "base.html" import ad %}
+{% block title %}{{ guide.title }} | {{ site }}{% endblock %}
+{% block desc %}{{ guide.desc }}{% endblock %}
+{% block body %}
+<div class="with-rail">
+  <article class="article">
+    <p class="crumb"><a href="{{ base }}/guides/">Guides</a></p>
+    <h1 class="page-title page-title--s">{{ guide.title }}</h1>
+    <p class="lead gap-md">{% block lead %}{% endblock %}</p>
+    <p class="byline">Dates and times in this guide are calculated by this site’s own engine for each city. <a href="{{ base }}/methodology.html">How we calculate</a>.</p>
+    {{ ad('leader', 'guide-top') }}
+    <div class="prose">
+{% block article %}{% endblock %}
+    </div>
+    <section class="section">
+      <div class="section-head"><h2>More guides</h2><a href="{{ base }}/guides/">All guides</a></div>
+      <ul class="directory directory--two">
+      {% for g in guides if g.slug != guide.slug and g.group == guide.group %}<li><a href="{{ base }}/guides/{{ g.slug }}.html">{{ g.short }}</a></li>{% endfor %}
+      </ul>
+    </section>
+  </article>
+  <div class="rail">{{ ad('rail', 'guide-rail') }}</div>
+</div>
+{% endblock %}

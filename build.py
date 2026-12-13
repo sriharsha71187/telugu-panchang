@@ -11,11 +11,21 @@ from calendar import Calendar
 from datetime import date, timedelta
 from pathlib import Path
 
+import zoneinfo
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+try:  # use the bundled IANA database so time-zone changes (such as B.C.'s 2026 move) are current
+    import tzdata  # noqa: F401
+    zoneinfo.reset_tzpath([])
+except ImportError:
+    pass
 
 from engine.cities import CITIES
 from engine.festivals import all_events, LUNAR_FESTIVALS
 from engine.panchang import compute_day, samvatsara_for
+from engine import insights as ins
+from guides import GUIDES
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
@@ -67,6 +77,7 @@ def main() -> None:
                       autoescape=select_autoescape(["html", "xml"]))
     env.filters["pretty"] = lambda s: pretty(date.fromisoformat(s))
     env.filters["short"] = lambda s: pretty(date.fromisoformat(s))
+    env.filters["md"] = lambda s: date.fromisoformat(s).strftime("%b ") + str(date.fromisoformat(s).day)
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     g = dict(site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
              cities=CITIES, samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
@@ -86,11 +97,16 @@ def main() -> None:
             urls.append(canonical)
 
     by_festival: dict[str, list] = {}
+    city_days: dict[str, list] = {}
+    city_events: dict[str, list] = {}
     week, week_city, ugadi = [], CITIES[0], f"{YEAR}-04-01"
     n_days = (END - START).days + 1
     for city in CITIES:
-        days = [compute_day(city, START + timedelta(n)) for n in range(n_days)]
-        events = all_events(days, city.tz)
+        city_days[city.slug] = days = [compute_day(city, START + timedelta(n)) for n in range(n_days)]
+        city_events[city.slug] = all_events(days, city.tz)
+    splits = ins.city_splits(CITIES, city_events, YEAR)
+    for city in CITIES:
+        days, events = city_days[city.slug], city_events[city.slug]
         ev_by_date: dict[str, list] = {}
         for e in events:
             ev_by_date.setdefault(e["date"], []).append(e)
@@ -119,7 +135,16 @@ def main() -> None:
             weeks = [[lookup.get(d.isoformat()) if d.month == m else None
                       for d in week] for week in cal.monthdatescalendar(YEAR, m)]
             months.append({"m": m, "name": date(YEAR, m, 1).strftime("%B"), "weeks": weeks})
+        own = []
+        for sp in splits:
+            for gi, grp in enumerate(sp["groups"]):
+                biggest = max(len(g["cities"]) for g in sp["groups"])
+                if city in grp["cities"] and len(grp["cities"]) < biggest:
+                    others = [g for g in sp["groups"] if g is not grp]
+                    own.append({"name": sp["name"], "date": grp["date"], "with": len(grp["cities"]) - 1,
+                                 "others": others})
         page(f"{city.slug}/index.html", "city.html", city=city, sample=sample,
+             sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_dates(city.tz, YEAR), own_splits=own,
              upcoming=[e for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
         for mo in months:
             page(f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
@@ -143,11 +168,44 @@ def main() -> None:
         en, te = names[slug]
         dates = sorted({e["date"] for _, e in rows})
         fest_pages.append({"slug": slug, "en": en, "te": te, "date": dates[0], "differs": len(dates) > 1})
-        page(f"festivals/{slug}-{YEAR}.html", "festival.html", slug=slug, en=en, te=te,
+        guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
+        if guide:
+            guide = dict(guide, slug=guide["slug"].format(year=YEAR), title=guide["title"].format(year=YEAR))
+        page(f"festivals/{slug}-{YEAR}.html", "festival.html", slug=slug, en=en, te=te, guide=guide,
              info=FESTIVAL_INFO.get(slug, ""), rows=rows, differs=len(dates) > 1)
     fest_pages.sort(key=lambda f: f["date"])
-    page("index.html", "home.html", fest_pages=fest_pages, week=week, week_city=week_city, ugadi=ugadi)
-    page("about.html", "about.html")
+
+    # guides: facts recomputed from the engine every build
+    hyd = ins.HYDERABAD
+    hyd_days = [compute_day(hyd, START + timedelta(n)) for n in range(n_days)]
+    hyd_events = all_events(hyd_days, hyd.tz)
+    by_slug = {c.slug: c for c in CITIES}
+    facts = dict(
+        splits=splits, india=ins.india_compare(CITIES, city_events, hyd_events, YEAR),
+        sun={c.slug: ins.sun_stats(c, city_days[c.slug], YEAR) for c in CITIES},
+        dst={c.slug: ins.dst_jump(c, city_days[c.slug], YEAR) for c in CITIES},
+        season={c.slug: ins.season_rahu(c, city_days[c.slug], YEAR) for c in CITIES},
+        kartika_mondays={c.slug: ins.kartika_mondays(city_days[c.slug], YEAR) for c in CITIES},
+        month_starts=ins.month_starts(city_days["dallas-tx"], YEAR),
+        ek_rules={c.slug: ins.ekadashi_rules(city_events[c.slug], YEAR) for c in CITIES},
+        ek_rules_hyd=ins.ekadashi_rules(hyd_events, YEAR),
+        fest={slug: sorted(rows, key=lambda ce: CITIES.index(ce[0])) for slug, rows in by_festival.items()},
+        hyd={e["slug"]: e for e in hyd_events if e["date"].startswith(str(YEAR)) and e["kind"] == "festival"},
+        city=by_slug, names=names, info=FESTIVAL_INFO,
+        dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
+    )
+    guides = [dict(gd, slug=gd["slug"].format(year=YEAR), title=gd["title"].format(year=YEAR),
+                   desc=gd["desc"].format(year=YEAR)) for gd in GUIDES]
+    for gd in guides:
+        page(f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts)
+    page("guides/index.html", "guides_index.html", guides=guides)
+    fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
+    page("index.html", "home.html", fest_pages=fest_pages, week=week, week_city=week_city, ugadi=ugadi,
+         guides=guides, f=facts, fest_guides=fest_guides)
+    page("about.html", "about.html", f=facts)
+    page("methodology.html", "methodology.html", f=facts)
+    page("contact.html", "contact.html")
+    page("terms.html", "terms.html")
     page("privacy.html", "privacy.html")
     page("404.html", "404.html")
     # one stylesheet: style.css header (stamp lines), then tokens, base, page rules

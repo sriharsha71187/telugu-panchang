@@ -1,0 +1,43 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad %}
+{% set d = f.dallas_day[f.fest['ugadi'][0][1].date] %}
+{% block lead %}Panchangam means five limbs: tithi, vaaram, nakshatram, yogam and karanam. Below we read one real day, Ugadi {{ year }} in Dallas, line by line, and then the timings that come with it: Rahu kalam, Yamagandam, Gulika and Abhijit muhurtham.{% endblock %}
+{% block article %}
+<h2>The day we are reading</h2>
+<div class="sheet sheet--inset">
+<table class="day-table"><tbody>
+<tr><th>Date</th><td>{{ d.date|long }}, Dallas</td></tr>
+<tr><th>Vaaram <span class="te" lang="te">వారం</span></th><td>{{ d.vara.en }} <span class="te" lang="te">{{ d.vara.te }}</span></td></tr>
+<tr><th>Masam and paksham</th><td>{{ d.month.en }} <span class="te" lang="te">{{ d.month.te }}</span>, {{ d.paksha }} paksha</td></tr>
+<tr><th>Tithi <span class="te" lang="te">తిథి</span></th><td>{% for t in d.tithi %}{{ t.en }} until <span class="num">{{ t.end }}</span>{{ '; then ' if not loop.last }}{% endfor %}</td></tr>
+<tr><th>Nakshatram <span class="te" lang="te">నక్షత్రం</span></th><td>{% for t in d.nakshatra %}{{ t.en }} until <span class="num">{{ t.end }}</span>{{ '; then ' if not loop.last }}{% endfor %}</td></tr>
+<tr><th>Yogam</th><td>{{ d.yoga.en }} until <span class="num">{{ d.yoga.end }}</span></td></tr>
+<tr><th>Karanam</th><td>{{ d.karana.en }} until <span class="num">{{ d.karana.end }}</span></td></tr>
+<tr><th>Sunrise, sunset</th><td class="num">{{ d.sunrise }}, {{ d.sunset }}</td></tr>
+<tr><th>Rahu kalam</th><td class="num">{{ d.rahu }}</td></tr>
+<tr><th>Yamagandam</th><td class="num">{{ d.yamagandam }}</td></tr>
+<tr><th>Gulika kalam</th><td class="num">{{ d.gulika }}</td></tr>
+{% if d.abhijit %}<tr><th>Abhijit muhurtham</th><td class="num">{{ d.abhijit }}</td></tr>{% endif %}
+</tbody></table>
+</div>
+<h2>The five limbs</h2>
+<h3>Tithi</h3>
+<p>The lunar day: each 12 degrees the Moon gains on the Sun. There are 30 in a month, 15 in the bright half (Shukla paksha, from Pratipada, called Padyami in Telugu, to Pournami) and 15 in the dark half (Krishna paksha, ending at Amavasya). The tithi at sunrise names the day, which is why the line above says the tithi runs “until” a time: after that moment the next tithi has begun, even though the day keeps its name.</p>
+<h3>Vaaram</h3>
+<p>The weekday, from Aadivaaram (Sunday) to Shanivaaram (Saturday). In the panchang a day runs from sunrise to the next sunrise, not midnight to midnight.</p>
+<h3>Nakshatram</h3>
+<p>The Moon’s star: the 27 equal divisions of the zodiac, from Ashwini to Revati. Each is 13 degrees 20 minutes wide, and the Moon spends about a day in each. Your janma nakshatram is the one the Moon was in when you were born; it is used for naming, for choosing dates and in temple archanas.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h3>Yogam</h3>
+<p>One of 27 divisions of the sum of the Sun’s and Moon’s longitudes. Some yogams, such as Vyatipata and Vaidhriti, are avoided for new beginnings.</p>
+<h3>Karanam</h3>
+<p>Half a tithi. There are eleven karanams; seven repeat through the month and four occur once. Vishti karanam, also called Bhadra, is considered unsuitable for auspicious work.</p>
+<h2>The timings</h2>
+<ul>
+<li><strong>Rahu kalam, Yamagandam and Gulika kalam</strong> are each one eighth of the daytime, chosen by weekday. Families avoid starting important work in Rahu kalam and Yamagandam. Because they depend on sunrise and the length of the day, they move through the year; see <a href="{{ base }}/guides/rahu-kalam-daylight-saving.html">Rahu kalam, daylight saving and latitude</a>.</li>
+<li><strong>Abhijit muhurtham</strong> is the eighth of fifteen equal parts of the daytime, centred on local noon. It is considered auspicious on most days, though by convention not on Wednesdays.</li>
+</ul>
+<h2>What a printed Telugu panchangam adds</h2>
+<p>Traditional Telugu panchangams also list Varjyam, Durmuhurtham and Amrita kalam, and the rising sign (lagnam) through the day. These need more detailed rules and we have not added them yet. For a wedding, gruhapravesam or upanayanam, a priest also checks the couple’s or family’s nakshatrams, which no general calendar can do for you.</p>
+<p>Open <a href="{{ base }}/#cities">your city’s page</a> to see today’s panchangam calculated for you.</p>
+{% endblock %}

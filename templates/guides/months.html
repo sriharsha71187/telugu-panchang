@@ -1,0 +1,24 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad %}
+{% block lead %}The Telugu calendar is lunar. Each month runs from the day after one new moon (Amavasya) to the next, a system called amanta. The year begins with Chaitra, on Ugadi. Here are the twelve months, the dates each one began in {{ year }} in North America, and why a North Indian calendar sometimes seems to disagree.{% endblock %}
+{% block article %}
+<h2>The twelve months in {{ year }}</h2>
+<p>Start dates are for Dallas; other North American cities match except in rare years. A month is named after the solar sign the Sun is about to enter, so Chaitra is the lunar month in which the Sun moves into Mesha (Aries).</p>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>Month</th><th>Telugu</th><th class="num">Began</th><th class="hide-s">Season (ruthuvu)</th></tr></thead><tbody>
+{% set ritu = {'Chaitra': 'Vasanta', 'Vaishakha': 'Vasanta', 'Jyeshtha': 'Grishma', 'Ashadha': 'Grishma', 'Shravana': 'Varsha', 'Bhadrapada': 'Varsha', 'Ashwayuja': 'Sharad', 'Kartika': 'Sharad', 'Margashira': 'Hemanta', 'Pushya': 'Hemanta', 'Magha': 'Shishira', 'Phalguna': 'Shishira'} %}
+{% for m in f.month_starts %}<tr><td>{{ m.en }}{% if m.adhika %} (Adhika){% endif %}</td><td><span class="te" lang="te">{{ m.te }}</span></td><td class="num">{{ m.date|short }}</td><td class="hide-s">{{ ritu[m.en] }}</td></tr>{% endfor %}
+</tbody></table>
+</div>
+<p>Note that Pushya appears twice: once in January (the end of the previous Telugu year) and again in December. The Telugu year {{ samvatsara }} began on Ugadi, the first day of Chaitra.</p>
+<h2>Amanta and purnimanta</h2>
+<p>Telugu, Kannada, Marathi and Gujarati calendars end each month at the new moon (amanta). Most of North India ends each month at the full moon (purnimanta). The tithis are identical. Only the month names in the dark half of the month (Krishna paksha) are shifted by one.</p>
+<p>That is why Sri Krishna Janmashtami, the Krishna Ashtami of Shravana in the Telugu calendar, appears as Bhadrapada Krishna Ashtami in a Hindi calendar. Same day, different month label. Maha Shivaratri is Magha Krishna Chaturdashi to a Telugu family and Phalguna Krishna Chaturdashi in North India. If you read a North Indian calendar and the month name looks wrong by one, this is usually why.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Adhika masam, the extra month</h2>
+<p>Twelve lunar months last about 354 days, eleven short of a solar year. To stay in step with the seasons, an extra month (Adhika masam) is added roughly every 32 to 33 months, when a lunar month passes without the Sun changing sign. Festivals are not held in the Adhika month; they move to the regular month that follows. {% if f.month_starts|selectattr('adhika')|list %}{{ year }} has an Adhika month.{% else %}{{ year }} has no Adhika month.{% endif %}</p>
+<h2>The sixty-year cycle</h2>
+<p>Each Telugu year has a name from a cycle of sixty, beginning with Prabhava. The year that begins on Ugadi {{ year }} is {{ samvatsara }}. Telugu families often recall a birth year by its samvatsaram, and it is read aloud at Ugadi during panchanga sravanam.</p>
+<h2>Solar months</h2>
+<p>Alongside the lunar months, the panchang tracks the Sun’s entry into each sign (sankramanam). Only one of these is a major Telugu festival: Makara Sankranti, when the Sun enters Makara in January. See <a href="{{ base }}/guides/sankranti-{{ year }}.html">Sankranti {{ year }}</a>.</p>
+{% endblock %}
