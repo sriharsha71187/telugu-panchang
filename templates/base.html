@@ -1,28 +1,42 @@
+{% macro ad(kind, slot, extra='') -%}
+<aside class="ad ad--{{ kind }} {{ extra }}" aria-label="Advertisement"><p class="ad-label">Advertisement</p><div class="ad-box" data-ad-slot="{{ slot }}">{% if ads_client %}<ins class="adsbygoogle" style="display:block" data-ad-client="{{ ads_client }}" data-ad-slot="{{ slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>{% else %}Ad space{% endif %}</div></aside>
+{%- endmacro %}
 <!doctype html>
-<html lang="en">
+<html lang="en" class="{{ 'ads-live' if ads_client else '' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{{ site }}{% endblock %}</title>
 <meta name="description" content="{% block desc %}Telugu panchangam, festival dates and Ekadashi dates calculated for US and Canadian cities.{% endblock %}">
 <link rel="canonical" href="{{ canonical }}">
+<script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Serif+Telugu:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{ base }}/style.css">
-{% block head %}{% endblock %}
+{% if ads_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client }}" crossorigin="anonymous"></script>{% endif %}
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="{{ base }}/">{{ site }} <span lang="te">తెలుగు పంచాంగం</span></a>
-  <nav><a href="{{ base }}/#cities">Cities</a><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/about.html">About</a></nav>
+<header class="mast">
+  <div class="container">
+    <a class="wordmark" href="{{ base }}/">Telugu Panchangam<span class="te" lang="te">తెలుగు పంచాంగం</span></a>
+    <nav aria-label="Main"><a href="{{ base }}/#cities">Cities</a><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/about.html">How we calculate</a></nav>
+  </div>
 </header>
 <main>
+<div class="container">
 {% block body %}{% endblock %}
+</div>
 </main>
-<footer>
-  <p>Timings are calculated for each city with the Swiss Ephemeris (Lahiri ayanamsa, amanta months). Local temples may follow different traditions; check with your priest for important ceremonies. <a href="{{ base }}/about.html">How we calculate</a> · <a href="{{ base }}/privacy.html">Privacy</a></p>
-  <p>© {{ today[:4] }} {{ site }}. Calculation code is open source under the AGPL-3.0.</p>
+<footer class="colophon">
+  <div class="container">
+    <p>Every time on this site is calculated for the city shown, using the Swiss Ephemeris with Lahiri ayanamsa and amanta months. Temples and families may follow other traditions, so confirm important ceremonies with your priest. The calculation code is open source under the AGPL-3.0.</p>
+    <ul>
+      <li><a href="{{ base }}/about.html">How we calculate</a></li>
+      <li><a href="{{ base }}/privacy.html">Privacy</a></li>
+      <li><a href="https://github.com/sriharsha71187/telugu-panchang">Source code</a></li>
+    </ul>
+  </div>
 </footer>
 </body>
 </html>

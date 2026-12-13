@@ -2,57 +2,73 @@ var PANCHANG = (function () {
   function todayIn(tz) {
     return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   }
-  function row(label, te, value) {
-    return '<tr><th>' + label + ' <span lang="te">' + te + '</span></th><td>' + value + '</td></tr>';
+  function longDate(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
   }
-  function list(items) {
-    return items.map(function (x) { return x.en + ' <span lang="te">' + (x.te || '') + '</span> <small>until ' + x.end + '</small>'; }).join('<br>');
+  function shortDate(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   }
-  function card(d, cityName) {
-    var dt = new Date(d.date + "T12:00:00");
-    var title = dt.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-    var ev = d.events.length ? '<p class="evline">' + d.events.map(function (e) { return '<span class="ev ev-' + e.kind + '">' + e.en + '</span>'; }).join(' ') + '</p>' : '';
-    return '<h2>' + title + (cityName ? ' · ' + cityName : '') + '</h2>' + ev +
-      '<p class="meta">' + d.month.en + ' masam <span lang="te">' + d.month.te + '</span>' + (d.month.adhika ? ' (Adhika)' : '') +
-      ', ' + d.paksha + ' paksha · ' + d.vara.en + ' <span lang="te">' + d.vara.te + '</span></p>' +
-      '<table class="pt">' +
-      row('Tithi', 'తిథి', list(d.tithi)) +
-      row('Nakshatra', 'నక్షత్రం', list(d.nakshatra)) +
-      row('Yoga', 'యోగం', d.yoga.en + ' <small>until ' + d.yoga.end + '</small>') +
-      row('Karana', 'కరణం', d.karana.en + ' <small>until ' + d.karana.end + '</small>') +
-      row('Sunrise', 'సూర్యోదయం', d.sunrise) + row('Sunset', 'సూర్యాస్తమయం', d.sunset) +
-      row('Rahu kalam', 'రాహుకాలం', d.rahu) + row('Yamagandam', 'యమగండం', d.yamagandam) +
-      row('Gulika', 'గుళిక', d.gulika) +
-      (d.abhijit ? row('Abhijit muhurtam', 'అభిజిత్', d.abhijit) : '') +
-      '</table>';
+  function until(items) {
+    return items.map(function (x) {
+      return '<div>' + x.en + ' <span class="te" lang="te">' + (x.te || "") + '</span><span class="until">until <span class="num">' + x.end + '</span></span></div>';
+    }).join("");
+  }
+  function row(label, te, value, isNum) {
+    return '<tr><th>' + label + (te ? ' <span class="te" lang="te">' + te + '</span>' : '') + '</th><td' + (isNum ? ' class="num"' : '') + '>' + value + '</td></tr>';
+  }
+  function sheet(d) {
+    var ev = d.events.length ? '<div class="events">' + d.events.map(function (e) {
+      return '<span class="event' + (e.kind === "ekadashi" ? ' event--ekadashi' : '') + '">' + e.en + '</span>';
+    }).join("") + '</div>' : "";
+    return '<div class="sheet-head"><h2>' + longDate(d.date) + '</h2><span class="place"><span class="te" lang="te">' + d.vara.te + '</span></span></div>' +
+      '<p class="meta gap-xs">' + d.month.en + ' masam <span class="te" lang="te">' + d.month.te + '</span>' + (d.month.adhika ? ' (Adhika)' : '') + ', ' + d.paksha + ' paksha</p>' + ev +
+      '<table class="day-table"><tbody>' +
+      row("Tithi", "తిథి", until(d.tithi)) +
+      row("Nakshatra", "నక్షత్రం", until(d.nakshatra)) +
+      row("Yoga", "యోగం", until([d.yoga])) +
+      row("Karana", "కరణం", until([d.karana])) +
+      row("Sunrise", "సూర్యోదయం", d.sunrise, true) +
+      row("Sunset", "సూర్యాస్తమయం", d.sunset, true) +
+      row("Rahu kalam", "రాహుకాలం", d.rahu, true) +
+      row("Yamagandam", "యమగండం", d.yamagandam, true) +
+      row("Gulika", "గుళిక", d.gulika, true) +
+      (d.abhijit ? row("Abhijit muhurtam", "అభిజిత్", d.abhijit, true) : "") +
+      '</tbody></table>';
   }
   function load(base, slug, cb) {
     fetch(base + "/" + slug + "/data.json").then(function (r) { return r.json(); }).then(cb);
+  }
+  function indexOf(data, iso) {
+    for (var k = 0; k < data.length; k++) if (data[k].date === iso) return k;
+    return 0;
   }
   return {
     city: function (base, slug, tz, name) {
       try { localStorage.setItem("panchang-city", JSON.stringify({ slug: slug, tz: tz, name: name })); } catch (e) {}
       load(base, slug, function (data) {
-        var t = todayIn(tz), i = 0;
-        for (var k = 0; k < data.length; k++) if (data[k].date === t) { i = k; break; }
+        var today = indexOf(data, todayIn(tz)), i = today;
         var box = document.getElementById("today");
-        function show() { box.innerHTML = card(data[i]); }
+        function show() { box.innerHTML = sheet(data[i]); }
         show();
         document.getElementById("prev").onclick = function () { if (i > 0) { i--; show(); } };
         document.getElementById("next").onclick = function () { if (i < data.length - 1) { i++; show(); } };
+        document.getElementById("now").onclick = function () { i = today; show(); };
       });
     },
     home: function (base) {
       var saved = null;
       try { saved = JSON.parse(localStorage.getItem("panchang-city")); } catch (e) {}
-      if (!saved) return;
+      saved = saved || { slug: "dallas-tx", tz: "America/Chicago", name: "Dallas" };
       load(base, saved.slug, function (data) {
-        var t = todayIn(saved.tz);
-        var d = data.filter(function (x) { return x.date === t; })[0];
-        if (!d) return;
-        var box = document.getElementById("today-home");
-        box.innerHTML = card(d, saved.name) + '<p><a href="' + base + '/' + saved.slug + '/">More for ' + saved.name + ' ›</a></p>';
-        box.hidden = false;
+        var i = indexOf(data, todayIn(saved.tz));
+        var rows = data.slice(i, i + 7).map(function (d, k) {
+          return '<tr' + (k === 0 ? ' class="is-today"' : '') + '><td>' + shortDate(d.date) + '</td><td>' + d.tithi[0].en + '<span class="sub">' + d.paksha + '</span></td><td class="hide-s">' + d.nakshatra[0].en + '</td><td class="num">' + d.sunrise + '</td><td class="num">' + d.rahu.split(" to ")[0] + '</td></tr>';
+        }).join("");
+        document.getElementById("week-body").innerHTML = rows;
+        document.getElementById("week-place").textContent = saved.name;
+        var link = document.getElementById("week-link");
+        link.href = base + "/" + saved.slug + "/";
+        link.textContent = "Full panchang for " + saved.name;
       });
     }
   };

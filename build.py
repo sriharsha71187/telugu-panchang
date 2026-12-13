@@ -27,11 +27,11 @@ START = date(YEAR - 1, 12, 1)
 END = date(YEAR + 1, 1, 31)
 
 FESTIVAL_INFO = {
-    "ugadi": "Telugu New Year, the first day of Chaitra. Families prepare Ugadi pachadi and listen to the year's panchanga sravanam.",
+    "ugadi": "Telugu New Year, the first day of Chaitra. Families prepare Ugadi pachadi and listen to the year’s panchanga sravanam.",
     "sri-rama-navami": "Birth of Sri Rama on Chaitra Shukla Navami, observed at midday. Temples hold Sita Rama Kalyanam.",
     "akshaya-tritiya": "Vaishakha Shukla Tritiya, considered auspicious for new beginnings and buying gold.",
     "hanuman-jayanti": "In the Telugu tradition, Hanuman Jayanti falls on Vaishakha Krishna Dashami.",
-    "guru-purnima": "Ashadha Purnima, honouring one's teachers and Veda Vyasa.",
+    "guru-purnima": "Ashadha Purnima, honouring one’s teachers and Veda Vyasa.",
     "krishna-janmashtami": "Birth of Sri Krishna on Shravana Krishna Ashtami (amanta), observed in Telugu homes as Krishnashtami.",
     "vinayaka-chavithi": "Bhadrapada Shukla Chaturthi, the festival of Lord Ganesha, with puja at midday.",
     "vijayadashami": "Ashwayuja Shukla Dashami, the tenth day of Dasara (Navaratri).",
@@ -66,8 +66,11 @@ def main() -> None:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html", "xml"]))
     env.filters["pretty"] = lambda s: pretty(date.fromisoformat(s))
+    env.filters["short"] = lambda s: pretty(date.fromisoformat(s))
+    env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     g = dict(site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
-             cities=CITIES, samvatsara=samvatsara_for(YEAR), today=date.today().isoformat())
+             cities=CITIES, samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
+             ads_client=os.environ.get("ADS_CLIENT", ""))
 
     def write(rel: str, html: str) -> None:
         p = OUT / rel
@@ -83,6 +86,7 @@ def main() -> None:
             urls.append(canonical)
 
     by_festival: dict[str, list] = {}
+    week, week_city, ugadi = [], CITIES[0], f"{YEAR}-04-01"
     n_days = (END - START).days + 1
     for city in CITIES:
         days = [compute_day(city, START + timedelta(n)) for n in range(n_days)]
@@ -101,6 +105,12 @@ def main() -> None:
         write(f"{city.slug}/data.json", json.dumps(public, ensure_ascii=False, separators=(",", ":")))
 
         year_days = [r for r in public if r["date"].startswith(str(YEAR))]
+        if city is CITIES[0]:
+            t = date.today().isoformat()
+            start = next((k for k, r in enumerate(public) if r["date"] == t), 0)
+            week = public[start:start + 7]
+            ugadi = next((e["date"] for e in events if e["slug"] == "ugadi" and e["date"].startswith(str(YEAR))), ugadi)
+        sample = next((r for r in public if r["date"] == date.today().isoformat()), year_days[0])
         year_events = [e for e in events if e["date"].startswith(str(YEAR))]
         months = []
         cal = Calendar(firstweekday=6)
@@ -109,8 +119,8 @@ def main() -> None:
             weeks = [[lookup.get(d.isoformat()) if d.month == m else None
                       for d in week] for week in cal.monthdatescalendar(YEAR, m)]
             months.append({"m": m, "name": date(YEAR, m, 1).strftime("%B"), "weeks": weeks})
-        page(f"{city.slug}/index.html", "city.html", city=city, sample=year_days[0],
-             upcoming=[e for e in year_events if e["kind"] != "vrat"][:12])
+        page(f"{city.slug}/index.html", "city.html", city=city, sample=sample,
+             upcoming=[e for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
         for mo in months:
             page(f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
                  months=months)
@@ -136,11 +146,15 @@ def main() -> None:
         page(f"festivals/{slug}-{YEAR}.html", "festival.html", slug=slug, en=en, te=te,
              info=FESTIVAL_INFO.get(slug, ""), rows=rows, differs=len(dates) > 1)
     fest_pages.sort(key=lambda f: f["date"])
-    page("index.html", "home.html", fest_pages=fest_pages)
+    page("index.html", "home.html", fest_pages=fest_pages, week=week, week_city=week_city, ugadi=ugadi)
     page("about.html", "about.html")
     page("privacy.html", "privacy.html")
     page("404.html", "404.html")
-    shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+    # one stylesheet: style.css header (stamp lines), then tokens, base, page rules
+    st = (ROOT / "static" / "style.css").read_text()
+    head, _, rules = st.partition('@import url("./tokens.css");\n@import url("./base.css");\n')
+    css = head + (ROOT / "static" / "tokens.css").read_text() + "\n" + (ROOT / "static" / "base.css").read_text() + "\n" + rules
+    (OUT / "style.css").write_text(css)
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

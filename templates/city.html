@@ -1,27 +1,35 @@
 {% extends "base.html" %}
-{% block title %}Today's Telugu Panchangam in {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam | {{ site }}{% endblock %}
-{% block desc %}Telugu panchangam for {{ city.name }}, {{ city.region }}: today's tithi, nakshatra, rahu kalam, yamagandam, sunrise and sunset, with {{ year }} festival and Ekadashi dates for {{ city.name }}.{% endblock %}
+{% from "base.html" import ad %}
+{% block title %}Telugu Panchangam today in {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam | {{ site }}{% endblock %}
+{% block desc %}Today’s Telugu panchangam for {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam, yamagandam, sunrise and sunset, with {{ year }} festival and Ekadashi dates for {{ city.name }}.{% endblock %}
 {% block body %}
-<h1>Telugu Panchangam for {{ city.name }}, {{ city.region }}</h1>
-<p class="meta">All times are local to {{ city.name }} ({{ city.tz.replace('_',' ') }}).</p>
-<div id="today" class="today-card"><p>Loading today's panchang…</p></div>
-<p class="daynav"><button id="prev" type="button">‹ Previous day</button> <button id="next" type="button">Next day ›</button></p>
-<section>
-  <h2>{{ year }} calendars for {{ city.name }}</h2>
-  <ul class="links">
-    <li><a href="festivals-{{ year }}.html">Telugu festivals {{ year }} in {{ city.name }}</a></li>
-    <li><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }} in {{ city.name }}</a></li>
-    <li><a href="calendar-{{ year }}-01.html">Monthly Telugu calendar {{ year }}</a></li>
-    <li><a href="telugu-calendar-{{ year }}.ics">Add festivals and Ekadashi to your phone calendar (.ics)</a></li>
-  </ul>
-</section>
-<section>
-  <h2>Coming up in {{ city.name }}</h2>
-  <table class="list"><tbody>
-  {% for e in upcoming %}<tr><td>{{ e.date|pretty }}</td><td>{{ e.en }} <span lang="te">{{ e.te }}</span></td></tr>{% endfor %}
-  </tbody></table>
-  <p><a href="festivals-{{ year }}.html">See all {{ year }} dates</a></p>
-</section>
+<div class="with-rail">
+  <div>
+    <h1 class="page-title">Panchangam for {{ city.name }}</h1>
+    <p class="meta gap-sm">{{ city.region }}. All times are local ({{ city.tz.split('/')[1].replace('_',' ') }} time zone).</p>
+    <div class="sheet section gap-lg" id="today">
+      {% include "day_sheet.html" %}
+    </div>
+    <div class="daynav"><button class="btn" id="prev" type="button">Previous day</button><button class="btn" id="next" type="button">Next day</button><button class="btn" id="now" type="button">Today</button></div>
+    {{ ad('rect', 'city-after-today', 'ad--phone-only') }}
+    <section class="section">
+      <div class="section-head"><h2>Coming up in {{ city.name }}</h2><a href="festivals-{{ year }}.html">All {{ year }} dates</a></div>
+      <table><tbody>
+      {% for e in upcoming %}<tr><td class="num datecol">{{ e.date|short }}</td><td>{{ e.en }} <span class="te" lang="te">{{ e.te }}</span></td></tr>{% endfor %}
+      </tbody></table>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>{{ year }} for {{ city.name }}</h2></div>
+      <ul class="directory directory--one">
+        <li><a href="festivals-{{ year }}.html">Telugu festivals {{ year }}<span class="region">Sankranti to Deepavali</span></a></li>
+        <li><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }}<span class="region">25 dates</span></a></li>
+        <li><a href="calendar-{{ year }}-01.html">Monthly Telugu calendar<span class="region">January to December</span></a></li>
+        <li><a href="telugu-calendar-{{ year }}.ics">Add the dates to your phone calendar<span class="region">.ics file</span></a></li>
+      </ul>
+    </section>
+  </div>
+  <div class="rail">{{ ad('rail', 'city-rail') }}</div>
+</div>
 <script src="{{ base }}/app.js"></script>
 <script>PANCHANG.city("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}");</script>
 {% endblock %}

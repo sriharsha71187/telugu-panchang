@@ -1,26 +1,44 @@
 {% extends "base.html" %}
-{% block title %}Telugu Panchangam {{ year }} for USA and Canada: festivals, Ekadashi, daily panchang | {{ site }}{% endblock %}
+{% from "base.html" import ad %}
+{% block title %}Telugu Panchangam {{ year }} for USA and Canada: daily panchang, festivals, Ekadashi | {{ site }}{% endblock %}
 {% block body %}
-<section class="hero">
-  <h1>Telugu panchangam for your city in the US and Canada</h1>
-  <p>Daily tithi, nakshatra and rahu kalam, plus Telugu festival and Ekadashi dates, calculated for where you live. Dates can differ from India, and even between US cities, because a panchang day starts at local sunrise.</p>
-  <p class="meta">{{ samvatsara }} nama samvatsaram begins with Ugadi {{ year }}.</p>
-  <div id="today-home" class="today-card" hidden></div>
+<section class="hero split">
+  <div>
+    <h1>Panchangam for your city <span class="te" lang="te">మీ నగరానికి పంచాంగం</span></h1>
+    <p class="lead">Tithi, rahu kalam and festival dates, timed to your own sunrise.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#cities">Choose your city</a>
+      <a class="textlink" href="#festivals">Festivals {{ year }}</a>
+    </div>
+    <p class="meta">{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.</p>
+  </div>
+  <div class="sheet" id="week-sheet" data-base="{{ base }}">
+    <div class="sheet-head"><h2>This week</h2><span class="place" id="week-place">{{ week_city.name }}</span></div>
+    <table class="week">
+      <thead><tr><th>Day</th><th>Tithi</th><th class="hide-s">Nakshatra</th><th class="num">Sunrise</th><th class="num">Rahu</th></tr></thead>
+      <tbody id="week-body">
+      {% for d in week %}<tr{% if loop.first %} class="is-today"{% endif %}><td>{{ d.date|short }}</td><td>{{ d.tithi[0].en }}<span class="sub">{{ d.paksha }}</span></td><td class="hide-s">{{ d.nakshatra[0].en }}</td><td class="num">{{ d.sunrise }}</td><td class="num">{{ d.rahu.split(' to ')[0] }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <div class="sheet-foot"><span>Today in magenta. Times are local.</span><a id="week-link" href="{{ base }}/{{ week_city.slug }}/">Full panchang for {{ week_city.name }}</a></div>
+  </div>
 </section>
-<section id="cities">
-  <h2>Choose your city</h2>
-  <ul class="city-grid">
-  {% for c in cities %}<li><a href="{{ base }}/{{ c.slug }}/" data-city="{{ c.slug }}">{{ c.name }}<span>{{ c.region }}</span></a></li>{% endfor %}
+{{ ad('leader', 'home-top') }}
+<section class="section" id="cities">
+  <div class="section-head"><h2>Choose your city</h2><p class="meta">{{ cities|length }} cities, each calculated for its own sunrise</p></div>
+  <ul class="directory">
+  {% for c in cities %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}<span class="region">{{ c.region }}</span></a></li>{% endfor %}
   </ul>
 </section>
-<section id="festivals">
-  <h2>Telugu festivals {{ year }}</h2>
-  <p class="meta">Dates shown for Dallas. Open a festival to see the date in every city.</p>
-  <table class="list">
-  <thead><tr><th>Date</th><th>Festival</th></tr></thead>
-  <tbody>
-  {% for f in fest_pages %}<tr><td>{{ f.date|pretty }}</td><td><a href="{{ base }}/festivals/{{ f.slug }}-{{ year }}.html">{{ f.en }}</a> <span lang="te">{{ f.te }}</span>{% if f.differs %} <em class="tag">date varies by city</em>{% endif %}</td></tr>{% endfor %}
-  </tbody></table>
+{{ ad('leader', 'home-mid') }}
+<section class="section" id="festivals">
+  <div class="section-head"><h2>Telugu festivals {{ year }}</h2><p class="meta">Dates for Dallas; open a festival for every city</p></div>
+  <table>
+    <thead><tr><th>Date</th><th>Festival</th><th class="hide-s"></th></tr></thead>
+    <tbody>
+    {% for f in fest_pages %}<tr><td class="num">{{ f.date|short }}</td><td><a href="{{ base }}/festivals/{{ f.slug }}-{{ year }}.html">{{ f.en }}</a> <span class="te" lang="te">{{ f.te }}</span></td><td class="meta hide-s">{% if f.differs %}Date differs between cities{% endif %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
 </section>
 <script src="{{ base }}/app.js"></script>
 <script>PANCHANG.home("{{ base }}");</script>

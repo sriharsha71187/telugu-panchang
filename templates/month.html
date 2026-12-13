@@ -1,20 +1,20 @@
 {% extends "base.html" %}
+{% from "base.html" import ad %}
 {% block title %}Telugu Calendar {{ month.name }} {{ year }} for {{ city.name }} | {{ site }}{% endblock %}
-{% block desc %}Telugu calendar for {{ month.name }} {{ year }} in {{ city.name }}, {{ city.region }} with daily tithi, nakshatra, festivals and Ekadashi.{% endblock %}
+{% block desc %}Telugu calendar for {{ month.name }} {{ year }} in {{ city.name }}, {{ city.region }}, with each day's tithi and nakshatra, festivals and Ekadashi.{% endblock %}
 {% block body %}
-<h1>Telugu Calendar {{ month.name }} {{ year }}, {{ city.name }}</h1>
-<p class="monthnav">{% for mo in months %}<a href="calendar-{{ year }}-{{ '%02d' % mo.m }}.html"{% if mo.m == month.m %} aria-current="page"{% endif %}>{{ mo.name[:3] }}</a>{% endfor %}</p>
-<div class="cal">
-  {% for wd in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}<div class="wd">{{ wd }}</div>{% endfor %}
+<h1 class="page-title page-title--s">{{ month.name }} {{ year }}, {{ city.name }}</h1>
+<p class="meta gap-sm">At sunrise in {{ city.name }}. S is Shukla paksha, K is Krishna.</p>
+<nav class="monthnav" aria-label="Months">{% for mo in months %}<a href="calendar-{{ year }}-{{ '%02d' % mo.m }}.html"{% if mo.m == month.m %} aria-current="page"{% endif %}>{{ mo.name[:3] }}</a>{% endfor %}</nav>
+{{ ad('leader', 'month-top') }}
+<div class="cal" role="table" aria-label="{{ month.name }} {{ year }}">
+  {% for wd in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}<div class="wd" role="columnheader">{{ wd }}</div>{% endfor %}
   {% for week in month.weeks %}{% for d in week %}
-  {% if d %}<div class="cell{% if d.events %} has-ev{% endif %}">
-    <b>{{ d.date[8:]|int }}</b>
-    <span class="t">{{ d.paksha[0] }} {{ d.tithi[0].en }}</span>
-    <span class="n">{{ d.nakshatra[0].en }}</span>
-    {% for e in d.events %}<span class="ev ev-{{ e.kind }}">{{ e.en }}</span>{% endfor %}
-  </div>{% else %}<div class="cell empty"></div>{% endif %}
+  {% if d %}<div class="cell" role="cell"><span class="d">{{ d.date[8:]|int }}</span><span class="t">{{ d.paksha[0] }} {{ d.tithi[0].en }}</span><span class="n">{{ d.nakshatra[0].en }}</span>{% for e in d.events %}<span class="ev ev--{{ e.kind }}">{{ e.en }}</span>{% endfor %}</div>{% else %}<div class="cell empty" role="cell"></div>{% endif %}
   {% endfor %}{% endfor %}
 </div>
-<p class="meta">Tithi and nakshatra shown are those at sunrise in {{ city.name }}. S = Shukla paksha, K = Krishna paksha.</p>
-<p><a href="./">Today's panchang in {{ city.name }}</a> · <a href="festivals-{{ year }}.html">Festivals {{ year }}</a></p>
+<table class="cal-list"><tbody>
+{% for week in month.weeks %}{% for d in week %}{% if d %}<tr><td class="num datecol">{{ d.date|short }}</td><td>{{ d.paksha[0] }} {{ d.tithi[0].en }}, {{ d.nakshatra[0].en }}{% for e in d.events %}<span class="ev ev--{{ e.kind }}">{{ e.en }}</span>{% endfor %}</td></tr>{% endif %}{% endfor %}{% endfor %}
+</tbody></table>
+<p class="gap-lg"><a href="./">Today’s panchang in {{ city.name }}</a></p>
 {% endblock %}

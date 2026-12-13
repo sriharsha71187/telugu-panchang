@@ -1,14 +1,25 @@
 {% extends "base.html" %}
+{% from "base.html" import ad %}
 {% block title %}Telugu Festivals {{ year }} in {{ city.name }}, {{ city.region }} | {{ site }}{% endblock %}
-{% block desc %}Telugu festival dates {{ year }} for {{ city.name }}: Sankranti, Ugadi, Sri Rama Navami, Vinayaka Chavithi, Dasara, Deepavali and more, plus Purnima, Amavasya and Pradosham.{% endblock %}
+{% block desc %}Telugu festival dates {{ year }} for {{ city.name }}: Sankranti, Ugadi, Sri Rama Navami, Vinayaka Chavithi, Dasara, Deepavali and more, with Purnima, Amavasya and Pradosham.{% endblock %}
 {% block body %}
-<h1>Telugu festivals {{ year }} in {{ city.name }}</h1>
-<table class="list"><thead><tr><th>Date</th><th>Festival</th></tr></thead><tbody>
-{% for e in festivals %}<tr><td>{{ e.date|pretty }}</td><td>{{ e.en }} <span lang="te">{{ e.te }}</span>{% if e.note %}<br><small>{{ e.note }}</small>{% endif %}</td></tr>{% endfor %}
-</tbody></table>
-<h2>Purnima, Amavasya and Pradosham {{ year }}</h2>
-<table class="list"><tbody>
-{% for e in vrats %}<tr><td>{{ e.date|pretty }}</td><td>{{ e.en }} <span lang="te">{{ e.te }}</span></td></tr>{% endfor %}
-</tbody></table>
-<p><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }}</a> · <a href="telugu-calendar-{{ year }}.ics">Add to phone calendar</a></p>
+<div class="with-rail">
+  <div>
+    <h1 class="page-title page-title--s">Telugu festivals {{ year }} in {{ city.name }}</h1>
+    <div class="sheet gap-lg">
+      <table><thead><tr><th>Date</th><th>Festival</th></tr></thead><tbody>
+      {% for e in festivals %}<tr><td class="num datecol">{{ e.date|short }}</td><td>{{ e.en }} <span class="te" lang="te">{{ e.te }}</span>{% if e.note %}<span class="meta block">{{ e.note }}</span>{% endif %}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    {{ ad('leader', 'festivals-mid') }}
+    <section class="section">
+      <div class="section-head"><h2>Purnima, Amavasya and Pradosham</h2></div>
+      <table><tbody>
+      {% for e in vrats %}<tr><td class="num datecol">{{ e.date|short }}</td><td>{{ e.en }} <span class="te" lang="te">{{ e.te }}</span></td></tr>{% endfor %}
+      </tbody></table>
+    </section>
+    <p class="gap-lg"><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }}</a></p>
+  </div>
+  <div class="rail">{{ ad('rail', 'festivals-rail') }}</div>
+</div>
 {% endblock %}

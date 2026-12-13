@@ -247,10 +247,10 @@ def compute_day(city: City, d: date) -> dict:
 
     def seg(n):
         a = sr + (n - 1) * eighth
-        return f"{fmt(dt_from_jd(a, tz), d)} – {fmt(dt_from_jd(a + eighth, tz), d)}"
+        return f"{fmt(dt_from_jd(a, tz), d)} to {fmt(dt_from_jd(a + eighth, tz), d)}"
 
     mid = sr + day_len / 2
-    abhijit = (f"{fmt(dt_from_jd(mid - day_len / 30, tz), d)} – "
+    abhijit = (f"{fmt(dt_from_jd(mid - day_len / 30, tz), d)} to "
                f"{fmt(dt_from_jd(mid + day_len / 30, tz), d)}")
 
     month, adhika = lunar_month_at(sr)

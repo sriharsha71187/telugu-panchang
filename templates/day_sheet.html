@@ -1,0 +1,8 @@
+<div class="sheet-head"><h2>{{ sample.date|long }}</h2><span class="place"><span class="te" lang="te">{{ sample.vara.te }}</span></span></div>
+<p class="meta gap-xs">{{ sample.month.en }} masam, {{ sample.paksha }} paksha</p>
+<table class="day-table"><tbody>
+<tr><th>Tithi <span class="te" lang="te">తిథి</span></th><td>{% for t in sample.tithi %}{{ t.en }} <span class="until">until <span class="num">{{ t.end }}</span></span>{% endfor %}</td></tr>
+<tr><th>Nakshatra <span class="te" lang="te">నక్షత్రం</span></th><td>{% for t in sample.nakshatra %}{{ t.en }} <span class="until">until <span class="num">{{ t.end }}</span></span>{% endfor %}</td></tr>
+<tr><th>Sunrise and sunset</th><td><span class="num">{{ sample.sunrise }}</span> to <span class="num">{{ sample.sunset }}</span></td></tr>
+<tr><th>Rahu kalam <span class="te" lang="te">రాహుకాలం</span></th><td class="num">{{ sample.rahu }}</td></tr>
+</tbody></table>
