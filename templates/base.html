@@ -16,6 +16,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,800&display=swap">
 <link rel="stylesheet" href="{{ base }}/style.css">
 {% if ads_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client }}" crossorigin="anonymous"></script>{% endif %}
+{% if ga_id %}<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+window.PANCHANG_BASE="{{ base }}";
+(function(){var off={analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"},on={analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"};
+gtag("consent","default",Object.assign({region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"],wait_for_update:500},off));
+gtag("consent","default",on);
+var c=null;try{c=localStorage.getItem("panchang-consent");}catch(e){}
+if(c)gtag("consent","update",c==="granted"?on:off);})();
+gtag("js",new Date());gtag("config","{{ ga_id }}");
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+<script defer src="{{ base }}/track.js"></script>{% endif %}
 </head>
 <body>
 <header class="top">
@@ -44,9 +56,11 @@
       <li><a href="{{ base }}/contact.html">Contact</a></li>
       <li><a href="{{ base }}/privacy.html">Privacy</a></li>
       <li><a href="{{ base }}/terms.html">Terms</a></li>
+      {% if ga_id %}<li><button type="button" class="linkish" onclick="window.PANCHANG_CONSENT&&PANCHANG_CONSENT()">Cookie settings</button></li>{% endif %}
       <li><a href="https://github.com/sriharsha71187/telugu-panchang">Source code</a></li>
     </ul>
   </div>
 </footer>
+{% if cf_beacon %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_beacon }}"}'></script>{% endif %}
 </body>
 </html>

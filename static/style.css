@@ -247,3 +247,14 @@ tr.ref td { font-style: italic; color: var(--muted); border-top: 2px solid var(-
 .btn--primary:hover { background: var(--red-2); color: var(--leaf); }
 .btn:active { transform: translateY(1px); }
 .article .prose { max-width: none; }
+
+/* Cookie notice: a slip of leaf paper pinned to the bottom edge, same rule and shadow as the date leaf */
+.consent { position: fixed; inset: auto var(--space-sm) var(--space-sm); z-index: 50; max-width: 40rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); padding: var(--space-md); background: var(--leaf); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); font-size: var(--text-sm); }
+.consent p { flex: 1 1 18rem; }
+.consent a { color: var(--red); font-weight: 600; }
+.consent-actions { display: flex; gap: var(--space-xs); }
+.consent .btn { background: var(--leaf); color: var(--ink); cursor: pointer; font: inherit; font-weight: 700; }
+.consent .btn--primary { background: var(--red); color: var(--leaf); }
+.consent .btn:focus-visible, .linkish:focus-visible { outline: none; box-shadow: var(--focus); }
+.linkish { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.linkish:hover { color: var(--red-2); }
