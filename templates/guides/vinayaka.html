@@ -1,0 +1,21 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['vinayaka-chavithi'] %}{% set h = f.hyd['vinayaka-chavithi'] %}
+{% block lead %}Vinayaka Chavithi {{ year }} {{ same_or_split(rows) }}. In Hyderabad it is {{ h.date|long }}{% if h.date != rows[0][1].date %}, a day later{% endif %}. The puja is done at midday, so the festival follows the Chaturthi that covers the middle of the day.{% endblock %}
+{% block article %}
+<h2>Vinayaka Chavithi {{ year }} by city</h2>
+{{ city_dates(rows, base, h) }}
+<h2>The midday rule</h2>
+<p>Vinayaka Chavithi is Bhadrapada Shukla Chaturthi. Ganesha is said to have been born at midday, so the festival is the day when Chaturthi runs through the madhyahna, the third fifth of the daytime. If Chaturthi begins in the Indian evening, it already covers the North American midday of the same date, which is why the festival is often a day earlier here.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>The puja at home</h2>
+<ul>
+<li><strong>The idol:</strong> a clay (matti) idol is traditional and dissolves cleanly in water. Many temples and Indian stores sell clay idols in the weeks before; some families make a small one at home with children.</li>
+<li><strong>Patri:</strong> the puja uses twenty-one kinds of leaves (ekavimsati patri). Few are easy to find abroad. Families use what they can, such as tulasi, bilva, garika (durva grass), and leaves from the garden, and offer akshatalu for the rest. Garika grass grows in many lawns.</li>
+<li><strong>Naivedyam:</strong> undrallu, kudumulu, panakam and vadapappu.</li>
+<li><strong>Katha:</strong> the Syamantakopakhyanam is read after the puja. Traditionally one avoids looking at the Moon on Chavithi night; reading or hearing the story with akshatalu on the head is said to remove the blame if you do.</li>
+</ul>
+<h2>Visarjan abroad</h2>
+<p>In India the idol is immersed in a river, lake or the sea after one, three, five, seven or more days. Many North American cities do not allow anything to be placed in lakes, rivers or the ocean, and some temples now ask devotees not to bring idols. Families commonly immerse a small clay idol in a bucket or tub at home, then pour the water and dissolved clay into the garden or a large plant pot. Larger community idols are usually handled by the temple or association that installs them; check their instructions before the day.</p>
+{% endblock %}

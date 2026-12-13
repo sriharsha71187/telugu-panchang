@@ -20,7 +20,13 @@
       <div class="cards">{% for e in upcoming %}{{ datecard(e) }}{% endfor %}</div>
     </section>
     <section class="stack gap-xl">
-      <h2>{{ year }} in {{ city.name }}</h2>
+      <h2>{{ city.name }} in {{ year }}</h2>
+      <p class="city-intro">In {{ year }}, sunrise in {{ city.name }} comes as early as {{ sun.early.time }} ({{ sun.early.date|short }}) and as late as {{ sun.late.time }} ({{ sun.late.date|short }}). The day is longest on {{ sun.long.date|short }} at {{ sun.long.len }} and shortest on {{ sun.short.date|short }} at {{ sun.short.len }}, so Rahu kalam here runs from {{ sun.rahu_short }} to {{ sun.rahu_long }} minutes.
+      {% if dst %}Clocks move forward on {{ dst[0]|short }} and back on {{ dst[1]|short }}, and every time here moves with them.{% elif city.slug == 'phoenix-az' %}Arizona keeps standard time all year, so times here never jump for daylight saving.{% elif city.slug == 'vancouver-bc' %}British Columbia keeps daylight time all year since 2026, so in winter Vancouver clocks are an hour ahead of Seattle’s.{% endif %}
+      {% if own_splits %}{% for o in own_splits %}{{ o.name }} falls here on {{ o.date|short }}{% if o.with %} (with {{ o.with }} other {{ 'city' if o.with == 1 else 'cities' }}){% endif %}, but on {% for g in o.others %}{{ g.date|short }}{{ ' or ' if not loop.last }}{% endfor %} in {% for g in o.others %}{{ g.cities[:3]|map(attribute='name')|join(', ') }}{% if g.cities|length > 3 %} and {{ g.cities|length - 3 }} more{% endif %}{{ '; ' if not loop.last }}{% endfor %}. {% endfor %}<a href="{{ base }}/guides/festival-dates-by-city-{{ year }}.html">Why dates differ</a>.{% else %}Every {{ year }} festival and Ekadashi falls here on the same date as in most of North America.{% endif %}</p>
+    </section>
+    <section class="stack gap-xl">
+      <h2>{{ year }} dates for {{ city.name }}</h2>
       <div class="chips">
         <a href="festivals-{{ year }}.html">Festivals {{ year }}</a>
         <a href="ekadashi-{{ year }}.html">Ekadashi {{ year }}</a>

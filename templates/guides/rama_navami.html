@@ -1,0 +1,21 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['sri-rama-navami'] %}{% set h = f.hyd['sri-rama-navami'] %}
+{% block lead %}Sri Rama Navami {{ year }} {{ same_or_split(rows) }}. In Hyderabad it is {{ h.date|long }}{% if h.date != rows[0][1].date %}, a day later{% endif %}. The festival follows the Navami tithi at midday, the hour of Rama’s birth.{% endblock %}
+{% block article %}
+<h2>Sri Rama Navami {{ year }} by city</h2>
+{{ city_dates(rows, base, h) }}
+<h2>The midday rule</h2>
+<p>Sri Rama Navami is Chaitra Shukla Navami. Because Rama is said to have been born at midday, the festival is kept on the day when Navami is running through the middle part of the day (madhyahna), not just at sunrise. In {{ year }} Navami begins in the afternoon of April 14 in Hyderabad, after midday has passed there, so the first Hyderabad midday it covers is April 15. That same instant is before dawn on April 14 in North America, so Navami runs through the whole North American midday of April 14.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Sita Rama Kalyanam, from Bhadrachalam to your temple</h2>
+<p>In Telugu homes and temples, Sri Rama Navami is above all the day of Sita Rama Kalyanam, the celestial wedding. The most famous is at Bhadrachalam on the Godavari, performed around midday India time and broadcast live. Midday in India is about 2:30 AM on the US East Coast and 11:30 PM the previous evening on the West Coast in April, so families here who watch the live broadcast stay up for it. Most North American temples hold their own kalyanam on the festival day or the weekend.</p>
+<h2>At home</h2>
+<ul>
+<li><strong>Panakam:</strong> jaggery water with dry ginger, cardamom and black pepper.</li>
+<li><strong>Vadapappu:</strong> soaked moong dal with a little salt, coconut and green chilli.</li>
+<li><strong>Puja:</strong> many families read from the Ramayana and sing kirtanas of Bhadrachala Ramadasu and Tyagaraja.</li>
+</ul>
+<p>Some families keep the nine days from Ugadi to Navami as Sri Rama Navaratri. <a href="{{ base }}/guides/ugadi-{{ year }}.html">Ugadi {{ year }}</a>.</p>
+{% endblock %}

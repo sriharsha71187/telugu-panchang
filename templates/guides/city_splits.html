@@ -1,0 +1,33 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_list %}
+{% block lead %}A panchang day starts at local sunrise, and sunrise in Boston comes about three hours before sunrise in Seattle. So when a tithi changes close to sunrise or close to the hour a festival is kept, two cities can land on different days. In {{ year }}, that happens {{ f.splits|length }} times across the 20 cities on this site.{% endblock %}
+{% block article %}
+<h2>The {{ year }} list</h2>
+<p>Each row is a festival or Ekadashi whose date is not the same everywhere. The cities are grouped by the day they observe it.</p>
+<div class="sheet sheet--inset">
+<table class="splits"><thead><tr><th>Date</th><th>Cities</th></tr></thead>
+{% for s in f.splits %}<tbody><tr class="obs"><th colspan="2" scope="rowgroup">{{ s.name }}</th></tr>
+{% for g in s.groups %}<tr{% if not loop.first %} class="cont"{% endif %}><td class="num datecol">{{ g.date|short }}</td><td>{{ city_list(g.cities) }}</td></tr>{% endfor %}</tbody>{% endfor %}
+</table>
+</div>
+<p>Every other festival and Ekadashi in {{ year }} falls on one date in all 20 cities. You can check any city’s full list on its <a href="{{ base }}/dallas-tx/festivals-{{ year }}.html">festival page</a>.</p>
+
+<h2>Why one date does not fit the whole continent</h2>
+<p>A tithi is the time the Moon takes to gain 12 degrees on the Sun. It ends at the same instant everywhere on Earth. What changes from city to city is the local clock and, more importantly, local sunrise. The tithi that is running at sunrise names the day, and most festivals are tied to a particular part of the day: sunrise for Ugadi, midday for Sri Rama Navami and Vinayaka Chavithi, the evening for Deepavali Lakshmi Puja, and midnight for Maha Shivaratri.</p>
+<p>Suppose a tithi ends at 6:50 AM Eastern time. Sunrise in New Jersey might be 6:40 AM, so the tithi is still running at sunrise and the day takes its name. In Dallas the same instant is 5:50 AM Central, an hour before Dallas sunrise, so by sunrise the next tithi has begun. The two cities now disagree, and neither is wrong.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>The patterns in {{ year }}</h2>
+<ul>
+{% for s in f.splits %}<li><strong>{{ s.name }}</strong>: {% set g0 = s.groups[0] %}{% set g1 = s.groups[-1] %}{{ g0.cities|length }} {{ 'city' if g0.cities|length == 1 else 'cities' }} on {{ g0.date|short }}, {{ g1.cities|length }} on {{ g1.date|short }}.{% if s.name == 'Maha Shivaratri' %} The rule is midnight (nishita), and Chaturdashi begins right in the middle of the night, so the West Coast and the rest of the continent land on different nights. <a href="{{ base }}/guides/maha-shivaratri-{{ year }}.html">More on Maha Shivaratri</a>.{% elif s.kind == 'ekadashi' %} An Ekadashi rule (sunrise, or the Trisparsha and Unmilini exceptions) gives a different answer either side of the line. <a href="{{ base }}/guides/ekadashi-date-rules.html">How Ekadashi dates are decided</a>.{% endif %}</li>
+{% endfor %}
+</ul>
+<p>The split is rarely a neat East/West line. Latitude matters too, because it moves sunrise by up to an hour across the seasons. That is why, for some observances, Seattle sides with Texas while San Jose and Los Angeles go the other way.</p>
+
+<h2>What to do when your family is in two cities</h2>
+<ul>
+<li>Keep the date for the city you are in. That is the usual practice: a panchang is calculated for the place where you are.</li>
+<li>If you join a temple event in another city, follow the temple’s date for that event, and your own city’s date for fasting at home.</li>
+<li>For a family call to India, remember the Indian date is often a day later than yours. See <a href="{{ base }}/guides/india-vs-usa-festival-dates-{{ year }}.html">India vs North America dates</a>.</li>
+</ul>
+{% endblock %}

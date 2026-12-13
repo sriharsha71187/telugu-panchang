@@ -1,0 +1,30 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% set rules = f.ek_rules['dallas-tx'] %}
+{% block lead %}Most of the time the Ekadashi fast is simply the day when Ekadashi tithi is running at sunrise. But tithis do not line up neatly with days. In {{ year }}, {{ rules|length }} of the Ekadashis in Dallas were decided by one of the exceptions below, and two of them are the reason Ekadashi dates differ between US cities this year.{% endblock %}
+{% block article %}
+<h2>The basic rule</h2>
+<p>A tithi lasts anywhere from about 19 to 26 hours, so it does not match a calendar day. Telugu Smarta practice, which this site follows, names each day by the tithi running at local sunrise. Ekadashi is kept on the day that begins with Ekadashi at sunrise.</p>
+<h2>The three exceptions</h2>
+<h3>1. Ekadashi at two sunrises (Unmilini)</h3>
+<p>A long Ekadashi can be running at sunrise on two days in a row. The fast is then kept on the second day. This is sometimes called Unmilini Mahadwadashi.</p>
+<h3>2. Ekadashi, Dwadashi and Trayodashi in one day (Trisparsha)</h3>
+<p>When a short Dwadashi means that a single sunrise-to-sunrise day touches Ekadashi, Dwadashi and Trayodashi, and Ekadashi had already begun the day before, the fast moves to that previous day.</p>
+<h3>3. Ekadashi that never touches a sunrise (kshaya)</h3>
+<p>A short Ekadashi can begin after one sunrise and end before the next. No day begins with it, so the fast is kept on the day it begins.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>{{ year }} examples from Dallas</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>Date</th><th>Ekadashi</th><th>Rule that applied</th></tr></thead><tbody>
+{% for e in rules %}<tr><td class="num">{{ e.date|short }}</td><td>{{ e.en }}</td><td>{{ {'unmilini': 'Ekadashi at two sunrises: second day', 'trisparsha': 'Trisparsha: moved to the previous day', 'kshaya': 'Ekadashi missed every sunrise: day it begins'}[e.rule] }}</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% set split_names = f.splits|map(attribute='name')|list %}{% set both = rules|selectattr('en', 'in', split_names)|map(attribute='en')|list %}
+<p>Two of these, {{ both|join(' and ') }}, are where the exceptions catch some cities and not others. In Dallas the Trisparsha rule moved Mohini Ekadashi back a day. In New Jersey, where sunrise comes an hour earlier by the clock, the tithis fell differently against sunrise and the plain sunrise rule applied. That is why the two cities fast on different days. The <a href="{{ base }}/guides/festival-dates-by-city-{{ year }}.html">full list of {{ year }} splits</a> shows every city.</p>
+<p>In Hyderabad the exceptions applied to different Ekadashis this year: {% for e in f.ek_rules_hyd %}{{ e.en }} ({{ e.date|short }}){{ ', ' if not loop.last }}{% endfor %}. This is another reason an Indian calendar cannot simply be reused here.</p>
+<h2>Smarta and Vaishnava dates</h2>
+<p>Vaishnava communities, including ISKCON and many Sri Vaishnava families, use a stricter test. If Dashami is still running at arunodaya, about 96 minutes before sunrise, that Ekadashi is treated as touched by Dashami and the fast moves to the next day. So in some months the Vaishnava fast is one day after the Smarta one. This site shows Smarta dates; if your family follows a Vaishnava calendar or a particular matham, follow that calendar.</p>
+<h2>Breaking the fast</h2>
+<p>The fast is broken (parana) on Dwadashi, the next morning, after sunrise and before Dwadashi ends. Many families also avoid the first quarter of Dwadashi, called Hari Vasara. Ask your family priest which practice you follow.</p>
+<p>Every city’s {{ year }} Ekadashi list is on its own page, for example <a href="{{ base }}/dallas-tx/ekadashi-{{ year }}.html">Dallas</a>, <a href="{{ base }}/edison-nj/ekadashi-{{ year }}.html">Edison</a> and <a href="{{ base }}/san-jose-ca/ekadashi-{{ year }}.html">San Jose</a>.</p>
+{% endblock %}

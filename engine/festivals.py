@@ -113,20 +113,20 @@ def ekadashis(days: list[dict]) -> list[dict]:
     while i < len(days):
         sr = kala_point(days[i], "sunrise")
         t = tithi_at(sr)
-        observe = None
+        observe, rule = None, "sunrise"
         if t in (10, 25):
             nxt = tithi_at(kala_point(days[i + 1], "sunrise")) if i + 1 < len(days) else None
             if nxt == t:
-                observe = i + 1
+                observe, rule = i + 1, "unmilini"
             elif nxt is not None and nxt == (t + 2) % 30 and i > 0 \
                     and tithi_at(days[i - 1]["_jd"]["sr_next"] - 1e-3) == t:
-                observe = i - 1
+                observe, rule = i - 1, "trisparsha"
             else:
                 observe = i
         elif t in (9, 24) and i + 1 < len(days):
             t2 = tithi_at(kala_point(days[i + 1], "sunrise"))
             if t2 in (11, 26):  # Ekadashi never touched a sunrise (kshaya)
-                observe = i
+                observe, rule = i, "kshaya"
             elif t2 in (10, 25):
                 i += 1
                 continue
@@ -137,7 +137,7 @@ def ekadashis(days: list[dict]) -> list[dict]:
             paksha = "S" if ek_tithi == 10 else "K"
             name = EKADASHI_NAMES[(m, paksha)] if not adhika else "Adhika masa"
             out.append({"i": observe, "name": f"{name} Ekadashi", "month": MONTH_EN[m],
-                        "paksha": "Shukla" if paksha == "S" else "Krishna", "adhika": adhika})
+                        "paksha": "Shukla" if paksha == "S" else "Krishna", "adhika": adhika, "rule": rule})
             i = observe + 3
             continue
         i += 1
@@ -200,7 +200,7 @@ def all_events(days: list[dict], tz: str) -> list[dict]:
         ev.append({"slug": "kanuma", "en": "Kanuma", "te": "కనుమ", "i": i + 1, "kind": "festival"})
     for e in ekadashis(days):
         ev.append({"slug": "ekadashi", "en": e["name"], "te": "ఏకాదశి", "i": e["i"], "kind": "ekadashi",
-                   "note": f"{e['month']} {e['paksha']}" + (" (Adhika)" if e["adhika"] else "")})
+                   "note": f"{e['month']} {e['paksha']}" + (" (Adhika)" if e["adhika"] else ""), "rule": e["rule"]})
     for i in simple_tithi_days(days, (14,)):
         ev.append({"slug": "purnima", "en": "Purnima", "te": "పౌర్ణమి", "i": i, "kind": "vrat"})
     for i in simple_tithi_days(days, (29,)):

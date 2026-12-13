@@ -1,0 +1,28 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['makara-sankranti'] %}{% set h = f.hyd['makara-sankranti'] %}
+{% block lead %}Sankranti {{ year }} {{ same_or_split(rows) }}, with Bhogi the day before and Kanuma the day after. In Hyderabad it falls on {{ h.date|long }}. The reason is the moment the Sun enters Makara, which happens in the Indian night and the North American morning.{% endblock %}
+{% block article %}
+<h2>Sankranti {{ year }} by city</h2>
+<p>The note under each date is the local time the Sun enters sidereal Makara (Capricorn). If that moment comes before sunset, that day is Sankranti; if it comes after sunset, Sankranti moves to the next day.</p>
+{{ city_dates(rows, base, h, note=True) }}
+<p>Bhogi falls on the day before and Kanuma on the day after in each city. You can add all three to your phone from your city’s page.</p>
+<h2>Why Hyderabad is a day later this year</h2>
+<p>The Sun crosses into Makara at one instant worldwide. In {{ year }} that instant is in the Hyderabad night, after sunset, so India keeps Sankranti the next day. The same instant is morning in North America, before sunset, so the festival stays on that day here. This is the same pattern we see for many tithi festivals; see <a href="{{ base }}/guides/india-vs-usa-festival-dates-{{ year }}.html">India vs North America dates</a>.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>The three days</h2>
+<h3>Bhogi <span class="te" lang="te">భోగి</span></h3>
+<p>The Bhogi fire is lit before dawn with old wood and things the household no longer needs. In the evening, small children are showered with Bhogi pallu (regi pallu, Indian jujube) mixed with flower petals and coins, a blessing against the evil eye. Girls make gobbemmalu, little cow-dung mounds set in the middle of the muggu.</p>
+<h3>Sankranti <span class="te" lang="te">సంక్రాంతి</span></h3>
+<p>The main day, also called Pedda Panduga. Families draw large muggulu at the door, cook pongali and sweets such as ariselu and chakinalu, wear new clothes and remember their ancestors. In many villages Haridasu and the decorated Gangireddu (bull) go from house to house. In Telangana, kite flying is part of the day.</p>
+<h3>Kanuma <span class="te" lang="te">కనుమ</span></h3>
+<p>The day for cattle, who are bathed, decorated and fed. Many families cook a special meal, and there is an old saying that even a crow does not travel on Kanuma, so it is kept as a day at home.</p>
+<h2>Keeping Sankranti in a North American January</h2>
+<ul>
+<li><strong>Bhogi fire:</strong> many towns and counties restrict open burning, and January weather does not help. Families use a backyard fire pit where it is permitted, or light a lamp instead. Check your local burn rules before lighting anything outside.</li>
+<li><strong>Muggulu:</strong> sidewalk chalk works on a dry driveway; on snow or rain days, a rangoli at the front door inside is common. Rice flour is the traditional choice and is easy to find.</li>
+<li><strong>Bhogi pallu:</strong> fresh regi pallu are hard to find, so many families use dried ones from an Indian grocery, or small berries.</li>
+<li><strong>Community events:</strong> Telugu associations usually hold Sankranti events on the nearest weekend, often a week or two later. That is fine for the celebration; the date in the table is the day of the festival itself.</li>
+</ul>
+{% endblock %}

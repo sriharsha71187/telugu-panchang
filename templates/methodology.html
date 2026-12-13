@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}How we calculate the panchang | {{ site }}{% endblock %}
+{% block desc %}The astronomy, conventions and festival rules behind this Telugu panchang, and how we checked our results.{% endblock %}
+{% block body %}
+<h1 class="page-title page-title--s">How we calculate</h1>
+<div class="prose gap-lg">
+<p class="lead">Every date and time on this site is calculated for the city you choose, not copied from an Indian calendar. A panchang day begins at local sunrise, so festival and Ekadashi dates in North America sometimes fall on a different day than in India, and occasionally differ between North American cities.</p>
+<h2>Astronomy</h2>
+<ul>
+<li>Positions of the Sun and Moon: the Swiss Ephemeris (Moshier model), accurate to well under a minute of time for panchang purposes.</li>
+<li>Sidereal zodiac with Lahiri (Chitrapaksha) ayanamsa, the standard of the Indian national calendar.</li>
+<li>Sunrise and sunset: when the upper edge of the Sun touches the horizon, with standard refraction, at the city’s coordinates.</li>
+<li>Local time: the IANA time zone database, including daylight saving in each city, Arizona’s year-round standard time and British Columbia’s permanent daylight time from 2026.</li>
+</ul>
+<h2>Calendar conventions</h2>
+<ul>
+<li>Drik (calculated) panchang, not Vakya.</li>
+<li>Amanta lunar months, as used in the Telugu calendar: a month runs from the day after one new moon to the next. Adhika (extra) months are detected and festivals are not placed in them.</li>
+<li>The tithi and nakshatra at local sunrise name the day.</li>
+<li>Rahu kalam, Yamagandam and Gulika kalam each take one eighth of the local daytime, chosen by weekday. Abhijit muhurtham is the eighth of fifteen parts of the daytime, not listed on Wednesdays.</li>
+</ul>
+<h2>Festival rules</h2>
+<p>Each festival is placed on the day whose traditional time of worship its tithi covers most:</p>
+<ul>
+<li><strong>Sunrise:</strong> Ugadi, Akshaya Tritiya, Hanuman Jayanti (Telugu), Guru Purnima, Sri Krishnashtami, Naraka Chaturdashi, Nagula Chavithi, Karthika Purnima, Vasant Panchami, Ratha Saptami.</li>
+<li><strong>Midday (madhyahna):</strong> Sri Rama Navami, Vinayaka Chavithi.</li>
+<li><strong>Afternoon (aparahna):</strong> Vijayadashami.</li>
+<li><strong>Evening (pradosha):</strong> Deepavali Lakshmi Puja, Holika Dahan, Pradosham.</li>
+<li><strong>Midnight (nishita):</strong> Maha Shivaratri.</li>
+<li><strong>Solar:</strong> Makara Sankranti is the day the Sun enters sidereal Makara, or the next day if it enters after sunset. Bhogi and Kanuma are the days before and after.</li>
+<li><strong>Weekday:</strong> Varalakshmi Vratam is the Friday on or before Shravana Pournami.</li>
+</ul>
+<p>Ekadashi follows the Smarta rules, including the Unmilini and Trisparsha exceptions. They are explained in <a href="{{ base }}/guides/ekadashi-date-rules.html">How the Ekadashi date is decided</a>.</p>
+<h2>How we checked</h2>
+<p>We compared our {{ year }} results for Dallas and San Jose against Drik Panchang, a widely used reference. Sunrise, sunset, tithi and nakshatra end times agreed to within one minute. All 25 Ekadashi dates and the 13 festivals we compared matched. Sri Krishnashtami is placed by the sunrise rule, which matches the Drik Panchang Telugu calendar rather than its North Indian (Smarta midnight) listing.</p>
+<h2>Limits</h2>
+<ul>
+<li>We give Smarta Ekadashi dates. Vaishnava and ISKCON calendars sometimes fast a day later.</li>
+<li>We do not yet calculate Varjyam, Durmuhurtham, Amrita kalam or lagnam, or personal muhurthams. For ceremonies, consult a priest.</li>
+<li>Temples may follow other traditions or round times differently. For a temple event, the temple’s date stands.</li>
+</ul>
+<h2>Open source</h2>
+<p>The calculation code is open source under the GNU AGPL-3.0, on <a href="https://github.com/sriharsha71187/telugu-panchang">GitHub</a>. Anyone can read the rules above in code and check them.</p>
+</div>
+{% endblock %}

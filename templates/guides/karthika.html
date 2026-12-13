@@ -1,0 +1,30 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set kp = f.fest['karthika-purnima'] %}{% set hk = f.hyd['karthika-purnima'] %}{% set ng = f.fest['nagula-chavithi'] %}{% set hng = f.hyd['nagula-chavithi'] %}
+{% set ks = (f.month_starts|selectattr('en', 'equalto', 'Kartika')|first) %}{% set ms = (f.month_starts|selectattr('en', 'equalto', 'Margashira')|first) %}
+{% block lead %}Karthika masam {{ year }} runs from {{ ks.date|long }} to {{ ms.date|long }} in North America. It is the month of lamps and of Shiva. This guide gives its Mondays, Nagula Chavithi, which falls on different days in different cities this year, and Karthika Pournami.{% endblock %}
+{% block article %}
+<h2>Karthika Somavaram {{ year }}</h2>
+<p>Mondays in Karthika are kept with fasting until evening and Shiva abhishekam. The Mondays are the same in all our cities this year:</p>
+<div class="sheet sheet--inset">
+<table><tbody>
+{% for d in f.kartika_mondays['dallas-tx'] %}<tr><td>{{ loop.index }}{{ ['st','nd','rd','th'][loop.index0 if loop.index0 < 3 else 3] }} Karthika Somavaram</td><td class="num">{{ d|long }}</td></tr>{% endfor %}
+</tbody></table>
+</div>
+<h2>Nagula Chavithi {{ year }} by city</h2>
+<p>Nagula Chavithi is Karthika Shukla Chaturthi, when families offer milk at a snake mound (putta) or at a temple for the health of their children. In {{ year }} it {{ same_or_split(ng) }}.</p>
+{{ city_dates(ng, base, hng) }}
+<p>The day is decided by the tithi at sunrise, and in {{ year }} Chaturthi begins close to sunrise on the East Coast. Cities where sunrise comes earlier by the clock, mostly along the Atlantic, still have Tritiya at sunrise and move to the next day.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Karthika Pournami {{ year }} by city</h2>
+<p>The full moon of Karthika is the high point of the month. In {{ year }} it {{ same_or_split(kp) }}; in Hyderabad it is {{ hk.date|long }}.</p>
+{{ city_dates(kp, base, hk) }}
+<h2>Keeping Karthika abroad</h2>
+<ul>
+<li><strong>Deepam:</strong> lamps are lit at dusk every day of the month, at home or at a temple. On Pournami many women light 365 wicks together (one for each day of the year) and float lamps on water.</li>
+<li><strong>Karthika snanam:</strong> the early morning bath of the month. In a North American November, before-dawn baths in rivers are not practical; families keep the early home bath and the lamp.</li>
+<li><strong>Vana bhojanalu:</strong> the Karthika picnic under trees, ideally with an amla tree. By November much of North America is cold, so Telugu associations often hold it in late October or early in the month, or indoors.</li>
+<li><strong>Daylight saving:</strong> clocks go back during Karthika in most of the US and Canada, so dusk lamp time jumps an hour earlier. See <a href="{{ base }}/guides/rahu-kalam-daylight-saving.html">how daylight saving moves the timings</a>.</li>
+</ul>
+{% endblock %}

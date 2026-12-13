@@ -1,0 +1,25 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['deepavali'] %}{% set h = f.hyd['deepavali'] %}{% set nc = f.fest['naraka-chaturdashi'] %}{% set hn = f.hyd['naraka-chaturdashi'] %}
+{% block lead %}In {{ year }}, Deepavali Lakshmi Puja {{ same_or_split(rows) }}. Naraka Chaturdashi falls on {{ nc[0][1].date|long }}. In North America the two land on the same day this year, while in Hyderabad they are on {{ hn.date|long }} and {{ h.date|long }}.{% endblock %}
+{% block article %}
+<h2>Deepavali Lakshmi Puja {{ year }} by city</h2>
+{{ city_dates(rows, base, h) }}
+<h2>Naraka Chaturdashi {{ year }} by city</h2>
+{{ city_dates(nc, base, hn) }}
+<h2>Why the two days merge in North America</h2>
+<p>Naraka Chaturdashi is kept on the day that has Ashwayuja Krishna Chaturdashi at sunrise, because its rituals are done before dawn. Lakshmi Puja needs Amavasya during the evening (pradosha), just after sunset. In {{ year }}, Amavasya begins on the morning of October 28 in North America, so that same evening is already Amavasya: one day holds both. In Hyderabad, Amavasya begins only after the October 28 evening, so Lakshmi Puja moves to the 29th.</p>
+<p>If you follow an Indian calendar here, you would do Lakshmi Puja a day late, after Amavasya has already ended in your city.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Naraka Chaturdashi in Telugu homes</h2>
+<p>The day remembers Sri Krishna and Satyabhama defeating the demon Narakasura. Before sunrise everyone has an oil bath (abhyanga snanam), and many families light the first lamps and crackers before dawn. In Telugu households this is often the bigger day for children.</p>
+<h2>Lakshmi Puja and the lamps</h2>
+<p>In the evening the house is lit with diyas, and Lakshmi Puja is done during pradosha. Families who run a business may also worship their account books. Sweets are exchanged with neighbours and friends.</p>
+<h2>Abroad</h2>
+<ul>
+<li><strong>Fireworks:</strong> rules vary widely by state, county and city, and many places allow consumer fireworks only around July 4 and New Year. Check local rules; many families use sparklers where allowed or go to a community event.</li>
+<li><strong>Lamps:</strong> clay diyas with ghee or oil are traditional. In apartments with sensitive smoke alarms, families often use a few real lamps at the puja and electric lights elsewhere.</li>
+<li><strong>Time:</strong> Deepavali in North America falls after the clocks go back in some years and before in others. Pradosha starts at local sunset; your <a href="{{ base }}/#cities">city page</a> gives the day’s sunset.</li>
+</ul>
+{% endblock %}

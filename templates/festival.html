@@ -13,6 +13,7 @@
   <div>
     <h1>{{ en }} {{ year }} <span class="te" lang="te">{{ te }}</span></h1>
     {% if differs %}<p class="note">The date is not the same in every city this year. Check yours below.</p>{% endif %}
+    {% if guide %}<p class="gap-md"><a href="{{ base }}/guides/{{ guide.slug }}.html">Read the guide: {{ guide.title }}</a></p>{% endif %}
     {{ ad('leader', 'festival-top') }}
     <ul class="panel rows gap-md">
     {% for c, e in rows %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a><span class="r num">{{ e.date|pretty }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</span></li>{% endfor %}

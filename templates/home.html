@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard %}
+{% from "_diff.html" import differentiators %}
 {% block title %}Telugu Calendar {{ year }} for USA and Canada: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
 {% block body %}
 <div class="layout">
@@ -21,6 +22,10 @@
     </section>
   </div>
 </div>
+<section class="section" id="different">
+  <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ base }}/about.html">About the site</a></div>
+  {{ differentiators(f, base, year, cities) }}
+</section>
 <section id="cities" class="stack gap-xl">
   <h2>Choose your city</h2>
   <div class="chips">{% for c in cities %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div>
@@ -29,7 +34,13 @@
 <section id="festivals" class="stack gap-xl">
   <h2>Telugu festivals {{ year }} <span class="te" lang="te">పండుగలు</span></h2>
   <p class="sub">Dates for Dallas. Open a festival to see the date in every city.</p>
-  <div class="cards cards--2">{% for f in fest_pages %}{{ datecard({'date': f.date, 'te': f.te, 'en': f.en, 'kind': 'festival'}, 'Differs by city' if f.differs else None, base ~ '/festivals/' ~ f.slug ~ '-' ~ year ~ '.html') }}{% endfor %}</div>
+  <div class="cards cards--2">{% for fp in fest_pages %}{{ datecard({'date': fp.date, 'te': fp.te, 'en': fp.en, 'kind': 'festival'}, 'Differs by city' if fp.differs else None, base ~ '/festivals/' ~ fp.slug ~ '-' ~ year ~ '.html') }}{% endfor %}</div>
+</section>
+<section class="section" id="guides">
+  <div class="section-head"><h2>Guides</h2><a href="{{ base }}/guides/">All guides</a></div>
+  <ul class="guide-list guide-list--cols">
+  {% for g in guides if g.group != 'festivals' %}<li><a href="{{ base }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
+  </ul>
 </section>
 <script src="{{ base }}/app.js"></script>
 <script>PANCHANG.home("{{ base }}");</script>

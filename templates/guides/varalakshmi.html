@@ -1,0 +1,22 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['varalakshmi-vratam'] %}{% set h = f.hyd['varalakshmi-vratam'] %}
+{% block lead %}Varalakshmi Vratam {{ year }} {{ same_or_split(rows) }}. In Hyderabad it is also {{ h.date|long }}. It is kept on the Friday before Shravana Pournami.{% endblock %}
+{% block article %}
+<h2>Varalakshmi Vratam {{ year }} by city</h2>
+{{ city_dates(rows, base, h) }}
+<h2>How the Friday is chosen</h2>
+<p>The vratam is held on the Friday (Shukravaram) that falls in the bright half of Shravana, on or just before the full moon. Because it is tied to a weekday rather than to one tithi, it is much less likely than other festivals to differ between cities or between India and North America. When Pournami itself falls on a Friday, that day is used.</p>
+<p>Some families who cannot keep the vratam on that Friday perform it on another Friday of Shravana masam. In {{ year }}, Shravana runs from {% for m in f.month_starts if m.en == 'Shravana' %}{{ m.date|long }}{% endfor %} to the start of Bhadrapada on {% for m in f.month_starts if m.en == 'Bhadrapada' %}{{ m.date|long }}{% endfor %}.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>The vratam</h2>
+<p>Varalakshmi Vratam is kept mainly by married women for the well-being of the family. A kalasam is set up and decorated as the goddess, often with a face of Lakshmi, a new sari and jewellery. The puja follows the vrata kalpam, ends with the vrata katha (the story of Charumati), and women tie a yellow thread with nine knots (thoram) on the right wrist. Neighbours and friends are invited for thamboolam: betel leaves, fruit, turmeric and kumkum, and often a blouse piece.</p>
+<h2>Preparing in North America</h2>
+<ul>
+<li><strong>Timing:</strong> the puja is traditionally done in the morning. Many women who work weekdays do it early, before work, and invite friends for thamboolam in the evening or on the weekend.</li>
+<li><strong>Flowers and leaves:</strong> mango leaves, betel leaves and lotus are the hard items. Indian groceries stock betel leaves and often mango leaves in the week before; marigolds and chrysanthemums from a florist are a common substitute for flowers you cannot find.</li>
+<li><strong>Thoram thread:</strong> ready-made thorams are sold at Indian stores and temples, or can be made from cotton thread dyed with turmeric.</li>
+<li><strong>Temple vratams:</strong> many temples hold a group Varalakshmi Vratam with a priest on the day or the weekend after. These fill up, so register early.</li>
+</ul>
+{% endblock %}

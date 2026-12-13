@@ -1,0 +1,25 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% set ic = f.india %}
+{% block lead %}We compared all {{ ic.total }} Telugu festivals and Ekadashis of {{ year }} in Hyderabad with the same observances in {{ ic.cities[0] }}. {{ ic.same }} fall on the same calendar date. {{ ic.earlier }} come a day earlier in {{ ic.cities[0] }}. None come later.{% endblock %}
+{% block article %}
+<h2>Why North America is earlier, never later</h2>
+<p>Hyderabad is nine and a half to ten and a half hours ahead of the US East Coast. A tithi that begins in the Indian evening begins in the North American morning of the same calendar day. If that is before the local sunrise or before the hour that decides the festival, North America is already in the new tithi on a date India will reach only the next morning.</p>
+<p>The reverse almost never happens, because India’s sunrise for a given date always comes before North America’s. That is why a family in New Jersey or Dallas often keeps a festival the day before their relatives in Hyderabad or Vijayawada, and why copying the date from an Indian calendar is a common mistake.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>The full {{ year }} comparison</h2>
+<p>Dates for Hyderabad and three North American cities. Rows where any city differs from Hyderabad are marked.</p>
+<div class="sheet sheet--inset">
+<table class="compare"><thead><tr><th>Observance</th><th class="num">Hyderabad</th>{% for c in ic.cities %}<th class="num">{{ c.split(' (')[0].replace('San Jose', 'Bay Area') }}</th>{% endfor %}</tr></thead><tbody>
+{% for r in ic.rows %}<tr{% if r.any %} class="is-diff"{% endif %}><td>{{ r.name }}</td><td class="num">{{ r.india|md }}</td>{% for d in r.local %}<td class="num">{{ d|md }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table>
+</div>
+<h2>What this means in practice</h2>
+<ul>
+<li><strong>Fasting:</strong> fast on your local date. An Ekadashi kept on the Indian date in North America is often kept on Dwadashi instead.</li>
+<li><strong>Calls home:</strong> when you call on your festival day, your family in India may still be a day away from theirs.</li>
+<li><strong>Temple calendars:</strong> most large North American temples publish dates calculated for their own location. If your temple’s date differs from this site by a day, the temple may use a different rule or tradition; follow your priest.</li>
+<li><strong>Sankranti is different:</strong> it is tied to the Sun entering Makara, not to a tithi, but the same logic applies. In {{ year }} the moment falls in the Indian night and the North American morning, so <a href="{{ base }}/guides/sankranti-{{ year }}.html">Sankranti is a day earlier here</a>.</li>
+</ul>
+<p>Hyderabad is used here as the reference for Telangana and Andhra Pradesh. Dates for Vijayawada, Visakhapatnam or Tirupati can differ from Hyderabad by a day in rare cases, for the same reason US cities differ from each other. See <a href="{{ base }}/guides/festival-dates-by-city-{{ year }}.html">dates that differ between North American cities</a>.</p>
+{% endblock %}
