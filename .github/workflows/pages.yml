@@ -29,9 +29,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build
         env:
-          BASE_URL: ${{ steps.pages.outputs.origin }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: python build.py
+        # configure-pages can report http:// for a custom domain; Pages serves it over https
+        run: BASE_URL="${PAGES_ORIGIN/#http:\/\//https://}" python build.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
