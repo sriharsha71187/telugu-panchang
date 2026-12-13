@@ -1,39 +1,32 @@
 var PANCHANG = (function () {
+  var PK = { Shukla: "శుక్ల పక్షం", Krishna: "కృష్ణ పక్షం" };
   function todayIn(tz) {
     return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   }
-  function longDate(iso) {
-    return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  }
-  function shortDate(iso) {
-    return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-  }
-  function until(items) {
-    return items.map(function (x) {
-      return '<div>' + x.en + ' <span class="te" lang="te">' + (x.te || "") + '</span><span class="until">until <span class="num">' + x.end + '</span></span></div>';
+  function dt(iso) { return new Date(iso + "T12:00:00"); }
+  function masam(te) { return (te.slice(-1) === "ం" ? te.slice(0, -1) : te) + " మాసం"; }
+  function band(d) {
+    return [["rahu", "రాహుకాలం"], ["yamagandam", "యమగండం"], ["gulika", "గుళిక"]].map(function (p) {
+      var r = d[p[0]].split(" to ");
+      return '<div><span lang="te">' + p[1] + '</span><b class="num">' + r[0] + '</b><i>to ' + r[1] + '</i></div>';
     }).join("");
   }
-  function row(label, te, value, isNum) {
-    return '<tr><th>' + label + (te ? ' <span class="te" lang="te">' + te + '</span>' : '') + '</th><td' + (isNum ? ' class="num"' : '') + '>' + value + '</td></tr>';
+  function tn(label, x) {
+    return '<div><span class="k" lang="te">' + label + '</span><b lang="te">' + x.te + '</b><span class="en">' + x.en + '</span><span class="till">till ' + x.end + '</span></div>';
   }
-  function sheet(d) {
-    var ev = d.events.length ? '<div class="events">' + d.events.map(function (e) {
-      return '<span class="event' + (e.kind === "ekadashi" ? ' event--ekadashi' : '') + '">' + e.en + '</span>';
+  function leaf(d, full) {
+    var ev = d.events.length ? '<div class="leaf-events">' + d.events.map(function (e) {
+      return '<span class="chip chip--' + e.kind + '">' + e.te + '</span>';
     }).join("") + '</div>' : "";
-    return '<div class="sheet-head"><h2>' + longDate(d.date) + '</h2><span class="place"><span class="te" lang="te">' + d.vara.te + '</span></span></div>' +
-      '<p class="meta gap-xs">' + d.month.en + ' masam <span class="te" lang="te">' + d.month.te + '</span>' + (d.month.adhika ? ' (Adhika)' : '') + ', ' + d.paksha + ' paksha</p>' + ev +
-      '<table class="day-table"><tbody>' +
-      row("Tithi", "తిథి", until(d.tithi)) +
-      row("Nakshatra", "నక్షత్రం", until(d.nakshatra)) +
-      row("Yoga", "యోగం", until([d.yoga])) +
-      row("Karana", "కరణం", until([d.karana])) +
-      row("Sunrise", "సూర్యోదయం", d.sunrise, true) +
-      row("Sunset", "సూర్యాస్తమయం", d.sunset, true) +
-      row("Rahu kalam", "రాహుకాలం", d.rahu, true) +
-      row("Yamagandam", "యమగండం", d.yamagandam, true) +
-      row("Gulika", "గుళిక", d.gulika, true) +
-      (d.abhijit ? row("Abhijit muhurtam", "అభిజిత్", d.abhijit, true) : "") +
-      '</tbody></table>';
+    var more = full ? '<dl class="leaf-more"><dt>Yoga</dt><dd>' + d.yoga.en + ', till ' + d.yoga.end + '</dd><dt>Karana</dt><dd>' + d.karana.en + ', till ' + d.karana.end + '</dd>' +
+      (d.abhijit ? '<dt>Abhijit muhurtam</dt><dd class="num">' + d.abhijit + '</dd>' : '') +
+      (d.tithi.length > 1 ? '<dt>Next tithi</dt><dd>' + d.tithi[1].en + ', till ' + d.tithi[1].end + '</dd>' : '') + '</dl>' : '';
+    return '<div class="leaf-top"><span>' + dt(d.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }) + '</span><span lang="te">' + masam(d.month.te) + (d.month.adhika ? ' (అధిక)' : '') + '</span></div>' +
+      '<div class="leaf-day num">' + dt(d.date).getDate() + '</div>' +
+      '<div class="leaf-vara" lang="te">' + d.vara.te + '<small>' + d.vara.en + ', ' + PK[d.paksha] + '</small></div>' + ev +
+      '<div class="leaf-tn">' + tn("తిథి", d.tithi[0]) + tn("నక్షత్రం", d.nakshatra[0]) + '</div>' +
+      '<div class="leaf-sun"><span><span lang="te">సూర్యోదయం</span> <b class="num">' + d.sunrise + '</b></span><span><span lang="te">సూర్యాస్తమయం</span> <b class="num">' + d.sunset + '</b></span></div>' +
+      '<div class="leaf-band">' + band(d) + '</div>' + more;
   }
   function load(base, slug, cb) {
     fetch(base + "/" + slug + "/data.json").then(function (r) { return r.json(); }).then(cb);
@@ -48,27 +41,29 @@ var PANCHANG = (function () {
       load(base, slug, function (data) {
         var today = indexOf(data, todayIn(tz)), i = today;
         var box = document.getElementById("today");
-        function show() { box.innerHTML = sheet(data[i]); }
+        var prev = document.getElementById("prev"), next = document.getElementById("next"), now = document.getElementById("now");
+        function show() {
+          box.innerHTML = leaf(data[i], true);
+          prev.disabled = i === 0; next.disabled = i === data.length - 1; now.disabled = i === today;
+        }
         show();
-        document.getElementById("prev").onclick = function () { if (i > 0) { i--; show(); } };
-        document.getElementById("next").onclick = function () { if (i < data.length - 1) { i++; show(); } };
-        document.getElementById("now").onclick = function () { i = today; show(); };
+        prev.onclick = function () { if (i > 0) { i--; show(); } };
+        next.onclick = function () { if (i < data.length - 1) { i++; show(); } };
+        now.onclick = function () { i = today; show(); };
       });
     },
     home: function (base) {
       var saved = null;
       try { saved = JSON.parse(localStorage.getItem("panchang-city")); } catch (e) {}
-      saved = saved || { slug: "dallas-tx", tz: "America/Chicago", name: "Dallas" };
+      if (!saved) return;
       load(base, saved.slug, function (data) {
-        var i = indexOf(data, todayIn(saved.tz));
-        var rows = data.slice(i, i + 7).map(function (d, k) {
-          return '<tr' + (k === 0 ? ' class="is-today"' : '') + '><td>' + shortDate(d.date) + '</td><td>' + d.tithi[0].en + '<span class="sub">' + d.paksha + '</span></td><td class="hide-s">' + d.nakshatra[0].en + '</td><td class="num">' + d.sunrise + '</td><td class="num">' + d.rahu.split(" to ")[0] + '</td></tr>';
-        }).join("");
-        document.getElementById("week-body").innerHTML = rows;
-        document.getElementById("week-place").textContent = saved.name;
-        var link = document.getElementById("week-link");
-        link.href = base + "/" + saved.slug + "/";
-        link.textContent = "Full panchang for " + saved.name;
+        var d = data[indexOf(data, todayIn(saved.tz))];
+        var box = document.getElementById("today"), nav = box.querySelector(".leaf-nav");
+        box.innerHTML = leaf(d, false);
+        box.appendChild(nav);
+        document.getElementById("leaf-city").textContent = saved.name;
+        document.getElementById("leaf-city-2").textContent = saved.name;
+        document.getElementById("leaf-link").href = base + "/" + saved.slug + "/";
       });
     }
   };

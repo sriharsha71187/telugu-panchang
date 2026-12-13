@@ -1,44 +1,35 @@
 {% extends "base.html" %}
-{% from "base.html" import ad %}
-{% block title %}Telugu Panchangam {{ year }} for USA and Canada: daily panchang, festivals, Ekadashi | {{ site }}{% endblock %}
+{% from "base.html" import ad with context %}
+{% from "cards.html" import datecard %}
+{% block title %}Telugu Calendar {{ year }} for USA and Canada: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
 {% block body %}
-<section class="hero split">
+<div class="layout">
   <div>
-    <h1>Panchangam for your city <span class="te" lang="te">మీ నగరానికి పంచాంగం</span></h1>
-    <p class="lead">Tithi, rahu kalam and festival dates, timed to your own sunrise.</p>
-    <div class="actions">
-      <a class="btn btn--primary" href="#cities">Choose your city</a>
-      <a class="textlink" href="#festivals">Festivals {{ year }}</a>
-    </div>
-    <p class="meta">{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.</p>
+    <article class="leaf" id="today" aria-label="Today's panchangam">
+      {% include "day_sheet.html" %}
+      <div class="leaf-nav"><span id="leaf-city">{{ week_city.name }}</span><a id="leaf-link" href="{{ base }}/{{ week_city.slug }}/">Open the full panchangam</a></div>
+    </article>
+    <p class="sub">Times for <span id="leaf-city-2">{{ week_city.name }}</span>. Pick your city at the top and we will remember it.</p>
   </div>
-  <div class="sheet" id="week-sheet" data-base="{{ base }}">
-    <div class="sheet-head"><h2>This week</h2><span class="place" id="week-place">{{ week_city.name }}</span></div>
-    <table class="week">
-      <thead><tr><th>Day</th><th>Tithi</th><th class="hide-s">Nakshatra</th><th class="num">Sunrise</th><th class="num">Rahu</th></tr></thead>
-      <tbody id="week-body">
-      {% for d in week %}<tr{% if loop.first %} class="is-today"{% endif %}><td>{{ d.date|short }}</td><td>{{ d.tithi[0].en }}<span class="sub">{{ d.paksha }}</span></td><td class="hide-s">{{ d.nakshatra[0].en }}</td><td class="num">{{ d.sunrise }}</td><td class="num">{{ d.rahu.split(' to ')[0] }}</td></tr>{% endfor %}
-      </tbody>
-    </table>
-    <div class="sheet-foot"><span>Today in magenta. Times are local.</span><a id="week-link" href="{{ base }}/{{ week_city.slug }}/">Full panchang for {{ week_city.name }}</a></div>
+  <div>
+    <h1 class="h1">Telugu calendar for your city <span class="te" lang="te">మీ నగరానికి తెలుగు క్యాలెండర్</span></h1>
+    <p class="lead">Tithi, rahu kalam and festival dates, worked out for sunrise where you live, not in India. {{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.</p>
+    {{ ad('leader', 'home-top') }}
+    <section class="stack" aria-labelledby="up-h">
+      <h2 id="up-h">Coming up in {{ week_city.name }}</h2>
+      <div class="cards cards--2">{% for e in upcoming %}{{ datecard(e) }}{% endfor %}</div>
+    </section>
   </div>
-</section>
-{{ ad('leader', 'home-top') }}
-<section class="section" id="cities">
-  <div class="section-head"><h2>Choose your city</h2><p class="meta">{{ cities|length }} cities, each calculated for its own sunrise</p></div>
-  <ul class="directory">
-  {% for c in cities %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}<span class="region">{{ c.region }}</span></a></li>{% endfor %}
-  </ul>
+</div>
+<section id="cities" class="stack gap-xl">
+  <h2>Choose your city</h2>
+  <div class="chips">{% for c in cities %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div>
 </section>
 {{ ad('leader', 'home-mid') }}
-<section class="section" id="festivals">
-  <div class="section-head"><h2>Telugu festivals {{ year }}</h2><p class="meta">Dates for Dallas; open a festival for every city</p></div>
-  <table>
-    <thead><tr><th>Date</th><th>Festival</th><th class="hide-s"></th></tr></thead>
-    <tbody>
-    {% for f in fest_pages %}<tr><td class="num">{{ f.date|short }}</td><td><a href="{{ base }}/festivals/{{ f.slug }}-{{ year }}.html">{{ f.en }}</a> <span class="te" lang="te">{{ f.te }}</span></td><td class="meta hide-s">{% if f.differs %}Date differs between cities{% endif %}</td></tr>{% endfor %}
-    </tbody>
-  </table>
+<section id="festivals" class="stack gap-xl">
+  <h2>Telugu festivals {{ year }} <span class="te" lang="te">పండుగలు</span></h2>
+  <p class="sub">Dates for Dallas. Open a festival to see the date in every city.</p>
+  <div class="cards cards--2">{% for f in fest_pages %}{{ datecard({'date': f.date, 'te': f.te, 'en': f.en, 'kind': 'festival'}, 'Differs by city' if f.differs else None, base ~ '/festivals/' ~ f.slug ~ '-' ~ year ~ '.html') }}{% endfor %}</div>
 </section>
 <script src="{{ base }}/app.js"></script>
 <script>PANCHANG.home("{{ base }}");</script>

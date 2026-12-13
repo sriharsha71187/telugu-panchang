@@ -1,19 +1,22 @@
 {% extends "base.html" %}
-{% from "base.html" import ad %}
+{% from "base.html" import ad with context %}
 {% block title %}{{ en }} {{ year }} date in the USA and Canada, by city | {{ site }}{% endblock %}
 {% block desc %}{{ en }} {{ year }} date for Dallas, the Bay Area, New Jersey, Chicago, Toronto and other cities, calculated for local sunrise.{% endblock %}
 {% block body %}
-<div class="with-rail">
+<div class="layout layout--rail">
+  <article class="leaf">
+    <div class="leaf-top"><span>{{ rows[0][1].date|monthyear }}</span><span lang="te">పండుగ</span></div>
+    <div class="leaf-day num">{{ rows[0][1].date|dnum }}</div>
+    <div class="leaf-vara" lang="te">{{ te }}<small>{{ en }}, {{ rows[0][1].date|pretty }}{% if differs %} in most cities{% endif %}</small></div>
+    <p class="leaf-foot gap-md">{{ info }}</p>
+  </article>
   <div>
-    <h1 class="page-title page-title--s">{{ en }} {{ year }} <span class="te" lang="te">{{ te }}</span></h1>
-    <p class="lead gap-md">{{ info }}</p>
-    {% if differs %}<p class="note gap-md">The date is not the same in every city this year. Check yours below.</p>{% endif %}
+    <h1>{{ en }} {{ year }} <span class="te" lang="te">{{ te }}</span></h1>
+    {% if differs %}<p class="note">The date is not the same in every city this year. Check yours below.</p>{% endif %}
     {{ ad('leader', 'festival-top') }}
-    <div class="sheet gap-lg">
-      <table><thead><tr><th>City</th><th class="num">Date</th></tr></thead><tbody>
-      {% for c, e in rows %}<tr><td><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a></td><td class="num">{{ e.date|short }}{% if e.note %}<span class="meta block">{{ e.note }}</span>{% endif %}</td></tr>{% endfor %}
-      </tbody></table>
-    </div>
+    <ul class="panel rows gap-md">
+    {% for c, e in rows %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a><span class="r num">{{ e.date|pretty }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</span></li>{% endfor %}
+    </ul>
   </div>
   <div class="rail">{{ ad('rail', 'festival-rail') }}</div>
 </div>

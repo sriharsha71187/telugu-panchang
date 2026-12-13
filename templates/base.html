@@ -8,19 +8,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{{ site }}{% endblock %}</title>
 <meta name="description" content="{% block desc %}Telugu panchangam, festival dates and Ekadashi dates calculated for US and Canadian cities.{% endblock %}">
+<meta name="theme-color" content="#f4c247">
 <link rel="canonical" href="{{ canonical }}">
 <script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Serif+Telugu:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,800&display=swap">
 <link rel="stylesheet" href="{{ base }}/style.css">
 {% if ads_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client }}" crossorigin="anonymous"></script>{% endif %}
 </head>
 <body>
-<header class="mast">
+<header class="top">
   <div class="container">
-    <a class="wordmark" href="{{ base }}/">Telugu Panchangam<span class="te" lang="te">తెలుగు పంచాంగం</span></a>
-    <nav aria-label="Main"><a href="{{ base }}/#cities">Cities</a><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/about.html">How we calculate</a></nav>
+    <a class="logo" href="{{ base }}/"><b lang="te">తెలుగు క్యాలెండర్</b><span>Telugu Panchangam, USA and Canada</span></a>
+    <nav aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ base }}/about.html">How we calculate</a></nav>
+    <label class="sr-only" for="citypick">Your city</label>
+    <select class="citypick" id="citypick" onchange="location.href='{{ base }}/'+this.value+'/'">
+      {% if not city %}<option value="" selected disabled>Choose your city</option>{% endif %}
+      {% for c in cities %}<option value="{{ c.slug }}"{% if city and c.slug == city.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
   </div>
 </header>
 <main>

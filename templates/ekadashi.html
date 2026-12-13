@@ -1,20 +1,14 @@
 {% extends "base.html" %}
-{% from "base.html" import ad %}
+{% from "base.html" import ad with context %}
+{% from "cards.html" import datecard %}
 {% block title %}Ekadashi Dates {{ year }} in {{ city.name }}, {{ city.region }} | {{ site }}{% endblock %}
 {% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, calculated for sunrise in {{ city.name }}, {{ city.region }}. US dates can differ from India.{% endblock %}
 {% block body %}
-<div class="with-rail">
-  <div>
-    <h1 class="page-title page-title--s">Ekadashi {{ year }} in {{ city.name }} <span class="te" lang="te">ఏకాదశి</span></h1>
-    <p class="lead gap-md">Smarta Ekadashi dates for sunrise in {{ city.name }}. Some Vaishnava and ISKCON communities fast a day later in a few months.</p>
-    {{ ad('leader', 'ekadashi-top') }}
-    <div class="sheet gap-lg">
-      <table><thead><tr><th>Date</th><th>Ekadashi</th><th class="hide-s">Lunar month</th></tr></thead><tbody>
-      {% for e in items %}<tr><td class="num datecol">{{ e.date|short }}</td><td>{{ e.en }}<span class="meta show-s">{{ e.note }}</span></td><td class="meta hide-s">{{ e.note }}</td></tr>{% endfor %}
-      </tbody></table>
-      <div class="sheet-foot"><span>Calculated for {{ city.name }}</span><a href="telugu-calendar-{{ year }}.ics">Add to your phone calendar</a></div>
-    </div>
-  </div>
-  <div class="rail">{{ ad('rail', 'ekadashi-rail') }}</div>
+<div class="page-head">
+  <h1>Ekadashi {{ year }} in {{ city.name }} <span class="te" lang="te">ఏకాదశి తేదీలు</span></h1>
+  <p class="lead">Smarta Ekadashi dates for sunrise in {{ city.name }}. Some Vaishnava and ISKCON communities fast a day later in a few months.</p>
 </div>
+{{ ad('leader', 'ekadashi-top') }}
+<div class="cards cards--2">{% for e in items %}{{ datecard(e, e.note) }}{% endfor %}</div>
+<p class="gap-md"><a href="telugu-calendar-{{ year }}.ics">Add these dates to your phone calendar</a></p>
 {% endblock %}

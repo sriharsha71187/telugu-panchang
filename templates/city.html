@@ -1,31 +1,32 @@
 {% extends "base.html" %}
-{% from "base.html" import ad %}
+{% from "base.html" import ad with context %}
+{% from "cards.html" import datecard %}
 {% block title %}Telugu Panchangam today in {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam | {{ site }}{% endblock %}
 {% block desc %}Today’s Telugu panchangam for {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam, yamagandam, sunrise and sunset, with {{ year }} festival and Ekadashi dates for {{ city.name }}.{% endblock %}
 {% block body %}
-<div class="with-rail">
+<div class="layout layout--rail">
   <div>
-    <h1 class="page-title">Panchangam for {{ city.name }}</h1>
-    <p class="meta gap-sm">{{ city.region }}. All times are local ({{ city.tz.split('/')[1].replace('_',' ') }} time zone).</p>
-    <div class="sheet section gap-lg" id="today">
-      {% include "day_sheet.html" %}
-    </div>
-    <div class="daynav"><button class="btn" id="prev" type="button">Previous day</button><button class="btn" id="next" type="button">Next day</button><button class="btn" id="now" type="button">Today</button></div>
+    <article class="leaf" aria-label="Panchangam for the day">
+      <div id="today">{% with full = true %}{% include "day_sheet.html" %}{% endwith %}</div>
+      <div class="leaf-nav"><button id="prev" type="button">Yesterday</button><button id="now" type="button">Today</button><button id="next" type="button">Tomorrow</button></div>
+    </article>
     {{ ad('rect', 'city-after-today', 'ad--phone-only') }}
-    <section class="section">
-      <div class="section-head"><h2>Coming up in {{ city.name }}</h2><a href="festivals-{{ year }}.html">All {{ year }} dates</a></div>
-      <table><tbody>
-      {% for e in upcoming %}<tr><td class="num datecol">{{ e.date|short }}</td><td>{{ e.en }} <span class="te" lang="te">{{ e.te }}</span></td></tr>{% endfor %}
-      </tbody></table>
+  </div>
+  <div>
+    <h1>Panchangam for {{ city.name }}</h1>
+    <p class="sub">{{ city.region }}. All times are local ({{ city.tz.split('/')[1].replace('_',' ') }} time zone).</p>
+    <section class="stack gap-xl" aria-labelledby="up-h">
+      <h2 id="up-h">Coming up</h2>
+      <div class="cards">{% for e in upcoming %}{{ datecard(e) }}{% endfor %}</div>
     </section>
-    <section class="section">
-      <div class="section-head"><h2>{{ year }} for {{ city.name }}</h2></div>
-      <ul class="directory directory--one">
-        <li><a href="festivals-{{ year }}.html">Telugu festivals {{ year }}<span class="region">Sankranti to Deepavali</span></a></li>
-        <li><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }}<span class="region">25 dates</span></a></li>
-        <li><a href="calendar-{{ year }}-01.html">Monthly Telugu calendar<span class="region">January to December</span></a></li>
-        <li><a href="telugu-calendar-{{ year }}.ics">Add the dates to your phone calendar<span class="region">.ics file</span></a></li>
-      </ul>
+    <section class="stack gap-xl">
+      <h2>{{ year }} in {{ city.name }}</h2>
+      <div class="chips">
+        <a href="festivals-{{ year }}.html">Festivals {{ year }}</a>
+        <a href="ekadashi-{{ year }}.html">Ekadashi {{ year }}</a>
+        <a href="calendar-{{ year }}-01.html">Monthly calendar</a>
+        <a href="telugu-calendar-{{ year }}.ics">Add to your phone calendar</a>
+      </div>
     </section>
   </div>
   <div class="rail">{{ ad('rail', 'city-rail') }}</div>
