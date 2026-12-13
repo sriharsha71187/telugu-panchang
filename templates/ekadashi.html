@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Ekadashi Dates {{ year }} in {{ city.name }}, {{ city.region }} | {{ site }}{% endblock %}
+{% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }} calculated for {{ city.name }}, {{ city.region }}. US dates can differ from India.{% endblock %}
+{% block body %}
+<h1>Ekadashi dates {{ year }} in {{ city.name }}</h1>
+<p>These are Smarta Ekadashi dates calculated for sunrise in {{ city.name }}. Some Vaishnava and ISKCON communities may fast a day later in some months.</p>
+<table class="list"><thead><tr><th>Date</th><th>Ekadashi</th><th>Lunar month</th></tr></thead><tbody>
+{% for e in items %}<tr><td>{{ e.date|pretty }}</td><td>{{ e.en }}</td><td>{{ e.note }}</td></tr>{% endfor %}
+</tbody></table>
+<p><a href="telugu-calendar-{{ year }}.ics">Add these dates to your phone calendar</a></p>
+{% endblock %}

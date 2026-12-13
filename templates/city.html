@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Today's Telugu Panchangam in {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam | {{ site }}{% endblock %}
+{% block desc %}Telugu panchangam for {{ city.name }}, {{ city.region }}: today's tithi, nakshatra, rahu kalam, yamagandam, sunrise and sunset, with {{ year }} festival and Ekadashi dates for {{ city.name }}.{% endblock %}
+{% block body %}
+<h1>Telugu Panchangam for {{ city.name }}, {{ city.region }}</h1>
+<p class="meta">All times are local to {{ city.name }} ({{ city.tz.replace('_',' ') }}).</p>
+<div id="today" class="today-card"><p>Loading today's panchang…</p></div>
+<p class="daynav"><button id="prev" type="button">‹ Previous day</button> <button id="next" type="button">Next day ›</button></p>
+<section>
+  <h2>{{ year }} calendars for {{ city.name }}</h2>
+  <ul class="links">
+    <li><a href="festivals-{{ year }}.html">Telugu festivals {{ year }} in {{ city.name }}</a></li>
+    <li><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }} in {{ city.name }}</a></li>
+    <li><a href="calendar-{{ year }}-01.html">Monthly Telugu calendar {{ year }}</a></li>
+    <li><a href="telugu-calendar-{{ year }}.ics">Add festivals and Ekadashi to your phone calendar (.ics)</a></li>
+  </ul>
+</section>
+<section>
+  <h2>Coming up in {{ city.name }}</h2>
+  <table class="list"><tbody>
+  {% for e in upcoming %}<tr><td>{{ e.date|pretty }}</td><td>{{ e.en }} <span lang="te">{{ e.te }}</span></td></tr>{% endfor %}
+  </tbody></table>
+  <p><a href="festivals-{{ year }}.html">See all {{ year }} dates</a></p>
+</section>
+<script src="{{ base }}/app.js"></script>
+<script>PANCHANG.city("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}");</script>
+{% endblock %}

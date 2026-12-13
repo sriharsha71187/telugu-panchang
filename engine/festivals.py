@@ -1,0 +1,214 @@
+"""Festival and vrat date rules for a city, using the day records from panchang.compute_day."""
+from __future__ import annotations
+
+from datetime import date, timedelta
+from zoneinfo import ZoneInfo
+
+from .panchang import (dt_from_jd, find_end, lunar_month_at, sun_lon, tithi_value,
+                       MONTH_EN, fmt)
+
+# (slug, English name, Telugu name, amanta month idx, tithi idx 0..29, kala)
+LUNAR_FESTIVALS = [
+    ("ugadi", "Ugadi", "ఉగాది", 0, 0, "sunrise"),
+    ("sri-rama-navami", "Sri Rama Navami", "శ్రీ రామ నవమి", 0, 8, "madhyahna"),
+    ("akshaya-tritiya", "Akshaya Tritiya", "అక్షయ తృతీయ", 1, 2, "sunrise"),
+    ("hanuman-jayanti", "Hanuman Jayanti (Telugu)", "హనుమాన్ జయంతి", 1, 24, "sunrise"),
+    ("guru-purnima", "Guru Purnima", "గురు పౌర్ణమి", 3, 14, "sunrise"),
+    ("krishna-janmashtami", "Sri Krishnashtami", "శ్రీ కృష్ణాష్టమి", 4, 22, "sunrise"),
+    ("vinayaka-chavithi", "Vinayaka Chavithi", "వినాయక చవితి", 5, 3, "madhyahna"),
+    ("vijayadashami", "Vijayadashami (Dasara)", "విజయదశమి", 6, 9, "aparahna"),
+    ("naraka-chaturdashi", "Naraka Chaturdashi", "నరక చతుర్దశి", 6, 28, "sunrise"),
+    ("deepavali", "Deepavali (Lakshmi Puja)", "దీపావళి", 6, 29, "pradosha"),
+    ("nagula-chavithi", "Nagula Chavithi", "నాగుల చవితి", 7, 3, "sunrise"),
+    ("karthika-purnima", "Karthika Purnima", "కార్తీక పౌర్ణమి", 7, 14, "sunrise"),
+    ("vasant-panchami", "Vasant Panchami", "వసంత పంచమి", 10, 4, "sunrise"),
+    ("ratha-saptami", "Ratha Saptami", "రథ సప్తమి", 10, 6, "sunrise"),
+    ("maha-shivaratri", "Maha Shivaratri", "మహా శివరాత్రి", 10, 28, "nishita"),
+    ("holika-dahan", "Holika Dahan", "హోలికా దహనం", 11, 14, "pradosha"),
+]
+
+EKADASHI_NAMES = {  # (amanta month idx, paksha) -> name
+    (0, "S"): "Kamada", (1, "S"): "Mohini", (2, "S"): "Nirjala", (3, "S"): "Devshayani (Tholi)",
+    (4, "S"): "Shravana Putrada", (5, "S"): "Parsva", (6, "S"): "Papankusha",
+    (7, "S"): "Prabodhini (Uttana)", (8, "S"): "Mokshada", (9, "S"): "Pausha Putrada",
+    (10, "S"): "Jaya", (11, "S"): "Amalaki",
+    (0, "K"): "Varuthini", (1, "K"): "Apara", (2, "K"): "Yogini", (3, "K"): "Kamika",
+    (4, "K"): "Aja", (5, "K"): "Indira", (6, "K"): "Rama", (7, "K"): "Utpanna",
+    (8, "K"): "Saphala", (9, "K"): "Shattila", (10, "K"): "Vijaya", (11, "K"): "Papamochani",
+}
+
+
+def kala_point(day: dict, kala: str) -> float:
+    sr, ss, srn = day["_jd"]["sr"], day["_jd"]["ss"], day["_jd"]["sr_next"]
+    dl, nl = ss - sr, srn - ss
+    if kala == "sunrise":
+        return sr + 1e-4
+    if kala == "madhyahna":  # 3rd of 5 parts of daytime, midpoint
+        return sr + dl * 0.5
+    if kala == "aparahna":  # 4th of 5 parts, midpoint
+        return sr + dl * 0.7
+    if kala == "pradosha":  # about 3 muhurtas after sunset, midpoint
+        return ss + nl * 0.1
+    if kala == "nishita":  # middle of the night
+        return ss + nl * 0.5
+    raise ValueError(kala)
+
+
+def tithi_at(jd: float) -> int:
+    return int(tithi_value(jd)) % 30
+
+
+def kala_window(day: dict, kala: str) -> tuple[float, float]:
+    sr, ss, srn = day["_jd"]["sr"], day["_jd"]["ss"], day["_jd"]["sr_next"]
+    dl, nl = ss - sr, srn - ss
+    return {
+        "madhyahna": (sr + dl * 2 / 5, sr + dl * 3 / 5),
+        "aparahna": (sr + dl * 3 / 5, sr + dl * 4 / 5),
+        "pradosha": (ss, ss + nl / 5),
+        "nishita": (ss + nl * 7 / 15, ss + nl * 8 / 15),
+    }[kala]
+
+
+def coverage(day: dict, kala: str, tithi: int) -> float:
+    """Share of the day's kala window during which `tithi` prevails (sunrise: 0 or 1)."""
+    if kala == "sunrise":
+        return 1.0 if tithi_at(kala_point(day, kala)) == tithi else 0.0
+    a, b = kala_window(day, kala)
+    n = 24
+    return sum(tithi_at(a + (b - a) * (k + 0.5) / n) == tithi for k in range(n)) / n
+
+
+def find_lunar(days: list[dict], month: int, tithi: int, kala: str) -> list[int]:
+    """Indexes of days observing (month, tithi, kala): the day whose kala the tithi covers most;
+    ties go to the first day. If the tithi misses the kala on both days, the day it begins."""
+    hits = []
+    i = 0
+    while i < len(days) - 1:
+        c1 = coverage(days[i], kala, tithi)
+        start_here = tithi_at(days[i]["_jd"]["sr"] + 1e-4) != tithi and \
+            tithi_at(days[i]["_jd"]["sr_next"] - 1e-4) in (tithi, (tithi + 1) % 30)
+        if c1 > 0 or start_here:
+            c2 = coverage(days[i + 1], kala, tithi)
+            pick = i + 1 if c2 > c1 else i
+            m, adhika = lunar_month_at(days[pick]["_jd"]["sr"] + 0.5)
+            if m == month and not adhika:
+                hits.append(pick)
+            i += 25 if (m == month and not adhika) else 2
+            continue
+        i += 1
+    return hits
+
+
+def ekadashis(days: list[dict]) -> list[dict]:
+    """Smarta Ekadashi dates.
+
+    - Ekadashi at sunrise on two days (vriddhi): the second day (Unmilini Mahadwadashi).
+    - Ekadashi at sunrise on one day D, but Trayodashi begins before the next sunrise
+      (Trisparsha) and Ekadashi had already begun during day D-1: observe D-1.
+    - Ekadashi touches no sunrise (kshaya): the day it begins.
+    - Otherwise: the day with Ekadashi at sunrise.
+    """
+    out = []
+    i = 0
+    while i < len(days):
+        sr = kala_point(days[i], "sunrise")
+        t = tithi_at(sr)
+        observe = None
+        if t in (10, 25):
+            nxt = tithi_at(kala_point(days[i + 1], "sunrise")) if i + 1 < len(days) else None
+            if nxt == t:
+                observe = i + 1
+            elif nxt is not None and nxt == (t + 2) % 30 and i > 0 \
+                    and tithi_at(days[i - 1]["_jd"]["sr_next"] - 1e-3) == t:
+                observe = i - 1
+            else:
+                observe = i
+        elif t in (9, 24) and i + 1 < len(days):
+            t2 = tithi_at(kala_point(days[i + 1], "sunrise"))
+            if t2 in (11, 26):  # Ekadashi never touched a sunrise (kshaya)
+                observe = i
+            elif t2 in (10, 25):
+                i += 1
+                continue
+        if observe is not None:
+            jd = kala_point(days[observe], "sunrise")
+            m, adhika = lunar_month_at(jd)
+            ek_tithi = 10 if t in (9, 10) else 25
+            paksha = "S" if ek_tithi == 10 else "K"
+            name = EKADASHI_NAMES[(m, paksha)] if not adhika else "Adhika masa"
+            out.append({"i": observe, "name": f"{name} Ekadashi", "month": MONTH_EN[m],
+                        "paksha": "Shukla" if paksha == "S" else "Krishna", "adhika": adhika})
+            i = observe + 3
+            continue
+        i += 1
+    return out
+
+
+def simple_tithi_days(days: list[dict], targets: tuple[int, ...], kala: str = "sunrise") -> list[int]:
+    out, i = [], 0
+    while i < len(days):
+        if tithi_at(kala_point(days[i], kala)) in targets:
+            out.append(i)
+            i += 10
+            continue
+        i += 1
+    return out
+
+
+def makara_sankranti(days: list[dict], tz: str) -> list[dict]:
+    """Day the Sun enters sidereal Capricorn (270 deg); next day if it happens after sunset."""
+    out = []
+    for i, d in enumerate(days):
+        sr, srn, ss = d["_jd"]["sr"], d["_jd"]["sr_next"], d["_jd"]["ss"]
+        a, b = sun_lon(sr, True), sun_lon(srn, True)
+        if a < 270 <= b:
+            def f(jd):
+                return (sun_lon(jd, True) - 240) / 30  # crosses 1.0 at 270
+            t = find_end(f, sr, 12, step=0.25)
+            idx = i if t < ss else i + 1
+            out.append({"i": idx, "time": fmt(dt_from_jd(t, ZoneInfo(tz)), date.fromisoformat(d["date"]))})
+    return out
+
+
+def varalakshmi(days: list[dict]) -> list[int]:
+    """Friday on or before Shravana Purnima, within Shravana Shukla paksha."""
+    out = []
+    for i in find_lunar(days, 4, 14, "sunrise"):
+        j = i
+        while j >= 0 and days[j]["weekday"] != 5:
+            j -= 1
+        if j >= 0 and i - j <= 7:
+            out.append(j)
+    return out
+
+
+def all_events(days: list[dict], tz: str) -> list[dict]:
+    ev = []
+    for slug, en, te, month, tithi, kala in LUNAR_FESTIVALS:
+        for i in find_lunar(days, month, tithi, kala):
+            ev.append({"slug": slug, "en": en, "te": te, "i": i, "kind": "festival"})
+            if slug == "holika-dahan" and i + 1 < len(days):
+                ev.append({"slug": "holi", "en": "Holi", "te": "హోలీ", "i": i + 1, "kind": "festival"})
+    for i in varalakshmi(days):
+        ev.append({"slug": "varalakshmi-vratam", "en": "Varalakshmi Vratam", "te": "వరలక్ష్మీ వ్రతం",
+                   "i": i, "kind": "festival"})
+    for s in makara_sankranti(days, tz):
+        i = s["i"]
+        ev.append({"slug": "bhogi", "en": "Bhogi", "te": "భోగి", "i": i - 1, "kind": "festival"})
+        ev.append({"slug": "makara-sankranti", "en": "Makara Sankranti", "te": "మకర సంక్రాంతి",
+                   "i": i, "kind": "festival", "note": f"Sun enters Makara at {s['time']}"})
+        ev.append({"slug": "kanuma", "en": "Kanuma", "te": "కనుమ", "i": i + 1, "kind": "festival"})
+    for e in ekadashis(days):
+        ev.append({"slug": "ekadashi", "en": e["name"], "te": "ఏకాదశి", "i": e["i"], "kind": "ekadashi",
+                   "note": f"{e['month']} {e['paksha']}" + (" (Adhika)" if e["adhika"] else "")})
+    for i in simple_tithi_days(days, (14,)):
+        ev.append({"slug": "purnima", "en": "Purnima", "te": "పౌర్ణమి", "i": i, "kind": "vrat"})
+    for i in simple_tithi_days(days, (29,)):
+        ev.append({"slug": "amavasya", "en": "Amavasya", "te": "అమావాస్య", "i": i, "kind": "vrat"})
+    for i in simple_tithi_days(days, (12, 27), "pradosha"):
+        ev.append({"slug": "pradosham", "en": "Pradosham", "te": "ప్రదోషం", "i": i, "kind": "vrat"})
+    ev = [e for e in ev if 0 <= e["i"] < len(days)]
+    for e in ev:
+        e["date"] = days[e["i"]]["date"]
+    ev.sort(key=lambda e: (e["date"], e["kind"] != "festival"))
+    return ev

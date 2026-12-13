@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ site }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}Telugu panchangam, festival dates and Ekadashi dates calculated for US and Canadian cities.{% endblock %}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ base }}/style.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ base }}/">{{ site }} <span lang="te">తెలుగు పంచాంగం</span></a>
+  <nav><a href="{{ base }}/#cities">Cities</a><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/about.html">About</a></nav>
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer>
+  <p>Timings are calculated for each city with the Swiss Ephemeris (Lahiri ayanamsa, amanta months). Local temples may follow different traditions; check with your priest for important ceremonies. <a href="{{ base }}/about.html">How we calculate</a> · <a href="{{ base }}/privacy.html">Privacy</a></p>
+  <p>© {{ today[:4] }} {{ site }}. Calculation code is open source under the AGPL-3.0.</p>
+</footer>
+</body>
+</html>

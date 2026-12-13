@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}How we calculate the panchang | {{ site }}{% endblock %}
+{% block body %}
+<h1>How we calculate</h1>
+<p>Every date and time on this site is calculated for the city you choose, not copied from an Indian calendar. A panchang day begins at local sunrise, so festival and Ekadashi dates in North America sometimes fall on a different day than in India, and occasionally differ between US cities.</p>
+<h2>Conventions</h2>
+<ul>
+<li>Planetary positions: Swiss Ephemeris.</li>
+<li>Sidereal zodiac with Lahiri (Chitrapaksha) ayanamsa.</li>
+<li>Amanta lunar months, as used in the Telugu calendar.</li>
+<li>Sunrise and sunset: when the upper edge of the Sun touches the horizon, with standard refraction.</li>
+<li>Festivals follow the tithi prevailing at the traditional time of worship (sunrise, midday, afternoon, evening or midnight). Ekadashi dates follow the Smarta rules.</li>
+<li>Rahu kalam, yamagandam and gulika divide the daytime into eight equal parts.</li>
+</ul>
+<p>We check our results against established panchangs. Temples and families may follow other traditions, so please confirm important ceremonies with your priest.</p>
+<h2>Open source</h2>
+<p>The calculation code is open source under the GNU AGPL-3.0.</p>
+{% endblock %}

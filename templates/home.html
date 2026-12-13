@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Telugu Panchangam {{ year }} for USA and Canada: festivals, Ekadashi, daily panchang | {{ site }}{% endblock %}
+{% block body %}
+<section class="hero">
+  <h1>Telugu panchangam for your city in the US and Canada</h1>
+  <p>Daily tithi, nakshatra and rahu kalam, plus Telugu festival and Ekadashi dates, calculated for where you live. Dates can differ from India, and even between US cities, because a panchang day starts at local sunrise.</p>
+  <p class="meta">{{ samvatsara }} nama samvatsaram begins with Ugadi {{ year }}.</p>
+  <div id="today-home" class="today-card" hidden></div>
+</section>
+<section id="cities">
+  <h2>Choose your city</h2>
+  <ul class="city-grid">
+  {% for c in cities %}<li><a href="{{ base }}/{{ c.slug }}/" data-city="{{ c.slug }}">{{ c.name }}<span>{{ c.region }}</span></a></li>{% endfor %}
+  </ul>
+</section>
+<section id="festivals">
+  <h2>Telugu festivals {{ year }}</h2>
+  <p class="meta">Dates shown for Dallas. Open a festival to see the date in every city.</p>
+  <table class="list">
+  <thead><tr><th>Date</th><th>Festival</th></tr></thead>
+  <tbody>
+  {% for f in fest_pages %}<tr><td>{{ f.date|pretty }}</td><td><a href="{{ base }}/festivals/{{ f.slug }}-{{ year }}.html">{{ f.en }}</a> <span lang="te">{{ f.te }}</span>{% if f.differs %} <em class="tag">date varies by city</em>{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+<script src="{{ base }}/app.js"></script>
+<script>PANCHANG.home("{{ base }}");</script>
+{% endblock %}
