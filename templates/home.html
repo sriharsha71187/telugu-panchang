@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "base.html" import ad %}
+{% from "_diff.html" import differentiators %}
 {% block title %}Telugu Panchangam {{ year }} for USA and Canada: daily panchang, festivals, Ekadashi | {{ site }}{% endblock %}
 {% block body %}
 <section class="hero split">
@@ -23,6 +24,10 @@
     <div class="sheet-foot"><span>Today in magenta. Times are local.</span><a id="week-link" href="{{ base }}/{{ week_city.slug }}/">Full panchang for {{ week_city.name }}</a></div>
   </div>
 </section>
+<section class="section" id="different">
+  <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ base }}/about.html">About the site</a></div>
+  {{ differentiators(f, base, year, cities) }}
+</section>
 {{ ad('leader', 'home-top') }}
 <section class="section" id="cities">
   <div class="section-head"><h2>Choose your city</h2><p class="meta">{{ cities|length }} cities, each calculated for its own sunrise</p></div>
@@ -36,9 +41,15 @@
   <table>
     <thead><tr><th>Date</th><th>Festival</th><th class="hide-s"></th></tr></thead>
     <tbody>
-    {% for f in fest_pages %}<tr><td class="num">{{ f.date|short }}</td><td><a href="{{ base }}/festivals/{{ f.slug }}-{{ year }}.html">{{ f.en }}</a> <span class="te" lang="te">{{ f.te }}</span></td><td class="meta hide-s">{% if f.differs %}Date differs between cities{% endif %}</td></tr>{% endfor %}
+    {% for fp in fest_pages %}<tr><td class="num datecol">{{ fp.date|short }}</td><td><a href="{{ base }}/festivals/{{ fp.slug }}-{{ year }}.html">{{ fp.en }}</a> <span class="te" lang="te">{{ fp.te }}</span></td><td class="meta hide-s">{% if fp.differs %}Date differs between cities{% endif %}{% if fest_guides.get(fp.slug) %}{{ ' · ' if fp.differs }}<a href="{{ base }}/guides/{{ fest_guides[fp.slug].slug }}.html">Guide</a>{% endif %}</td></tr>{% endfor %}
     </tbody>
   </table>
+</section>
+<section class="section" id="guides">
+  <div class="section-head"><h2>Guides</h2><a href="{{ base }}/guides/">All guides</a></div>
+  <ul class="guide-list guide-list--cols">
+  {% for g in guides if g.group != 'festivals' %}<li><a href="{{ base }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
+  </ul>
 </section>
 <script src="{{ base }}/app.js"></script>
 <script>PANCHANG.home("{{ base }}");</script>

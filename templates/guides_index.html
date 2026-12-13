@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "base.html" import ad %}
+{% block title %}Guides: Telugu festivals, Ekadashi and the panchang in North America | {{ site }}{% endblock %}
+{% block desc %}Guides to Telugu festivals, Ekadashi rules, Rahu kalam and the panchang for families in the USA and Canada, with dates calculated for each city.{% endblock %}
+{% block body %}
+<h1 class="page-title page-title--s">Guides</h1>
+<p class="lead gap-md">Explanations written for Telugu families in the USA and Canada. Every date in them comes from our own calculations for each city, so they show what changes when you live here.</p>
+{{ ad('leader', 'guides-top') }}
+{% for grp, label in [('dates', 'Dates in North America'), ('basics', 'Panchang basics'), ('festivals', 'Festivals ' ~ year)] %}
+<section class="section">
+  <div class="section-head"><h2>{{ label }}</h2></div>
+  <ul class="guide-list">
+  {% for g in guides if g.group == grp %}<li><a href="{{ base }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

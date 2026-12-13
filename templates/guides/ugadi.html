@@ -1,0 +1,26 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['ugadi'] %}{% set h = f.hyd['ugadi'] %}
+{% block lead %}Ugadi {{ year }} {{ same_or_split(rows) }}. It begins the Telugu year {{ samvatsara }}. In Hyderabad it falls on {{ h.date|long }}.{% endblock %}
+{% block article %}
+<h2>Ugadi {{ year }} by city</h2>
+<p>Ugadi is the first day of Chaitra, the day with Shukla Pratipada (Padyami) at sunrise after the new moon.</p>
+{{ city_dates(rows, base, h) }}
+<h2>The new year: {{ samvatsara }}</h2>
+<p>Telugu years are named from a cycle of sixty. {{ year }} brings {{ samvatsara }} nama samvatsaram. On Ugadi, a priest or elder reads the year’s forecast from the new panchangam, called panchanga sravanam: the rains, the harvest, and what the year holds for each rasi. Most large North American temples hold a panchanga sravanam on Ugadi or the weekend after.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Ugadi pachadi</h2>
+<p>The day begins with an oil bath, new clothes and mango-leaf thoranams at the door. The first thing eaten is Ugadi pachadi, a small serving that mixes six tastes as a reminder that the year will bring all of them:</p>
+<ul>
+<li><strong>Sweet:</strong> jaggery (bellam), for happiness.</li>
+<li><strong>Bitter:</strong> neem flowers (vepa puvvu), for hardship.</li>
+<li><strong>Sour:</strong> tamarind, for the unpleasant.</li>
+<li><strong>Tangy:</strong> raw mango, for surprise.</li>
+<li><strong>Salty:</strong> salt, for interest in life.</li>
+<li><strong>Hot:</strong> green chilli or pepper, for anger and challenge.</li>
+</ul>
+<p>In North America, fresh neem flowers are rare. Indian groceries sell dried neem flowers in the weeks before Ugadi; a pinch, soaked briefly, is enough. Raw green mangoes usually reach Indian and Latin American groceries by April. Mango leaves for the thoranam are sold in many Indian stores at Ugadi; some families use a printed or cloth thoranam instead.</p>
+<h2>Same day as Gudi Padwa</h2>
+<p>Kannada families call the day Yugadi, and Maharashtrian families celebrate Gudi Padwa on the same date. If you see a different date from a Tamil or Malayali friend, they follow a solar new year (Puthandu and Vishu), which falls in mid-April.</p>
+{% endblock %}

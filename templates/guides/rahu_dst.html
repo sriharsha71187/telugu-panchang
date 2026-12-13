@@ -1,0 +1,46 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad %}
+{% set sea = f.sun['seattle-wa'] %}{% set hou = f.sun['houston-tx'] %}
+{% block lead %}Many printed charts show Rahu kalam as a fixed 90-minute slot, such as 4:30 to 6:00 PM on Sundays. That is a shortcut that only works near the equator. Rahu kalam is one eighth of the time between sunrise and sunset, so in {{ year }} it runs from {{ sea.rahu_short }} minutes in a Seattle winter to {{ sea.rahu_long }} minutes in a Seattle summer.{% endblock %}
+{% block article %}
+<h2>How Rahu kalam is worked out</h2>
+<p>Take the daytime, from sunrise to sunset, and divide it into eight equal parts. Each weekday gives one part to Rahu: the eighth part on Sunday, the second on Monday, the seventh on Tuesday, the fifth on Wednesday, the sixth on Thursday, the fourth on Friday and the third on Saturday. Yamagandam and Gulika kalam are chosen from the same eight parts by their own weekday order.</p>
+<p>So Rahu kalam depends on two local facts: when the sun rises, and how long the day is. Both change with the season and with how far north you live.</p>
+
+<h2>Latitude: Houston against Seattle</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>City, {{ year }}</th><th class="num hide-s">Shortest day</th><th class="num hide-s">Longest day</th><th class="num">Rahu, winter</th><th class="num">Rahu, summer</th></tr></thead><tbody>
+{% for s in ['houston-tx', 'dallas-tx', 'san-jose-ca', 'edison-nj', 'toronto-on', 'seattle-wa', 'vancouver-bc'] %}{% set x = f.sun[s] %}<tr><td><a href="{{ base }}/{{ s }}/">{{ f.city[s].name }}</a></td><td class="num hide-s">{{ x.short.len }}</td><td class="num hide-s">{{ x.long.len }}</td><td class="num">{{ x.rahu_short }} min</td><td class="num">{{ x.rahu_long }} min</td></tr>{% endfor %}
+</tbody></table>
+</div>
+<p>Houston is the closest of our cities to the equator, so its Rahu kalam changes the least through the year. The farther north you go, the more it stretches in June and shrinks in December. In Vancouver the summer Rahu kalam is about twice as long as the winter one.</p>
+<p>Here is the Wednesday Rahu kalam nearest each solstice:</p>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>City</th><th class="num">June</th><th class="num">December</th></tr></thead><tbody>
+{% for s in ['houston-tx', 'edison-nj', 'seattle-wa'] %}{% set r = f.season[s] %}<tr><td>{{ f.city[s].name }}</td><td class="num">{{ r.june.rahu }}<span class="meta block">{{ r.june.date|short }}</span></td><td class="num">{{ r.dec.rahu }}<span class="meta block">{{ r.dec.date|short }}</span></td></tr>{% endfor %}
+</tbody></table>
+</div>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+{% set j = f.dst['dallas-tx'] %}
+<h2>Daylight saving: the one-hour jump</h2>
+<p>The sun does not care about clocks, but your watch does. On {{ j.start|long }} most of the US and Canada move clocks forward an hour, and every time in the panchang moves with them. Rahu kalam on two Sundays in Dallas, one week apart:</p>
+<div class="sheet sheet--inset">
+<table><tbody>
+<tr><td>{{ j.before.date|long }}</td><td class="num">{{ j.before.rahu }}</td></tr>
+<tr><td>{{ j.on.date|long }}, clocks forward</td><td class="num">{{ j.on.rahu }}</td></tr>
+</tbody></table>
+</div>
+<p>The slot moves by a little more than an hour: one hour for the clock change, plus a few minutes because the days are getting longer. The reverse happens on {{ j.end|long }}, when clocks go back. A printed calendar made in India, or one that ignores daylight saving, will be an hour off for most of the year.</p>
+
+<h2>Two places that do it differently</h2>
+<ul>
+<li><strong>Phoenix:</strong> Arizona does not use daylight saving, so Phoenix times never jump. In summer Phoenix shares clock time with Los Angeles; in winter it shares it with Denver.</li>
+<li><strong>Vancouver:</strong> British Columbia moved to permanent daylight time in March 2026. From November to March, Vancouver clocks are now an hour ahead of Seattle’s, even though the two cities see almost the same sunrise. Vancouver’s latest sunrise in {{ year }} is {{ f.sun['vancouver-bc'].late.time }}, on {{ f.sun['vancouver-bc'].late.date|long }}. If a friend in Seattle sends you a Rahu kalam time in winter, add an hour.</li>
+</ul>
+<h2>The practical upshot</h2>
+<ul>
+<li>Use a Rahu kalam calculated for your own city and date, not a fixed chart.</li>
+<li>Expect the slot to jump in March and November, and to be widest in June.</li>
+<li>Our <a href="{{ base }}/guides/how-to-read-a-telugu-panchangam.html">guide to reading a panchangam</a> covers Yamagandam, Gulika and the rest.</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% macro city_dates(rows, base, hyd=None, note=False) -%}
+<div class="sheet sheet--inset">
+<table><thead><tr><th>City</th><th class="num">Date</th></tr></thead><tbody>
+{% set first = rows[0][1].date %}
+{% for c, e in rows %}<tr{% if e.date != first %} class="is-diff"{% endif %}><td><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a></td><td class="num">{{ e.date|short }}{% if note and e.note %}<span class="meta block">{{ e.note }}</span>{% endif %}</td></tr>{% endfor %}
+{% if hyd %}<tr class="ref"><td>Hyderabad, for comparison</td><td class="num">{{ hyd.date|short }}{% if note and hyd.note %}<span class="meta block">{{ hyd.note }} IST</span>{% endif %}</td></tr>{% endif %}
+</tbody></table>
+</div>
+{%- endmacro %}
+{% macro city_list(cities) -%}{% for c in cities %}{{ c.name }}{% if not loop.last %}{{ ', ' if loop.revindex > 2 else ' and ' }}{% endif %}{% endfor %}{%- endmacro %}
+{% macro same_or_split(rows) -%}{% set ds = rows|map(attribute='1.date')|unique|list %}{% if ds|length == 1 %}falls on {{ ds[0]|long }} in all {{ rows|length }} cities we calculate{% else %}does not fall on the same day everywhere: {% for d in ds|sort %}{{ d|long }}{{ '; ' if not loop.last }}{% endfor %}{% endif %}{%- endmacro %}

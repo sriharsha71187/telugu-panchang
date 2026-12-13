@@ -1,0 +1,22 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad %}
+{% from "guides/_m.html" import city_dates, same_or_split %}
+{% set rows = f.fest['vijayadashami'] %}{% set h = f.hyd['vijayadashami'] %}
+{% block lead %}Vijayadashami {{ year }} {{ same_or_split(rows) }}, and in Hyderabad it is {{ h.date|long }}. It closes the nine nights of Navaratri, which in Telangana are also the days of Bathukamma.{% endblock %}
+{% block article %}
+<h2>Vijayadashami {{ year }} by city</h2>
+<p>Vijayadashami is Ashwayuja Shukla Dashami, kept on the day when Dashami covers the afternoon (aparahna), the fourth fifth of the daytime.</p>
+{{ city_dates(rows, base, h) }}
+<h2>Navaratri</h2>
+<p>Navaratri begins on Ashwayuja Shukla Padyami, the first day of Ashwayuja. In {{ year }} that month starts on {% for m in f.month_starts if m.en == 'Ashwayuja' %}{{ m.date|long }}{% endfor %} in North America. Telugu families worship the goddess in a different form each day, and many set up a bommala koluvu, a display of dolls on steps, through the nine nights. Saraswati puja falls on the Moola nakshatram day, Durgashtami on the eighth day and Mahanavami on the ninth, when tools and vehicles are worshipped as Ayudha puja.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Bathukamma</h2>
+<p>Bathukamma is Telangana’s festival of flowers, kept by women over the nine days. It begins on Mahalaya Amavasya with Engili Pula Bathukamma and ends on Durgashtami with Saddula Bathukamma. Each evening women stack seasonal flowers in a cone, such as tangedu, gunuka and banti, place it in the middle, and sing and dance around it in a circle, then set it afloat in water.</p>
+<p>Abroad, the flowers change. Telangana associations in North America use chrysanthemums, marigolds, celosia and whatever autumn flowers local stores carry, and most hold one large Bathukamma celebration on a weekend near Saddula Bathukamma rather than all nine evenings. Floating the Bathukamma is often replaced by a symbolic immersion in a tub of water at the venue, since many parks do not allow it in lakes.</p>
+<h2>Dasara day</h2>
+<ul>
+<li><strong>Jammi aaku:</strong> on Vijayadashami evening, people worship the Jammi (Shami) tree and exchange its leaves as “bangaram” (gold), with greetings. Shami trees are rare in North America, so families use a few leaves from a temple or a symbolic leaf.</li>
+<li><strong>Palapitta:</strong> sighting the Indian roller bird on Dasara is considered lucky in Telangana. It does not live in North America, so this one stays a memory.</li>
+<li><strong>Beginnings:</strong> Vijayadashami is considered a good day to start learning, and many children begin music or dance lessons on it.</li>
+</ul>
+{% endblock %}
