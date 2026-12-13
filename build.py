@@ -34,7 +34,7 @@ BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 YEAR = int(os.environ.get("YEAR", "2027"))
 # Public analytics IDs (they appear in every page's HTML). Set GA_ID= or CF_BEACON= empty to build without them.
-GA_ID = ""
+GA_ID = "G-BXFX268ZMS"
 CF_BEACON = "acfa6fdef0894ca8a5049323c83ccf9d"
 START = date(YEAR - 1, 12, 1)
 END = date(YEAR + 1, 1, 31)
