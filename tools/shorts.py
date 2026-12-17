@@ -173,10 +173,10 @@ def render(x: dict, out: Path) -> None:
         tmp = Path(tmp)
         drone(tmp / "a.wav", SECS)
         frames = [np.asarray(s, dtype=np.uint8) for s in sc]  # uint8 keeps memory low (runs in 1 GB sandboxes)
-        proc = subprocess.Popen([ffmpeg_bin(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                                 "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"),
-                                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "veryfast", "-threads", "2",
-                                 "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)],
+        ff = ffmpeg_bin()
+        proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                                 "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                                 "-crf", "20", "-preset", "veryfast", "-threads", "2", str(tmp / "v.mp4")],
                                 stdin=subprocess.PIPE)
         for i, f in enumerate(frames):
             for k in range(per):
@@ -189,6 +189,9 @@ def render(x: dict, out: Path) -> None:
         proc.stdin.close()
         if proc.wait():
             raise SystemExit("ffmpeg failed")
+        # mux the drone in a second pass (one pass with a piped video and -shortest cut videos short)
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(tmp / "v.mp4"), "-i", str(tmp / "a.wav"),
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)], check=True)
 
 
 def meta(x: dict) -> dict:
