@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard %}
+{% from "_citylinks.html" import citylinks, remind with context %}
 {% block title %}Ekadashi Dates {{ year }} in {{ city.name }}, {{ city.region }} | {{ site }}{% endblock %}
 {% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, calculated for sunrise in {{ city.name }}, {{ city.region }}. US dates can differ from India.{% endblock %}
 {% block body %}
@@ -10,5 +11,6 @@
 </div>
 {{ ad('leader', 'ekadashi-top') }}
 <div class="cards cards--2">{% for e in items %}{{ datecard(e, e.note) }}{% endfor %}</div>
-<p class="gap-md"><a href="telugu-calendar-{{ year }}.ics">Add these dates to your phone calendar</a></p>
+{{ remind(city) }}
+{{ citylinks(city, 'ekadashi') }}
 {% endblock %}

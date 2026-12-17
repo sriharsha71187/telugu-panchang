@@ -72,7 +72,8 @@ var PANCHANG = (function () {
       t.tithi[0].te + "</span> (" + t.tithi[0].en + ") till " + t.tithi[0].end + ". Rahu kalam " + t.rahu + ".</p>";
     html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(shareText(c, data[i], fest)) +
       '" target="_blank" rel="noopener" data-ev="share_whatsapp">Send to family on WhatsApp</a>' +
-      '<button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button></div>';
+      '<button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button>' +
+      '<a class="leaf-remind" href="' + c.base + "/" + c.slug + '/#remind" data-ev="remind_click">Get Ekadashi reminders on your phone</a></div>';
     return html;
   }
 

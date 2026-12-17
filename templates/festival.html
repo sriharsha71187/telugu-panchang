@@ -18,6 +18,13 @@
     <ul class="panel rows gap-md">
     {% for c, e in rows %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a><span class="r num">{{ e.date|pretty }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</span></li>{% endfor %}
     </ul>
+    <nav class="section" aria-label="Other festivals">
+      <div class="prevnext">
+        {% if prev_f %}<a href="{{ base }}/festivals/{{ prev_f.slug }}-{{ year }}.html"><small>Before</small><b lang="te">{{ prev_f.te }}</b><span>{{ prev_f.en }}, {{ prev_f.date|pretty }}</span></a>{% else %}<span></span>{% endif %}
+        {% if next_f %}<a class="next" href="{{ base }}/festivals/{{ next_f.slug }}-{{ year }}.html"><small>Next festival</small><b lang="te">{{ next_f.te }}</b><span>{{ next_f.en }}, {{ next_f.date|pretty }}</span></a>{% endif %}
+      </div>
+      <p class="gap-md"><a href="{{ base }}/#festivals">All {{ year }} festivals</a></p>
+    </nav>
   </div>
   <div class="rail">{{ ad('rail', 'festival-rail') }}</div>
 </div>

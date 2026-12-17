@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard %}
+{% from "_citylinks.html" import citylinks, remind with context %}
 {% block title %}Telugu Festivals {{ year }} in {{ city.name }}, {{ city.region }} | {{ site }}{% endblock %}
 {% block desc %}Telugu festival dates {{ year }} for {{ city.name }}: Sankranti, Ugadi, Sri Rama Navami, Vinayaka Chavithi, Dasara, Deepavali and more, with Purnima, Amavasya and Pradosham.{% endblock %}
 {% block body %}
@@ -13,5 +14,5 @@
   <h2>Purnima, Amavasya and Pradosham</h2>
   <div class="cards cards--2">{% for e in vrats %}{{ datecard(e) }}{% endfor %}</div>
 </section>
-<p class="gap-md"><a href="ekadashi-{{ year }}.html">Ekadashi dates {{ year }}</a></p>
+{{ citylinks(city, 'festivals') }}
 {% endblock %}
