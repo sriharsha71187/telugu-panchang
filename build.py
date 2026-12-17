@@ -22,7 +22,7 @@ except ImportError:
     pass
 
 from engine.cities import CITIES, NORTH_AMERICA, grouped, split_zone, zone_of
-from engine.festivals import all_events
+from engine.festivals import all_events, solar_months
 from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
@@ -93,7 +93,53 @@ MAJOR = ["makara-sankranti", "ugadi", "sri-rama-navami", "vinayaka-chavithi", "v
          "bhogi", "kanuma", "akshaya-tritiya", "hanuman-jayanti", "guru-purnima", "naraka-chaturdashi",
          "nagula-chavithi", "karthika-purnima", "vasant-panchami", "ratha-saptami", "holika-dahan"]
 
-INFO = {"te": FESTIVAL_INFO, "kn": KN_INFO}
+TA_INFO = {
+    "bhogi": "Last day of Margazhi, when old things are burnt in the Bhogi fire to welcome Thai.",
+    "thai-pongal": "Thai 1, the harvest festival. Pongal is cooked in a new pot and offered to the Sun.",
+    "mattu-pongal": "Thai 2, honouring cattle.",
+    "kaanum-pongal": "Thai 3, a day for visiting family and outings.",
+    "thai-poosam": "The Pushya (Poosam) star in Thai, sacred to Lord Murugan, with kavadi offerings.",
+    "masi-magam": "The Magha (Magam) star in Masi, with temple deities taken for a holy dip.",
+    "maha-shivaratri": "Magha Krishna Chaturdashi (amanta), the great night of Shiva, observed at midnight.",
+    "panguni-uthiram": "The Uttara Phalguni (Uthiram) star in Panguni, the day of divine weddings such as Murugan and Deivanai.",
+    "tamil-puthandu": "Chithirai 1, the Tamil New Year, the first day after the Sun enters Mesha.",
+    "sri-rama-navami": "Birth of Sri Rama on Chaitra Shukla Navami, observed at midday.",
+    "chithra-pournami": "The full moon of Chithirai, sacred to Chitragupta.",
+    "akshaya-tritiya": "Vaishakha Shukla Tritiya, considered auspicious for new beginnings and buying gold.",
+    "vaikasi-visakam": "The Vishakha (Visakam) star in Vaikasi, the birth star of Lord Murugan.",
+    "aadi-perukku": "Aadi 18, when rivers are thanked for the monsoon floods.",
+    "aadi-amavasai": "The new moon of Aadi, an important day for offerings to ancestors.",
+    "varalakshmi-vratam": "Friday before Shravana Purnima, when married women worship Goddess Varalakshmi.",
+    "krishna-jayanthi": "Birth of Sri Krishna on Shravana Krishna Ashtami (amanta), also called Gokulashtami.",
+    "vinayagar-chathurthi": "Bhadrapada Shukla Chaturthi, the festival of Lord Vinayagar, with puja at midday.",
+    "mahalaya-amavasai": "The new moon that ends Pitru Paksha, when families offer tarpanam to their ancestors.",
+    "saraswati-puja": "Navami of Navaratri, when books and tools are worshipped (Ayudha Puja).",
+    "vijayadashami": "Dashami after Navaratri, a day to begin learning (Vidyarambham).",
+    "deepavali": "In Tamil Nadu, Deepavali is Naraka Chaturdashi, with an oil bath before sunrise.",
+    "skanda-sashti": "Kartika Shukla Shashthi, the day of Soorasamharam, when Murugan defeats Surapadman.",
+    "karthigai-deepam": "The Krittika (Karthigai) star in Karthigai, when rows of lamps are lit at dusk.",
+    "vaikunta-ekadashi": "The Shukla Ekadashi in Margazhi, when the Vaikunta Dwaram (gate of heaven) is opened in Vishnu temples.",
+    "arudra-darisanam": "The Ardra (Thiruvathirai) star in Margazhi, celebrating Nataraja's cosmic dance.",
+    "hanumath-jayanthi": "In Tamil Nadu, Hanumath Jayanthi is kept on the new moon of Margazhi.",
+}
+ML_INFO = {
+    "makaravilakku": "Makaram 1, when the Sun enters Makara and the Makarajyothi is seen at Sabarimala.",
+    "attukal-pongala": "The Pooram star in Kumbham, when women cook pongala for the goddess at Attukal.",
+    "maha-shivaratri": "Magha Krishna Chaturdashi (amanta), the great night of Shiva, observed at midnight.",
+    "vishu": "Medam 1, the Kerala New Year, beginning with the Vishukkani at dawn and Vishu kaineetam.",
+    "karkidaka-vavu": "The new moon of Karkidakam, when families offer vavu bali to their ancestors.",
+    "chingam-1": "Chingam 1, the first day of the Malayalam (Kollam) year.",
+    "atham": "The Atham (Hasta) star in Chingam, when the ten days of Onam begin and the first pookalam is laid.",
+    "uthradam": "The day before Thiruvonam, the first Onam, when families shop and prepare.",
+    "onam": "The Thiruvonam (Shravana) star in Chingam, the main day of Onam, with the Onam sadya.",
+    "ashtami-rohini": "Sree Krishna Jayanthi in Kerala: the Rohini star in the Krishna paksha of Chingam.",
+    "vinayaka-chathurthi": "Bhadrapada Shukla Chaturthi, the festival of Lord Ganesha.",
+    "mahanavami": "Navami of Navaratri, when books and tools are kept for puja (Ayudha Puja).",
+    "vijayadashami": "Dashami after Navaratri, when children are initiated into letters (Vidyarambham).",
+    "deepavali": "In Kerala, Deepavali is kept on Naraka Chaturdashi.",
+    "thiruvathira": "The Thiruvathira (Ardra) star in Dhanu, when women fast and dance Thiruvathirakali for Shiva.",
+}
+INFO = {"te": FESTIVAL_INFO, "kn": KN_INFO, "ta": TA_INFO, "ml": ML_INFO}
 
 
 def pretty(d: date) -> str:
@@ -199,8 +245,9 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
     base = BASE_PATH + L["prefix"]
     pre = L["prefix"].strip("/")
     pre = pre + "/" if pre else ""
-    major = MAJOR if L["code"] == "te" else [f[0] for f in L["festivals"]] + [
-        L["varalakshmi"][0], "holi"] + [x[0] for x in L["sankranti"]] + [x[0] for x in L["day_before"].values()]
+    major = MAJOR if L["code"] == "te" else [f[0] for f in L["festivals"]] + [f["slug"] for f in L.get("solar", [])] + (
+        [L["varalakshmi"][0]] if L.get("varalakshmi") else []) + (["holi"] if L.get("holi") else []) + [
+        x[0] for x in L["sankranti"]] + [x[0] for x in L["day_before"].values()]
     info = INFO[L["code"]]
     C = dict(base=base, major=major, L=L)
     by_festival: dict[str, list] = {}
@@ -218,8 +265,9 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
                 by_festival.setdefault(e["slug"], []).append((city, e))
 
         public = []
-        for d in days:
-            r = localize_day(d, L)
+        sm = solar_months(days, L["solar_cut"]) if L["calendar"] == "solar" else [None] * len(days)
+        for d, smd in zip(days, sm):
+            r = localize_day(d, L, smd)
             r["events"] = [dict({"en": e["en"], "te": e["te"], "kind": e["kind"]},
                                 **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in major
                                    and e["date"].startswith(str(YEAR)) else {}))
@@ -234,7 +282,8 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
             home_sample = public[start]
             home_ahead = ahead(C, public, start, city)
             home_up = [linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:6]
-            ugadi = next((e["date"] for e in events if e["slug"] == "ugadi" and e["date"].startswith(str(YEAR))), ugadi)
+            ugadi = next((e["date"] for e in events if e["slug"] == L.get("new_year", ("ugadi",))[0]
+                          and e["date"].startswith(str(YEAR))), ugadi)
         sample = next((r for r in public if r["date"] == date.today().isoformat()), year_days[0])
         city_ahead = ahead(C, public, public.index(sample), city)
         year_events = [e for e in events if e["date"].startswith(str(YEAR))]
@@ -279,8 +328,11 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
                      for m in range(1, 13)])
 
     names = {slug: (en, te) for slug, en, te, *_ in L["festivals"]}
-    names[L["varalakshmi"][0]] = L["varalakshmi"][1:]
-    names["holi"] = L["holi"]
+    names.update({f["slug"]: (f["en"], f["te"]) for f in L.get("solar", [])})
+    if L.get("varalakshmi"):
+        names[L["varalakshmi"][0]] = L["varalakshmi"][1:]
+    if L.get("holi"):
+        names["holi"] = L["holi"]
     names.update({x[0]: (x[1], x[2]) for x in L["sankranti"]})
     names.update({x[0]: (x[1], x[2]) for x in L["day_before"].values()})
     if L["code"] == "te":
