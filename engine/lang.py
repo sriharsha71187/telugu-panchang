@@ -53,6 +53,57 @@ KN_FESTIVALS = [
     ("holika-dahan", "Holika Dahan (Kamana Habba)", "ಕಾಮನ ಹಬ್ಬ", 11, 14, "pradosha"),
 ]
 
+TA_MONTHS_EN = ["Chithirai", "Vaikasi", "Aani", "Aadi", "Avani", "Purattasi", "Aippasi", "Karthigai", "Margazhi",
+                "Thai", "Masi", "Panguni"]
+ML_MONTHS_EN = ["Medam", "Edavam", "Mithunam", "Karkidakam", "Chingam", "Kanni", "Thulam", "Vrischikam", "Dhanu",
+                "Makaram", "Kumbham", "Meenam"]
+
+# lunar festivals as above; solar ones are dicts: type day (sign, n), star (sign, nak), tithi (sign, tithi), ekadashi
+TA_FESTIVALS = [
+    ("sri-rama-navami", "Sri Rama Navami", "ஸ்ரீ ராம நவமி", 0, 8, "madhyahna"),
+    ("akshaya-tritiya", "Akshaya Tritiya", "அட்சய திருதியை", 1, 2, "sunrise6"),
+    ("krishna-jayanthi", "Krishna Jayanthi (Gokulashtami)", "கிருஷ்ண ஜெயந்தி", 4, 22, "sunrise"),
+    ("vinayagar-chathurthi", "Vinayagar Chathurthi", "விநாயகர் சதுர்த்தி", 5, 3, "madhyahna"),
+    ("mahalaya-amavasai", "Mahalaya Amavasai", "மகாளய அமாவாசை", 5, 29, "aparahna"),
+    ("saraswati-puja", "Saraswati Puja (Ayudha Puja)", "சரஸ்வதி பூஜை", 6, 8, "sunrise"),
+    ("vijayadashami", "Vijayadashami", "விஜயதசமி", 6, 9, "aparahna"),
+    ("deepavali", "Deepavali", "தீபாவளி", 6, 28, "sunrise"),
+    ("skanda-sashti", "Skanda Sashti (Soorasamharam)", "கந்த சஷ்டி", 7, 5, "pradosha"),
+    ("maha-shivaratri", "Maha Shivaratri", "மகா சிவராத்திரி", 10, 28, "nishita"),
+]
+TA_SOLAR = [
+    dict(type="day", slug="tamil-puthandu", en="Tamil Puthandu (New Year)", te="தமிழ்ப் புத்தாண்டு", sign=0, n=1),
+    dict(type="tithi", slug="chithra-pournami", en="Chithra Pournami", te="சித்ரா பௌர்ணமி", sign=0, tithi=14),
+    dict(type="star", slug="vaikasi-visakam", en="Vaikasi Visakam", te="வைகாசி விசாகம்", sign=1, nak=15, rule="purnima"),
+    dict(type="day", slug="aadi-perukku", en="Aadi Perukku", te="ஆடிப் பெருக்கு", sign=3, n=18),
+    dict(type="tithi", slug="aadi-amavasai", en="Aadi Amavasai", te="ஆடி அமாவாசை", sign=3, tithi=29, kala="aparahna"),
+    dict(type="star", slug="karthigai-deepam", en="Karthigai Deepam", te="கார்த்திகை தீபம்", sign=7, nak=2, rule="sunset"),
+    dict(type="ekadashi", slug="vaikunta-ekadashi", en="Vaikunta Ekadashi", te="வைகுண்ட ஏகாதசி", sign=8, paksha="Shukla"),
+    dict(type="star", slug="arudra-darisanam", en="Arudra Darisanam", te="ஆருத்ரா தரிசனம்", sign=8, nak=5),
+    dict(type="tithi", slug="hanumath-jayanthi", en="Hanumath Jayanthi (Tamil)", te="அனுமத் ஜெயந்தி", sign=8, tithi=29),
+    dict(type="star", slug="thai-poosam", en="Thai Poosam", te="தைப்பூசம்", sign=9, nak=7, rule="purnima"),
+    dict(type="star", slug="masi-magam", en="Masi Magam", te="மாசி மகம்", sign=10, nak=9, rule="purnima"),
+    dict(type="star", slug="panguni-uthiram", en="Panguni Uthiram", te="பங்குனி உத்திரம்", sign=11, nak=11, rule="purnima"),
+]
+ML_FESTIVALS = [
+    ("vinayaka-chathurthi", "Vinayaka Chathurthi", "വിനായക ചതുർഥി", 5, 3, "madhyahna"),
+    ("mahanavami", "Mahanavami (Ayudha Puja)", "മഹാനവമി", 6, 8, "sunrise"),
+    ("ashtami-rohini", "Ashtami Rohini (Sree Krishna Jayanthi)", "അഷ്ടമി രോഹിണി", 4, 22, "nishita"),
+    ("vijayadashami", "Vijayadashami (Vidyarambham)", "വിജയദശമി", 6, 9, "sunrise"),
+    ("deepavali", "Deepavali", "ദീപാവലി", 6, 28, "sunrise"),
+    ("maha-shivaratri", "Maha Shivaratri", "മഹാശിവരാത്രി", 10, 28, "nishita"),
+]
+ML_SOLAR = [
+    dict(type="day", slug="vishu", en="Vishu", te="വിഷു", sign=0, n=1, cut=0.0),
+    dict(type="tithi", slug="karkidaka-vavu", en="Karkidaka Vavu", te="കർക്കടക വാവ്", sign=3, tithi=29, kala="aparahna"),
+    dict(type="day", slug="chingam-1", en="Malayalam New Year (Chingam 1)", te="ചിങ്ങം ഒന്ന്", sign=4, n=1),
+    dict(type="star", slug="atham", en="Atham (Onam begins)", te="അത്തം", sign=4, nak=12, rule="kerala"),
+    dict(type="star", slug="onam", en="Thiruvonam (Onam)", te="തിരുവോണം", sign=4, nak=21, rule="kerala"),
+    dict(type="star", slug="thiruvathira", en="Thiruvathira", te="തിരുവാതിര", sign=8, nak=5, rule="kerala"),
+    dict(type="day", slug="makaravilakku", en="Makaravilakku (Makara Sankranti)", te="മകരവിളക്ക്", sign=9, n=1, cut=1.0),
+    dict(type="star", slug="attukal-pongala", en="Attukal Pongala", te="ആറ്റുകാൽ പൊങ്കാല", sign=10, nak=10, rule="kerala"),
+]
+
 LANGS = {
     "te": dict(
         code="te", prefix="", file="telugu", en="Telugu", native="తెలుగు", font="Anek Telugu", font_fallback="Noto Sans Telugu",
@@ -100,6 +151,71 @@ LANGS = {
         sankranti=[("makara-sankranti", "Makara Sankranti", "ಮಕರ ಸಂಕ್ರಾಂತಿ", 0)],
         day_before={},
     ),
+    "ta": dict(
+        code="ta", prefix="/tamil", file="tamil", en="Tamil", native="தமிழ்", font="Anek Tamil", font_fallback="Noto Sans Tamil",
+        site="Tamil Panchangam", logo="தமிழ் பஞ்சாங்கம்", calendar="solar", solar_cut=1.0, ref_city="chennai",
+        tithi=["பிரதமை", "துவிதியை", "திருதியை", "சதுர்த்தி", "பஞ்சமி", "சஷ்டி", "சப்தமி", "அஷ்டமி", "நவமி",
+               "தசமி", "ஏகாதசி", "துவாதசி", "திரயோதசி", "சதுர்த்தசி"],
+        purnima="பௌர்ணமி", amavasya="அமாவாசை",
+        nakshatra=["அசுவினி", "பரணி", "கார்த்திகை", "ரோகிணி", "மிருகசீரிடம்", "திருவாதிரை", "புனர்பூசம்", "பூசம்",
+                   "ஆயில்யம்", "மகம்", "பூரம்", "உத்திரம்", "அஸ்தம்", "சித்திரை", "சுவாதி", "விசாகம்", "அனுஷம்",
+                   "கேட்டை", "மூலம்", "பூராடம்", "உத்திராடம்", "திருவோணம்", "அவிட்டம்", "சதயம்", "பூரட்டாதி",
+                   "உத்திரட்டாதி", "ரேவதி"],
+        vara=["ஞாயிற்றுக்கிழமை", "திங்கட்கிழமை", "செவ்வாய்க்கிழமை", "புதன்கிழமை", "வியாழக்கிழமை",
+              "வெள்ளிக்கிழமை", "சனிக்கிழமை"],
+        month=["சித்திரை", "வைகாசி", "ஆனி", "ஆடி", "ஆவணி", "புரட்டாசி", "ஐப்பசி", "கார்த்திகை", "மார்கழி",
+               "தை", "மாசி", "பங்குனி"],
+        month_en=TA_MONTHS_EN,
+        masam=" மாதம்", strip="", adhika="அதிக", pk={"Shukla": "சுக்ல பட்சம்", "Krishna": "கிருஷ்ண பட்சம்"},
+        labels=dict(tithi="திதி", nakshatra="நட்சத்திரம்", sunrise="சூரிய உதயம்", sunset="சூரிய அஸ்தமனம்",
+                    rahu="ராகு காலம்", yama="எமகண்டம்", gulika="குளிகை", festival="பண்டிகை", festivals="பண்டிகைகள்",
+                    ekadashi="ஏகாதசி", ekadashi_dates="ஏகாதசி தேதிகள்", reminder="ஏகாதசி நினைவூட்டல்",
+                    home_h1="உங்கள் நகரத்துக்கான தமிழ் பஞ்சாங்கம்", samvatsara="வருடம்", pradosham="பிரதோஷம்",
+                    keep="தினசரி பஞ்சாங்கம் ஒரே தட்டலில்"),
+        festivals=TA_FESTIVALS, solar=TA_SOLAR, new_year=("tamil-puthandu", "Tamil Puthandu"),
+        fest_desc="Pongal, Tamil Puthandu, Vinayagar Chathurthi, Deepavali, Karthigai Deepam, Thai Poosam",
+        about=("Every date and time is calculated for sunrise in your city. Months follow the Tamil solar calendar: "
+               "a month begins on the day the Sun enters a new sign before sunset, otherwise on the next day. "
+               "Full-moon star festivals such as Thai Poosam and Panguni Uthiram fall on the day that has both the "
+               "nakshatra and the full moon in daylight, and Ekadashi follows the Smarta rules. Each city page compares its dates "
+               "with Chennai."),
+        holi=None, varalakshmi=("varalakshmi-vratam", "Varalakshmi Vratam", "வரலட்சுமி விரதம்"),
+        sankranti=[("bhogi", "Bhogi", "போகி", -1), ("thai-pongal", "Thai Pongal", "தைப் பொங்கல்", 0),
+                   ("mattu-pongal", "Mattu Pongal", "மாட்டுப் பொங்கல்", 1),
+                   ("kaanum-pongal", "Kaanum Pongal", "காணும் பொங்கல்", 2)],
+        day_before={},
+    ),
+    "ml": dict(
+        code="ml", prefix="/malayalam", file="malayalam", en="Malayalam", native="മലയാളം", font="Anek Malayalam",
+        font_fallback="Noto Sans Malayalam",
+        site="Malayalam Panchangam", logo="മലയാളം പഞ്ചാംഗം", calendar="solar", solar_cut=0.6, ref_city="kochi",
+        tithi=["പ്രഥമ", "ദ്വിതീയ", "തൃതീയ", "ചതുർഥി", "പഞ്ചമി", "ഷഷ്ഠി", "സപ്തമി", "അഷ്ടമി", "നവമി",
+               "ദശമി", "ഏകാദശി", "ദ്വാദശി", "ത്രയോദശി", "ചതുർദശി"],
+        purnima="പൗർണമി", amavasya="അമാവാസി",
+        nakshatra=["അശ്വതി", "ഭരണി", "കാർത്തിക", "രോഹിണി", "മകയിരം", "തിരുവാതിര", "പുണർതം", "പൂയം",
+                   "ആയില്യം", "മകം", "പൂരം", "ഉത്രം", "അത്തം", "ചിത്തിര", "ചോതി", "വിശാഖം", "അനിഴം",
+                   "തൃക്കേട്ട", "മൂലം", "പൂരാടം", "ഉത്രാടം", "തിരുവോണം", "അവിട്ടം", "ചതയം", "പൂരുരുട്ടാതി",
+                   "ഉത്രട്ടാതി", "രേവതി"],
+        vara=["ഞായറാഴ്ച", "തിങ്കളാഴ്ച", "ചൊവ്വാഴ്ച", "ബുധനാഴ്ച", "വ്യാഴാഴ്ച", "വെള്ളിയാഴ്ച", "ശനിയാഴ്ച"],
+        month=["മേടം", "ഇടവം", "മിഥുനം", "കർക്കടകം", "ചിങ്ങം", "കന്നി", "തുലാം", "വൃശ്ചികം", "ധനു", "മകരം",
+               "കുംഭം", "മീനം"],
+        month_en=ML_MONTHS_EN,
+        masam=" മാസം", strip="", adhika="അധിക", pk={"Shukla": "ശുക്ലപക്ഷം", "Krishna": "കൃഷ്ണപക്ഷം"},
+        labels=dict(tithi="തിഥി", nakshatra="നക്ഷത്രം", sunrise="സൂര്യോദയം", sunset="സൂര്യാസ്തമയം",
+                    rahu="രാഹുകാലം", yama="യമകണ്ടം", gulika="ഗുളികകാലം", festival="വിശേഷം", festivals="വിശേഷങ്ങൾ",
+                    ekadashi="ഏകാദശി", ekadashi_dates="ഏകാദശി തീയതികൾ", reminder="ഏകാദശി ഓർമ്മ",
+                    home_h1="നിങ്ങളുടെ നഗരത്തിനായി മലയാളം പഞ്ചാംഗം", samvatsara="വർഷം", pradosham="പ്രദോഷം",
+                    keep="ദിവസത്തെ പഞ്ചാംഗം ഒറ്റ ടാപ്പിൽ"),
+        festivals=ML_FESTIVALS, solar=ML_SOLAR, new_year=("vishu", "Vishu"),
+        fest_desc="Vishu, Onam, Ashtami Rohini, Vidyarambham, Thiruvathira, Makaravilakku",
+        about=("Every date and time is calculated for sunrise in your city. Months follow the Kerala solar calendar: "
+               "a month begins on the day the Sun enters a new sign before the end of the midday period, otherwise "
+               "on the next day. Star festivals such as Onam fall on the day the nakshatra holds for more of the "
+               "daytime, Vishu on the first sunrise after the Sun enters Mesha, and Ekadashi follows the Smarta rules. Each city page compares its "
+               "dates with Kochi."),
+        holi=None, varalakshmi=None, sankranti=[],
+        day_before={"onam": ("uthradam", "Uthradam (first Onam)", "ഉത്രാടം")},
+    ),
 }
 
 
@@ -111,7 +227,7 @@ def tithi_native(L: dict, idx: int) -> str:
     return L["tithi"][idx % 15]
 
 
-def localize_day(day: dict, L: dict) -> dict:
+def localize_day(day: dict, L: dict, solar: tuple[int, int] | None = None) -> dict:
     """A public day record with native names for language L (the computed record carries Telugu)."""
     r = {k: v for k, v in day.items() if k != "_jd"}
     if L["code"] == "te":
@@ -121,6 +237,9 @@ def localize_day(day: dict, L: dict) -> dict:
     r["nakshatra"] = [dict(n, te=L["nakshatra"][n["idx"]]) for n in r["nakshatra"]]
     if L["calendar"] == "lunar":
         r["month"] = dict(r["month"], te=L["month"][r["month"]["idx"]])
+    elif solar is not None:
+        r["month"] = {"idx": solar[0], "en": L["month_en"][solar[0]], "te": L["month"][solar[0]], "adhika": False,
+                      "day": solar[1]}
     return r
 
 

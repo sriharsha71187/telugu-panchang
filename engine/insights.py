@@ -15,6 +15,8 @@ HYDERABAD = City("hyderabad", "Hyderabad", "Telangana", "IN", 17.3850, 78.4867, 
 REF_CITIES = {
     "hyderabad": HYDERABAD,
     "bengaluru": City("bengaluru", "Bengaluru", "Karnataka", "IN", 12.9716, 77.5946, "Asia/Kolkata"),
+    "chennai": City("chennai", "Chennai", "Tamil Nadu", "IN", 13.0827, 80.2707, "Asia/Kolkata"),
+    "kochi": City("kochi", "Kochi", "Kerala", "IN", 9.9312, 76.2673, "Asia/Kolkata"),
 }
 
 
