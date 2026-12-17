@@ -141,20 +141,91 @@ def scenes(x: dict) -> list[Image.Image]:
     return out
 
 
-def drone(path: Path, secs: float, sr: int = 44100) -> None:
-    """Soft tanpura-like drone (Sa-Pa-Sa-Sa plucks with harmonics), synthesized here."""
-    t = np.arange(int(secs * sr)) / sr
-    sa = 130.81  # C3
+SA = 146.83  # D3, a common tanpura pitch
+MOHANAM = {"S": 1, "R": 9 / 8, "G": 5 / 4, "P": 3 / 2, "D": 5 / 3, "S'": 2, "R'": 9 / 4, ".D": 5 / 6, ".P": 3 / 4}
+# An original phrase in raga Mohanam (S R2 G3 P D2), 2 beats a second. "-" holds the previous note.
+MELODY = "G - P D | S' - D P | G - R G | P - - - | D P G R | S - - -".replace("|", "").split()
+BEAT = 0.5
+# Adi talam strokes, one per beat (8 beats a cycle): tha, dhi, nam, thom, rest
+STROKES = ["thom", "nam", "dhi", "nam", "tha", "nam", "dhi", "-"]
+
+
+def _tanpura(t: np.ndarray, secs: float) -> np.ndarray:
+    """Four strings (Pa, Sa, Sa, low Sa) plucked in turn; the jawari bridge makes upper harmonics bloom."""
     out = np.zeros_like(t)
-    for k, f in enumerate([sa * 1.5, sa * 2, sa * 2, sa]):
-        for start in np.arange(k * 0.6, secs, 2.4):
+    strings = [SA * 0.75, SA, SA, SA / 2]
+    for k, f in enumerate(strings):
+        for start in np.arange(k * 0.55, secs, 2.2):
             m = t >= start
             tt = t[m] - start
-            env = np.exp(-tt / 1.8) * (1 - np.exp(-tt * 60))
-            tone = sum(np.sin(2 * np.pi * f * h * tt) / h ** 1.2 for h in range(1, 9))
-            out[m] += 0.12 * env * tone
-    out *= np.minimum(1, np.minimum(t / 1.0, (secs - t) / 1.5))
-    pcm = (np.clip(out / max(1e-9, np.abs(out).max()) * 0.5, -1, 1) * 32767).astype(np.int16)
+            tone = np.zeros_like(tt)
+            for h in range(1, 16):
+                bloom = (1 - np.exp(-tt * (1.5 + 0.25 * h))) * np.exp(-tt / (3.2 - 0.12 * h))
+                tone += bloom / h ** 0.9 * np.sin(2 * np.pi * f * h * tt * (1 + 0.0004 * h))
+            out[m] += tone
+    return out
+
+
+def _veena(t: np.ndarray, sr: int) -> np.ndarray:
+    """Plucked melody with short glides between notes and a gentle shake on held notes."""
+    out = np.zeros_like(t)
+    notes, prev = [], None
+    for sym in MELODY:
+        if sym == "-":
+            notes[-1][1] += 1
+        else:
+            notes.append([sym, 1])
+    pos = 0.6
+    for sym, beats in notes:
+        dur = beats * BEAT
+        f = 2 * SA * MOHANAM[sym]
+        n = int((dur + 0.6) * sr)
+        tt = np.arange(n) / sr
+        start_f = prev if prev else f
+        glide = start_f + (f - start_f) * np.clip(tt / 0.07, 0, 1)
+        shake = 1 + (0.012 * np.sin(2 * np.pi * 5.5 * tt) * np.clip((tt - 0.35) / 0.3, 0, 1) if beats >= 3 else 0)
+        phase = 2 * np.cumsum(np.pi * glide * shake) / sr
+        tone = sum(np.exp(-tt * (1.2 + 0.9 * h)) / h * np.sin(h * phase) for h in range(1, 9))
+        env = (1 - np.exp(-tt * 400)) * np.exp(-tt / max(0.6, dur * 0.8))
+        i0 = int(pos * sr)
+        seg = (tone * env)[: max(0, len(out) - i0)]
+        out[i0:i0 + len(seg)] += seg
+        pos += dur
+        prev = f
+    return out
+
+
+def _mridangam(t: np.ndarray, sr: int) -> np.ndarray:
+    out = np.zeros_like(t)
+    rng = np.random.default_rng(7)
+
+    def hit(kind: str, tt: np.ndarray) -> np.ndarray:
+        right = sum(np.exp(-tt * (5 + 2 * h)) / h * np.sin(2 * np.pi * 2 * SA * h * tt) for h in range(1, 5))
+        left = np.exp(-tt * 9) * np.sin(2 * np.pi * (70 + 25 * np.exp(-tt * 12)) * tt)
+        click = rng.normal(0, 1, len(tt)) * np.exp(-tt * 180)
+        return {"nam": 0.8 * right + 0.15 * click, "dhi": 0.6 * right + 0.6 * left + 0.2 * click,
+                "thom": 1.1 * left + 0.1 * click, "tha": np.exp(-tt * 45) * np.sin(2 * np.pi * 180 * tt) + 0.3 * click}[kind]
+
+    n = int(0.8 * sr)
+    tt = np.arange(n) / sr
+    for b, start in enumerate(np.arange(0.6, t[-1] - 1.0, BEAT)):
+        kind = STROKES[b % len(STROKES)]
+        if kind == "-":
+            continue
+        i0 = int(start * sr)
+        seg = hit(kind, tt)[: len(out) - i0]
+        out[i0:i0 + len(seg)] += seg
+    return out
+
+
+def drone(path: Path, secs: float, sr: int = 44100) -> None:
+    """Background music, synthesized here (no samples or recordings): tanpura, veena in Mohanam, soft mridangam."""
+    t = np.arange(int(secs * sr)) / sr
+    def norm(x):
+        return x / max(1e-9, np.abs(x).max())
+    out = 0.28 * norm(_tanpura(t, secs)) + 0.6 * norm(_veena(t, sr)) + 0.22 * norm(_mridangam(t, sr))
+    out *= np.minimum(1, np.minimum(t / 0.4, (secs - t) / 1.5))
+    pcm = (np.clip(norm(out) * 0.7, -1, 1) * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1), w.setsampwidth(2), w.setframerate(sr), w.writeframes(pcm.tobytes())
 
