@@ -11,6 +11,7 @@
       <div id="today">{% with full = true %}{% include "day_sheet.html" %}{% endwith %}</div>
       <div class="leaf-nav"><button id="prev" type="button">Yesterday</button><button id="now" type="button">Today</button><button id="next" type="button">Tomorrow</button></div>
       <div id="extra">{% include "leaf_extra.html" %}</div>
+      {% include "keep.html" %}
     </article>
     {{ ad('rect', 'city-after-today', 'ad--phone-only') }}
   </div>

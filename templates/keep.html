@@ -1,0 +1,13 @@
+{# "Keep it one tap away": add to home screen or bookmark. Hidden until static/app.js (keep()) picks the right words for this browser. #}
+<aside class="keep" id="keep" aria-label="Keep this panchangam handy" hidden>
+  <img src="{{ base }}/icons/icon-192.png" alt="" width="56" height="56">
+  <div class="keep-t">
+    <b>Keep today’s panchangam one tap away</b>
+    <span lang="te">రోజూ పంచాంగం ఒక్క ట్యాప్‌లో</span>
+    <p id="keep-how"></p>
+  </div>
+  <div class="keep-a">
+    <button type="button" class="btn btn--primary" id="keep-install" hidden data-ev="keep_install">Add to home screen</button>
+    <button type="button" class="linkish" id="keep-no" data-ev="keep_dismiss">Not now</button>
+  </div>
+</aside>
