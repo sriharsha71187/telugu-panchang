@@ -87,8 +87,12 @@ def main() -> None:
     env.filters["monthyear"] = lambda s: date.fromisoformat(s).strftime("%B %Y")
     env.filters["masam"] = lambda te: (te[:-1] if te.endswith("ం") else te) + " మాసం"
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
-    g = dict(pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
+    # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
+    import hashlib
+    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js"))).hexdigest()[:8]
+    g = dict(v=v, pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
              cities=CITIES, zones=grouped(CITIES), samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
+             month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
              ads_client=os.environ.get("ADS_CLIENT", ""),
              ga_id=os.environ.get("GA_ID", GA_ID), cf_beacon=os.environ.get("CF_BEACON", CF_BEACON))
 
@@ -180,6 +184,15 @@ def main() -> None:
              festivals=[e for e in year_events if e["kind"] == "festival"],
              vrats=[e for e in year_events if e["kind"] == "vrat"])
         write(f"{city.slug}/telugu-calendar-{YEAR}.ics", ics(city, [e for e in events if e["kind"] != "vrat"]))
+        # stable names for calendar subscriptions: every date the build covers, so next year's appear on their own
+        write(f"{city.slug}/telugu-calendar.ics", ics(city, [e for e in events if e["kind"] != "vrat"], "Telugu festivals and Ekadashi"))
+        write(f"{city.slug}/ekadashi.ics", ics(city, [e for e in events if e["kind"] == "ekadashi"], "Ekadashi"))
+        page(f"{city.slug}/telugu-calendar-{YEAR}-print.html", "print.html", city=city,
+             months=[{"name": date(YEAR, m, 1).strftime("%B"),
+                      "events": [e for e in year_events if int(e["date"][5:7]) == m and (
+                          e["kind"] != "vrat" or e["slug"] in ("purnima", "amavasya") and not any(
+                              f["date"] == e["date"] and f["kind"] == "festival" for f in year_events))]}
+                     for m in range(1, 13)])
 
     names = {slug: (en, te) for slug, en, te, *_ in LUNAR_FESTIVALS}
     names.update({"holi": ("Holi", "హోలీ"), "varalakshmi-vratam": ("Varalakshmi Vratam", "వరలక్ష్మీ వ్రతం"),
@@ -201,9 +214,12 @@ def main() -> None:
         guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
         if guide:
             guide = dict(guide, slug=guide["slug"].format(year=YEAR), title=guide["title"].format(year=YEAR))
-        page(f"festivals/{slug}-{YEAR}.html", "festival.html", slug=slug, en=en, te=te, guide=guide,
-             info=FESTIVAL_INFO.get(slug, ""), rows=rows, groups=groups, differs=differs)
+        fest_pages[-1].update(guide=guide, rows=rows, groups=groups)
     fest_pages.sort(key=lambda f: f["date"])
+    for k, fp in enumerate(fest_pages):
+        page(f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
+             guide=fp["guide"], info=FESTIVAL_INFO.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
+             prev_f=fest_pages[k - 1] if k else None, next_f=fest_pages[k + 1] if k + 1 < len(fest_pages) else None)
 
     # guides: facts recomputed from the engine every build
     by_slug = {c.slug: c for c in CITIES}
@@ -281,19 +297,23 @@ def ahead(public: list, i: int, city) -> dict:
         lines.append(f"Next festival: {fest['en']} " + ("today" if fest["days"] == 0 else "tomorrow" if fest["days"] == 1
                                                          else f"in {fest['days']} days"))
     lines.append(url + "?utm_source=whatsapp&utm_medium=share")
-    return dict(tomorrow=public[i + 1] if i + 1 < len(public) else None, fest=fest, ek=nxt("ekadashi"),
+    return dict(slug=city.slug, tomorrow=public[i + 1] if i + 1 < len(public) else None, fest=fest, ek=nxt("ekadashi"),
                 wa="\n".join(lines))
 
 
-def ics(city, events) -> str:
+def ics(city, events, name="Telugu festivals and Ekadashi") -> str:
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{SITE_NAME}//{city.slug}//EN",
-             f"X-WR-CALNAME:Telugu festivals and Ekadashi - {city.name}", "CALSCALE:GREGORIAN"]
+             f"X-WR-CALNAME:{name} - {city.name}", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "REFRESH-INTERVAL;VALUE=DURATION:P7D", "X-PUBLISHED-TTL:P7D"]
     for e in events:
         d = date.fromisoformat(e["date"])
         lines += ["BEGIN:VEVENT", f"UID:{e['slug']}-{e['date']}-{city.slug}@telugu-panchang",
                   f"DTSTAMP:{date.today():%Y%m%d}T000000Z", f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                   f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}", f"SUMMARY:{e['en']}",
-                  f"DESCRIPTION:{e.get('note', '')} ({city.name})", "TRANSP:TRANSPARENT", "END:VEVENT"]
+                  f"DESCRIPTION:{e.get('note', '')} ({city.name})", "TRANSP:TRANSPARENT",
+                  # reminder at 6 PM the evening before
+                  "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:Tomorrow: {e['en']}", "TRIGGER:-PT6H", "END:VALARM",
+                  "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(lines) + "\r\n"
 

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
+{% from "_citylinks.html" import citylinks, remind with context %}
 {% block title %}Telugu Calendar {{ month.name }} {{ year }} for {{ city.name }} | {{ site }}{% endblock %}
 {% block desc %}Telugu calendar for {{ month.name }} {{ year }} in {{ city.place }}, with each day's tithi and nakshatra, festivals and Ekadashi.{% endblock %}
 {% block body %}
@@ -20,5 +21,5 @@
   {% for week in month.weeks %}{% for d in week %}{% if d %}<li{% if d.weekday == 0 %} class="sun"{% endif %}><span class="dd">{{ d.date|wd3 }}<b class="num">{{ d.date|dnum }}</b></span><span><b lang="te">{{ d.tithi[0].te }}</b> <span class="en">{{ d.tithi[0].en }}, {{ d.nakshatra[0].en }}</span>{% for e in d.events %}<span class="ev ev--{{ e.kind }}">{{ e.te }} {{ e.en }}</span>{% endfor %}</span></li>{% endif %}{% endfor %}{% endfor %}
   </ul>
 </section>
-<p class="gap-md"><a href="./">Today’s panchangam in {{ city.name }}</a></p>
+{{ citylinks(city, 'month') }}
 {% endblock %}

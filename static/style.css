@@ -14,6 +14,7 @@
   --red: #b8261a;
   --red-2: #93190f;
   --green: #1d5a39;
+  --whatsapp: #075e54;
   --rule: #e3d3b2;
   --on-ink-muted: #e8d9bd;
   --ad-fill: rgb(255 252 243 / 0.55);
@@ -310,3 +311,40 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
   .locate-more { display: none; }
 }
 .leaf-nav + #extra .leaf-ahead { padding-top: 0; }
+
+/* reminders, city links, festival prev/next, printable year */
+.leaf-remind { flex-basis: 100%; text-align: center; font-size: var(--text-sm); font-weight: 600; padding-top: var(--space-2xs); }
+.remind { background: var(--leaf); border-radius: var(--radius); padding: var(--space-lg); border-top: 6px solid var(--green); }
+.remind h2 { font-size: var(--text-xl); }
+.remind .sub { max-width: 60ch; }
+.remind-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+.remind-actions .btn { font-size: var(--text-sm); }
+.remind-actions .btn--primary { background: var(--green); border-color: var(--green); }
+.remind-actions .btn--primary:hover { background: var(--ink); border-color: var(--ink); }
+.citylinks h2 { font-size: var(--text-xl); }
+.prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+.prevnext a { background: var(--leaf); border-radius: var(--radius); padding: var(--space-sm) var(--space-md); text-decoration: none; }
+.prevnext a:hover { outline: 2px solid var(--ink); color: inherit; }
+.prevnext .next { text-align: right; border-right: 6px solid var(--red); }
+.prevnext small { display: block; font-size: var(--text-xs); color: var(--muted); }
+.prevnext b { display: block; font: 700 var(--text-lg)/1.3 var(--font-te); }
+.prevnext span { font-size: var(--text-sm); color: var(--ink-2); }
+.yearlist { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); margin-top: var(--space-lg); }
+.ym { background: var(--leaf); border-radius: var(--radius); padding: var(--space-sm) var(--space-md); break-inside: avoid; }
+.ym h2 { font-size: var(--text-lg); color: var(--red); margin-bottom: var(--space-2xs); }
+.yl { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--space-xs); font-size: var(--text-sm); padding-block: var(--space-3xs); border-bottom: 1px solid var(--rule); }
+.yl:last-child { border-bottom: 0; }
+.yl--festival b { color: var(--red); }
+.yl--ekadashi { color: var(--green); font-weight: 600; }
+.yl--vrat { color: var(--muted); }
+@media print {
+  body { background: var(--leaf); font-size: 11px; }
+  .top, .colophon, .ad, .no-print, .consent { display: none !important; }
+  main { padding: 0; }
+  h1 { font-size: 22px; }
+  .yearlist { grid-template-columns: repeat(3, 1fr); gap: var(--space-xs); margin-top: var(--space-xs); }
+  .ym { padding: var(--space-2xs) var(--space-xs); border: 1px solid var(--rule); }
+  .yl { font-size: 10px; padding-block: 1px; }
+}
+.btn--wa { gap: var(--space-xs); background: var(--whatsapp); border-color: var(--whatsapp); }
+.wa-icon { flex: none; }
