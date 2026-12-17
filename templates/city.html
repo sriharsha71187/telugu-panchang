@@ -40,6 +40,6 @@
   </div>
   <div class="rail">{{ ad('rail', 'city-rail') }}</div>
 </div>
-<script src="{{ base }}/app.js"></script>
+<script src="{{ base }}/app.js?v={{ v }}"></script>
 <script>PANCHANG.city("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}", {{ year }}, "{{ base_url }}");</script>
 {% endblock %}
