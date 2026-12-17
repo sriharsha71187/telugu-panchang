@@ -39,7 +39,7 @@ function check() {
           var body = (e.kind === "ekadashi" ? e.en : e.te + " · " + e.en) + ", " + new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }) +
             ", in " + s.name + ". Tap for the day’s times.";
           jobs.push(self.registration.showNotification(p[1] + ": " + (e.kind === "ekadashi" ? "Ekadashi" : e.en), {
-            body: body, tag: id, icon: s.base + "/icons/icon-192.png", badge: s.base + "/icons/icon-192.png",
+            body: body, tag: id, icon: self.registration.scope + "icons/icon-192.png", badge: self.registration.scope + "icons/icon-192.png",
             data: { url: s.base + "/" + s.slug + "/?utm_source=notification" }
           }));
         });

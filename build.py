@@ -22,14 +22,15 @@ except ImportError:
     pass
 
 from engine.cities import CITIES, NORTH_AMERICA, grouped, split_zone, zone_of
-from engine.festivals import all_events, LUNAR_FESTIVALS
+from engine.festivals import all_events
+from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
+from engine.insights import REF_CITIES
 from guides import GUIDES
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
-SITE_NAME = os.environ.get("SITE_NAME", "Telugu Panchangam")
 BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 YEAR = int(os.environ.get("YEAR", "2027"))
@@ -64,10 +65,37 @@ FESTIVAL_INFO = {
     "makara-sankranti": "The Sun enters Makara (Capricorn). The main day of the three-day Sankranti festival.",
     "kanuma": "Third day of Sankranti, honouring cattle.",
 }
+KN_INFO = {
+    "ugadi": "Kannada New Year, the first day of Chaitra. Families eat bevu-bella (neem and jaggery) and hear the year’s panchanga.",
+    "sri-rama-navami": "Birth of Sri Rama on Chaitra Shukla Navami, observed at midday, with panaka and kosambari offered at temples.",
+    "akshaya-tritiya": "Vaishakha Shukla Tritiya, considered auspicious for new beginnings and buying gold.",
+    "basava-jayanti": "Birth anniversary of Basavanna, the 12th-century Kannada saint and reformer, kept on Akshaya Tritiya.",
+    "guru-purnima": "Ashadha Purnima, honouring one’s teachers and Veda Vyasa.",
+    "nagara-panchami": "Shravana Shukla Panchami, when families offer milk to the serpent deity (Naga) at anthills or temples.",
+    "varamahalakshmi-vrata": "Friday before Shravana Purnima, when married women worship Goddess Varamahalakshmi.",
+    "krishna-janmashtami": "Birth of Sri Krishna on Shravana Krishna Ashtami (amanta), also called Gokulashtami.",
+    "gowri-habba": "Swarna Gowri Vrata on Bhadrapada Shukla Tritiya, the day before Ganesha Chaturthi, when women worship Goddess Gowri.",
+    "ganesha-chaturthi": "Bhadrapada Shukla Chaturthi, the festival of Lord Ganesha, with puja at midday.",
+    "mahalaya-amavasya": "The new moon that ends Pitru Paksha, when families offer tarpana to their ancestors.",
+    "vijayadashami": "Ashwayuja Shukla Dashami, the tenth day of Navaratri, famous for the Mysuru Dasara procession.",
+    "naraka-chaturdashi": "Ashwayuja Krishna Chaturdashi, the first day of Deepavali, with an oil bath before sunrise.",
+    "deepavali": "Ashwayuja Amavasya. Lakshmi Puja is performed in the evening (pradosha).",
+    "bali-padyami": "Kartika Shukla Pratipada, the day after Deepavali Amavasya, honouring King Bali.",
+    "tulasi-habba": "Kartika Shukla Dwadashi (Utthana Dwadashi), when the tulasi plant is worshipped and married to Krishna.",
+    "karthika-purnima": "Full moon of Kartika, a major day for lamps and Shiva worship.",
+    "hanuman-jayanti": "In Karnataka, Hanuman Jayanti (Hanumad Vrata) is kept on Margashira Shukla Trayodashi.",
+    "makara-sankranti": "The Sun enters Makara (Capricorn). Families share ellu-bella (sesame and jaggery) and sugarcane.",
+    "ratha-saptami": "Magha Shukla Saptami, the birthday of Surya.",
+    "maha-shivaratri": "Magha Krishna Chaturdashi (amanta), the great night of Shiva, observed at midnight.",
+    "holika-dahan": "Phalguna Purnima evening bonfire, called Kamana Habba in Karnataka; Holi colours follow the next day.",
+    "holi": "Festival of colours, the day after the Holi bonfire.",
+}
 MAJOR = ["makara-sankranti", "ugadi", "sri-rama-navami", "vinayaka-chavithi", "vijayadashami",
          "deepavali", "maha-shivaratri", "krishna-janmashtami", "varalakshmi-vratam", "holi",
          "bhogi", "kanuma", "akshaya-tritiya", "hanuman-jayanti", "guru-purnima", "naraka-chaturdashi",
          "nagula-chavithi", "karthika-purnima", "vasant-panchami", "ratha-saptami", "holika-dahan"]
+
+INFO = {"te": FESTIVAL_INFO, "kn": KN_INFO}
 
 
 def pretty(d: date) -> str:
@@ -87,46 +115,104 @@ def main() -> None:
     env.filters["dnum"] = lambda s: date.fromisoformat(s).day
     env.filters["wd3"] = lambda s: date.fromisoformat(s).strftime("%a")
     env.filters["monthyear"] = lambda s: date.fromisoformat(s).strftime("%B %Y")
-    env.filters["masam"] = lambda te: (te[:-1] if te.endswith("ం") else te) + " మాసం"
+    env.filters["masam"] = lambda te, L: masam(L, te)
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
     import hashlib
     v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js"))).hexdigest()[:8]
-    g = dict(v=v, pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
-             cities=CITIES, zones=grouped(CITIES), samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
-             month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
-             ads_client=os.environ.get("ADS_CLIENT", ""),
-             ga_id=os.environ.get("GA_ID", GA_ID), cf_beacon=os.environ.get("CF_BEACON", CF_BEACON))
+    shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
+                  cities=CITIES, zones=grouped(CITIES), today=date.today().isoformat(),
+                  month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
+                  ads_client=os.environ.get("ADS_CLIENT", ""),
+                  ga_id=os.environ.get("GA_ID", GA_ID), cf_beacon=os.environ.get("CF_BEACON", CF_BEACON))
 
     def write(rel: str, html: str) -> None:
         p = OUT / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(html, encoding="utf-8")
 
-    urls: list[str] = []
+    # pages are rendered at the end, once every language's page list is known (for the language switcher)
+    jobs: list[tuple] = []
+    made: dict[str, set] = {code: set() for code in LANGS}
 
-    def page(rel: str, tpl: str, **ctx) -> None:
-        canonical = f"{BASE_URL}{BASE_PATH}/{rel}".replace("index.html", "")
-        write(rel, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
-        if not rel.startswith("404"):
+    def page(L: dict, rel: str, tpl: str, **ctx) -> None:
+        full = (L["prefix"].strip("/") + "/" + rel).lstrip("/")
+        made[L["code"]].add(rel)
+        jobs.append((L, rel, full, tpl, ctx))
+
+    n_days = (END - START).days + 1
+    city_days = {c.slug: [compute_day(c, START + timedelta(n)) for n in range(n_days)] for c in CITIES}
+    ref_days = {k: [compute_day(c, START + timedelta(n)) for n in range(n_days)] for k, c in REF_CITIES.items()}
+    zone_members: dict[str, list] = {}
+    for c in CITIES:
+        zone_members.setdefault(split_zone(c), []).append(c)
+    te_facts = {}
+    for L in LANGS.values():
+        build_language(L, page, write, city_days, ref_days, zone_members, te_facts)
+
+    # shared pages in English, written once at the root (they describe the Telugu site's calculations)
+    TE = LANGS["te"]
+    facts, guides = te_facts["facts"], te_facts["guides"]
+    for gd in guides:
+        page(TE, f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
+    page(TE, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
+    page(TE, "about.html", "about.html", f=facts, shared_page=True)
+    page(TE, "methodology.html", "methodology.html", f=facts, shared_page=True)
+    for name in ("contact", "terms", "privacy", "404"):
+        page(TE, f"{name}.html", f"{name}.html", shared_page=True)
+
+    urls: list[str] = []
+    for L, rel, full, tpl, ctx in jobs:
+        base = BASE_PATH + L["prefix"]
+        if ctx.get("shared_page"):
+            alt = {code: LANGS[code]["prefix"] + "/" for code in LANGS}
+        else:
+            alt = {code: LANGS[code]["prefix"] + "/" + (rel if rel in made[code] else "") for code in LANGS}
+        alt = {code: BASE_PATH + a.replace("index.html", "") for code, a in alt.items()}
+        canonical = f"{BASE_URL}{BASE_PATH}/{full}".replace("index.html", "")
+        g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base, site=L["site"],
+                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt)
+        write(full, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
+        if not full.startswith("404"):
             urls.append(canonical)
 
+    shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+    shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
+    shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
+    shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
+    shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
+    write("manifest.webmanifest", json.dumps({
+        "name": "NRI Panchang", "short_name": "Panchangam", "lang": "en",
+        "description": "Today's tithi, nakshatra and rahu kalam for your city outside India.",
+        "start_url": f"{BASE_PATH}/?utm_source=homescreen", "scope": f"{BASE_PATH}/", "display": "standalone",
+        "background_color": "#f4c247", "theme_color": "#f4c247",
+        "icons": [{"src": f"{BASE_PATH}/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": f"{BASE_PATH}/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
+        ensure_ascii=False, indent=1))
+    if INDEXNOW_KEY:
+        write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write(".nojekyll", "")
+    print(f"Built {len(urls)} pages into {OUT}")
+
+
+def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) -> None:
+    """Every city, festival and calendar page of one language."""
+    base = BASE_PATH + L["prefix"]
+    pre = L["prefix"].strip("/")
+    pre = pre + "/" if pre else ""
+    major = MAJOR if L["code"] == "te" else [f[0] for f in L["festivals"]] + [
+        L["varalakshmi"][0], "holi"] + [x[0] for x in L["sankranti"]] + [x[0] for x in L["day_before"].values()]
+    info = INFO[L["code"]]
+    C = dict(base=base, major=major, L=L)
     by_festival: dict[str, list] = {}
-    city_days: dict[str, list] = {}
-    city_events: dict[str, list] = {}
-    week, week_city, ugadi = [], CITIES[0], f"{YEAR}-04-01"
-    n_days = (END - START).days + 1
-    for city in CITIES:
-        city_days[city.slug] = days = [compute_day(city, START + timedelta(n)) for n in range(n_days)]
-        city_events[city.slug] = all_events(days, city.tz)
-    zone_splits = {}
-    for c in CITIES:
-        zone_splits.setdefault(split_zone(c), []).append(c)
-    zone_splits = {z: ins.city_splits(cs, city_events, YEAR) for z, cs in zone_splits.items()}
-    splits = zone_splits["North America"]
-    hyd = ins.HYDERABAD
-    hyd_days = [compute_day(hyd, START + timedelta(n)) for n in range(n_days)]
-    hyd_events = all_events(hyd_days, hyd.tz)
+    city_events = {c.slug: all_events(city_days[c.slug], c.tz, L) for c in CITIES}
+    ref = REF_CITIES[L["ref_city"]]
+    ref_events = all_events(ref_days[L["ref_city"]], ref.tz, L)
+    zone_splits = {z: ins.city_splits(cs, city_events, YEAR) for z, cs in zone_members.items()}
+    week_city, ugadi = CITIES[0], f"{YEAR}-04-01"
     for city in CITIES:
         days, events = city_days[city.slug], city_events[city.slug]
         ev_by_date: dict[str, list] = {}
@@ -137,25 +223,24 @@ def main() -> None:
 
         public = []
         for d in days:
-            r = {k: v for k, v in d.items() if k != "_jd"}
+            r = localize_day(d, L)
             r["events"] = [dict({"en": e["en"], "te": e["te"], "kind": e["kind"]},
-                                **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in MAJOR
+                                **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in major
                                    and e["date"].startswith(str(YEAR)) else {}))
                            for e in ev_by_date.get(d["date"], [])]
             public.append(r)
-        write(f"{city.slug}/data.json", json.dumps(public, ensure_ascii=False, separators=(",", ":")))
+        write(f"{pre}{city.slug}/data.json", json.dumps(public, ensure_ascii=False, separators=(",", ":")))
 
         year_days = [r for r in public if r["date"].startswith(str(YEAR))]
         if city is CITIES[0]:
             t = date.today().isoformat()
             start = next((k for k, r in enumerate(public) if r["date"] == t), 0)
-            week = public[start:start + 7]
             home_sample = public[start]
-            home_ahead = ahead(public, start, city)
-            home_up = [linked(e, city) for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:6]
+            home_ahead = ahead(C, public, start, city)
+            home_up = [linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:6]
             ugadi = next((e["date"] for e in events if e["slug"] == "ugadi" and e["date"].startswith(str(YEAR))), ugadi)
         sample = next((r for r in public if r["date"] == date.today().isoformat()), year_days[0])
-        city_ahead = ahead(public, public.index(sample), city)
+        city_ahead = ahead(C, public, public.index(sample), city)
         year_events = [e for e in events if e["date"].startswith(str(YEAR))]
         months = []
         cal = Calendar(firstweekday=6)
@@ -172,36 +257,40 @@ def main() -> None:
                     others = [g for g in sp["groups"] if g is not grp]
                     own.append({"name": sp["name"], "date": grp["date"], "with": len(grp["cities"]) - 1,
                                  "others": others})
-        page(f"{city.slug}/index.html", "city.html", city=city, sample=sample,
+        page(L, f"{city.slug}/index.html", "city.html", city=city, sample=sample,
              x=city_ahead, sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_moves(city.tz, YEAR), own_splits=own,
-             zone=split_zone(city), zone_size=sum(split_zone(c) == split_zone(city) for c in CITIES),
-             india=ins.india_diff(events, hyd_events, YEAR),
-             upcoming=[linked(e, city) for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
+             zone=split_zone(city), zone_size=len(zone_members[split_zone(city)]),
+             india=ins.india_diff(events, ref_events, YEAR), ref=ref,
+             upcoming=[linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
         for mo in months:
-            page(f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
+            page(L, f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
                  months=months)
-        page(f"{city.slug}/ekadashi-{YEAR}.html", "ekadashi.html", city=city,
+        page(L, f"{city.slug}/ekadashi-{YEAR}.html", "ekadashi.html", city=city,
              items=[e for e in year_events if e["kind"] == "ekadashi"])
-        page(f"{city.slug}/festivals-{YEAR}.html", "festivals_city.html", city=city,
+        page(L, f"{city.slug}/festivals-{YEAR}.html", "festivals_city.html", city=city,
              festivals=[e for e in year_events if e["kind"] == "festival"],
              vrats=[e for e in year_events if e["kind"] == "vrat"])
-        write(f"{city.slug}/telugu-calendar-{YEAR}.ics", ics(city, [e for e in events if e["kind"] != "vrat"]))
+        cal_name = f"{L['en']} festivals and Ekadashi"
+        write(f"{pre}{city.slug}/{L['file']}-calendar-{YEAR}.ics", ics(city, [e for e in events if e["kind"] != "vrat"], cal_name, L))
         # stable names for calendar subscriptions: every date the build covers, so next year's appear on their own
-        write(f"{city.slug}/telugu-calendar.ics", ics(city, [e for e in events if e["kind"] != "vrat"], "Telugu festivals and Ekadashi"))
-        write(f"{city.slug}/ekadashi.ics", ics(city, [e for e in events if e["kind"] == "ekadashi"], "Ekadashi"))
-        page(f"{city.slug}/telugu-calendar-{YEAR}-print.html", "print.html", city=city,
+        write(f"{pre}{city.slug}/{L['file']}-calendar.ics", ics(city, [e for e in events if e["kind"] != "vrat"], cal_name, L))
+        write(f"{pre}{city.slug}/ekadashi.ics", ics(city, [e for e in events if e["kind"] == "ekadashi"], "Ekadashi", L))
+        page(L, f"{city.slug}/{L['file']}-calendar-{YEAR}-print.html", "print.html", city=city,
              months=[{"name": date(YEAR, m, 1).strftime("%B"),
                       "events": [e for e in year_events if int(e["date"][5:7]) == m and (
                           e["kind"] != "vrat" or e["slug"] in ("purnima", "amavasya") and not any(
                               f["date"] == e["date"] and f["kind"] == "festival" for f in year_events))]}
                      for m in range(1, 13)])
 
-    names = {slug: (en, te) for slug, en, te, *_ in LUNAR_FESTIVALS}
-    names.update({"holi": ("Holi", "హోలీ"), "varalakshmi-vratam": ("Varalakshmi Vratam", "వరలక్ష్మీ వ్రతం"),
-                  "bhogi": ("Bhogi", "భోగి"), "makara-sankranti": ("Makara Sankranti", "మకర సంక్రాంతి"),
-                  "kanuma": ("Kanuma", "కనుమ"), "krishna-janmashtami": ("Sri Krishnashtami", "శ్రీ కృష్ణాష్టమి")})
+    names = {slug: (en, te) for slug, en, te, *_ in L["festivals"]}
+    names[L["varalakshmi"][0]] = L["varalakshmi"][1:]
+    names["holi"] = L["holi"]
+    names.update({x[0]: (x[1], x[2]) for x in L["sankranti"]})
+    names.update({x[0]: (x[1], x[2]) for x in L["day_before"].values()})
+    if L["code"] == "te":
+        names["krishna-janmashtami"] = ("Sri Krishnashtami", "శ్రీ కృష్ణాష్టమి")
     fest_pages = []
-    for slug in MAJOR:
+    for slug in major:
         rows = by_festival.get(slug)
         if not rows:
             continue
@@ -213,96 +302,74 @@ def main() -> None:
             split.setdefault(split_zone(c), set()).add(e["date"])
         differs = any(len(v) > 1 for v in split.values())
         fest_pages.append({"slug": slug, "en": en, "te": te, "date": rows[0][1]["date"], "differs": differs})
-        guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
+        guide = None
+        if L["code"] == "te":
+            guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
         if guide:
             guide = dict(guide, slug=guide["slug"].format(year=YEAR), title=guide["title"].format(year=YEAR))
         fest_pages[-1].update(guide=guide, rows=rows, groups=groups)
     fest_pages.sort(key=lambda f: f["date"])
     for k, fp in enumerate(fest_pages):
-        page(f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
-             guide=fp["guide"], info=FESTIVAL_INFO.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
+        page(L, f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
+             guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
              prev_f=fest_pages[k - 1] if k else None, next_f=fest_pages[k + 1] if k + 1 < len(fest_pages) else None)
 
-    # guides: facts recomputed from the engine every build
-    by_slug = {c.slug: c for c in CITIES}
-    facts = dict(
-        splits=splits, india=ins.india_compare(CITIES, city_events, hyd_events, YEAR),
-        sun={c.slug: ins.sun_stats(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
-        dst={c.slug: ins.dst_jump(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
-        season={c.slug: ins.season_rahu(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
-        kartika_mondays={c.slug: ins.kartika_mondays(city_days[c.slug], YEAR) for c in NORTH_AMERICA},
-        month_starts=ins.month_starts(city_days["dallas-tx"], YEAR),
-        ek_rules={c.slug: ins.ekadashi_rules(city_events[c.slug], YEAR) for c in NORTH_AMERICA},
-        ek_rules_hyd=ins.ekadashi_rules(hyd_events, YEAR),
-        # the guides are written for North America, so their city tables stay North American
-        fest={slug: sorted([ce for ce in rows if ce[0] in NORTH_AMERICA], key=lambda ce: CITIES.index(ce[0]))
-              for slug, rows in by_festival.items()},
-        na_count=len(NORTH_AMERICA),
-        hyd={e["slug"]: e for e in hyd_events if e["date"].startswith(str(YEAR)) and e["kind"] == "festival"},
-        city=by_slug, names=names, info=FESTIVAL_INFO,
-        dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
-    )
-    guides = [dict(gd, slug=gd["slug"].format(year=YEAR), title=gd["title"].format(year=YEAR),
-                   desc=gd["desc"].format(year=YEAR)) for gd in GUIDES]
-    for gd in guides:
-        page(f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts)
-    page("guides/index.html", "guides_index.html", guides=guides)
+    facts, guides = None, []
+    if L["code"] == "te":
+        # guides: facts recomputed from the engine every build
+        hyd_events = ref_events
+        splits = zone_splits["North America"]
+        by_slug = {c.slug: c for c in CITIES}
+        facts = dict(
+            splits=splits, india=ins.india_compare(CITIES, city_events, hyd_events, YEAR),
+            sun={c.slug: ins.sun_stats(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+            dst={c.slug: ins.dst_jump(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+            season={c.slug: ins.season_rahu(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+            kartika_mondays={c.slug: ins.kartika_mondays(city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+            month_starts=ins.month_starts(city_days["dallas-tx"], YEAR),
+            ek_rules={c.slug: ins.ekadashi_rules(city_events[c.slug], YEAR) for c in NORTH_AMERICA},
+            ek_rules_hyd=ins.ekadashi_rules(hyd_events, YEAR),
+            # the guides are written for North America, so their city tables stay North American
+            fest={slug: sorted([ce for ce in rows if ce[0] in NORTH_AMERICA], key=lambda ce: CITIES.index(ce[0]))
+                  for slug, rows in by_festival.items()},
+            na_count=len(NORTH_AMERICA),
+            hyd={e["slug"]: e for e in hyd_events if e["date"].startswith(str(YEAR)) and e["kind"] == "festival"},
+            city=by_slug, names=names, info=info,
+            dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
+        )
+        guides = [dict(gd, slug=gd["slug"].format(year=YEAR), title=gd["title"].format(year=YEAR),
+                       desc=gd["desc"].format(year=YEAR)) for gd in GUIDES]
+        te_facts.update(facts=facts, guides=guides)
     fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
-    page("index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up, week=week, week_city=week_city, ugadi=ugadi,
-         guides=guides, f=facts, fest_guides=fest_guides,
+    page(L, "index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
+         week_city=week_city, ugadi=ugadi, guides=guides, f=facts, fest_guides=fest_guides,
          cities_js=json.dumps([[c.slug, c.name, c.tz, c.lat, c.lon] for c in CITIES], ensure_ascii=False))
-    page("about.html", "about.html", f=facts)
-    page("methodology.html", "methodology.html", f=facts)
-    page("contact.html", "contact.html")
-    page("terms.html", "terms.html")
-    page("privacy.html", "privacy.html")
-    page("404.html", "404.html")
-    shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
-    shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
-    shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
-    shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
-    shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
-    write("manifest.webmanifest", json.dumps({
-        "name": "Telugu Panchangam, USA and Canada", "short_name": "Panchangam", "lang": "en",
-        "description": "Today's tithi, nakshatra and rahu kalam for your US or Canadian city.",
-        "start_url": f"{BASE_PATH}/?utm_source=homescreen", "scope": f"{BASE_PATH}/", "display": "standalone",
-        "background_color": "#f4c247", "theme_color": "#f4c247",
-        "icons": [{"src": f"{BASE_PATH}/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-                  {"src": f"{BASE_PATH}/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
-        ensure_ascii=False, indent=1))
-    if INDEXNOW_KEY:
-        write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    write(".nojekyll", "")
-    print(f"Built {len(urls)} pages into {OUT}")
 
 
-def linked(e: dict, city) -> dict:
+def linked(C: dict, e: dict, city) -> dict:
     """A date card's link: the festival's page, or the city's Ekadashi list."""
-    if e["kind"] == "festival" and e["slug"] in MAJOR and e["date"].startswith(str(YEAR)):
-        return dict(e, href=f"{BASE_PATH}/festivals/{e['slug']}-{YEAR}.html")
+    if e["kind"] == "festival" and e["slug"] in C["major"] and e["date"].startswith(str(YEAR)):
+        return dict(e, href=f"{C['base']}/festivals/{e['slug']}-{YEAR}.html")
     if e["kind"] == "ekadashi" and e["date"].startswith(str(YEAR)):
-        return dict(e, href=f"{BASE_PATH}/{city.slug}/ekadashi-{YEAR}.html")
+        return dict(e, href=f"{C['base']}/{city.slug}/ekadashi-{YEAR}.html")
     return e
 
 
-def ahead(public: list, i: int, city) -> dict:
+def ahead(C: dict, public: list, i: int, city) -> dict:
     """What the leaf shows under today's times: tomorrow, the next festival and Ekadashi, and share links.
     static/app.js renders the same block in the browser for the visitor's own date and city."""
     def nxt(kind):
         for k in range(i, len(public)):
             for e in public[k]["events"]:
                 if e["kind"] == kind:
-                    href = (f"{BASE_PATH}/festivals/{e['page']}.html" if e.get("page") else f"{BASE_PATH}/#festivals") \
-                        if kind == "festival" else f"{BASE_PATH}/{city.slug}/ekadashi-{YEAR}.html"
+                    href = (f"{C['base']}/festivals/{e['page']}.html" if e.get("page") else f"{C['base']}/#festivals") \
+                        if kind == "festival" else f"{C['base']}/{city.slug}/ekadashi-{YEAR}.html"
                     return dict(e, date=public[k]["date"], days=k - i, href=href)
         return None
     d = public[i]
     fest = nxt("festival")
-    url = f"{BASE_URL}{BASE_PATH}/{city.slug}/"
-    lines = [f"Telugu panchangam for {city.name}, {pretty(date.fromisoformat(d['date']))}",
+    url = f"{BASE_URL}{C['base']}/{city.slug}/"
+    lines = [f"{C['L']['en']} panchangam for {city.name}, {pretty(date.fromisoformat(d['date']))}",
              f"Tithi: {d['tithi'][0]['en']} ({d['tithi'][0]['te']}) till {d['tithi'][0]['end']}",
              f"Nakshatra: {d['nakshatra'][0]['en']} till {d['nakshatra'][0]['end']}",
              f"Rahu kalam: {d['rahu']}",
@@ -315,13 +382,14 @@ def ahead(public: list, i: int, city) -> dict:
                 wa="\n".join(lines))
 
 
-def ics(city, events, name="Telugu festivals and Ekadashi") -> str:
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{SITE_NAME}//{city.slug}//EN",
+def ics(city, events, name="Telugu festivals and Ekadashi", L=None) -> str:
+    L = L or LANGS["te"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{L['site']}//{city.slug}//EN",
              f"X-WR-CALNAME:{name} - {city.name}", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
              "REFRESH-INTERVAL;VALUE=DURATION:P7D", "X-PUBLISHED-TTL:P7D"]
     for e in events:
         d = date.fromisoformat(e["date"])
-        lines += ["BEGIN:VEVENT", f"UID:{e['slug']}-{e['date']}-{city.slug}@telugu-panchang",
+        lines += ["BEGIN:VEVENT", f"UID:{e['slug']}-{e['date']}-{city.slug}{'' if L['code'] == 'te' else '-' + L['code']}@telugu-panchang",
                   f"DTSTAMP:{date.today():%Y%m%d}T000000Z", f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                   f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}", f"SUMMARY:{e['en']}",
                   f"DESCRIPTION:{e.get('note', '')} ({city.name})", "TRANSP:TRANSPARENT",

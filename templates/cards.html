@@ -1,5 +1,5 @@
 {% macro inner(e, sub) -%}
-<span class="d">{{ e.date|mon }}<b class="num">{{ e.date|dnum }}</b><small>{{ e.date|wd3 }}</small></span>{% if e.kind == "ekadashi" %}<p><b>{{ e.en }}</b><span><span lang="te">{{ e.te }}</span>{% if sub %}. {{ sub }}{% endif %}</span></p>{% else %}<p><b lang="te">{{ e.te }}</b><span>{{ e.en }}{% if sub %}. {{ sub }}{% endif %}</span></p>{% endif %}
+<span class="d">{{ e.date|mon }}<b class="num">{{ e.date|dnum }}</b><small>{{ e.date|wd3 }}</small></span>{% if e.kind == "ekadashi" %}<p><b>{{ e.en }}</b><span><span lang="{{ L.code }}">{{ e.te }}</span>{% if sub %}. {{ sub }}{% endif %}</span></p>{% else %}<p><b lang="{{ L.code }}">{{ e.te }}</b><span>{{ e.en }}{% if sub %}. {{ sub }}{% endif %}</span></p>{% endif %}
 {%- endmacro %}
 {% macro datecard(e, sub=None, href=None) -%}
 {% set href = href or e.href %}{% if href %}<a href="{{ href }}" class="card card--{{ e.kind }}">{{ inner(e, sub) }}</a>{% else %}<div class="card card--{{ e.kind }}">{{ inner(e, sub) }}</div>{% endif %}
