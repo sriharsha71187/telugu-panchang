@@ -49,6 +49,13 @@
       var b = document.getElementById(id);
       if (b) b.addEventListener("click", function () { ev("day_nav", { direction: id }); });
     });
+    // engagement hooks on the date leaf (rendered by app.js, so listen on the document)
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("[data-ev]");
+      if (!el) return;
+      var city = (location.pathname.match(/\/([a-z]+(?:-[a-z]+)*-[a-z]{2})\//) || [])[1] || "home";
+      ev(el.getAttribute("data-ev"), { city: city, kind: el.getAttribute("data-kind") || undefined, from_page: path });
+    });
     var leafLink = document.getElementById("leaf-link");
     if (leafLink) leafLink.addEventListener("click", function () { ev("open_city_from_home"); });
   });
