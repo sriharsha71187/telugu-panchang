@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard %}
+{% from "_citylinks.html" import citylinks, remind with context %}
 {% block title %}Telugu Panchangam today in {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam | {{ site }}{% endblock %}
 {% block desc %}Today’s Telugu panchangam for {{ city.name }}, {{ city.region }}: tithi, nakshatra, rahu kalam, yamagandam, sunrise and sunset, with {{ year }} festival and Ekadashi dates for {{ city.name }}.{% endblock %}
 {% block body %}
@@ -32,9 +33,10 @@
         <a href="festivals-{{ year }}.html">Festivals {{ year }}</a>
         <a href="ekadashi-{{ year }}.html">Ekadashi {{ year }}</a>
         <a href="calendar-{{ year }}-01.html">Monthly calendar</a>
-        <a href="telugu-calendar-{{ year }}.ics">Add to your phone calendar</a>
+        <a href="telugu-calendar-{{ year }}-print.html">Printable {{ year }} calendar</a>
       </div>
     </section>
+    {{ remind(city) }}
   </div>
   <div class="rail">{{ ad('rail', 'city-rail') }}</div>
 </div>

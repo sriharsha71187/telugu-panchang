@@ -1,0 +1,28 @@
+{# Links that keep a visitor moving inside one city's pages, and calendar reminders. #}
+{% macro citylinks(city, here='') -%}
+<nav class="section citylinks" aria-labelledby="cl-{{ city.slug }}">
+  <h2 id="cl-{{ city.slug }}">More for {{ city.name }}</h2>
+  <div class="chips">
+    {% for key, href, label in [('today', base ~ '/' ~ city.slug ~ '/', 'Today’s panchangam'),
+                                ('month', base ~ '/' ~ city.slug ~ '/calendar-' ~ year ~ '-' ~ month_now ~ '.html', 'This month’s calendar'),
+                                ('ekadashi', base ~ '/' ~ city.slug ~ '/ekadashi-' ~ year ~ '.html', 'Ekadashi ' ~ year),
+                                ('festivals', base ~ '/' ~ city.slug ~ '/festivals-' ~ year ~ '.html', 'Festivals ' ~ year),
+                                ('print', base ~ '/' ~ city.slug ~ '/telugu-calendar-' ~ year ~ '-print.html', 'Printable ' ~ year ~ ' calendar'),
+                                ('remind', base ~ '/' ~ city.slug ~ '/#remind', 'Ekadashi reminders')] %}
+    <a href="{{ href }}"{% if key == here %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{%- endmacro %}
+{% macro remind(city) -%}
+{% set host = base_url.split('://')[1] ~ base ~ '/' ~ city.slug %}
+<section class="section remind" id="remind" aria-labelledby="remind-h">
+  <h2 id="remind-h">Never miss an Ekadashi <span class="te" lang="te">ఏకాదశి గుర్తు</span></h2>
+  <p class="sub">Add {{ city.name }}’s Ekadashi and festival dates to your phone’s calendar. You get a reminder at 6 PM the evening before, and new dates appear on their own each year.</p>
+  <div class="remind-actions">
+    <a class="btn btn--primary" href="webcal://{{ host }}/telugu-calendar.ics" data-ev="remind_subscribe" data-kind="apple">iPhone or Mac calendar</a>
+    <a class="btn btn--quiet" href="https://calendar.google.com/calendar/r?cid={{ ('webcal://' ~ host ~ '/telugu-calendar.ics')|urlencode }}" target="_blank" rel="noopener" data-ev="remind_subscribe" data-kind="google">Google Calendar</a>
+    <a class="btn btn--quiet" href="{{ base }}/{{ city.slug }}/ekadashi.ics" data-ev="remind_subscribe" data-kind="download">Ekadashi only (.ics file)</a>
+  </div>
+</section>
+{%- endmacro %}
