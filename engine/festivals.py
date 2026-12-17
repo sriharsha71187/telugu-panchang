@@ -11,7 +11,7 @@ from .panchang import (dt_from_jd, find_end, lunar_month_at, sun_lon, tithi_valu
 LUNAR_FESTIVALS = [
     ("ugadi", "Ugadi", "ఉగాది", 0, 0, "sunrise"),
     ("sri-rama-navami", "Sri Rama Navami", "శ్రీ రామ నవమి", 0, 8, "madhyahna"),
-    ("akshaya-tritiya", "Akshaya Tritiya", "అక్షయ తృతీయ", 1, 2, "sunrise"),
+    ("akshaya-tritiya", "Akshaya Tritiya", "అక్షయ తృతీయ", 1, 2, "purvahna"),
     ("hanuman-jayanti", "Hanuman Jayanti (Telugu)", "హనుమాన్ జయంతి", 1, 24, "sunrise"),
     ("guru-purnima", "Guru Purnima", "గురు పౌర్ణమి", 3, 14, "sunrise"),
     ("krishna-janmashtami", "Sri Krishnashtami", "శ్రీ కృష్ణాష్టమి", 4, 22, "sunrise"),
@@ -21,7 +21,7 @@ LUNAR_FESTIVALS = [
     ("deepavali", "Deepavali (Lakshmi Puja)", "దీపావళి", 6, 29, "pradosha"),
     ("nagula-chavithi", "Nagula Chavithi", "నాగుల చవితి", 7, 3, "sunrise"),
     ("karthika-purnima", "Karthika Purnima", "కార్తీక పౌర్ణమి", 7, 14, "sunrise"),
-    ("vasant-panchami", "Vasant Panchami", "వసంత పంచమి", 10, 4, "sunrise"),
+    ("vasant-panchami", "Vasant Panchami", "వసంత పంచమి", 10, 4, "purvahna"),
     ("ratha-saptami", "Ratha Saptami", "రథ సప్తమి", 10, 6, "sunrise"),
     ("maha-shivaratri", "Maha Shivaratri", "మహా శివరాత్రి", 10, 28, "nishita"),
     ("holika-dahan", "Holika Dahan", "హోలికా దహనం", 11, 14, "pradosha"),
@@ -62,6 +62,7 @@ def kala_window(day: dict, kala: str) -> tuple[float, float]:
     sr, ss, srn = day["_jd"]["sr"], day["_jd"]["ss"], day["_jd"]["sr_next"]
     dl, nl = ss - sr, srn - ss
     return {
+        "purvahna": (sr, sr + dl / 2),  # sunrise to midday
         "madhyahna": (sr + dl * 2 / 5, sr + dl * 3 / 5),
         "aparahna": (sr + dl * 3 / 5, sr + dl * 4 / 5),
         "pradosha": (ss, ss + nl / 5),
@@ -90,6 +91,12 @@ def find_lunar(days: list[dict], month: int, tithi: int, kala: str) -> list[int]
         if c1 > 0 or start_here:
             c2 = coverage(days[i + 1], kala, tithi)
             pick = i + 1 if c2 > c1 else i
+            if kala == "nishita" and c1 == c2 == 1.0:
+                pick = i + 1  # midnight in the tithi on both nights: the later one (Dharmasindhu)
+            if kala == "purvahna" and c1 > 0:
+                pick = i  # the tithi touches the morning on both days: the first (as Drik Panchang does)
+            if tithi == 8 and month == 0 and kala == "madhyahna" and 0 < c1 < 1 and c2 > 0:
+                pick = i + 1  # Rama Navami: partly at midday on both days, the second (as Drik Panchang does)
             m, adhika = lunar_month_at(days[pick]["_jd"]["sr"] + 0.5)
             if m == month and not adhika:
                 hits.append(pick)

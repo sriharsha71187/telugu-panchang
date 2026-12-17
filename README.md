@@ -1,4 +1,4 @@
-# Telugu Panchangam for US and Canadian cities
+# Telugu Panchangam for cities outside India (USA, Canada, UK, Australia, Gulf, Singapore)
 
 Static site with daily Telugu panchangam, festival dates and Ekadashi dates calculated for each city's local sunrise.
 

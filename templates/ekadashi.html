@@ -2,8 +2,8 @@
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard %}
 {% from "_citylinks.html" import citylinks, remind with context %}
-{% block title %}Ekadashi Dates {{ year }} in {{ city.name }}, {{ city.region }} | {{ site }}{% endblock %}
-{% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, calculated for sunrise in {{ city.name }}, {{ city.region }}. US dates can differ from India.{% endblock %}
+{% block title %}Ekadashi Dates {{ year }} in {{ city.place }} | {{ site }}{% endblock %}
+{% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, calculated for sunrise in {{ city.place }}. Dates abroad can differ from India.{% endblock %}
 {% block body %}
 <div class="page-head">
   <h1>Ekadashi {{ year }} in {{ city.name }} <span class="te" lang="te">ఏకాదశి తేదీలు</span></h1>

@@ -2,7 +2,7 @@
 {% from "base.html" import ad with context %}
 {% from "_citylinks.html" import citylinks, remind with context %}
 {% block title %}Telugu Calendar {{ month.name }} {{ year }} for {{ city.name }} | {{ site }}{% endblock %}
-{% block desc %}Telugu calendar for {{ month.name }} {{ year }} in {{ city.name }}, {{ city.region }}, with each day's tithi and nakshatra, festivals and Ekadashi.{% endblock %}
+{% block desc %}Telugu calendar for {{ month.name }} {{ year }} in {{ city.place }}, with each day's tithi and nakshatra, festivals and Ekadashi.{% endblock %}
 {% block body %}
 <h1>{{ month.name }} {{ year }} in {{ city.name }}</h1>
 <p class="sub">Tithi and nakshatra at sunrise in {{ city.name }}.</p>

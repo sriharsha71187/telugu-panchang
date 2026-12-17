@@ -1,7 +1,7 @@
 {% extends "guide.html" %}
 {% from "base.html" import ad with context %}
 {% from "guides/_m.html" import city_list %}
-{% block lead %}A panchang day starts at local sunrise, and sunrise in Boston comes about three hours before sunrise in Seattle. So when a tithi changes close to sunrise or close to the hour a festival is kept, two cities can land on different days. In {{ year }}, that happens {{ f.splits|length }} times across the 20 cities on this site.{% endblock %}
+{% block lead %}A panchang day starts at local sunrise, and sunrise in Boston comes about three hours before sunrise in Seattle. So when a tithi changes close to sunrise or close to the hour a festival is kept, two cities can land on different days. In {{ year }}, that happens {{ f.splits|length }} times across the {{ f.na_count }} North American cities on this site.{% endblock %}
 {% block article %}
 <h2>The {{ year }} list</h2>
 <p>Each row is a festival or Ekadashi whose date is not the same everywhere. The cities are grouped by the day they observe it.</p>
@@ -11,7 +11,7 @@
 {% for g in s.groups %}<tr{% if not loop.first %} class="cont"{% endif %}><td class="num datecol">{{ g.date|short }}</td><td>{{ city_list(g.cities) }}</td></tr>{% endfor %}</tbody>{% endfor %}
 </table>
 </div>
-<p>Every other festival and Ekadashi in {{ year }} falls on one date in all 20 cities. You can check any city’s full list on its <a href="{{ base }}/dallas-tx/festivals-{{ year }}.html">festival page</a>.</p>
+<p>Every other festival and Ekadashi in {{ year }} falls on one date in all {{ f.na_count }} North American cities. You can check any city’s full list on its <a href="{{ base }}/dallas-tx/festivals-{{ year }}.html">festival page</a>.</p>
 
 <h2>Why one date does not fit the whole continent</h2>
 <p>A tithi is the time the Moon takes to gain 12 degrees on the Sun. It ends at the same instant everywhere on Earth. What changes from city to city is the local clock and, more importantly, local sunrise. The tithi that is running at sunrise names the day, and most festivals are tied to a particular part of the day: sunrise for Ugadi, midday for Sri Rama Navami and Vinayaka Chavithi, the evening for Deepavali Lakshmi Puja, and midnight for Maha Shivaratri.</p>

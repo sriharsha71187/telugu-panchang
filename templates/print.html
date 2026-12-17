@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_citylinks.html" import citylinks with context %}
 {% block title %}Printable Telugu Calendar {{ year }} for {{ city.name }}: festivals and Ekadashi | {{ site }}{% endblock %}
-{% block desc %}A one-page {{ year }} Telugu calendar for {{ city.name }}, {{ city.region }}, with every festival, Ekadashi, Purnima and Amavasya. Print it or save it as a PDF.{% endblock %}
+{% block desc %}A one-page {{ year }} Telugu calendar for {{ city.place }}, with every festival, Ekadashi, Purnima and Amavasya. Print it or save it as a PDF.{% endblock %}
 {% block body %}
 <div class="page-head print-head">
   <h1>Telugu calendar {{ year }}, {{ city.name }} <span class="te" lang="te">{{ samvatsara }} నామ సంవత్సరం</span></h1>

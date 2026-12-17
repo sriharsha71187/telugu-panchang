@@ -2,7 +2,7 @@
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard %}
 {% from "_diff.html" import differentiators %}
-{% block title %}Telugu Calendar {{ year }} for USA and Canada: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
+{% block title %}Telugu Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
 {% block body %}
 <div class="layout">
   <div>
@@ -30,7 +30,7 @@
 </section>
 <section id="cities" class="stack gap-xl">
   <h2>Choose your city</h2>
-  <div class="chips">{% for c in cities %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div>
+  <div class="zones">{% for label, cs in zones %}<div class="zone"><h3 class="zone-h">{{ label }}</h3><div class="chips">{% for c in cs %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div></div>{% endfor %}</div>
 </section>
 {{ ad('leader', 'home-mid') }}
 <section id="festivals" class="stack gap-xl">

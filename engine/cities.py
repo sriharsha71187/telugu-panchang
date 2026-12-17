@@ -1,5 +1,15 @@
 from .panchang import City
 
+# Display groups, in the order the city picker shows them: (label, country codes).
+ZONES = [
+    ("USA", ("US",)),
+    ("Canada", ("CA",)),
+    ("United Kingdom", ("GB",)),
+    ("Australia", ("AU",)),
+    ("Gulf", ("AE", "QA", "OM", "KW", "SA", "BH")),
+    ("Singapore", ("SG",)),
+]
+
 CITIES = [
     City("dallas-tx", "Dallas", "Texas", "US", 32.7767, -96.7970, "America/Chicago"),
     City("houston-tx", "Houston", "Texas", "US", 29.7604, -95.3698, "America/Chicago"),
@@ -21,4 +31,43 @@ CITIES = [
     City("columbus-oh", "Columbus", "Ohio", "US", 39.9612, -82.9988, "America/New_York"),
     City("toronto-on", "Toronto", "Ontario", "CA", 43.6532, -79.3832, "America/Toronto"),
     City("vancouver-bc", "Vancouver", "British Columbia", "CA", 49.2827, -123.1207, "America/Vancouver"),
+    City("calgary-ab", "Calgary", "Alberta", "CA", 51.0447, -114.0719, "America/Edmonton"),
+    City("edmonton-ab", "Edmonton", "Alberta", "CA", 53.5461, -113.4938, "America/Edmonton"),
+    City("winnipeg-mb", "Winnipeg", "Manitoba", "CA", 49.8951, -97.1384, "America/Winnipeg"),
+    City("ottawa-on", "Ottawa", "Ontario", "CA", 45.4215, -75.6972, "America/Toronto"),
+    City("montreal-qc", "Montreal", "Quebec", "CA", 45.5019, -73.5674, "America/Toronto"),
+    City("london-uk", "London", "England", "GB", 51.5074, -0.1278, "Europe/London"),
+    City("birmingham-uk", "Birmingham", "England", "GB", 52.4862, -1.8904, "Europe/London"),
+    City("manchester-uk", "Manchester", "England", "GB", 53.4808, -2.2426, "Europe/London"),
+    City("sydney-au", "Sydney", "New South Wales", "AU", -33.8688, 151.2093, "Australia/Sydney"),
+    City("melbourne-au", "Melbourne", "Victoria", "AU", -37.8136, 144.9631, "Australia/Melbourne"),
+    City("brisbane-au", "Brisbane", "Queensland", "AU", -27.4698, 153.0251, "Australia/Brisbane"),
+    City("perth-au", "Perth", "Western Australia", "AU", -31.9505, 115.8605, "Australia/Perth"),
+    City("adelaide-au", "Adelaide", "South Australia", "AU", -34.9285, 138.6007, "Australia/Adelaide"),
+    City("dubai-uae", "Dubai", "United Arab Emirates", "AE", 25.2048, 55.2708, "Asia/Dubai"),
+    City("abu-dhabi-uae", "Abu Dhabi", "United Arab Emirates", "AE", 24.4539, 54.3773, "Asia/Dubai"),
+    City("doha-qatar", "Doha", "Qatar", "QA", 25.2854, 51.5310, "Asia/Qatar"),
+    City("muscat-oman", "Muscat", "Oman", "OM", 23.5880, 58.3829, "Asia/Muscat"),
+    City("kuwait-city", "Kuwait City", "Kuwait", "KW", 29.3759, 47.9774, "Asia/Kuwait"),
+    City("riyadh-saudi", "Riyadh", "Saudi Arabia", "SA", 24.7136, 46.6753, "Asia/Riyadh"),
+    City("jeddah-saudi", "Jeddah", "Saudi Arabia", "SA", 21.4858, 39.1925, "Asia/Riyadh"),
+    City("manama-bahrain", "Manama", "Bahrain", "BH", 26.2285, 50.5860, "Asia/Bahrain"),
+    City("singapore", "Singapore", "Singapore", "SG", 1.3521, 103.8198, "Asia/Singapore"),
 ]
+
+
+NORTH_AMERICA = [c for c in CITIES if c.country in ("US", "CA")]
+
+
+def zone_of(city: City) -> str:
+    return next(label for label, codes in ZONES if city.country in codes)
+
+
+def split_zone(city: City) -> str:
+    """Cities compared with each other for date splits: the US and Canada count as one."""
+    return "North America" if city.country in ("US", "CA") else zone_of(city)
+
+
+def grouped(cities) -> list[tuple[str, list[City]]]:
+    return [(label, [c for c in cities if c.country in codes]) for label, codes in ZONES
+            if any(c.country in codes for c in cities)]

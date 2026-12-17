@@ -4,7 +4,7 @@
 {% block body %}
 <h1 class="page-title page-title--s">How we calculate</h1>
 <div class="prose gap-lg">
-<p class="lead">Every date and time on this site is calculated for the city you choose, not copied from an Indian calendar. A panchang day begins at local sunrise, so festival and Ekadashi dates in North America sometimes fall on a different day than in India, and occasionally differ between North American cities.</p>
+<p class="lead">Every date and time on this site is calculated for the city you choose, not copied from an Indian calendar. A panchang day begins at local sunrise, so festival and Ekadashi dates abroad sometimes fall on a different day than in India, and occasionally differ between cities in the same country.</p>
 <h2>Astronomy</h2>
 <ul>
 <li>Positions of the Sun and Moon: the Swiss Ephemeris (Moshier model), accurate to well under a minute of time for panchang purposes.</li>
@@ -22,17 +22,20 @@
 <h2>Festival rules</h2>
 <p>Each festival is placed on the day whose traditional time of worship its tithi covers most:</p>
 <ul>
-<li><strong>Sunrise:</strong> Ugadi, Akshaya Tritiya, Hanuman Jayanti (Telugu), Guru Purnima, Sri Krishnashtami, Naraka Chaturdashi, Nagula Chavithi, Karthika Purnima, Vasant Panchami, Ratha Saptami.</li>
-<li><strong>Midday (madhyahna):</strong> Sri Rama Navami, Vinayaka Chavithi.</li>
+<li><strong>Sunrise:</strong> Ugadi, Hanuman Jayanti (Telugu), Guru Purnima, Sri Krishnashtami, Naraka Chaturdashi, Nagula Chavithi, Karthika Purnima, Ratha Saptami.</li>
+<li><strong>Morning (sunrise to midday):</strong> Akshaya Tritiya, Vasant Panchami. If the tithi touches the morning on two days, the first.</li>
+<li><strong>Midday (madhyahna):</strong> Sri Rama Navami, Vinayaka Chavithi. For Sri Rama Navami, if Navami covers only part of the midday window on both days, the second day.</li>
 <li><strong>Afternoon (aparahna):</strong> Vijayadashami.</li>
 <li><strong>Evening (pradosha):</strong> Deepavali Lakshmi Puja, Holika Dahan, Pradosham.</li>
-<li><strong>Midnight (nishita):</strong> Maha Shivaratri.</li>
+<li><strong>Midnight (nishita):</strong> Maha Shivaratri. If Chaturdashi covers the midnight window on both nights, the second night.</li>
 <li><strong>Solar:</strong> Makara Sankranti is the day the Sun enters sidereal Makara, or the next day if it enters after sunset. Bhogi and Kanuma are the days before and after.</li>
 <li><strong>Weekday:</strong> Varalakshmi Vratam is the Friday on or before Shravana Pournami.</li>
 </ul>
 <p>Ekadashi follows the Smarta rules, including the Unmilini and Trisparsha exceptions. They are explained in <a href="{{ base }}/guides/ekadashi-date-rules.html">How the Ekadashi date is decided</a>.</p>
 <h2>How we checked</h2>
-<p>We compared our {{ year }} results for Dallas and San Jose against Drik Panchang, a widely used reference. Sunrise, sunset, tithi and nakshatra end times agreed to within one minute. All 25 Ekadashi dates and the 13 festivals we compared matched. Sri Krishnashtami is placed by the sunrise rule, which matches the Drik Panchang Telugu calendar rather than its North Indian (Smarta midnight) listing.</p>
+<p>We compared our {{ year }} results for Dallas and San Jose against Drik Panchang, a widely used reference. Sunrise, sunset, tithi and nakshatra end times agreed to within one minute. All 25 Ekadashi dates and the 13 festivals we compared matched.</p>
+<p>In December 2026, when we added cities in Canada, the UK, Australia, the Gulf and Singapore, we checked again. All {{ year }} Ekadashi dates matched for the nine new cities we compared in full, from London and Sydney to Dubai and Singapore. Festival dates matched across 22 cities once we adopted Drik Panchang’s rules for the days when a tithi touches the deciding time on two days, listed above. Sunrise, sunset and end times agreed to within two minutes.</p>
+<p>Sri Krishnashtami is placed by the sunrise rule, which matches the Drik Panchang Telugu calendar rather than its North Indian (Smarta midnight) listing.</p>
 <h2>Limits</h2>
 <ul>
 <li>We give Smarta Ekadashi dates. Vaishnava and ISKCON calendars sometimes fast a day later.</li>
