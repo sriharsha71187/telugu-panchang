@@ -18,7 +18,12 @@
 {% set host = base_url.split('://')[1] ~ base ~ '/' ~ city.slug %}
 <section class="section remind" id="remind" aria-labelledby="remind-h">
   <h2 id="remind-h">Never miss an Ekadashi <span class="te" lang="te">ఏకాదశి గుర్తు</span></h2>
-  <p class="sub">Add {{ city.name }}’s Ekadashi and festival dates to your phone’s calendar. You get a reminder at 6 PM the evening before, and new dates appear on their own each year.</p>
+  <p class="sub">Add {{ city.name }}’s Ekadashi and festival dates to your phone’s calendar. You get a reminder the day before, and new dates appear on their own each year.</p>
+  <div class="notify" id="notify" data-ev="notify_click" hidden>
+    <button type="button" class="btn btn--primary" id="notify-on">Turn on notifications</button>
+    <p class="sub" id="notify-msg"></p>
+  </div>
+  <p class="sub gap-md">Or add the dates to your calendar. This works on every phone, including iPhone:</p>
   <div class="remind-actions">
     <a class="btn btn--primary" href="webcal://{{ host }}/telugu-calendar.ics" data-ev="remind_subscribe" data-kind="apple">iPhone or Mac calendar</a>
     <a class="btn btn--quiet" href="https://calendar.google.com/calendar/r?cid={{ ('webcal://' ~ host ~ '/telugu-calendar.ics')|urlencode }}" target="_blank" rel="noopener" data-ev="remind_subscribe" data-kind="google">Google Calendar</a>

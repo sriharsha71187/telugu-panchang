@@ -313,7 +313,6 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .leaf-nav + #extra .leaf-ahead { padding-top: 0; }
 
 /* reminders, city links, festival prev/next, printable year */
-.leaf-remind { flex-basis: 100%; text-align: center; font-size: var(--text-sm); font-weight: 600; padding-top: var(--space-2xs); }
 .remind { background: var(--leaf); border-radius: var(--radius); padding: var(--space-lg); border-top: 6px solid var(--green); }
 .remind h2 { font-size: var(--text-xl); }
 .remind .sub { max-width: 60ch; }
@@ -348,3 +347,24 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 }
 .btn--wa { gap: var(--space-xs); background: var(--whatsapp); border-color: var(--whatsapp); }
 .wa-icon { flex: none; }
+
+/* Keep it one tap away: a turmeric slip tucked under the leaf's share row */
+.keep { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-sm) var(--space-md); align-items: center; margin: 0 var(--space-md) var(--space-md); padding: var(--space-md); background: var(--turmeric); border-radius: var(--radius); }
+.keep[hidden], .keep [hidden] { display: none; }
+.keep { margin-top: var(--space-md); }
+.keep img { border-radius: var(--radius); display: block; }
+.keep-t > b { display: block; font: 700 var(--text-md)/1.3 var(--font-te); }
+.keep-t > span { display: block; font-size: var(--text-sm); color: var(--ink-2); }
+.keep-t p { font-size: var(--text-sm); margin-top: var(--space-2xs); }
+.keep kbd { font: 700 var(--text-xs)/1 var(--font-te); border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: var(--radius); padding: var(--space-3xs) var(--space-2xs); background: var(--leaf); }
+.keep-a { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: var(--space-md); }
+.keep-a .btn { flex: 1 1 auto; justify-content: center; cursor: pointer; font: 700 var(--text-sm)/1.2 var(--font-te); }
+.keep-a .linkish { font-size: var(--text-sm); min-height: 44px; }
+.leaf-remind { flex-basis: 100%; border-color: var(--green); color: var(--green); }
+.leaf-remind:hover { background: var(--green); color: var(--leaf); }
+.notify { margin-top: var(--space-md); }
+.notify[hidden], .notify [hidden] { display: none; }
+.notify .btn { cursor: pointer; font: 700 var(--text-sm)/1.2 var(--font-te); }
+.notify .btn:disabled { background: var(--leaf-2); border-color: var(--green); color: var(--green); cursor: default; }
+.keep-t p b { font-weight: 700; }
+.ios-share { vertical-align: -3px; }

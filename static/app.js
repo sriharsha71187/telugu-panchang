@@ -74,7 +74,7 @@ var PANCHANG = (function () {
     html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(shareText(c, data[i], fest)) +
       '" target="_blank" rel="noopener" data-ev="share_whatsapp">' + WA_ICON + '<span>Share on WhatsApp</span></a>' +
       '<button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button>' +
-      '<a class="leaf-remind" href="' + c.base + "/" + c.slug + '/#remind" data-ev="remind_click">Get Ekadashi reminders on your phone</a></div>';
+      '<a class="btn btn--quiet leaf-remind" href="' + c.base + "/" + c.slug + '/#remind" data-ev="remind_click">Ekadashi reminders on your phone</a></div>';
     return html;
   }
 
@@ -181,12 +181,98 @@ var PANCHANG = (function () {
     for (var k = 0; k < data.length; k++) if (data[k].date === iso) return k;
     return 0;
   }
+  // Add to home screen (Chrome's install prompt, iPhone steps) or bookmark (computers). Hidden once installed or dismissed.
+  var installEvt = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; keep(); });
+  function keep() {
+    var box = document.getElementById("keep");
+    if (!box) return;
+    var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    var until = 0;
+    try { until = +localStorage.getItem("panchang-keep") || 0; } catch (e) {}
+    if (standalone || until > Date.now()) { box.hidden = true; return; }
+    var ua = navigator.userAgent, how = document.getElementById("keep-how"), btn = document.getElementById("keep-install");
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var mac = /Mac/.test(navigator.platform || ua) && !ios, phone = /Android|Mobi/.test(ua) || ios, kind;
+    if (installEvt) { kind = "install"; btn.hidden = false; how.textContent = "It opens straight to today’s times for your city, like an app."; }
+    else if (ios) { kind = "ios"; how.innerHTML = "In Safari, tap <b>Share</b> <svg class=\"ios-share\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> at the bottom, then <b>Add to Home Screen</b>."; }
+    else if (phone) { kind = "android"; how.innerHTML = "Open your browser menu <b>⋮</b> and tap <b>Add to Home screen</b>."; }
+    else { kind = "bookmark"; how.innerHTML = "Press <kbd>" + (mac ? "⌘" : "Ctrl") + "</kbd> + <kbd>D</kbd> to bookmark this page."; }
+    if (box.hidden && window.gtag) gtag("event", "keep_shown", { kind: kind });
+    box.hidden = false;
+    btn.onclick = function () {
+      if (!installEvt) return;
+      installEvt.prompt();
+      installEvt.userChoice.then(function (r) {
+        if (window.gtag) gtag("event", "keep_install_result", { outcome: r.outcome });
+        if (r.outcome === "accepted") box.hidden = true;
+      });
+      installEvt = null;
+    };
+    document.getElementById("keep-no").onclick = function () {
+      try { localStorage.setItem("panchang-keep", String(Date.now() + 14 * 864e5)); } catch (e) {}
+      box.hidden = true;
+    };
+  }
+  window.addEventListener("appinstalled", function () {
+    if (window.gtag) gtag("event", "keep_installed");
+    var box = document.getElementById("keep");
+    if (box) box.hidden = true;
+  });
+
+  // Notifications from the service worker (static/sw.js): no server, the phone checks the city's dates itself.
+  var swBase = null;
+  function sw(base) {
+    if (!("serviceWorker" in navigator) || swBase !== null) return;
+    swBase = base;
+    navigator.serviceWorker.register(base + "/sw.js", { scope: base + "/" }).catch(function () {});
+  }
+  function swSend(msg) {
+    if (!("serviceWorker" in navigator) || !window.Notification || Notification.permission !== "granted") return;
+    navigator.serviceWorker.ready.then(function (reg) { if (reg.active) reg.active.postMessage(msg); });
+  }
+  function notifySetup(c) {
+    var box = document.getElementById("notify");
+    if (!box || !("serviceWorker" in navigator) || !window.Notification) return;
+    var btn = document.getElementById("notify-on"), msg = document.getElementById("notify-msg");
+    var city = { type: "city", base: c.base, slug: c.slug, tz: c.tz, name: c.name };
+    var on = false;
+    try { on = localStorage.getItem("panchang-notify") === c.slug && Notification.permission === "granted"; } catch (e) {}
+    box.hidden = false;
+    function done(periodic) {
+      btn.disabled = true; btn.textContent = "Notifications are on for " + c.name;
+      msg.textContent = periodic ? "You’ll get a notification the day before each Ekadashi and festival."
+        : "You’ll get a notification when you open this site or app near an Ekadashi or festival. For a reminder that never misses, also add the calendar below.";
+    }
+    if (on) { done(true); return; }
+    if (Notification.permission === "denied") { msg.textContent = "Notifications are blocked for this site in your browser settings. The calendar below works instead."; btn.hidden = true; return; }
+    btn.onclick = function () {
+      Notification.requestPermission().then(function (p) {
+        if (window.gtag) gtag("event", "notify_permission", { result: p });
+        if (p !== "granted") { msg.textContent = "No problem. The calendar below gives you the same reminders."; return; }
+        navigator.serviceWorker.ready.then(function (reg) {
+          var ps = reg.periodicSync ? reg.periodicSync.register("panchang-reminders", { minInterval: 12 * 3600 * 1000 }).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
+          return ps.then(function (periodic) {
+            try { localStorage.setItem("panchang-notify", c.slug); } catch (e) {}
+            city.on = true;
+            if (reg.active) reg.active.postMessage(city);
+            reg.showNotification("Reminders on for " + c.name, { body: "We’ll remind you of Ekadashi and festival days.", icon: c.base + "/icons/icon-192.png", tag: "panchang-welcome" });
+            done(periodic);
+          });
+        });
+      });
+    };
+  }
+
   function remember(slug, tz, name) {
     try { localStorage.setItem("panchang-city", JSON.stringify({ slug: slug, tz: tz, name: name })); } catch (e) {}
   }
   return {
     city: function (base, slug, tz, name, year, origin) {
       remember(slug, tz, name);
+      keep(); sw(base);
+      notifySetup({ base: base, slug: slug, tz: tz, name: name });
+      swSend({ type: "city", base: base, slug: slug, tz: tz, name: name });
       var c = { base: base, year: year, slug: slug, name: name, url: origin + base + "/" + slug + "/" };
       load(base, slug, function (data) {
         var today = indexOf(data, todayIn(tz)), i = today;
@@ -204,6 +290,7 @@ var PANCHANG = (function () {
       });
     },
     home: function (base, year, cities) {
+      keep(); sw(base);
       var bySlug = {};
       cities.forEach(function (r) { bySlug[r[0]] = r; });
       var saved = null, how = "saved", zone = "";
@@ -228,6 +315,7 @@ var PANCHANG = (function () {
           if (h) h.textContent = "Coming up in " + city.name;
           if (up) up.innerHTML = cards(c, data, today);
           if (window.gtag) gtag("event", "home_city", { city: city.slug, how: how });
+          swSend({ type: "city", base: base, slug: city.slug, tz: city.tz, name: city.name });
         });
       }
       show(saved, how);

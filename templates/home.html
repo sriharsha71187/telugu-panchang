@@ -10,6 +10,7 @@
     <article class="leaf" aria-label="Today's panchangam">
       <div id="today">{% include "day_sheet.html" %}</div>
       <div id="extra">{% include "leaf_extra.html" %}</div>
+      {% include "keep.html" %}
       <div class="leaf-nav"><span id="leaf-city">{{ week_city.name }}</span><a id="leaf-link" href="{{ base }}/{{ week_city.slug }}/">Open the full panchangam</a></div>
     </article>
   </div>

@@ -258,6 +258,16 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
     shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
+    shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
+    shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
+    write("manifest.webmanifest", json.dumps({
+        "name": "Telugu Panchangam, USA and Canada", "short_name": "Panchangam", "lang": "en",
+        "description": "Today's tithi, nakshatra and rahu kalam for your US or Canadian city.",
+        "start_url": f"{BASE_PATH}/?utm_source=homescreen", "scope": f"{BASE_PATH}/", "display": "standalone",
+        "background_color": "#f4c247", "theme_color": "#f4c247",
+        "icons": [{"src": f"{BASE_PATH}/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": f"{BASE_PATH}/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
+        ensure_ascii=False, indent=1))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
