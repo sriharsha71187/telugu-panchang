@@ -87,7 +87,10 @@ def main() -> None:
     env.filters["monthyear"] = lambda s: date.fromisoformat(s).strftime("%B %Y")
     env.filters["masam"] = lambda te: (te[:-1] if te.endswith("ం") else te) + " మాసం"
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
-    g = dict(pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
+    # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
+    import hashlib
+    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js"))).hexdigest()[:8]
+    g = dict(v=v, pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
              cities=CITIES, samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
              month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
              ads_client=os.environ.get("ADS_CLIENT", ""),

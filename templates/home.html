@@ -43,6 +43,6 @@
   {% for g in guides if g.group != 'festivals' %}<li><a href="{{ base }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
   </ul>
 </section>
-<script src="{{ base }}/app.js"></script>
+<script src="{{ base }}/app.js?v={{ v }}"></script>
 <script>PANCHANG.home("{{ base }}", {{ year }}, {{ cities_js|safe }});</script>
 {% endblock %}
