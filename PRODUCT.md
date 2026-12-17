@@ -1,4 +1,4 @@
-# Product: Telugu Panchangam (US and Canada)
+# Product: Telugu Panchangam for families outside India
 
 - **Users:** Telugu-speaking families in US and Canadian metros (about 650,000 Telugu speakers at home in the US, 2025). Mostly on phones, often checking quickly before a puja, a fast or a family call to India.
 - **Purpose:** today's panchang (tithi, nakshatra, rahu kalam, sunrise) and festival and Ekadashi dates calculated for the visitor's own city, because dates can differ from India and between US cities.

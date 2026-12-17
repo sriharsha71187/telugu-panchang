@@ -197,6 +197,10 @@ class City:
     lon: float
     tz: str
 
+    @property
+    def place(self) -> str:
+        return self.name if self.region == self.name else f"{self.name}, {self.region}"
+
 
 @dataclass
 class Day:

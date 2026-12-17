@@ -161,7 +161,13 @@ var PANCHANG = (function () {
   var TZ_CITY = { "America/Chicago": "dallas-tx", "America/Los_Angeles": "san-jose-ca", "America/New_York": "edison-nj",
     "America/Detroit": "detroit-mi", "America/Phoenix": "phoenix-az", "America/Toronto": "toronto-on", "America/Vancouver": "vancouver-bc",
     "America/Indiana/Indianapolis": "columbus-oh", "America/Kentucky/Louisville": "columbus-oh", "America/Denver": "phoenix-az",
-    "America/Edmonton": "vancouver-bc", "America/Winnipeg": "chicago-il", "America/Montreal": "toronto-on", "America/Halifax": "boston-ma" };
+    "America/Edmonton": "calgary-ab", "America/Winnipeg": "winnipeg-mb", "America/Montreal": "montreal-qc", "America/Halifax": "boston-ma",
+    "America/Regina": "winnipeg-mb", "Europe/London": "london-uk", "Europe/Dublin": "london-uk",
+    "Australia/Sydney": "sydney-au", "Australia/Melbourne": "melbourne-au", "Australia/Brisbane": "brisbane-au",
+    "Australia/Perth": "perth-au", "Australia/Adelaide": "adelaide-au", "Australia/Hobart": "melbourne-au",
+    "Australia/Canberra": "sydney-au", "Australia/Darwin": "adelaide-au", "Asia/Dubai": "dubai-uae", "Asia/Qatar": "doha-qatar",
+    "Asia/Muscat": "muscat-oman", "Asia/Kuwait": "kuwait-city", "Asia/Riyadh": "riyadh-saudi", "Asia/Bahrain": "manama-bahrain",
+    "Asia/Singapore": "singapore" };
   function km(a, b, c, d) {
     var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
     return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));

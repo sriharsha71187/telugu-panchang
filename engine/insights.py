@@ -154,3 +154,28 @@ def ekadashi_rules(events: list[dict], year: int) -> list[dict]:
 
 def find(events, slug, year):
     return [e for e in events if e["slug"] == slug and e["date"].startswith(str(year))]
+
+
+def dst_moves(tz: str, year: int) -> list[dict]:
+    """The year's clock changes in `tz`, in date order, each marked forward or back."""
+    z = ZoneInfo(tz)
+    d, prev, out = date(year, 1, 1), None, []
+    while d.year == year:
+        off = datetime(d.year, d.month, d.day, 12, tzinfo=z).utcoffset()
+        if prev is not None and off != prev:
+            out.append({"date": d.isoformat(), "dir": "forward" if off > prev else "back"})
+        prev, d = off, d + timedelta(days=1)
+    return out
+
+
+def india_diff(events: list[dict], ref_events: list[dict], year: int) -> dict:
+    """How many of the year's festivals and Ekadashis fall earlier, later or on the same date as in India."""
+    ref, own = _occurrences(ref_events, year), _occurrences(events, year)
+    out = {"earlier": 0, "later": 0, "same": 0}
+    for k, e in ref.items():
+        if k[0] in ("Bhogi", "Kanuma", "Holi") or k not in own:
+            continue
+        diff = (date.fromisoformat(own[k]["date"]) - date.fromisoformat(e["date"])).days
+        out["earlier" if diff < 0 else "later" if diff > 0 else "same"] += 1
+    out["total"] = sum(out.values())
+    return out

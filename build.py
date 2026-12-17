@@ -21,7 +21,7 @@ try:  # use the bundled IANA database so time-zone changes (such as B.C.'s 2026 
 except ImportError:
     pass
 
-from engine.cities import CITIES
+from engine.cities import CITIES, NORTH_AMERICA, grouped, split_zone, zone_of
 from engine.festivals import all_events, LUNAR_FESTIVALS
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
@@ -88,7 +88,7 @@ def main() -> None:
     env.filters["masam"] = lambda te: (te[:-1] if te.endswith("ం") else te) + " మాసం"
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     g = dict(pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"}, site=SITE_NAME, base=BASE_PATH, base_url=BASE_URL, year=YEAR,
-             cities=CITIES, samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
+             cities=CITIES, zones=grouped(CITIES), samvatsara=samvatsara_for(YEAR), today=date.today().isoformat(),
              ads_client=os.environ.get("ADS_CLIENT", ""),
              ga_id=os.environ.get("GA_ID", GA_ID), cf_beacon=os.environ.get("CF_BEACON", CF_BEACON))
 
@@ -113,7 +113,14 @@ def main() -> None:
     for city in CITIES:
         city_days[city.slug] = days = [compute_day(city, START + timedelta(n)) for n in range(n_days)]
         city_events[city.slug] = all_events(days, city.tz)
-    splits = ins.city_splits(CITIES, city_events, YEAR)
+    zone_splits = {}
+    for c in CITIES:
+        zone_splits.setdefault(split_zone(c), []).append(c)
+    zone_splits = {z: ins.city_splits(cs, city_events, YEAR) for z, cs in zone_splits.items()}
+    splits = zone_splits["North America"]
+    hyd = ins.HYDERABAD
+    hyd_days = [compute_day(hyd, START + timedelta(n)) for n in range(n_days)]
+    hyd_events = all_events(hyd_days, hyd.tz)
     for city in CITIES:
         days, events = city_days[city.slug], city_events[city.slug]
         ev_by_date: dict[str, list] = {}
@@ -152,7 +159,7 @@ def main() -> None:
                       for d in week] for week in cal.monthdatescalendar(YEAR, m)]
             months.append({"m": m, "name": date(YEAR, m, 1).strftime("%B"), "weeks": weeks})
         own = []
-        for sp in splits:
+        for sp in zone_splits[split_zone(city)]:
             for gi, grp in enumerate(sp["groups"]):
                 biggest = max(len(g["cities"]) for g in sp["groups"])
                 if city in grp["cities"] and len(grp["cities"]) < biggest:
@@ -160,7 +167,9 @@ def main() -> None:
                     own.append({"name": sp["name"], "date": grp["date"], "with": len(grp["cities"]) - 1,
                                  "others": others})
         page(f"{city.slug}/index.html", "city.html", city=city, sample=sample,
-             x=city_ahead, sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_dates(city.tz, YEAR), own_splits=own,
+             x=city_ahead, sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_moves(city.tz, YEAR), own_splits=own,
+             zone=split_zone(city), zone_size=sum(split_zone(c) == split_zone(city) for c in CITIES),
+             india=ins.india_diff(events, hyd_events, YEAR),
              upcoming=[linked(e, city) for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
         for mo in months:
             page(f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
@@ -182,30 +191,35 @@ def main() -> None:
         if not rows:
             continue
         en, te = names[slug]
-        dates = sorted({e["date"] for _, e in rows})
-        fest_pages.append({"slug": slug, "en": en, "te": te, "date": dates[0], "differs": len(dates) > 1})
+        groups = [(label, [(c, e) for c, e in rows if zone_of(c) == label]) for label, _ in grouped(CITIES)]
+        groups = [(label, r) for label, r in groups if r]
+        split = {}
+        for c, e in rows:
+            split.setdefault(split_zone(c), set()).add(e["date"])
+        differs = any(len(v) > 1 for v in split.values())
+        fest_pages.append({"slug": slug, "en": en, "te": te, "date": rows[0][1]["date"], "differs": differs})
         guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
         if guide:
             guide = dict(guide, slug=guide["slug"].format(year=YEAR), title=guide["title"].format(year=YEAR))
         page(f"festivals/{slug}-{YEAR}.html", "festival.html", slug=slug, en=en, te=te, guide=guide,
-             info=FESTIVAL_INFO.get(slug, ""), rows=rows, differs=len(dates) > 1)
+             info=FESTIVAL_INFO.get(slug, ""), rows=rows, groups=groups, differs=differs)
     fest_pages.sort(key=lambda f: f["date"])
 
     # guides: facts recomputed from the engine every build
-    hyd = ins.HYDERABAD
-    hyd_days = [compute_day(hyd, START + timedelta(n)) for n in range(n_days)]
-    hyd_events = all_events(hyd_days, hyd.tz)
     by_slug = {c.slug: c for c in CITIES}
     facts = dict(
         splits=splits, india=ins.india_compare(CITIES, city_events, hyd_events, YEAR),
-        sun={c.slug: ins.sun_stats(c, city_days[c.slug], YEAR) for c in CITIES},
-        dst={c.slug: ins.dst_jump(c, city_days[c.slug], YEAR) for c in CITIES},
-        season={c.slug: ins.season_rahu(c, city_days[c.slug], YEAR) for c in CITIES},
-        kartika_mondays={c.slug: ins.kartika_mondays(city_days[c.slug], YEAR) for c in CITIES},
+        sun={c.slug: ins.sun_stats(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+        dst={c.slug: ins.dst_jump(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+        season={c.slug: ins.season_rahu(c, city_days[c.slug], YEAR) for c in NORTH_AMERICA},
+        kartika_mondays={c.slug: ins.kartika_mondays(city_days[c.slug], YEAR) for c in NORTH_AMERICA},
         month_starts=ins.month_starts(city_days["dallas-tx"], YEAR),
-        ek_rules={c.slug: ins.ekadashi_rules(city_events[c.slug], YEAR) for c in CITIES},
+        ek_rules={c.slug: ins.ekadashi_rules(city_events[c.slug], YEAR) for c in NORTH_AMERICA},
         ek_rules_hyd=ins.ekadashi_rules(hyd_events, YEAR),
-        fest={slug: sorted(rows, key=lambda ce: CITIES.index(ce[0])) for slug, rows in by_festival.items()},
+        # the guides are written for North America, so their city tables stay North American
+        fest={slug: sorted([ce for ce in rows if ce[0] in NORTH_AMERICA], key=lambda ce: CITIES.index(ce[0]))
+              for slug, rows in by_festival.items()},
+        na_count=len(NORTH_AMERICA),
         hyd={e["slug"]: e for e in hyd_events if e["date"].startswith(str(YEAR)) and e["kind"] == "festival"},
         city=by_slug, names=names, info=FESTIVAL_INFO,
         dallas_day={d["date"]: d for d in city_days["dallas-tx"]},

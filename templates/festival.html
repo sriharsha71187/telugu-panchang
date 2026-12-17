@@ -1,23 +1,33 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
-{% block title %}{{ en }} {{ year }} date in the USA and Canada, by city | {{ site }}{% endblock %}
-{% block desc %}{{ en }} {{ year }} date for Dallas, the Bay Area, New Jersey, Chicago, Toronto and other cities, calculated for local sunrise.{% endblock %}
+{% block title %}{{ en }} {{ year }} date by city: USA, Canada, UK, Australia, Gulf | {{ site }}{% endblock %}
+{% block desc %}{{ en }} {{ year }} date for Dallas, the Bay Area, New Jersey, Toronto, London, Sydney, Dubai, Singapore and other cities, calculated for local sunrise.{% endblock %}
 {% block body %}
+{% set one_date = rows|map(attribute='1.date')|unique|list|length == 1 %}
 <div class="layout layout--rail">
   <article class="leaf">
     <div class="leaf-top"><span>{{ rows[0][1].date|monthyear }}</span><span lang="te">పండుగ</span></div>
     <div class="leaf-day num">{{ rows[0][1].date|dnum }}</div>
-    <div class="leaf-vara" lang="te">{{ te }}<small>{{ en }}, {{ rows[0][1].date|pretty }}{% if differs %} in most cities{% endif %}</small></div>
+    <div class="leaf-vara" lang="te">{{ te }}<small>{{ en }}, {{ rows[0][1].date|pretty }}{% if not one_date %} in {{ rows[0][0].name }}{% endif %}</small></div>
     <p class="leaf-foot gap-md">{{ info }}</p>
   </article>
   <div>
     <h1>{{ en }} {{ year }} <span class="te" lang="te">{{ te }}</span></h1>
-    {% if differs %}<p class="note">The date is not the same in every city this year. Check yours below.</p>{% endif %}
+    {% if not one_date %}<p class="note">The date depends on where you live{% if differs %}, and this year it differs even between cities in the same country{% endif %}. Check yours below.</p>{% endif %}
     {% if guide %}<p class="gap-md"><a href="{{ base }}/guides/{{ guide.slug }}.html">Read the guide: {{ guide.title }}</a></p>{% endif %}
     {{ ad('leader', 'festival-top') }}
-    <ul class="panel rows gap-md">
-    {% for c, e in rows %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a><span class="r num">{{ e.date|pretty }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</span></li>{% endfor %}
+    {% for label, zrows in groups %}
+    <h2 class="zone-h gap-lg">{{ label }}</h2>
+    {% set zd = zrows|map(attribute='1.date')|unique|list %}
+    {% if zd|length == 1 and not zrows[0][1].note %}
+    <div class="panel zone-sum gap-sm"><p class="zone-date num">{{ zd[0]|pretty }}{% if zrows|length > 1 %} <span>in all {{ zrows|length }} cities</span>{% endif %}</p>
+    <p class="zone-cities">{% for c, e in zrows %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{{ ', ' if not loop.last }}{% endfor %}</p></div>
+    {% else %}
+    <ul class="panel rows gap-sm">
+    {% for c, e in zrows %}<li><a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a><span class="r num">{{ e.date|pretty }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</span></li>{% endfor %}
     </ul>
+    {% endif %}
+    {% endfor %}
   </div>
   <div class="rail">{{ ad('rail', 'festival-rail') }}</div>
 </div>
