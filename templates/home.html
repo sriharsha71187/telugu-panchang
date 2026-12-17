@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
-{% from "cards.html" import datecard %}
-{% from "_diff.html" import differentiators %}
-{% block title %}Telugu Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
+{% from "cards.html" import datecard with context %}
+{% from "_diff.html" import differentiators with context %}
+{% block title %}{{ L.en }} Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
 {% block body %}
 <div class="layout">
   <div>
@@ -15,7 +15,7 @@
     </article>
   </div>
   <div>
-    <h1 class="h1">Telugu calendar for your city <span class="te" lang="te">మీ నగరానికి తెలుగు క్యాలెండర్</span></h1>
+    <h1 class="h1">{{ L.en }} calendar for your city <span class="te" lang="{{ L.code }}">{{ L.labels.home_h1 }}</span></h1>
     <p class="lead">Tithi, rahu kalam and festival dates, worked out for sunrise where you live, not in India. {{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.</p>
     {{ ad('leader', 'home-top') }}
     <section class="stack" aria-labelledby="up-h">
@@ -24,26 +24,29 @@
     </section>
   </div>
 </div>
-<section class="section" id="different">
-  <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ base }}/about.html">About the site</a></div>
+{% if f %}<section class="section" id="different">
+  <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ root }}/about.html">About the site</a></div>
   {{ differentiators(f, base, year, cities) }}
-</section>
+</section>{% else %}<section class="section" id="different">
+  <div class="section-head"><h2>How these dates are worked out</h2><a href="{{ root }}/methodology.html">Our method</a></div>
+  <p class="prose">{{ L.about }}</p>
+</section>{% endif %}
 <section id="cities" class="stack gap-xl">
   <h2>Choose your city</h2>
   <div class="zones">{% for label, cs in zones %}<div class="zone"><h3 class="zone-h">{{ label }}</h3><div class="chips">{% for c in cs %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div></div>{% endfor %}</div>
 </section>
 {{ ad('leader', 'home-mid') }}
 <section id="festivals" class="stack gap-xl">
-  <h2>Telugu festivals {{ year }} <span class="te" lang="te">పండుగలు</span></h2>
+  <h2>{{ L.en }} festivals {{ year }} <span class="te" lang="{{ L.code }}">{{ L.labels.festivals }}</span></h2>
   <p class="sub">Dates for Dallas. Open a festival to see the date in every city.</p>
   <div class="cards cards--2">{% for fp in fest_pages %}{{ datecard({'date': fp.date, 'te': fp.te, 'en': fp.en, 'kind': 'festival'}, 'Differs by city' if fp.differs else None, base ~ '/festivals/' ~ fp.slug ~ '-' ~ year ~ '.html') }}{% endfor %}</div>
 </section>
-<section class="section" id="guides">
-  <div class="section-head"><h2>Guides</h2><a href="{{ base }}/guides/">All guides</a></div>
+{% if guides %}<section class="section" id="guides">
+  <div class="section-head"><h2>Guides</h2><a href="{{ root }}/guides/">All guides</a></div>
   <ul class="guide-list guide-list--cols">
-  {% for g in guides if g.group != 'festivals' %}<li><a href="{{ base }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
+  {% for g in guides if g.group != 'festivals' %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
   </ul>
-</section>
-<script src="{{ base }}/app.js?v={{ v }}"></script>
+</section>{% endif %}
+<script src="{{ root }}/app.js?v={{ v }}"></script>
 <script>PANCHANG.home("{{ base }}", {{ year }}, {{ cities_js|safe }});</script>
 {% endblock %}

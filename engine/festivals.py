@@ -6,26 +6,9 @@ from zoneinfo import ZoneInfo
 
 from .panchang import (dt_from_jd, find_end, lunar_month_at, sun_lon, tithi_value,
                        MONTH_EN, fmt)
+from .lang import LANGS
 
-# (slug, English name, Telugu name, amanta month idx, tithi idx 0..29, kala)
-LUNAR_FESTIVALS = [
-    ("ugadi", "Ugadi", "ఉగాది", 0, 0, "sunrise"),
-    ("sri-rama-navami", "Sri Rama Navami", "శ్రీ రామ నవమి", 0, 8, "madhyahna"),
-    ("akshaya-tritiya", "Akshaya Tritiya", "అక్షయ తృతీయ", 1, 2, "purvahna"),
-    ("hanuman-jayanti", "Hanuman Jayanti (Telugu)", "హనుమాన్ జయంతి", 1, 24, "sunrise"),
-    ("guru-purnima", "Guru Purnima", "గురు పౌర్ణమి", 3, 14, "sunrise"),
-    ("krishna-janmashtami", "Sri Krishnashtami", "శ్రీ కృష్ణాష్టమి", 4, 22, "sunrise"),
-    ("vinayaka-chavithi", "Vinayaka Chavithi", "వినాయక చవితి", 5, 3, "madhyahna"),
-    ("vijayadashami", "Vijayadashami (Dasara)", "విజయదశమి", 6, 9, "aparahna"),
-    ("naraka-chaturdashi", "Naraka Chaturdashi", "నరక చతుర్దశి", 6, 28, "sunrise"),
-    ("deepavali", "Deepavali (Lakshmi Puja)", "దీపావళి", 6, 29, "pradosha"),
-    ("nagula-chavithi", "Nagula Chavithi", "నాగుల చవితి", 7, 3, "sunrise"),
-    ("karthika-purnima", "Karthika Purnima", "కార్తీక పౌర్ణమి", 7, 14, "sunrise"),
-    ("vasant-panchami", "Vasant Panchami", "వసంత పంచమి", 10, 4, "purvahna"),
-    ("ratha-saptami", "Ratha Saptami", "రథ సప్తమి", 10, 6, "sunrise"),
-    ("maha-shivaratri", "Maha Shivaratri", "మహా శివరాత్రి", 10, 28, "nishita"),
-    ("holika-dahan", "Holika Dahan", "హోలికా దహనం", 11, 14, "pradosha"),
-]
+LUNAR_FESTIVALS = LANGS["te"]["festivals"]  # (slug, English, Telugu, amanta month, tithi, kala)
 
 EKADASHI_NAMES = {  # (amanta month idx, paksha) -> name
     (0, "S"): "Kamada", (1, "S"): "Mohini", (2, "S"): "Nirjala", (3, "S"): "Devshayani (Tholi)",
@@ -79,6 +62,22 @@ def coverage(day: dict, kala: str, tithi: int) -> float:
     return sum(tithi_at(a + (b - a) * (k + 0.5) / n) == tithi for k in range(n)) / n
 
 
+def _bhadra_end(day: dict) -> float | None:
+    """End of the Vishti karana in the Purnima that runs through this day's evening (tithi value 14.5)."""
+    jd = day["_jd"]["ss"]
+    v = tithi_value(jd)
+    if not 13.5 <= v < 15:
+        return None
+    lo, hi = jd - 2, jd + 2
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if tithi_value(mid) < 14.5:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
 def find_lunar(days: list[dict], month: int, tithi: int, kala: str) -> list[int]:
     """Indexes of days observing (month, tithi, kala): the day whose kala the tithi covers most;
     ties go to the first day. If the tithi misses the kala on both days, the day it begins."""
@@ -97,6 +96,15 @@ def find_lunar(days: list[dict], month: int, tithi: int, kala: str) -> list[int]
                 pick = i  # the tithi touches the morning on both days: the first (as Drik Panchang does)
             if tithi == 8 and month == 0 and kala == "madhyahna" and 0 < c1 < 1 and c2 > 0:
                 pick = i + 1  # Rama Navami: partly at midday on both days, the second (as Drik Panchang does)
+            if kala == "aparahna" and c1 > 0 and c2 > 0:
+                pick = i  # Vijayadashami: Dashami in the afternoon on both days, the first (as Drik Panchang does)
+            if kala == "pradosha" and tithi == 14 and pick == i and i + 1 < len(days):
+                # Holika Dahan is not done in Bhadra (Vishti karana, the first half of Purnima). If Bhadra covers
+                # the evening and lasts past the next sunrise, so that even its tail (Bhadra Punchha) is not in
+                # that night, the fire moves to the next evening (as Drik Panchang does).
+                bhadra_end = _bhadra_end(days[i])
+                if bhadra_end is not None and bhadra_end > days[i]["_jd"]["sr_next"]:
+                    pick = i + 1
             m, adhika = lunar_month_at(days[pick]["_jd"]["sr"] + 0.5)
             if m == month and not adhika:
                 hits.append(pick)
@@ -189,31 +197,37 @@ def varalakshmi(days: list[dict]) -> list[int]:
     return out
 
 
-def all_events(days: list[dict], tz: str) -> list[dict]:
+def all_events(days: list[dict], tz: str, L: dict | None = None) -> list[dict]:
+    """Festivals, Ekadashis and monthly vrats for language L (Telugu by default); names in "te" are native."""
+    L = L or LANGS["te"]
+    lab = L["labels"]
     ev = []
-    for slug, en, te, month, tithi, kala in LUNAR_FESTIVALS:
+    for slug, en, te, month, tithi, kala in L["festivals"]:
         for i in find_lunar(days, month, tithi, kala):
             ev.append({"slug": slug, "en": en, "te": te, "i": i, "kind": "festival"})
             if slug == "holika-dahan" and i + 1 < len(days):
-                ev.append({"slug": "holi", "en": "Holi", "te": "హోలీ", "i": i + 1, "kind": "festival"})
+                ev.append({"slug": "holi", "en": L["holi"][0], "te": L["holi"][1], "i": i + 1, "kind": "festival"})
+            if slug in L["day_before"]:
+                s2, en2, te2 = L["day_before"][slug]
+                ev.append({"slug": s2, "en": en2, "te": te2, "i": i - 1, "kind": "festival"})
+    vs, ven, vte = L["varalakshmi"]
     for i in varalakshmi(days):
-        ev.append({"slug": "varalakshmi-vratam", "en": "Varalakshmi Vratam", "te": "వరలక్ష్మీ వ్రతం",
-                   "i": i, "kind": "festival"})
+        ev.append({"slug": vs, "en": ven, "te": vte, "i": i, "kind": "festival"})
     for s in makara_sankranti(days, tz):
-        i = s["i"]
-        ev.append({"slug": "bhogi", "en": "Bhogi", "te": "భోగి", "i": i - 1, "kind": "festival"})
-        ev.append({"slug": "makara-sankranti", "en": "Makara Sankranti", "te": "మకర సంక్రాంతి",
-                   "i": i, "kind": "festival", "note": f"Sun enters Makara at {s['time']}"})
-        ev.append({"slug": "kanuma", "en": "Kanuma", "te": "కనుమ", "i": i + 1, "kind": "festival"})
+        for slug, en, te, off in L["sankranti"]:
+            e = {"slug": slug, "en": en, "te": te, "i": s["i"] + off, "kind": "festival"}
+            if off == 0:
+                e["note"] = f"Sun enters Makara at {s['time']}"
+            ev.append(e)
     for e in ekadashis(days):
-        ev.append({"slug": "ekadashi", "en": e["name"], "te": "ఏకాదశి", "i": e["i"], "kind": "ekadashi",
+        ev.append({"slug": "ekadashi", "en": e["name"], "te": lab["ekadashi"], "i": e["i"], "kind": "ekadashi",
                    "note": f"{e['month']} {e['paksha']}" + (" (Adhika)" if e["adhika"] else ""), "rule": e["rule"]})
     for i in simple_tithi_days(days, (14,)):
-        ev.append({"slug": "purnima", "en": "Purnima", "te": "పౌర్ణమి", "i": i, "kind": "vrat"})
+        ev.append({"slug": "purnima", "en": "Purnima", "te": L["purnima"], "i": i, "kind": "vrat"})
     for i in simple_tithi_days(days, (29,)):
-        ev.append({"slug": "amavasya", "en": "Amavasya", "te": "అమావాస్య", "i": i, "kind": "vrat"})
+        ev.append({"slug": "amavasya", "en": "Amavasya", "te": L["amavasya"], "i": i, "kind": "vrat"})
     for i in simple_tithi_days(days, (12, 27), "pradosha"):
-        ev.append({"slug": "pradosham", "en": "Pradosham", "te": "ప్రదోషం", "i": i, "kind": "vrat"})
+        ev.append({"slug": "pradosham", "en": "Pradosham", "te": lab["pradosham"], "i": i, "kind": "vrat"})
     ev = [e for e in ev if 0 <= e["i"] < len(days)]
     for e in ev:
         e["date"] = days[e["i"]]["date"]

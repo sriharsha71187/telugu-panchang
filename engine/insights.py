@@ -11,6 +11,11 @@ from zoneinfo import ZoneInfo
 from .panchang import City, dt_from_jd
 
 HYDERABAD = City("hyderabad", "Hyderabad", "Telangana", "IN", 17.3850, 78.4867, "Asia/Kolkata")
+# the Indian city each language's dates are compared with
+REF_CITIES = {
+    "hyderabad": HYDERABAD,
+    "bengaluru": City("bengaluru", "Bengaluru", "Karnataka", "IN", 12.9716, 77.5946, "Asia/Kolkata"),
+}
 
 
 def _occurrences(events: list[dict], year: int) -> dict[tuple[str, int], dict]:

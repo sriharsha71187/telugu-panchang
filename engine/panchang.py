@@ -234,11 +234,11 @@ def compute_day(city: City, d: date) -> dict:
 
     k_idx = int(nakshatra_value(sr)) % 27
     k_end = find_end(nakshatra_value, sr, 27)
-    naks = [{"en": NAK_EN[k_idx], "te": NAK_TE[k_idx], "end": fmt(dt_from_jd(k_end, tz), d)}]
+    naks = [{"idx": k_idx, "en": NAK_EN[k_idx], "te": NAK_TE[k_idx], "end": fmt(dt_from_jd(k_end, tz), d)}]
     if k_end < sr_next:
         k2 = (k_idx + 1) % 27
         k2_end = find_end(nakshatra_value, k_end + 1e-5, 27)
-        naks.append({"en": NAK_EN[k2], "te": NAK_TE[k2], "end": fmt(dt_from_jd(k2_end, tz), d)})
+        naks.append({"idx": k2, "en": NAK_EN[k2], "te": NAK_TE[k2], "end": fmt(dt_from_jd(k2_end, tz), d)})
 
     y_idx = int(yoga_value(sr)) % 27
     y_end = find_end(yoga_value, sr, 27)
