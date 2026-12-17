@@ -33,6 +33,8 @@ SITE_NAME = os.environ.get("SITE_NAME", "Telugu Panchangam")
 BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 YEAR = int(os.environ.get("YEAR", "2027"))
+# IndexNow key (public by design: search engines fetch /{key}.txt to verify pings). See .github/workflows/pages.yml.
+INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "b4fb55b594255d4aae65859680e855c2")
 # Public analytics IDs (they appear in every page's HTML). Set GA_ID= or CF_BEACON= empty to build without them.
 GA_ID = "G-BXFX268ZMS"
 CF_BEACON = "acfa6fdef0894ca8a5049323c83ccf9d"
@@ -268,6 +270,8 @@ def main() -> None:
         "icons": [{"src": f"{BASE_PATH}/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": f"{BASE_PATH}/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
         ensure_ascii=False, indent=1))
+    if INDEXNOW_KEY:
+        write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
