@@ -7,19 +7,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}{{ site }}{% endblock %}</title>
-<meta name="description" content="{% block desc %}Telugu panchangam, festival dates and Ekadashi dates calculated for cities in the USA, Canada, the UK, Australia, the Gulf and Singapore.{% endblock %}">
+<meta name="description" content="{% block desc %}{{ L.en }} panchangam, festival dates and Ekadashi dates calculated for cities in the USA, Canada, the UK, Australia, the Gulf and Singapore.{% endblock %}">
 <meta name="theme-color" content="#f4c247">
-<link rel="manifest" href="{{ base }}/manifest.webmanifest">
-<link rel="icon" href="{{ base }}/icons/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="{{ base }}/icons/apple-touch-icon.png">
+<link rel="manifest" href="{{ root }}/manifest.webmanifest">
+<link rel="icon" href="{{ root }}/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ root }}/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Panchangam">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ canonical }}">
 <script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,800&display=swap">
-<link rel="stylesheet" href="{{ base }}/style.css?v={{ v }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ L.font|replace(" ", "+") }}:wght@400;500;600;700;800{% for o in langs if o.code != L.code %}&family={{ o.font|replace(" ", "+") }}:wght@600&text={{ o.native|urlencode }}{% endfor %}&family=Fraunces:opsz,wght@9..144,800&display=swap">
+<link rel="stylesheet" href="{{ root }}/style.css?v={{ v }}">
+{% if L.code != "te" %}<style>:root{--font-te:"{{ L.font }}","{{ L.font_fallback }}",system-ui,sans-serif}</style>{% endif %}
+<script>window.PANCHANG_L={{ lj|safe }};window.PANCHANG_ROOT="{{ root }}";</script>
 {% if ads_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client }}" crossorigin="anonymous"></script>{% endif %}
 {% if ga_id %}<script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -32,13 +34,14 @@ if(c)gtag("consent","update",c==="granted"?on:off);})();
 gtag("js",new Date());gtag("config","{{ ga_id }}");
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
-<script defer src="{{ base }}/track.js?v={{ v }}"></script>{% endif %}
+<script defer src="{{ root }}/track.js?v={{ v }}"></script>{% endif %}
 </head>
 <body>
 <header class="top">
   <div class="container">
-    <a class="logo" href="{{ base }}/"><b lang="te">తెలుగు క్యాలెండర్</b><span>Telugu Panchangam for your city abroad</span></a>
-    <nav aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ base }}/guides/">Guides</a><a href="{{ base }}/about.html">About</a></nav>
+    <a class="logo" href="{{ base }}/"><b lang="{{ L.code }}">{{ L.logo }}</b><span>{{ L.site }} for your city abroad</span></a>
+    <nav aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav>
+    <nav class="langs" aria-label="Language">{% for o in langs %}<a href="{{ alt[o.code] }}" lang="{{ o.code }}" hreflang="{{ o.code }}"{% if o.code == L.code %} aria-current="true"{% endif %} data-ev="lang_switch" data-kind="{{ o.code }}" style="font-family:'{{ o.font }}',sans-serif">{{ o.native }}</a>{% endfor %}</nav>
     <label class="sr-only" for="citypick">Your city</label>
     <select class="citypick" id="citypick" onchange="location.href='{{ base }}/'+this.value+'/'">
       {% if not city %}<option value="" selected disabled>Choose your city</option>{% endif %}
@@ -55,12 +58,12 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
   <div class="container">
     <p>Every time on this site is calculated for the city shown, using the Swiss Ephemeris with Lahiri ayanamsa and amanta months. Temples and families may follow other traditions, so confirm important ceremonies with your priest. The calculation code is open source under the AGPL-3.0.</p>
     <ul>
-      <li><a href="{{ base }}/about.html">About</a></li>
-      <li><a href="{{ base }}/methodology.html">How we calculate</a></li>
-      <li><a href="{{ base }}/guides/">Guides</a></li>
-      <li><a href="{{ base }}/contact.html">Contact</a></li>
-      <li><a href="{{ base }}/privacy.html">Privacy</a></li>
-      <li><a href="{{ base }}/terms.html">Terms</a></li>
+      <li><a href="{{ root }}/about.html">About</a></li>
+      <li><a href="{{ root }}/methodology.html">How we calculate</a></li>
+      <li><a href="{{ root }}/guides/">Guides</a></li>
+      <li><a href="{{ root }}/contact.html">Contact</a></li>
+      <li><a href="{{ root }}/privacy.html">Privacy</a></li>
+      <li><a href="{{ root }}/terms.html">Terms</a></li>
       {% if ga_id %}<li><button type="button" class="linkish" onclick="window.PANCHANG_CONSENT&&PANCHANG_CONSENT()">Cookie settings</button></li>{% endif %}
       <li><a href="https://github.com/sriharsha71187/telugu-panchang">Source code</a></li>
     </ul>

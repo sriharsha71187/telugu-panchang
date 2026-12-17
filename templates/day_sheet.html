@@ -1,14 +1,14 @@
-<div class="leaf-top"><span>{{ sample.date|monthyear }}</span><span lang="te">{{ sample.month.te|masam }}{% if sample.month.adhika %} (అధిక){% endif %}</span></div>
+<div class="leaf-top"><span>{{ sample.date|monthyear }}</span><span lang="{{ L.code }}">{{ sample.month.te|masam(L) }}{% if sample.month.adhika %} ({{ L.adhika }}){% endif %}</span></div>
 <div class="leaf-day num">{{ sample.date|dnum }}</div>
-<div class="leaf-vara" lang="te">{{ sample.vara.te }}<small>{{ sample.vara.en }}, {{ pk[sample.paksha] }}</small></div>
+<div class="leaf-vara" lang="{{ L.code }}">{{ sample.vara.te }}<small>{{ sample.vara.en }}, {{ pk[sample.paksha] }}</small></div>
 {% if sample.events %}<div class="leaf-events">{% for e in sample.events %}<span class="chip chip--{{ e.kind }}">{{ e.te }}</span>{% endfor %}</div>{% endif %}
 <div class="leaf-tn">
-  <div><span class="k" lang="te">తిథి</span><b lang="te">{{ sample.tithi[0].te }}</b><span class="en">{{ sample.tithi[0].en }}</span><span class="till">till {{ sample.tithi[0].end }}</span></div>
-  <div><span class="k" lang="te">నక్షత్రం</span><b lang="te">{{ sample.nakshatra[0].te }}</b><span class="en">{{ sample.nakshatra[0].en }}</span><span class="till">till {{ sample.nakshatra[0].end }}</span></div>
+  <div><span class="k" lang="{{ L.code }}">{{ L.labels.tithi }}</span><b lang="{{ L.code }}">{{ sample.tithi[0].te }}</b><span class="en">{{ sample.tithi[0].en }}</span><span class="till">till {{ sample.tithi[0].end }}</span></div>
+  <div><span class="k" lang="{{ L.code }}">{{ L.labels.nakshatra }}</span><b lang="{{ L.code }}">{{ sample.nakshatra[0].te }}</b><span class="en">{{ sample.nakshatra[0].en }}</span><span class="till">till {{ sample.nakshatra[0].end }}</span></div>
 </div>
-<div class="leaf-sun"><span><span lang="te">సూర్యోదయం</span> <b class="num">{{ sample.sunrise }}</b></span><span><span lang="te">సూర్యాస్తమయం</span> <b class="num">{{ sample.sunset }}</b></span></div>
+<div class="leaf-sun"><span><span lang="{{ L.code }}">{{ L.labels.sunrise }}</span> <b class="num">{{ sample.sunrise }}</b></span><span><span lang="{{ L.code }}">{{ L.labels.sunset }}</span> <b class="num">{{ sample.sunset }}</b></span></div>
 <div class="leaf-band">
-  {% for k, te in [('rahu','రాహుకాలం'),('yamagandam','యమగండం'),('gulika','గుళిక')] %}{% set r = sample[k].split(' to ') %}<div><span lang="te">{{ te }}</span><b class="num">{{ r[0] }}</b><i>to {{ r[1] }}</i></div>{% endfor %}
+  {% for k, te in [('rahu', L.labels.rahu),('yamagandam', L.labels.yama),('gulika', L.labels.gulika)] %}{% set r = sample[k].split(' to ') %}<div><span lang="{{ L.code }}">{{ te }}</span><b class="num">{{ r[0] }}</b><i>to {{ r[1] }}</i></div>{% endfor %}
 </div>
 {% if full %}<dl class="leaf-more">
   <dt>Yoga</dt><dd>{{ sample.yoga.en }}, till {{ sample.yoga.end }}</dd>

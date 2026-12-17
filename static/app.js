@@ -1,18 +1,22 @@
 var PANCHANG = (function () {
-  var PK = { Shukla: "శుక్ల పక్షం", Krishna: "కృష్ణ పక్షం" };
+  // labels for the page's language (engine/lang.py client_labels), Telugu when absent
+  var L = window.PANCHANG_L || { code: "te", en: "Telugu", font: "Anek Telugu", masam: " మాసం", strip: "ం", adhika: "అధిక",
+    pk: { Shukla: "శుక్ల పక్షం", Krishna: "కృష్ణ పక్షం" },
+    labels: { tithi: "తిథి", nakshatra: "నక్షత్రం", sunrise: "సూర్యోదయం", sunset: "సూర్యాస్తమయం", rahu: "రాహుకాలం", yama: "యమగండం", gulika: "గుళిక" } };
+  var PK = L.pk, T = L.labels, LC = L.code, ROOT = window.PANCHANG_ROOT || "";
   function todayIn(tz) {
     return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   }
   function dt(iso) { return new Date(iso + "T12:00:00"); }
-  function masam(te) { return (te.slice(-1) === "ం" ? te.slice(0, -1) : te) + " మాసం"; }
+  function masam(te) { return (L.strip && te.slice(-L.strip.length) === L.strip ? te.slice(0, -L.strip.length) : te) + L.masam; }
   function band(d) {
-    return [["rahu", "రాహుకాలం"], ["yamagandam", "యమగండం"], ["gulika", "గుళిక"]].map(function (p) {
+    return [["rahu", T.rahu], ["yamagandam", T.yama], ["gulika", T.gulika]].map(function (p) {
       var r = d[p[0]].split(" to ");
-      return '<div><span lang="te">' + p[1] + '</span><b class="num">' + r[0] + '</b><i>to ' + r[1] + '</i></div>';
+      return '<div><span lang="' + LC + '">' + p[1] + '</span><b class="num">' + r[0] + '</b><i>to ' + r[1] + '</i></div>';
     }).join("");
   }
   function tn(label, x) {
-    return '<div><span class="k" lang="te">' + label + '</span><b lang="te">' + x.te + '</b><span class="en">' + x.en + '</span><span class="till">till ' + x.end + '</span></div>';
+    return '<div><span class="k" lang="' + LC + '">' + label + '</span><b lang="' + LC + '">' + x.te + '</b><span class="en">' + x.en + '</span><span class="till">till ' + x.end + '</span></div>';
   }
   function leaf(d, full) {
     var ev = d.events.length ? '<div class="leaf-events">' + d.events.map(function (e) {
@@ -21,11 +25,11 @@ var PANCHANG = (function () {
     var more = full ? '<dl class="leaf-more"><dt>Yoga</dt><dd>' + d.yoga.en + ', till ' + d.yoga.end + '</dd><dt>Karana</dt><dd>' + d.karana.en + ', till ' + d.karana.end + '</dd>' +
       (d.abhijit ? '<dt>Abhijit muhurtam</dt><dd class="num">' + d.abhijit + '</dd>' : '') +
       (d.tithi.length > 1 ? '<dt>Next tithi</dt><dd>' + d.tithi[1].en + ', till ' + d.tithi[1].end + '</dd>' : '') + '</dl>' : '';
-    return '<div class="leaf-top"><span>' + dt(d.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }) + '</span><span lang="te">' + masam(d.month.te) + (d.month.adhika ? ' (అధిక)' : '') + '</span></div>' +
+    return '<div class="leaf-top"><span>' + dt(d.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }) + '</span><span lang="' + LC + '">' + masam(d.month.te) + (d.month.adhika ? ' (' + L.adhika + ')' : '') + '</span></div>' +
       '<div class="leaf-day num">' + dt(d.date).getDate() + '</div>' +
-      '<div class="leaf-vara" lang="te">' + d.vara.te + '<small>' + d.vara.en + ', ' + PK[d.paksha] + '</small></div>' + ev +
-      '<div class="leaf-tn">' + tn("తిథి", d.tithi[0]) + tn("నక్షత్రం", d.nakshatra[0]) + '</div>' +
-      '<div class="leaf-sun"><span><span lang="te">సూర్యోదయం</span> <b class="num">' + d.sunrise + '</b></span><span><span lang="te">సూర్యాస్తమయం</span> <b class="num">' + d.sunset + '</b></span></div>' +
+      '<div class="leaf-vara" lang="' + LC + '">' + d.vara.te + '<small>' + d.vara.en + ', ' + PK[d.paksha] + '</small></div>' + ev +
+      '<div class="leaf-tn">' + tn(T.tithi, d.tithi[0]) + tn(T.nakshatra, d.nakshatra[0]) + '</div>' +
+      '<div class="leaf-sun"><span><span lang="' + LC + '">' + T.sunrise + '</span> <b class="num">' + d.sunrise + '</b></span><span><span lang="' + LC + '">' + T.sunset + '</span> <b class="num">' + d.sunset + '</b></span></div>' +
       '<div class="leaf-band">' + band(d) + '</div>' + more;
   }
 
@@ -45,7 +49,7 @@ var PANCHANG = (function () {
   function inDays(n) { return n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"; }
   function shareText(c, d, fest) {
     var t = d.tithi[0], lines = [
-      "Telugu panchangam for " + c.name + ", " + pretty(d.date),
+      L.en + " panchangam for " + c.name + ", " + pretty(d.date),
       "Tithi: " + t.en + " (" + t.te + ") till " + t.end,
       "Nakshatra: " + d.nakshatra[0].en + " till " + d.nakshatra[0].end,
       "Rahu kalam: " + d.rahu,
@@ -64,12 +68,12 @@ var PANCHANG = (function () {
         : x.e.page ? c.base + "/festivals/" + x.e.page + ".html" : c.base + "/#festivals";
       html += '<a class="ahead ahead--' + p[0] + '" href="' + href + '" data-ev="countdown_click" data-kind="' + p[0] + '">' +
         '<span class="ahead-n">' + when(x.days) + '</span><span class="ahead-t"><small>' + p[2] + '</small>' +
-        (p[0] === "festival" ? '<b lang="te">' + x.e.te + '</b><span>' + x.e.en + ", " + pretty(x.date) + '</span>'
+        (p[0] === "festival" ? '<b lang="' + LC + '">' + x.e.te + '</b><span>' + x.e.en + ", " + pretty(x.date) + '</span>'
           : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + "</span>") + "</span></a>";
     });
     html += "</div>";
     var t = data[i + 1];
-    if (t) html += '<p class="leaf-tomorrow"><b>' + (i === today ? "Tomorrow, " : "Next day, ") + pretty(t.date) + ':</b> <span lang="te">' +
+    if (t) html += '<p class="leaf-tomorrow"><b>' + (i === today ? "Tomorrow, " : "Next day, ") + pretty(t.date) + ':</b> <span lang="' + LC + '">' +
       t.tithi[0].te + "</span> (" + t.tithi[0].en + ") till " + t.tithi[0].end + ". Rahu kalam " + t.rahu + ".</p>";
     html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(shareText(c, data[i], fest)) +
       '" target="_blank" rel="noopener" data-ev="share_whatsapp">' + WA_ICON + '<span>Share on WhatsApp</span></a>' +
@@ -84,7 +88,7 @@ var PANCHANG = (function () {
     cv.width = W; cv.height = H;
     var css = getComputedStyle(document.documentElement);
     function v(n) { return css.getPropertyValue(n).trim(); }
-    var TE = '"Anek Telugu", sans-serif', NUM = 'Fraunces, Georgia, serif';
+    var TE = '"' + L.font + '", sans-serif', NUM = 'Fraunces, Georgia, serif';
     g.fillStyle = v("--turmeric"); g.fillRect(0, 0, W, H);
     var x0 = 60, y0 = 60, w = W - 120, h = H - 170;
     g.fillStyle = v("--leaf"); g.fillRect(x0, y0, w, h);
@@ -98,17 +102,17 @@ var PANCHANG = (function () {
     g.fillStyle = v("--muted"); g.font = "500 32px " + TE; g.fillText(d.vara.en + ", " + PK[d.paksha], W / 2, y0 + 492);
     g.strokeStyle = v("--rule"); g.lineWidth = 3; g.setLineDash([12, 10]);
     g.beginPath(); g.moveTo(x0 + 40, y0 + 535); g.lineTo(x0 + w - 40, y0 + 535); g.stroke(); g.setLineDash([]);
-    [["తిథి", d.tithi[0]], ["నక్షత్రం", d.nakshatra[0]]].forEach(function (p, k) {
+    [[T.tithi, d.tithi[0]], [T.nakshatra, d.nakshatra[0]]].forEach(function (p, k) {
       var cx = x0 + w / 4 + k * w / 2;
       g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(p[0], cx, y0 + 590);
       g.fillStyle = v("--ink"); g.font = "700 54px " + TE; g.fillText(p[1].te, cx, y0 + 652);
       g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(p[1].en, cx, y0 + 697); g.fillText("till " + p[1].end, cx, y0 + 737);
     });
     g.fillStyle = v("--ink"); g.font = "600 34px " + TE;
-    g.fillText("సూర్యోదయం " + d.sunrise + "     సూర్యాస్తమయం " + d.sunset, W / 2, y0 + 805);
+    g.fillText(T.sunrise + " " + d.sunrise + "     " + T.sunset + " " + d.sunset, W / 2, y0 + 805);
     var by = y0 + 840, bh = 170;
     g.fillStyle = v("--ink"); g.fillRect(x0, by, w, bh);
-    [["రాహుకాలం", d.rahu], ["యమగండం", d.yamagandam], ["గుళిక", d.gulika]].forEach(function (p, k) {
+    [[T.rahu, d.rahu], [T.yama, d.yamagandam], [T.gulika, d.gulika]].forEach(function (p, k) {
       var cx = x0 + w / 6 + k * w / 3, r = p[1].split(" to ");
       g.fillStyle = v("--on-ink-muted"); g.font = "500 30px " + TE; g.fillText(p[0], cx, by + 50);
       g.fillStyle = v("--leaf"); g.font = "700 40px " + TE; g.fillText(r[0], cx, by + 102);
@@ -123,13 +127,13 @@ var PANCHANG = (function () {
     return cv;
   }
   function savePicture(c, d, fest) {
-    var fonts = document.fonts ? Promise.all([document.fonts.load('800 100px Fraunces', "0123456789"), document.fonts.load('700 40px "Anek Telugu"', "తిథి")]) : Promise.resolve();
+    var fonts = document.fonts ? Promise.all([document.fonts.load('800 100px Fraunces', "0123456789"), document.fonts.load('700 40px "' + L.font + '"', T.tithi)]) : Promise.resolve();
     return fonts.catch(function () {}).then(function () {
       picture(c, d, fest).toBlob(function (blob) {
         var name = "panchangam-" + c.slug + "-" + d.date + ".png";
         var file = window.File ? new File([blob], name, { type: "image/png" }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], text: "Telugu panchangam for " + c.name + ", " + pretty(d.date) }).catch(function () {});
+          navigator.share({ files: [file], text: L.en + " panchangam for " + c.name + ", " + pretty(d.date) }).catch(function () {});
         } else {
           var a = document.createElement("a");
           a.href = URL.createObjectURL(blob); a.download = name;
@@ -154,7 +158,7 @@ var PANCHANG = (function () {
       var href = e.page ? c.base + "/festivals/" + e.page + ".html" : e.kind === "ekadashi" && data[k].date.slice(0, 4) == c.year ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html" : "";
       var d = dt(data[k].date), inner = '<span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b><small>' +
         d.toLocaleDateString("en-US", { weekday: "short" }) + "</small></span>" +
-        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="te">' + e.te + "</span></span></p>" : '<p><b lang="te">' + e.te + "</b><span>" + e.en + "</span></p>");
+        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b><span>" + e.en + "</span></p>");
       out.push(href ? '<a href="' + href + '" class="card card--' + e.kind + '">' + inner + "</a>" : '<div class="card card--' + e.kind + '">' + inner + "</div>");
     });
     return out.join("");
@@ -225,7 +229,7 @@ var PANCHANG = (function () {
   function sw(base) {
     if (!("serviceWorker" in navigator) || swBase !== null) return;
     swBase = base;
-    navigator.serviceWorker.register(base + "/sw.js", { scope: base + "/" }).catch(function () {});
+    navigator.serviceWorker.register(ROOT + "/sw.js", { scope: ROOT + "/" }).catch(function () {});
   }
   function swSend(msg) {
     if (!("serviceWorker" in navigator) || !window.Notification || Notification.permission !== "granted") return;
@@ -256,7 +260,7 @@ var PANCHANG = (function () {
             try { localStorage.setItem("panchang-notify", c.slug); } catch (e) {}
             city.on = true;
             if (reg.active) reg.active.postMessage(city);
-            reg.showNotification("Reminders on for " + c.name, { body: "We’ll remind you of Ekadashi and festival days.", icon: c.base + "/icons/icon-192.png", tag: "panchang-welcome" });
+            reg.showNotification("Reminders on for " + c.name, { body: "We’ll remind you of Ekadashi and festival days.", icon: ROOT + "/icons/icon-192.png", tag: "panchang-welcome" });
             done(periodic);
           });
         });
