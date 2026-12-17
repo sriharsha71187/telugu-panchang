@@ -1,0 +1,15 @@
+{# Under today's times: next festival and Ekadashi, tomorrow, and sharing. static/app.js renders the same markup (extras()). #}
+{% macro when(n) %}{% if n == 0 %}<b>Today</b>{% elif n == 1 %}<b>1</b>day{% else %}<b class="num">{{ n }}</b>days{% endif %}{% endmacro %}
+<div class="leaf-ahead">
+  {% for kind, e, label in [('festival', x.fest, 'Next festival'), ('ekadashi', x.ek, 'Next Ekadashi')] if e %}
+  <a class="ahead ahead--{{ kind }}" href="{{ e.href }}" data-ev="countdown_click" data-kind="{{ kind }}">
+    <span class="ahead-n">{{ when(e.days) }}</span>
+    <span class="ahead-t"><small>{{ label }}</small>{% if kind == 'festival' %}<b lang="te">{{ e.te }}</b><span>{{ e.en }}, {{ e.date|pretty }}</span>{% else %}<b>{{ e.en }}</b><span>{{ e.date|pretty }}</span>{% endif %}</span>
+  </a>
+  {% endfor %}
+</div>
+{% if x.tomorrow %}{% set t = x.tomorrow %}<p class="leaf-tomorrow"><b>Tomorrow, {{ t.date|pretty }}:</b> <span lang="te">{{ t.tithi[0].te }}</span> ({{ t.tithi[0].en }}) till {{ t.tithi[0].end }}. Rahu kalam {{ t.rahu }}.</p>{% endif %}
+<div class="leaf-share">
+  <a class="btn btn--wa" href="https://wa.me/?text={{ x.wa|urlencode }}" target="_blank" rel="noopener" data-ev="share_whatsapp">Send to family on WhatsApp</a>
+  <button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button>
+</div>

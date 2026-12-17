@@ -28,6 +28,144 @@ var PANCHANG = (function () {
       '<div class="leaf-sun"><span><span lang="te">సూర్యోదయం</span> <b class="num">' + d.sunrise + '</b></span><span><span lang="te">సూర్యాస్తమయం</span> <b class="num">' + d.sunset + '</b></span></div>' +
       '<div class="leaf-band">' + band(d) + '</div>' + more;
   }
+
+  var WD = { month: "short", day: "numeric", weekday: "short" };
+  function pretty(iso) { return dt(iso).toLocaleDateString("en-US", WD); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // the next festival and Ekadashi on or after day i
+  function nextOf(data, i, kind) {
+    for (var k = i; k < data.length; k++) for (var j = 0; j < data[k].events.length; j++) {
+      var e = data[k].events[j];
+      if (e.kind === kind) return { e: e, date: data[k].date, days: k - i };
+    }
+    return null;
+  }
+  function when(n) { return n === 0 ? "<b>Today</b>" : n === 1 ? "<b>1</b>day" : '<b class="num">' + n + "</b>days"; }
+  function inDays(n) { return n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"; }
+  function shareText(c, d, fest) {
+    var t = d.tithi[0], lines = [
+      "Telugu panchangam for " + c.name + ", " + pretty(d.date),
+      "Tithi: " + t.en + " (" + t.te + ") till " + t.end,
+      "Nakshatra: " + d.nakshatra[0].en + " till " + d.nakshatra[0].end,
+      "Rahu kalam: " + d.rahu,
+      "Sunrise " + d.sunrise + ", sunset " + d.sunset];
+    if (fest) lines.push("Next festival: " + fest.e.en + " " + inDays(fest.days));
+    lines.push(c.url + "?utm_source=whatsapp&utm_medium=share");
+    return lines.join("\n");
+  }
+  // c = { base, year, slug, name, url }; i = the day on the leaf; today = the visitor's today
+  function extras(c, data, i, today) {
+    var fest = nextOf(data, today, "festival"), ek = nextOf(data, today, "ekadashi"), html = '<div class="leaf-ahead">';
+    [["festival", fest, "Next festival"], ["ekadashi", ek, "Next Ekadashi"]].forEach(function (p) {
+      var x = p[1];
+      if (!x) return;
+      var href = p[0] === "ekadashi" ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html"
+        : x.e.page ? c.base + "/festivals/" + x.e.page + ".html" : c.base + "/#festivals";
+      html += '<a class="ahead ahead--' + p[0] + '" href="' + href + '" data-ev="countdown_click" data-kind="' + p[0] + '">' +
+        '<span class="ahead-n">' + when(x.days) + '</span><span class="ahead-t"><small>' + p[2] + '</small>' +
+        (p[0] === "festival" ? '<b lang="te">' + x.e.te + '</b><span>' + x.e.en + ", " + pretty(x.date) + '</span>'
+          : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + "</span>") + "</span></a>";
+    });
+    html += "</div>";
+    var t = data[i + 1];
+    if (t) html += '<p class="leaf-tomorrow"><b>' + (i === today ? "Tomorrow, " : "Next day, ") + pretty(t.date) + ':</b> <span lang="te">' +
+      t.tithi[0].te + "</span> (" + t.tithi[0].en + ") till " + t.tithi[0].end + ". Rahu kalam " + t.rahu + ".</p>";
+    html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(shareText(c, data[i], fest)) +
+      '" target="_blank" rel="noopener" data-ev="share_whatsapp">Send to family on WhatsApp</a>' +
+      '<button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button></div>';
+    return html;
+  }
+
+  // A 1080 x 1350 picture of the day's leaf, for WhatsApp status or family groups.
+  function picture(c, d, fest) {
+    var W = 1080, H = 1350, cv = document.createElement("canvas"), g = cv.getContext("2d");
+    cv.width = W; cv.height = H;
+    var css = getComputedStyle(document.documentElement);
+    function v(n) { return css.getPropertyValue(n).trim(); }
+    var TE = '"Anek Telugu", sans-serif', NUM = 'Fraunces, Georgia, serif';
+    g.fillStyle = v("--turmeric"); g.fillRect(0, 0, W, H);
+    var x0 = 60, y0 = 60, w = W - 120, h = H - 170;
+    g.fillStyle = v("--leaf"); g.fillRect(x0, y0, w, h);
+    for (var sx = x0; sx < x0 + w; sx += 12) { g.fillStyle = v("--red"); g.fillRect(sx, y0, 10, 22); g.fillStyle = v("--red-2"); g.fillRect(sx + 10, y0, 2, 22); }
+    g.textBaseline = "alphabetic"; g.fillStyle = v("--red");
+    g.font = "700 34px " + TE; g.textAlign = "left";
+    g.fillText(dt(d.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }), x0 + 40, y0 + 80);
+    g.textAlign = "right"; g.fillText(masam(d.month.te), x0 + w - 40, y0 + 80);
+    g.textAlign = "center"; g.font = "800 280px " + NUM; g.fillText(String(dt(d.date).getDate()), W / 2, y0 + 360);
+    g.fillStyle = v("--ink"); g.font = "700 64px " + TE; g.fillText(d.vara.te, W / 2, y0 + 445);
+    g.fillStyle = v("--muted"); g.font = "500 32px " + TE; g.fillText(d.vara.en + ", " + PK[d.paksha], W / 2, y0 + 492);
+    g.strokeStyle = v("--rule"); g.lineWidth = 3; g.setLineDash([12, 10]);
+    g.beginPath(); g.moveTo(x0 + 40, y0 + 535); g.lineTo(x0 + w - 40, y0 + 535); g.stroke(); g.setLineDash([]);
+    [["తిథి", d.tithi[0]], ["నక్షత్రం", d.nakshatra[0]]].forEach(function (p, k) {
+      var cx = x0 + w / 4 + k * w / 2;
+      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(p[0], cx, y0 + 590);
+      g.fillStyle = v("--ink"); g.font = "700 54px " + TE; g.fillText(p[1].te, cx, y0 + 652);
+      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(p[1].en, cx, y0 + 697); g.fillText("till " + p[1].end, cx, y0 + 737);
+    });
+    g.fillStyle = v("--ink"); g.font = "600 34px " + TE;
+    g.fillText("సూర్యోదయం " + d.sunrise + "     సూర్యాస్తమయం " + d.sunset, W / 2, y0 + 805);
+    var by = y0 + 840, bh = 170;
+    g.fillStyle = v("--ink"); g.fillRect(x0, by, w, bh);
+    [["రాహుకాలం", d.rahu], ["యమగండం", d.yamagandam], ["గుళిక", d.gulika]].forEach(function (p, k) {
+      var cx = x0 + w / 6 + k * w / 3, r = p[1].split(" to ");
+      g.fillStyle = v("--on-ink-muted"); g.font = "500 30px " + TE; g.fillText(p[0], cx, by + 50);
+      g.fillStyle = v("--leaf"); g.font = "700 40px " + TE; g.fillText(r[0], cx, by + 102);
+      g.fillStyle = v("--on-ink-muted"); g.font = "500 28px " + TE; g.fillText("to " + r[1], cx, by + 145);
+    });
+    if (fest) {
+      g.fillStyle = v("--red"); g.font = "700 40px " + TE;
+      g.fillText(fest.e.te + "  " + inDays(fest.days), W / 2, by + bh + 80);
+      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(fest.e.en + ", " + pretty(fest.date), W / 2, by + bh + 125);
+    }
+    g.fillStyle = v("--ink"); g.font = "700 36px " + TE; g.fillText(c.name + "   ·   " + c.url.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 48);
+    return cv;
+  }
+  function savePicture(c, d, fest) {
+    var fonts = document.fonts ? Promise.all([document.fonts.load('800 100px Fraunces', "0123456789"), document.fonts.load('700 40px "Anek Telugu"', "తిథి")]) : Promise.resolve();
+    return fonts.catch(function () {}).then(function () {
+      picture(c, d, fest).toBlob(function (blob) {
+        var name = "panchangam-" + c.slug + "-" + d.date + ".png";
+        var file = window.File ? new File([blob], name, { type: "image/png" }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: "Telugu panchangam for " + c.name + ", " + pretty(d.date) }).catch(function () {});
+        } else {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }
+      }, "image/png");
+    });
+  }
+  // wires the extras block for the leaf's current day
+  function renderExtras(c, data, i, today) {
+    var box = document.getElementById("extra");
+    if (!box) return;
+    box.innerHTML = extras(c, data, i, today);
+    var b = box.querySelector("[data-share-img]");
+    if (b) b.onclick = function () { savePicture(c, data[i], nextOf(data, today, "festival")); };
+  }
+  function cards(c, data, today) {
+    var out = [];
+    for (var k = today; k < data.length && out.length < 6; k++) data[k].events.forEach(function (e) {
+      if (e.kind === "vrat" || out.length >= 6) return;
+      var href = e.page ? c.base + "/festivals/" + e.page + ".html" : e.kind === "ekadashi" && data[k].date.slice(0, 4) == c.year ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html" : "";
+      var d = dt(data[k].date), inner = '<span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b><small>' +
+        d.toLocaleDateString("en-US", { weekday: "short" }) + "</small></span>" +
+        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="te">' + e.te + "</span></span></p>" : '<p><b lang="te">' + e.te + "</b><span>" + e.en + "</span></p>");
+      out.push(href ? '<a href="' + href + '" class="card card--' + e.kind + '">' + inner + "</a>" : '<div class="card card--' + e.kind + '">' + inner + "</div>");
+    });
+    return out.join("");
+  }
+  // Without a saved city: the time zone's main Telugu city, then the nearest one if the visitor shares their location.
+  var TZ_CITY = { "America/Chicago": "dallas-tx", "America/Los_Angeles": "san-jose-ca", "America/New_York": "edison-nj",
+    "America/Detroit": "detroit-mi", "America/Phoenix": "phoenix-az", "America/Toronto": "toronto-on", "America/Vancouver": "vancouver-bc",
+    "America/Indiana/Indianapolis": "columbus-oh", "America/Kentucky/Louisville": "columbus-oh", "America/Denver": "phoenix-az",
+    "America/Edmonton": "vancouver-bc", "America/Winnipeg": "chicago-il", "America/Montreal": "toronto-on", "America/Halifax": "boston-ma" };
+  function km(a, b, c, d) {
+    var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));
+  }
   function load(base, slug, cb) {
     fetch(base + "/" + slug + "/data.json").then(function (r) { return r.json(); }).then(cb);
   }
@@ -35,15 +173,20 @@ var PANCHANG = (function () {
     for (var k = 0; k < data.length; k++) if (data[k].date === iso) return k;
     return 0;
   }
+  function remember(slug, tz, name) {
+    try { localStorage.setItem("panchang-city", JSON.stringify({ slug: slug, tz: tz, name: name })); } catch (e) {}
+  }
   return {
-    city: function (base, slug, tz, name) {
-      try { localStorage.setItem("panchang-city", JSON.stringify({ slug: slug, tz: tz, name: name })); } catch (e) {}
+    city: function (base, slug, tz, name, year, origin) {
+      remember(slug, tz, name);
+      var c = { base: base, year: year, slug: slug, name: name, url: origin + base + "/" + slug + "/" };
       load(base, slug, function (data) {
         var today = indexOf(data, todayIn(tz)), i = today;
         var box = document.getElementById("today");
         var prev = document.getElementById("prev"), next = document.getElementById("next"), now = document.getElementById("now");
         function show() {
           box.innerHTML = leaf(data[i], true);
+          renderExtras(c, data, i, today);
           prev.disabled = i === 0; next.disabled = i === data.length - 1; now.disabled = i === today;
         }
         show();
@@ -52,19 +195,51 @@ var PANCHANG = (function () {
         now.onclick = function () { i = today; show(); };
       });
     },
-    home: function (base) {
-      var saved = null;
+    home: function (base, year, cities) {
+      var bySlug = {};
+      cities.forEach(function (r) { bySlug[r[0]] = r; });
+      var saved = null, how = "saved", zone = "";
       try { saved = JSON.parse(localStorage.getItem("panchang-city")); } catch (e) {}
-      if (!saved) return;
-      load(base, saved.slug, function (data) {
-        var d = data[indexOf(data, todayIn(saved.tz))];
-        var box = document.getElementById("today"), nav = box.querySelector(".leaf-nav");
-        box.innerHTML = leaf(d, false);
-        box.appendChild(nav);
-        document.getElementById("leaf-city").textContent = saved.name;
-        document.getElementById("leaf-city-2").textContent = saved.name;
-        document.getElementById("leaf-link").href = base + "/" + saved.slug + "/";
-      });
+      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      if (!saved || !bySlug[saved.slug]) {
+        var r = bySlug[TZ_CITY[zone]] || cities[0];
+        saved = { slug: r[0], name: r[1], tz: r[2] };
+        how = TZ_CITY[zone] ? "timezone" : "default";
+      }
+      var locate = document.getElementById("locate-btn");
+      function show(city, how) {
+        var c = { base: base, year: year, slug: city.slug, name: city.name, url: location.origin + base + "/" + city.slug + "/" };
+        load(base, city.slug, function (data) {
+          var today = indexOf(data, todayIn(city.tz));
+          document.getElementById("today").innerHTML = leaf(data[today], false);
+          renderExtras(c, data, today, today);
+          document.getElementById("leaf-city").textContent = city.name;
+          document.getElementById("leaf-city-2").textContent = city.name;
+          document.getElementById("leaf-link").href = base + "/" + city.slug + "/";
+          var h = document.getElementById("up-h"), up = h && h.nextElementSibling;
+          if (h) h.textContent = "Coming up in " + city.name;
+          if (up) up.innerHTML = cards(c, data, today);
+          if (window.gtag) gtag("event", "home_city", { city: city.slug, how: how });
+        });
+      }
+      show(saved, how);
+      if (locate) {
+        if (!navigator.geolocation) locate.hidden = true;
+        locate.onclick = function () {
+          locate.textContent = "Finding you…";
+          navigator.geolocation.getCurrentPosition(function (p) {
+            var best = cities[0], bd = Infinity;
+            cities.forEach(function (r) {
+              var d = km(p.coords.latitude, p.coords.longitude, r[3], r[4]);
+              if (d < bd) { bd = d; best = r; }
+            });
+            var city = { slug: best[0], name: best[1], tz: best[2] };
+            remember(city.slug, city.tz, city.name);
+            locate.textContent = bd > 250 ? "Nearest city we cover, " + Math.round(bd / 1.609) + " miles away" : "Using your location";
+            show(city, "location");
+          }, function () { locate.textContent = "Location not shared"; }, { timeout: 10000, maximumAge: 3600000 });
+        };
+      }
     }
   };
 })();

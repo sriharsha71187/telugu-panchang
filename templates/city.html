@@ -9,6 +9,7 @@
     <article class="leaf" aria-label="Panchangam for the day">
       <div id="today">{% with full = true %}{% include "day_sheet.html" %}{% endwith %}</div>
       <div class="leaf-nav"><button id="prev" type="button">Yesterday</button><button id="now" type="button">Today</button><button id="next" type="button">Tomorrow</button></div>
+      <div id="extra">{% include "leaf_extra.html" %}</div>
     </article>
     {{ ad('rect', 'city-after-today', 'ad--phone-only') }}
   </div>
@@ -38,5 +39,5 @@
   <div class="rail">{{ ad('rail', 'city-rail') }}</div>
 </div>
 <script src="{{ base }}/app.js"></script>
-<script>PANCHANG.city("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}");</script>
+<script>PANCHANG.city("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}", {{ year }}, "{{ base_url }}");</script>
 {% endblock %}

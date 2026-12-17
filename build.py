@@ -125,7 +125,10 @@ def main() -> None:
         public = []
         for d in days:
             r = {k: v for k, v in d.items() if k != "_jd"}
-            r["events"] = [{"en": e["en"], "te": e["te"], "kind": e["kind"]} for e in ev_by_date.get(d["date"], [])]
+            r["events"] = [dict({"en": e["en"], "te": e["te"], "kind": e["kind"]},
+                                **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in MAJOR
+                                   and e["date"].startswith(str(YEAR)) else {}))
+                           for e in ev_by_date.get(d["date"], [])]
             public.append(r)
         write(f"{city.slug}/data.json", json.dumps(public, ensure_ascii=False, separators=(",", ":")))
 
@@ -135,9 +138,11 @@ def main() -> None:
             start = next((k for k, r in enumerate(public) if r["date"] == t), 0)
             week = public[start:start + 7]
             home_sample = public[start]
-            home_up = [e for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:6]
+            home_ahead = ahead(public, start, city)
+            home_up = [linked(e, city) for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:6]
             ugadi = next((e["date"] for e in events if e["slug"] == "ugadi" and e["date"].startswith(str(YEAR))), ugadi)
         sample = next((r for r in public if r["date"] == date.today().isoformat()), year_days[0])
+        city_ahead = ahead(public, public.index(sample), city)
         year_events = [e for e in events if e["date"].startswith(str(YEAR))]
         months = []
         cal = Calendar(firstweekday=6)
@@ -155,8 +160,8 @@ def main() -> None:
                     own.append({"name": sp["name"], "date": grp["date"], "with": len(grp["cities"]) - 1,
                                  "others": others})
         page(f"{city.slug}/index.html", "city.html", city=city, sample=sample,
-             sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_dates(city.tz, YEAR), own_splits=own,
-             upcoming=[e for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
+             x=city_ahead, sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_dates(city.tz, YEAR), own_splits=own,
+             upcoming=[linked(e, city) for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
         for mo in months:
             page(f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
                  months=months)
@@ -211,8 +216,9 @@ def main() -> None:
         page(f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts)
     page("guides/index.html", "guides_index.html", guides=guides)
     fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
-    page("index.html", "home.html", fest_pages=fest_pages, sample=home_sample, upcoming=home_up, week=week, week_city=week_city, ugadi=ugadi,
-         guides=guides, f=facts, fest_guides=fest_guides)
+    page("index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up, week=week, week_city=week_city, ugadi=ugadi,
+         guides=guides, f=facts, fest_guides=fest_guides,
+         cities_js=json.dumps([[c.slug, c.name, c.tz, c.lat, c.lon] for c in CITIES], ensure_ascii=False))
     page("about.html", "about.html", f=facts)
     page("methodology.html", "methodology.html", f=facts)
     page("contact.html", "contact.html")
@@ -227,6 +233,42 @@ def main() -> None:
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write(".nojekyll", "")
     print(f"Built {len(urls)} pages into {OUT}")
+
+
+def linked(e: dict, city) -> dict:
+    """A date card's link: the festival's page, or the city's Ekadashi list."""
+    if e["kind"] == "festival" and e["slug"] in MAJOR and e["date"].startswith(str(YEAR)):
+        return dict(e, href=f"{BASE_PATH}/festivals/{e['slug']}-{YEAR}.html")
+    if e["kind"] == "ekadashi" and e["date"].startswith(str(YEAR)):
+        return dict(e, href=f"{BASE_PATH}/{city.slug}/ekadashi-{YEAR}.html")
+    return e
+
+
+def ahead(public: list, i: int, city) -> dict:
+    """What the leaf shows under today's times: tomorrow, the next festival and Ekadashi, and share links.
+    static/app.js renders the same block in the browser for the visitor's own date and city."""
+    def nxt(kind):
+        for k in range(i, len(public)):
+            for e in public[k]["events"]:
+                if e["kind"] == kind:
+                    href = (f"{BASE_PATH}/festivals/{e['page']}.html" if e.get("page") else f"{BASE_PATH}/#festivals") \
+                        if kind == "festival" else f"{BASE_PATH}/{city.slug}/ekadashi-{YEAR}.html"
+                    return dict(e, date=public[k]["date"], days=k - i, href=href)
+        return None
+    d = public[i]
+    fest = nxt("festival")
+    url = f"{BASE_URL}{BASE_PATH}/{city.slug}/"
+    lines = [f"Telugu panchangam for {city.name}, {pretty(date.fromisoformat(d['date']))}",
+             f"Tithi: {d['tithi'][0]['en']} ({d['tithi'][0]['te']}) till {d['tithi'][0]['end']}",
+             f"Nakshatra: {d['nakshatra'][0]['en']} till {d['nakshatra'][0]['end']}",
+             f"Rahu kalam: {d['rahu']}",
+             f"Sunrise {d['sunrise']}, sunset {d['sunset']}"]
+    if fest:
+        lines.append(f"Next festival: {fest['en']} " + ("today" if fest["days"] == 0 else "tomorrow" if fest["days"] == 1
+                                                         else f"in {fest['days']} days"))
+    lines.append(url + "?utm_source=whatsapp&utm_medium=share")
+    return dict(tomorrow=public[i + 1] if i + 1 < len(public) else None, fest=fest, ek=nxt("ekadashi"),
+                wa="\n".join(lines))
 
 
 def ics(city, events) -> str:
