@@ -34,9 +34,11 @@ OUT = ROOT / "site"
 BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 YEAR = int(os.environ.get("YEAR", "2027"))
-# AdSense publisher id: loads the AdSense script in <head> (site verification, review) and writes ads.txt.
-# Ad slots stay hidden until ADS_CLIENT is set, once real ad units exist.
-ADSENSE_PUB = "ca-pub-5626050917343113"
+# AdSense publisher id ("ca-pub-..."): loads the AdSense script in <head> (site verification, review) and writes ads.txt.
+ADS_CLIENT = ""
+# AdSense ad unit ids per slot kind, e.g. "leader=1234567890,rect=...,rail=...". A slot kind shows only once it has a unit id,
+# so the site carries no empty ad boxes during review. Placement is manual (not Auto ads) to keep pages uncluttered.
+ADS_UNITS = ""
 # IndexNow key (public by design: search engines fetch /{key}.txt to verify pings). See .github/workflows/pages.yml.
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "b4fb55b594255d4aae65859680e855c2")
 # Public analytics IDs (they appear in every page's HTML). Set GA_ID= or CF_BEACON= empty to build without them.
@@ -172,7 +174,8 @@ def main() -> None:
     shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
                   cities=CITIES, zones=grouped(CITIES), today=date.today().isoformat(),
                   month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
-                  ads_client=os.environ.get("ADS_CLIENT", ""), adsense_pub=os.environ.get("ADSENSE_PUB", ADSENSE_PUB),
+                  ads_client=os.environ.get("ADS_CLIENT", ADS_CLIENT),
+                  ad_units=dict(kv.split("=", 1) for kv in os.environ.get("ADS_UNITS", ADS_UNITS).split(",") if "=" in kv),
                   ga_id=os.environ.get("GA_ID", GA_ID), cf_beacon=os.environ.get("CF_BEACON", CF_BEACON))
 
     def write(rel: str, html: str) -> None:
@@ -240,7 +243,7 @@ def main() -> None:
         ensure_ascii=False, indent=1))
     if INDEXNOW_KEY:
         write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
-    pub = os.environ.get("ADSENSE_PUB", ADSENSE_PUB)
+    pub = os.environ.get("ADS_CLIENT", ADS_CLIENT)
     if pub:
         write("ads.txt", f"google.com, {pub.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}{BASE_PATH}/sitemap.xml\n")

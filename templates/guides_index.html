@@ -5,7 +5,6 @@
 {% block body %}
 <h1 class="page-title page-title--s">Guides</h1>
 <p class="lead gap-md">Explanations written for Telugu families in the USA and Canada. Every date in them comes from our own calculations for each city, so they show what changes when you live here.</p>
-{{ ad('leader', 'guides-top') }}
 {% for grp, label in [('dates', 'Dates in North America'), ('basics', 'Panchang basics'), ('festivals', 'Festivals ' ~ year)] %}
 <section class="section">
   <div class="section-head"><h2>{{ label }}</h2></div>
@@ -14,4 +13,5 @@
   </ul>
 </section>
 {% endfor %}
+{{ ad('leader', 'guides-end') }}
 {% endblock %}

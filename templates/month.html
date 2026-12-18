@@ -7,7 +7,6 @@
 <h1>{{ month.name }} {{ year }} in {{ city.name }}</h1>
 <p class="sub">Tithi and nakshatra at sunrise in {{ city.name }}.</p>
 <nav class="monthnav" aria-label="Months">{% for mo in months %}<a href="calendar-{{ year }}-{{ '%02d' % mo.m }}.html"{% if mo.m == month.m %} aria-current="page"{% endif %}>{{ mo.name[:3] }}</a>{% endfor %}</nav>
-{{ ad('leader', 'month-top') }}
 {% set first = (month.weeks|first)|select|first %}{% set last = (month.weeks|last)|select|list|last %}
 <section class="wall">
   <div class="wall-head"><b>{{ month.name }} {{ year }}</b><span lang="{{ L.code }}">{% if first.month.te != last.month.te %}{{ first.month.te[:-1] if L.strip and first.month.te.endswith(L.strip) else first.month.te }}, {% endif %}{{ last.month.te|masam(L) }}</span></div>
@@ -21,5 +20,6 @@
   {% for week in month.weeks %}{% for d in week %}{% if d %}<li{% if d.weekday == 0 %} class="sun"{% endif %}><span class="dd">{{ d.date|wd3 }}<b class="num">{{ d.date|dnum }}</b></span><span><b lang="{{ L.code }}">{{ d.tithi[0].te }}</b> <span class="en">{{ d.tithi[0].en }}, {{ d.nakshatra[0].en }}</span>{% for e in d.events %}<span class="ev ev--{{ e.kind }}">{{ e.te }} {{ e.en }}</span>{% endfor %}</span></li>{% endif %}{% endfor %}{% endfor %}
   </ul>
 </section>
+{{ ad('leader', 'month-end') }}
 {{ citylinks(city, 'month') }}
 {% endblock %}
