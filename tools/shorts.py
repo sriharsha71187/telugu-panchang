@@ -142,14 +142,6 @@ def scenes(x: dict) -> list[Image.Image]:
 
 
 SA = 146.83  # D3, a common tanpura pitch
-MOHANAM = {"S": 1, "R": 9 / 8, "G": 5 / 4, "P": 3 / 2, "D": 5 / 3, "S'": 2, "R'": 9 / 4, ".D": 5 / 6, ".P": 3 / 4}
-# An original melody in raga Mohanam (S R2 G3 P D2), played legato on a bansuri-style flute over the tanpura.
-# "-" holds the previous note. Three phrases; the music loops them and fades at the end of the video.
-MELODY = ("G - G P | D P G R | G - P D | S' - - - | S' D P G | P - D P | G R S R | G - - - |"
-          " P G R S | .D S R G | R - - S | S - - -").replace("|", "").split()
-BEAT = 0.5
-
-
 def _tanpura(t: np.ndarray, secs: float) -> np.ndarray:
     """Four strings (Pa, Sa, Sa, low Sa) plucked in turn; the jawari bridge makes upper harmonics bloom."""
     out = np.zeros_like(t)
@@ -166,41 +158,6 @@ def _tanpura(t: np.ndarray, secs: float) -> np.ndarray:
     return out
 
 
-def _flute(t: np.ndarray, sr: int, start: float = 0.8) -> np.ndarray:
-    """One continuous breath-driven tone (no restarts, so no clicks): smooth glides between notes,
-    a soft dip in breath at each new note, and slow vibrato on held notes."""
-    notes = []
-    for sym in MELODY:
-        if sym == "-":
-            notes[-1][1] += 1
-        else:
-            notes.append([sym, 1])
-    n = len(t)
-    freq = np.full(n, 4 * SA)
-    amp = np.zeros(n)
-    pos, k, prev = start, 0, None
-    while pos < t[-1]:
-        sym, beats = notes[k % len(notes)]
-        f, dur = 4 * SA * MOHANAM[sym], beats * BEAT
-        i0, i1 = int(pos * sr), min(n, int((pos + dur) * sr))
-        tt = np.arange(i1 - i0) / sr
-        f0 = prev if prev else f
-        glide = f0 + (f - f0) * (1 - np.exp(-tt / 0.03))
-        vib = 1 + 0.006 * np.sin(2 * np.pi * 5.2 * tt) * np.clip((tt - 0.4) / 0.4, 0, 1)
-        freq[i0:i1] = glide * vib
-        amp[i0:i1] = 0.75 + 0.25 * np.clip(tt / 0.08, 0, 1)  # small breath accent per note
-        pos, k, prev = pos + dur, k + 1, f
-    amp *= np.clip((t - start) / 0.25, 0, 1)
-    # smooth the amplitude so note changes never step
-    w = int(0.03 * sr)
-    amp = np.convolve(amp, np.ones(w) / w, mode="same")
-    ph = 2 * np.pi * np.cumsum(freq) / sr
-    tone = np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
-    rng = np.random.default_rng(3)
-    breath = np.convolve(rng.normal(0, 1, n), np.ones(12) / 12, mode="same") * 0.05
-    return (tone + breath) * amp
-
-
 def _bell(t: np.ndarray, at: float) -> np.ndarray:
     """A small temple bell: inharmonic partials with long decays."""
     tt = np.clip(t - at, 0, None)
@@ -210,13 +167,45 @@ def _bell(t: np.ndarray, at: float) -> np.ndarray:
     return on * sum(a * np.exp(-tt / d) * np.sin(2 * np.pi * f * r * tt) for r, a, d in parts)
 
 
+# Real veena recordings released CC0 (public domain) on Wikimedia Commons; one excerpt per day, in rotation.
+# (file page, start second). Fetched on first use; if the download fails the synthesized tanpura is used.
+TRACKS = [("Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg", 149, "Pranatarthi Haram, Veena Raja Rao and Veena Gopala Rao"),
+          ("Veena_Kinhal_-_01_-_Haratanaya_Sree.ogg", 227, "Haratanaya Sree, Veena Kinhal"),
+          ("Shri_Nilotpala_Nayike,_rendered_on_the_Veena_by_L_Ramakishnan.ogg", 261, "Shri Nilotpala Nayike, L Ramakrishnan (veena)")]
+
+
+def track_for(d: date):
+    return TRACKS[d.toordinal() % len(TRACKS)]
+
+
+def music(path: Path, secs: float, d: date) -> str:
+    """Write the day's music to path (wav). Returns a credit line, or "" when the synthesized tanpura was used."""
+    name, start, credit = track_for(d)
+    cache = FONT_DIR / name
+    try:
+        if not cache.exists():
+            import urllib.parse
+            req = urllib.request.Request("https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name),
+                                         headers={"User-Agent": "nripanchang-shorts/1.0 (https://nripanchang.com)"})
+            data = urllib.request.urlopen(req, timeout=60).read()
+            FONT_DIR.mkdir(parents=True, exist_ok=True)
+            cache.write_bytes(data)
+        subprocess.run([ffmpeg_bin(), "-y", "-loglevel", "error", "-ss", str(start), "-t", f"{secs:.2f}", "-i", str(cache),
+                        "-af", f"loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.5,afade=t=out:st={max(0, secs - 1.5):.2f}:d=1.5",
+                        "-ac", "2", "-ar", "44100", str(path)], check=True)
+        return f"Music: {credit} (CC0, Wikimedia Commons)"
+    except Exception as exc:  # offline or blocked: fall back to the tanpura alone
+        print(f"music fallback: {exc}", file=sys.stderr)
+        drone(path, secs)
+        return ""
+
+
 def drone(path: Path, secs: float, sr: int = 44100) -> None:
-    """Background music, synthesized here (no samples or recordings): tanpura, bansuri-style flute in Mohanam,
-    and a temple bell at the start."""
+    """Fallback background music, synthesized here: tanpura and a temple bell at the start."""
     t = np.arange(int(secs * sr)) / sr
     def norm(x):
         return x / max(1e-9, np.abs(x).max())
-    out = 0.45 * norm(_tanpura(t, secs)) + 0.45 * norm(_flute(t, sr)) + 0.25 * norm(_bell(t, 0.05))
+    out = norm(_tanpura(t, secs)) + 0.25 * norm(_bell(t, 0.05))
     out *= np.minimum(1, np.minimum(t / 0.05, (secs - t) / 1.5))
     pcm = (np.clip(norm(out) * 0.7, -1, 1) * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as w:
@@ -434,12 +423,12 @@ def choose(x: dict):
     return ("race", fmt_race(x)) if x["d"].toordinal() % 2 == 0 else ("daily", fmt_daily(x))
 
 
-def render(segs, out: Path) -> None:
+def render(segs, out: Path, d: date) -> str:
     fade = 8
     total = sum(s for s, _ in segs)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        drone(tmp / "a.wav", total)
+        credit = music(tmp / "a.wav", total, d)
         ff = ffmpeg_bin()
         proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                  "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
@@ -459,7 +448,8 @@ def render(segs, out: Path) -> None:
             raise SystemExit("ffmpeg failed")
         # mux the music in a second pass (one pass with a piped video and -shortest cut videos short)
         subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(tmp / "v.mp4"), "-i", str(tmp / "a.wav"),
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)], check=True)
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)], check=True)
+    return credit
 
 
 def meta(x: dict) -> dict:
@@ -488,9 +478,11 @@ def main() -> None:
     x = data_for(d)
     fmt = os.environ.get("SHORTS_FORMAT")
     kind, (segs, m) = (fmt, {"event": fmt_event, "race": fmt_race, "daily": fmt_daily}[fmt](x)) if fmt else choose(x)
-    render(segs, out)
+    credit = render(segs, out, d)
     base = meta(x)
     m = dict(base, **m, format=kind)
+    if credit:
+        m["description"] += "\n\n" + credit
     print(json.dumps(dict(m, file=str(out)), ensure_ascii=False))
 
 
