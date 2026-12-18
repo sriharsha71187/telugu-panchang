@@ -8,7 +8,7 @@ language (it began as the Telugu field), so templates and app.js need no per-lan
 """
 from __future__ import annotations
 
-from .panchang import (MONTH_TE, NAK_TE, TITHI_TE, VARA_TE)
+from .panchang import (MONTH_EN, MONTH_TE, NAK_TE, TITHI_TE, VARA_TE)
 
 # (slug, English name, native name, amanta month idx 0=Chaitra, tithi idx 0..29, kala)
 TE_FESTIVALS = [
@@ -102,6 +102,59 @@ ML_SOLAR = [
     dict(type="star", slug="thiruvathira", en="Thiruvathira", te="തിരുവാതിര", sign=8, nak=5, rule="kerala"),
     dict(type="day", slug="makaravilakku", en="Makaravilakku (Makara Sankranti)", te="മകരവിളക്ക്", sign=9, n=1, cut=1.0),
     dict(type="star", slug="attukal-pongala", en="Attukal Pongala", te="ആറ്റുകാൽ പൊങ്കാല", sign=10, nak=10, rule="kerala"),
+]
+
+HI_FESTIVALS = [
+    ("chaitra-navratri", "Chaitra Navratri begins (Hindu New Year)", "चैत्र नवरात्रि", 0, 0, "sunrise"),
+    ("ram-navami", "Ram Navami", "राम नवमी", 0, 8, "madhyahna"),
+    ("hanuman-jayanti", "Hanuman Jayanti", "हनुमान जयंती", 0, 14, "sunrise"),
+    ("akshaya-tritiya", "Akshaya Tritiya", "अक्षय तृतीया", 1, 2, "sunrise6"),
+    ("vat-savitri", "Vat Savitri Vrat", "वट सावित्री व्रत", 1, 29, "sunrise"),
+    ("guru-purnima", "Guru Purnima", "गुरु पूर्णिमा", 3, 14, "sunrise"),
+    ("hariyali-teej", "Hariyali Teej", "हरियाली तीज", 4, 2, "sunrise"),
+    ("nag-panchami", "Nag Panchami", "नाग पंचमी", 4, 4, "sunrise"),
+    ("raksha-bandhan", "Raksha Bandhan", "रक्षा बंधन", 4, 14, "aparahna"),
+    ("krishna-janmashtami", "Krishna Janmashtami", "कृष्ण जन्माष्टमी", 4, 22, "sunrise"),
+    ("hartalika-teej", "Hartalika Teej", "हरतालिका तीज", 5, 2, "sunrise"),
+    ("ganesh-chaturthi", "Ganesh Chaturthi", "गणेश चतुर्थी", 5, 3, "madhyahna"),
+    ("anant-chaturdashi", "Anant Chaturdashi", "अनंत चतुर्दशी", 5, 13, "sunrise"),
+    ("sharad-navratri", "Sharad Navratri begins", "शारदीय नवरात्रि", 6, 0, "sunrise"),
+    ("durga-ashtami", "Durga Ashtami", "दुर्गा अष्टमी", 6, 7, "sunrise"),
+    ("dussehra", "Dussehra (Vijayadashami)", "दशहरा", 6, 9, "aparahna"),
+    ("sharad-purnima", "Sharad Purnima", "शरद पूर्णिमा", 6, 14, "kojagara"),
+    ("karwa-chauth", "Karwa Chauth", "करवा चौथ", 6, 18, "pradosha"),
+    ("dhanteras", "Dhanteras", "धनतेरस", 6, 27, "pradosha"),
+    ("choti-diwali", "Narak Chaturdashi (Choti Diwali)", "नरक चतुर्दशी", 6, 28, "sunrise"),
+    ("diwali", "Diwali (Lakshmi Puja)", "दीपावली", 6, 29, "pradosha"),
+    ("govardhan-puja", "Govardhan Puja", "गोवर्धन पूजा", 7, 0, "daylight"),
+    ("bhai-dooj", "Bhai Dooj", "भाई दूज", 7, 1, "aparahna"),
+    ("chhath-puja", "Chhath Puja", "छठ पूजा", 7, 5, "sunrise"),
+    ("dev-deepawali", "Kartik Purnima (Dev Deepawali)", "कार्तिक पूर्णिमा", 7, 14, "sunrise"),
+    ("vasant-panchami", "Vasant Panchami", "वसंत पंचमी", 10, 4, "purvahna"),
+    ("maha-shivaratri", "Maha Shivaratri", "महाशिवरात्रि", 10, 28, "nishita"),
+    ("holika-dahan", "Holika Dahan", "होलिका दहन", 11, 14, "pradosha"),
+]
+GU_FESTIVALS = [
+    ("ram-navami", "Ram Navami", "રામ નવમી", 0, 8, "madhyahna"),
+    ("hanuman-jayanti", "Hanuman Jayanti", "હનુમાન જયંતી", 0, 14, "sunrise"),
+    ("akshaya-tritiya", "Akshaya Tritiya (Akha Trij)", "અખાત્રીજ", 1, 2, "sunrise6"),
+    ("guru-purnima", "Guru Purnima", "ગુરુ પૂર્ણિમા", 3, 14, "sunrise"),
+    ("raksha-bandhan", "Raksha Bandhan", "રક્ષાબંધન", 4, 14, "aparahna"),
+    ("janmashtami", "Janmashtami", "જન્માષ્ટમી", 4, 22, "sunrise"),
+    ("ganesh-chaturthi", "Ganesh Chaturthi", "ગણેશ ચતુર્થી", 5, 3, "madhyahna"),
+    ("navratri", "Navratri begins", "નવરાત્રી", 6, 0, "sunrise"),
+    ("dussehra", "Dussehra", "દશેરા", 6, 9, "aparahna"),
+    ("sharad-purnima", "Sharad Purnima", "શરદ પૂનમ", 6, 14, "kojagara"),
+    ("dhanteras", "Dhanteras", "ધનતેરસ", 6, 27, "pradosha"),
+    ("kali-chaudas", "Kali Chaudas", "કાળી ચૌદસ", 6, 28, "nishita"),
+    ("diwali", "Diwali (Lakshmi Puja)", "દિવાળી", 6, 29, "pradosha"),
+    ("bestu-varas", "Bestu Varas (Gujarati New Year)", "બેસતું વર્ષ", 7, 0, "sunrise"),
+    ("bhai-bij", "Bhai Bij", "ભાઈબીજ", 7, 1, "aparahna"),
+    ("labh-pancham", "Labh Pancham", "લાભ પાંચમ", 7, 4, "sunrise"),
+    ("dev-diwali", "Dev Diwali (Kartik Purnima)", "દેવ દિવાળી", 7, 14, "pradosha"),
+    ("vasant-panchami", "Vasant Panchami", "વસંત પંચમી", 10, 4, "purvahna"),
+    ("maha-shivaratri", "Maha Shivaratri", "મહાશિવરાત્રી", 10, 28, "nishita"),
+    ("holika-dahan", "Holika Dahan", "હોળી", 11, 14, "pradosha"),
 ]
 
 LANGS = {
@@ -216,6 +269,65 @@ LANGS = {
         holi=None, varalakshmi=None, sankranti=[],
         day_before={"onam": ("uthradam", "Uthradam (first Onam)", "ഉത്രാടം")},
     ),
+    "hi": dict(
+        code="hi", prefix="/hindi", file="hindi", en="Hindi", native="हिन्दी", font="Anek Devanagari",
+        font_fallback="Noto Sans Devanagari", site="Hindi Panchang", logo="हिंदी पंचांग", calendar="lunar",
+        purnimanta=True, ref_city="delhi",
+        tithi=["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी",
+               "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी"],
+        purnima="पूर्णिमा", amavasya="अमावस्या",
+        nakshatra=["अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा", "पुनर्वसु", "पुष्य", "आश्लेषा",
+                   "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी", "हस्त", "चित्रा", "स्वाति", "विशाखा", "अनुराधा",
+                   "ज्येष्ठा", "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा", "श्रवण", "धनिष्ठा", "शतभिषा", "पूर्वा भाद्रपद",
+                   "उत्तरा भाद्रपद", "रेवती"],
+        vara=["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"],
+        month=["चैत्र", "वैशाख", "ज्येष्ठ", "आषाढ़", "श्रावण", "भाद्रपद", "आश्विन", "कार्तिक", "मार्गशीर्ष",
+               "पौष", "माघ", "फाल्गुन"],
+        masam=" मास", strip="", adhika="अधिक", pk={"Shukla": "शुक्ल पक्ष", "Krishna": "कृष्ण पक्ष"},
+        labels=dict(tithi="तिथि", nakshatra="नक्षत्र", sunrise="सूर्योदय", sunset="सूर्यास्त", rahu="राहुकाल",
+                    yama="यमगण्ड", gulika="गुलिक काल", festival="त्योहार", festivals="त्योहार", ekadashi="एकादशी",
+                    ekadashi_dates="एकादशी तिथियाँ", reminder="एकादशी याद", home_h1="आपके शहर का हिंदी पंचांग",
+                    samvatsara="संवत्सर", pradosham="प्रदोष", keep="आज का पंचांग, एक टैप में"),
+        festivals=HI_FESTIVALS, new_year=("chaitra-navratri", "Vikram Samvat {vs}"), vs_from="chaitra",
+        fest_desc="Holi, Ram Navami, Raksha Bandhan, Janmashtami, Navratri, Dussehra, Karwa Chauth, Diwali",
+        about=("Every date and time is calculated for sunrise in your city. Months are purnimanta, as in North India: "
+               "each month ends on the full moon, so the dark fortnight carries the next month's name. Festivals follow "
+               "North Indian custom, including Karwa Chauth, Chhath and Govardhan Puja, and Ekadashi follows the Smarta "
+               "rules. Each city page compares its dates with Delhi."),
+        holi=("Holi", "होली"), varalakshmi=None,
+        sankranti=[("lohri", "Lohri", "लोहड़ी", -1), ("makar-sankranti", "Makar Sankranti", "मकर संक्रांति", 0)],
+        day_before={},
+    ),
+    "gu": dict(
+        code="gu", prefix="/gujarati", file="gujarati", en="Gujarati", native="ગુજરાતી", font="Anek Gujarati",
+        font_fallback="Noto Sans Gujarati", site="Gujarati Panchang", logo="ગુજરાતી પંચાંગ", calendar="lunar",
+        ref_city="ahmedabad",
+        tithi=["પડવો", "બીજ", "ત્રીજ", "ચોથ", "પાંચમ", "છઠ", "સાતમ", "આઠમ", "નોમ", "દશમ", "અગિયારસ", "બારસ",
+               "તેરસ", "ચૌદસ"],
+        purnima="પૂનમ", amavasya="અમાસ",
+        nakshatra=["અશ્વિની", "ભરણી", "કૃતિકા", "રોહિણી", "મૃગશીર્ષ", "આર્દ્રા", "પુનર્વસુ", "પુષ્ય", "આશ્લેષા",
+                   "મઘા", "પૂર્વા ફાલ્ગુની", "ઉત્તરા ફાલ્ગુની", "હસ્ત", "ચિત્રા", "સ્વાતિ", "વિશાખા", "અનુરાધા",
+                   "જ્યેષ્ઠા", "મૂળ", "પૂર્વાષાઢા", "ઉત્તરાષાઢા", "શ્રવણ", "ધનિષ્ઠા", "શતભિષા", "પૂર્વા ભાદ્રપદ",
+                   "ઉત્તરા ભાદ્રપદ", "રેવતી"],
+        vara=["રવિવાર", "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર"],
+        month=["ચૈત્ર", "વૈશાખ", "જેઠ", "અષાઢ", "શ્રાવણ", "ભાદરવો", "આસો", "કારતક", "માગશર", "પોષ", "મહા",
+               "ફાગણ"],
+        masam=" માસ", strip="", adhika="અધિક", pk={"Shukla": "સુદ", "Krishna": "વદ"},
+        labels=dict(tithi="તિથિ", nakshatra="નક્ષત્ર", sunrise="સૂર્યોદય", sunset="સૂર્યાસ્ત", rahu="રાહુ કાળ",
+                    yama="યમગંડ", gulika="ગુલિક કાળ", festival="તહેવાર", festivals="તહેવારો", ekadashi="એકાદશી",
+                    ekadashi_dates="એકાદશી તારીખો", reminder="એકાદશી યાદ", home_h1="તમારા શહેર માટે ગુજરાતી પંચાંગ",
+                    samvatsara="સંવત્સર", pradosham="પ્રદોષ", keep="આજનું પંચાંગ, એક ટૅપમાં"),
+        festivals=GU_FESTIVALS, new_year=("bestu-varas", "Vikram Samvat {vs} (Bestu Varas)"), vs_from="kartika",
+        fest_desc="Uttarayan, Holi, Janmashtami, Navratri, Dussehra, Diwali, Bestu Varas, Labh Pancham",
+        about=("Every date and time is calculated for sunrise in your city. Months are amanta, as in Gujarat, and the "
+               "Vikram Samvat year begins with Bestu Varas, the day after Diwali. Festivals follow Gujarati custom, "
+               "including Uttarayan, Kali Chaudas and Labh Pancham, and Ekadashi follows the Smarta rules. Each city "
+               "page compares its dates with Ahmedabad."),
+        holi=("Dhuleti (Holi)", "ધુળેટી"), varalakshmi=None,
+        sankranti=[("uttarayan", "Uttarayan (Makar Sankranti)", "ઉત્તરાયણ", 0),
+                   ("vasi-uttarayan", "Vasi Uttarayan", "વાસી ઉત્તરાયણ", 1)],
+        day_before={},
+    ),
 }
 
 
@@ -236,7 +348,11 @@ def localize_day(day: dict, L: dict, solar: tuple[int, int] | None = None) -> di
     r["tithi"] = [dict(t, te=tithi_native(L, t["idx"])) for t in r["tithi"]]
     r["nakshatra"] = [dict(n, te=L["nakshatra"][n["idx"]]) for n in r["nakshatra"]]
     if L["calendar"] == "lunar":
-        r["month"] = dict(r["month"], te=L["month"][r["month"]["idx"]])
+        m = r["month"]["idx"]
+        if L.get("purnimanta") and r["paksha"] == "Krishna":
+            m = (m + 1) % 12  # purnimanta: the dark fortnight belongs to the next month
+            r["month"] = dict(r["month"], idx=m, en=MONTH_EN[m])
+        r["month"] = dict(r["month"], te=L["month"][m])
     elif solar is not None:
         r["month"] = {"idx": solar[0], "en": L["month_en"][solar[0]], "te": L["month"][solar[0]], "adhika": False,
                       "day": solar[1]}
