@@ -36,10 +36,13 @@ TURMERIC, LEAF, INK, MUTED, RED, GREEN, RULE = "#f4c247", "#fffcf3", "#2a1608", 
 FONT_DIR = Path(os.environ.get("SHORTS_FONTS", Path.home() / ".cache" / "nripanchang-fonts"))
 FONTS = {"te": "ofl/anektelugu/AnekTelugu%5Bwdth,wght%5D.ttf", "kn": "ofl/anekkannada/AnekKannada%5Bwdth,wght%5D.ttf",
          "ta": "ofl/anektamil/AnekTamil%5Bwdth,wght%5D.ttf", "ml": "ofl/anekmalayalam/AnekMalayalam%5Bwdth,wght%5D.ttf",
+         "hi": "ofl/anekdevanagari/AnekDevanagari%5Bwdth,wght%5D.ttf", "gu": "ofl/anekgujarati/AnekGujarati%5Bwdth,wght%5D.ttf",
          "num": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"}
 # The video's language rotates by day so all four communities get Shorts. "te" in font() means "the native script".
-ROTATION = ["te", "ta", "kn", "ml"]
-TODAY_NATIVE = {"te": "నేటి పంచాంగం", "kn": "ಇಂದಿನ ಪಂಚಾಂಗ", "ta": "இன்றைய பஞ்சாங்கம்", "ml": "ഇന്നത്തെ പഞ്ചാംഗം"}
+# Hindi and Gujarati join automatically once engine/lang.py defines them.
+ROTATION = [c for c in ["te", "ta", "kn", "ml", "hi", "gu"] if c in LANGS]
+TODAY_NATIVE = {"te": "నేటి పంచాంగం", "kn": "ಇಂದಿನ ಪಂಚಾಂಗ", "ta": "இன்றைய பஞ்சாங்கம்", "ml": "ഇന്നത്തെ പഞ്ചാംഗം",
+                "hi": "आज का पंचांग", "gu": "આજનું પંચાંગ"}
 CUR = {"L": LANGS["te"]}
 
 
