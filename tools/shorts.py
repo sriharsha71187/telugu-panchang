@@ -1,4 +1,4 @@
-"""Make a 15-second vertical video (YouTube Short) of today's Telugu panchangam from the site's engine.
+"""Make a 12-20 second vertical video (YouTube Short) of today's Telugu panchangam from the site's engine.
 
     python tools/shorts.py [YYYY-MM-DD] [out.mp4]
 
@@ -237,30 +237,234 @@ def ffmpeg_bin() -> str:
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def render(x: dict, out: Path) -> None:
-    sc = scenes(x)
-    per, fade = SECS * FPS // len(sc), 12
+# ---------- formats ----------
+# Research notes (Dec 2026): hook in the first 1-2 s, 15-30 s, loopable, on-screen text (most watch muted),
+# 2-3 hashtags, regional-language words in titles (+14% views on temple channels), festival uploads within
+# 3 days (+23% views), and for Reels: watch time, likes per reach and DM sends ("send this to your family").
+GROUPS = [("USA", "dallas-tx"), ("Canada", "toronto-on"), ("UK", "london-uk"), ("Gulf", "dubai-uae"),
+          ("Singapore", "singapore"), ("Australia", "sydney-au")]
+RACE = [("Bay Area", "san-jose-ca"), ("Dallas", "dallas-tx"), ("New Jersey", "edison-nj"),
+        ("Toronto", "toronto-on"), ("London", "london-uk"), ("Dubai", "dubai-uae"), ("Sydney", "sydney-au")]
+
+
+def ease(p: float) -> float:
+    p = min(1.0, max(0.0, p))
+    return 1 - (1 - p) ** 3
+
+
+def mix(c1: str, c2: str, a: float) -> tuple:
+    a = min(1.0, max(0.0, a))
+    h = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+    return tuple(round(u + (v - u) * a) for u, v in zip(h(c1), h(c2)))
+
+
+def pop(dr, y, text, f, fill, t, t0, bg=LEAF, dur=0.35, rise=40, x0=0, x1=W):
+    """Text that fades in from the background colour while rising a little."""
+    if t < t0:
+        return
+    a = ease((t - t0) / dur)
+    centered(dr, int(y + (1 - a) * rise), text, f, mix(bg, fill, a), x0, x1)
+
+
+def event_groups(name: str, d: date) -> list[tuple[str, date]]:
+    by = {c.slug: c for c in CITIES}
+    out = []
+    for label, slug in GROUPS:
+        c = by[slug]
+        days = [compute_day(c, d + timedelta(n - 5)) for n in range(14)]
+        hit = [days[e["i"]]["date"] for e in all_events(days, c.tz) if e["en"] == name]
+        if hit:
+            out.append((label, date.fromisoformat(hit[0])))
+    return out
+
+
+def fmt_event(x: dict):
+    """When a festival or Ekadashi is 0-2 days away: the same day falls on different dates by country."""
+    e, d = x["next"], x["d"]
+    groups = event_groups(e["en"], d)
+    usa = dict(groups).get("USA", date.fromisoformat(e["date"]))
+    gap = (usa - d).days
+    when = "is today" if gap == 0 else "is tomorrow" if gap == 1 else "is in 2 days"
+    differs = len({g[1] for g in groups}) > 1
+    te, num = (lambda s, w="Medium": font("te", s, w)), (lambda s, w="Regular": font("num", s, w))
+
+    def hook(t):
+        im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
+        pop(dr, 640, e["te"], te(120, "SemiBold"), RED, t, 0.0, TURMERIC)
+        pop(dr, 840, e["en"], num(84, "Bold"), INK, t, 0.15, TURMERIC)
+        pop(dr, 960, when + " in the USA", num(66, "Medium"), INK, t, 0.4, TURMERIC)
+        if differs:
+            pop(dr, 1180, "...but not everywhere.", num(86, "Bold"), RED, t, 1.1, TURMERIC)
+        return im
+
+    def table(t):
+        im, dr = leaf(e["en"]); y = 480
+        pop(dr, 470, "Which day is it for you?", num(60, "SemiBold"), INK, t, 0.0)
+        y = 610
+        for k, (label, dt) in enumerate(groups):
+            t0 = 0.35 + 0.45 * k
+            if t >= t0:
+                a = ease((t - t0) / 0.35); dx = int((1 - a) * 120)
+                col = GREEN if dt == usa else RED
+                dr.text((140 + dx, y), label, font=num(56, "SemiBold"), fill=mix(LEAF, INK, a))
+                s = dt.strftime("%a %b ") + str(dt.day)
+                r = dr.textbbox((0, 0), s, font=num(56, "Bold"))
+                dr.text((W - 140 - (r[2] - r[0]) + dx, y), s, font=num(56, "Bold"), fill=mix(LEAF, col, a))
+                dr.line((140, y + 100, W - 140, y + 100), fill=mix(LEAF, RULE, a), width=3)
+            y += 125
+        pop(dr, y + 30, "Local dates, by local sunrise", num(44), MUTED, t, 0.35 + 0.45 * len(groups))
+        return im
+
+    def why(t):
+        im, dr = leaf("Why the dates differ")
+        # a sun rising over a horizon line
+        a = ease(t / 2.0); cy = int(900 - 260 * a)
+        dr.ellipse((W // 2 - 110, cy - 110, W // 2 + 110, cy + 110), fill=mix(LEAF, "#e8902a", min(1, t * 2)))
+        dr.rectangle((70, 900, W - 70, 1000), fill=LEAF)
+        dr.line((140, 900, W - 140, 900), fill=INK, width=6)
+        pop(dr, 960, "A tithi is counted at", num(60, "Medium"), INK, t, 0.6)
+        pop(dr, 1040, "YOUR sunrise,", num(84, "Bold"), RED, t, 1.0)
+        pop(dr, 1150, "not India's.", num(84, "Bold"), INK, t, 1.4)
+        pop(dr, 1300, "India-based calendars can be a day off abroad.", num(40), MUTED, t, 2.0)
+        return im
+
+    def cta(t):
+        im = Image.new("RGB", (W, H), INK); dr = ImageDraw.Draw(im)
+        pop(dr, 560, "Send this to your", num(76, "Medium"), LEAF, t, 0.0, INK)
+        pop(dr, 660, "family group", num(110, "Bold"), TURMERIC, t, 0.2, INK)
+        pop(dr, 1000, "Your city's exact date and times", num(54), LEAF, t, 0.7, INK)
+        pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
+        pop(dr, 1240, "42 cities · Telugu, Kannada, Tamil, Malayalam · free", num(38), "#e8d9bd", t, 1.2, INK)
+        return im
+
+    segs = [(2.6, hook), (5.2 if differs else 3.5, table)]
+    if differs:
+        segs.append((4.0, why))
+    segs.append((3.4, cta))
+    us_s, other = usa.strftime("%b ") + str(usa.day), [g for g in groups if g[1] != usa]
+    if other:
+        o = other[0][1]
+        title = f"{e['en']}: USA {us_s}, but {' & '.join(sorted((g for g, _ in other), key=['UK', 'Australia', 'Gulf', 'Singapore', 'Canada'].index)[:2])} {o.strftime('%b ')}{o.day} | {e['te']} #shorts"
+    else:
+        title = f"{e['en']} {usa.year}: {usa.strftime('%A %b ')}{usa.day} in USA | {e['te']} #shorts"
+    lines = [f"{e['en']} ({e['te']}) by country, from local sunrise:"]
+    lines += [f"{g}: {dt.strftime('%A %b ')}{dt.day}" for g, dt in groups]
+    lines += ["", "A tithi is counted at your own sunrise, so dates from India-based calendars can be a day off abroad.",
+              "Exact date and times for your city: https://nripanchang.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=event",
+              "", "#Ekadashi #TeluguPanchangam #NRI" if e["kind"] == "ekadashi" else "#TeluguPanchangam #Festival #NRI"]
+    return segs, dict(title=title[:100], description="\n".join(lines))
+
+
+def fmt_race(x: dict):
+    """Rahu Kalam windows for 8 cities drawn as bars on one clock: same day, different windows."""
+    d = x["d"]; by = {c.slug: c for c in CITIES}
+    te, num = (lambda s, w="Medium": font("te", s, w)), (lambda s, w="Regular": font("num", s, w))
+    def mins(s):
+        hm, ap = s.split(); h, m = map(int, hm.split(":")); return (h % 12 + (12 if ap == "PM" else 0)) * 60 + m
+    rows = []
+    for label, slug in RACE:
+        span = compute_day(by[slug], d)["rahu"]; a, b = span.split(" to ")
+        rows.append((label, mins(a), mins(b), span))
+    lo = min(r[1] for r in rows) // 60 * 60; hi = -(-max(r[2] for r in rows) // 60) * 60
+    X0, X1 = 330, W - 110
+
+    def hook(t):
+        im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
+        pop(dr, 640, "రాహు కాలం", te(130, "SemiBold"), RED, t, 0.0, TURMERIC)
+        pop(dr, 860, "Same day.", num(100, "Bold"), INK, t, 0.3, TURMERIC)
+        pop(dr, 990, f"{len(rows)} different", num(100, "Bold"), INK, t, 0.8, TURMERIC)
+        pop(dr, 1120, "Rahu Kalams.", num(100, "Bold"), RED, t, 1.2, TURMERIC)
+        return im
+
+    def chart(t):
+        im, dr = leaf("Rahu Kalam today")
+        pop(dr, 440, d.strftime("%A, %B ") + str(d.day) + ", local time", num(46, "Medium"), MUTED, t, 0.0)
+        y0 = 620
+        for hh in range(lo, hi + 1, 60):
+            x = X0 + (X1 - X0) * (hh - lo) / (hi - lo)
+            dr.line((x, y0 - 10, x, y0 + 125 * len(rows)), fill=RULE, width=2)
+            lab = f"{(hh // 60 - 1) % 12 + 1} {'AM' if hh < 720 else 'PM'}"
+            centered(dr, y0 - 56, lab, num(34), MUTED, int(x - 80), int(x + 80))
+        for k, (label, a, b, span) in enumerate(rows):
+            y = y0 + 125 * k; t0 = 0.4 + 0.5 * k
+            dr.text((110, y + 18), label, font=num(44, "SemiBold"), fill=INK if t >= t0 else mix(LEAF, INK, 0.25))
+            if t >= t0:
+                p = ease((t - t0) / 0.6)
+                xa = X0 + (X1 - X0) * (a - lo) / (hi - lo); xb = X0 + (X1 - X0) * (b - lo) / (hi - lo)
+                dr.rounded_rectangle((xa, y + 10, xa + max(8, (xb - xa) * p), y + 80), 14, fill=RED)
+                if p >= 1:
+                    s = span.replace(" AM", "").replace(" PM", "")
+                    centered(dr, y + 86, s, num(28, "Medium"), MUTED, int(xa - 60), int(xb + 60))
+        return im
+
+    def cta(t):
+        im = Image.new("RGB", (W, H), INK); dr = ImageDraw.Draw(im)
+        pop(dr, 600, "It follows your", num(76, "Medium"), LEAF, t, 0.0, INK)
+        pop(dr, 700, "local sunrise", num(110, "Bold"), TURMERIC, t, 0.2, INK)
+        pop(dr, 1000, "Today's Rahu Kalam for your city", num(54), LEAF, t, 0.7, INK)
+        pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
+        pop(dr, 1240, "Send it to someone planning a puja today", num(40), "#e8d9bd", t, 1.3, INK)
+        return im
+
+    ds = d.strftime("%b ") + str(d.day)
+    lines = [f"Rahu Kalam today, {d.strftime('%A, %B ')}{d.day}, in local time:"]
+    lines += [f"{r[0]}: {r[3]}" for r in rows]
+    lines += ["", "Rahu Kalam is one eighth of the daytime, so it moves with each city's sunrise and sunset.",
+              "Your city's Rahu Kalam, Yamagandam and tithi: https://nripanchang.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=rahu",
+              "", "#RahuKalam #TeluguPanchangam #NRI"]
+    return ([(2.4, hook), (0.4 + 0.5 * len(rows) + 2.4, chart), (3.2, cta)],
+            dict(title=f"Rahu Kalam today ({ds}) in USA, UK, Dubai, Sydney | రాహు కాలం #shorts"[:100],
+                 description="\n".join(lines)))
+
+
+def fmt_daily(x: dict):
+    """The original four-leaf daily panchangam, with a hook card first."""
+    d = x["d"]; num = lambda s, w="Regular": font("num", s, w)
+    te = lambda s, w="Medium": font("te", s, w)
+
+    def hook(t):
+        im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
+        pop(dr, 600, "నేటి పంచాంగం", te(120, "SemiBold"), RED, t, 0.0, TURMERIC)
+        pop(dr, 800, "Today's panchangam", num(84, "Bold"), INK, t, 0.25, TURMERIC)
+        pop(dr, 920, "in 15 seconds", num(84, "Bold"), INK, t, 0.6, TURMERIC)
+        return im
+    still = [(lambda im: (lambda t: im))(im) for im in scenes(x)]
+    m = meta(x)
+    m["title"] = m["title"].replace("Telugu Panchangam today", "నేటి పంచాంగం | Telugu Panchangam")[:100]
+    return [(1.8, hook)] + [(3.4, f) for f in still], m
+
+
+def choose(x: dict):
+    e = x["next"]
+    if e and e["days"] <= 2:
+        return "event", fmt_event(x)
+    return ("race", fmt_race(x)) if x["d"].toordinal() % 2 == 0 else ("daily", fmt_daily(x))
+
+
+def render(segs, out: Path) -> None:
+    fade = 8
+    total = sum(s for s, _ in segs)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        drone(tmp / "a.wav", SECS)
-        frames = [np.asarray(s, dtype=np.uint8) for s in sc]  # uint8 keeps memory low (runs in 1 GB sandboxes)
+        drone(tmp / "a.wav", total)
         ff = ffmpeg_bin()
         proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                  "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                                  "-crf", "20", "-preset", "veryfast", "-threads", "2", str(tmp / "v.mp4")],
                                 stdin=subprocess.PIPE)
-        for i, f in enumerate(frames):
-            for k in range(per):
-                if i + 1 < len(frames) and k >= per - fade:
-                    a = (k - (per - fade) + 1) / fade
-                    f2 = (f.astype(np.uint16) * round((1 - a) * 256) + frames[i + 1].astype(np.uint16) * round(a * 256)) >> 8
-                    proc.stdin.write(f2.astype(np.uint8).tobytes())
-                else:
-                    proc.stdin.write(f.tobytes())
+        for i, (secs, fn) in enumerate(segs):
+            n = round(secs * FPS)
+            for k in range(n):
+                f = np.asarray(fn(k / FPS), dtype=np.uint8)
+                if i + 1 < len(segs) and k >= n - fade:  # crossfade into the next segment's first frame
+                    a = (k - (n - fade) + 1) / fade
+                    g = np.asarray(segs[i + 1][1](0.0), dtype=np.uint8)
+                    f = ((f.astype(np.uint16) * round((1 - a) * 256) + g.astype(np.uint16) * round(a * 256)) >> 8).astype(np.uint8)
+                proc.stdin.write(f.tobytes())
         proc.stdin.close()
         if proc.wait():
             raise SystemExit("ffmpeg failed")
-        # mux the drone in a second pass (one pass with a piped video and -shortest cut videos short)
+        # mux the music in a second pass (one pass with a piped video and -shortest cut videos short)
         subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(tmp / "v.mp4"), "-i", str(tmp / "a.wav"),
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)], check=True)
 
@@ -284,12 +488,17 @@ def meta(x: dict) -> dict:
                       "nri panchang", "ekadashi"])
 
 
+
 def main() -> None:
     d = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(ZoneInfo("America/New_York")).date()
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(f"short-{d}.mp4")
     x = data_for(d)
-    render(x, out)
-    print(json.dumps(dict(meta(x), file=str(out)), ensure_ascii=False))
+    fmt = os.environ.get("SHORTS_FORMAT")
+    kind, (segs, m) = (fmt, {"event": fmt_event, "race": fmt_race, "daily": fmt_daily}[fmt](x)) if fmt else choose(x)
+    render(segs, out)
+    base = meta(x)
+    m = dict(base, **m, format=kind)
+    print(json.dumps(dict(m, file=str(out)), ensure_ascii=False))
 
 
 if __name__ == "__main__":
