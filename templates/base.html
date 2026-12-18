@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Panchangam">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ canonical }}">
+{% if adsense_pub %}<meta name="google-adsense-account" content="{{ adsense_pub }}">{% endif %}
 <script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +23,7 @@
 <link rel="stylesheet" href="{{ root }}/style.css?v={{ v }}">
 {% if L.code != "te" %}<style>:root{--font-te:"{{ L.font }}","{{ L.font_fallback }}",system-ui,sans-serif}</style>{% endif %}
 <script>window.PANCHANG_L={{ lj|safe }};window.PANCHANG_ROOT="{{ root }}";</script>
-{% if ads_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client }}" crossorigin="anonymous"></script>{% endif %}
+{% if ads_client or adsense_pub %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client or adsense_pub }}" crossorigin="anonymous"></script>{% endif %}
 {% if ga_id %}<script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 window.PANCHANG_BASE="{{ base }}";
