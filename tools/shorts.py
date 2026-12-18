@@ -1,4 +1,5 @@
-"""Make a 12-20 second vertical video (YouTube Short) of today's Telugu panchangam from the site's engine.
+"""Make a 12-20 second vertical video (YouTube Short) of today's panchangam (Telugu, Tamil, Kannada or
+Malayalam, rotating by day) from the site's engine.
 
     python tools/shorts.py [YYYY-MM-DD] [out.mp4]
 
@@ -27,12 +28,23 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine.cities import CITIES  # noqa: E402
 from engine.festivals import all_events  # noqa: E402
+from engine.lang import LANGS, localize_day  # noqa: E402
 from engine.panchang import compute_day  # noqa: E402
 
 W, H, FPS, SECS = 1080, 1920, 30, 15
 TURMERIC, LEAF, INK, MUTED, RED, GREEN, RULE = "#f4c247", "#fffcf3", "#2a1608", "#6b5640", "#b8261a", "#1d5a39", "#e3d3b2"
 FONT_DIR = Path(os.environ.get("SHORTS_FONTS", Path.home() / ".cache" / "nripanchang-fonts"))
-FONTS = {"te": "ofl/anektelugu/AnekTelugu%5Bwdth,wght%5D.ttf", "num": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"}
+FONTS = {"te": "ofl/anektelugu/AnekTelugu%5Bwdth,wght%5D.ttf", "kn": "ofl/anekkannada/AnekKannada%5Bwdth,wght%5D.ttf",
+         "ta": "ofl/anektamil/AnekTamil%5Bwdth,wght%5D.ttf", "ml": "ofl/anekmalayalam/AnekMalayalam%5Bwdth,wght%5D.ttf",
+         "num": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"}
+# The video's language rotates by day so all four communities get Shorts. "te" in font() means "the native script".
+ROTATION = ["te", "ta", "kn", "ml"]
+TODAY_NATIVE = {"te": "నేటి పంచాంగం", "kn": "ಇಂದಿನ ಪಂಚಾಂಗ", "ta": "இன்றைய பஞ்சாங்கம்", "ml": "ഇന്നത്തെ പഞ്ചാംഗം"}
+CUR = {"L": LANGS["te"]}
+
+
+def site_url(campaign: str) -> str:
+    return f"https://nripanchang.com{CUR['L']['prefix']}/?utm_source=youtube&utm_medium=shorts&utm_campaign={campaign}"
 MAIN = "dallas-tx"  # tithi/nakshatra end times are shown for US Central, and labelled so
 RAHU_CITIES = ["san-jose-ca", "dallas-tx", "chicago-il", "edison-nj", "toronto-on"]
 SHORT_NAME = {"san-jose-ca": "Bay Area", "dallas-tx": "Dallas", "chicago-il": "Chicago", "edison-nj": "New Jersey",
@@ -40,6 +52,8 @@ SHORT_NAME = {"san-jose-ca": "Bay Area", "dallas-tx": "Dallas", "chicago-il": "C
 
 
 def font(kind: str, size: int, weight: str = "Regular") -> ImageFont.FreeTypeFont:
+    if kind == "te":
+        kind = CUR["L"]["code"]
     p = FONT_DIR / Path(FONTS[kind]).name
     if not p.exists():
         FONT_DIR.mkdir(parents=True, exist_ok=True)
@@ -49,6 +63,7 @@ def font(kind: str, size: int, weight: str = "Regular") -> ImageFont.FreeTypeFon
         f.set_variation_by_name(weight)
     except Exception:
         pass
+    f.weight_name = weight
     return f
 
 
@@ -56,8 +71,9 @@ def data_for(d: date) -> dict:
     by = {c.slug: c for c in CITIES}
     main = by[MAIN]
     days = [compute_day(main, d + timedelta(n - 5)) for n in range(70)]
-    today = days[5]
-    upcoming = [dict(e, date=days[e["i"]]["date"], days=e["i"] - 5) for e in all_events(days, main.tz)
+    L = CUR["L"]
+    today = localize_day(days[5], L)
+    upcoming = [dict(e, date=days[e["i"]]["date"], days=e["i"] - 5) for e in all_events(days, main.tz, L)
                 if e["i"] >= 5 and e["kind"] in ("festival", "ekadashi")]
     upcoming.sort(key=lambda e: e["i"])
     rahu = [(SHORT_NAME[s], compute_day(by[s], d)["rahu"]) for s in RAHU_CITIES]
@@ -66,6 +82,15 @@ def data_for(d: date) -> dict:
 
 def centered(dr: ImageDraw.ImageDraw, y: int, text: str, f, fill, x0: int = 0, x1: int = W) -> int:
     l, t, r, b = dr.textbbox((0, 0), text, font=f)
+    room = (x1 - x0) - (120 if x1 - x0 >= W - 10 else 0)
+    if r - l > room and hasattr(f, "weight_name"):  # long native words (Tamil, Malayalam): shrink to fit
+        f2 = f.font_variant(size=max(10, int(f.size * room / (r - l))))
+        try:
+            f2.set_variation_by_name(f.weight_name)
+        except Exception:
+            pass
+        f = f2
+        l, t, r, b = dr.textbbox((0, 0), text, font=f)
     dr.text(((x0 + x1 - (r - l)) / 2 - l, y), text, font=f, fill=fill)
     return y + (b - t)
 
@@ -97,16 +122,21 @@ def scenes(x: dict) -> list[Image.Image]:
     centered(dr, 600, d.strftime("%A"), num(56), MUTED)
     centered(dr, 690, str(d.day), num(330, "Bold"), RED)
     centered(dr, 1080, d.strftime("%B %Y"), num(72, "SemiBold"), INK)
-    centered(dr, 1210, f"{day['month']['te']} · {'శుక్ల' if day['paksha'] == 'Shukla' else 'కృష్ణ'} పక్షం", te(66), GREEN)
-    centered(dr, 1310, f"{day['month']['en']} {day['paksha']} Paksha", num(46), MUTED)
+    L = CUR["L"]
+    if L["calendar"] == "lunar":
+        centered(dr, 1210, f"{day['month']['te']} · {L['pk'][day['paksha']]}", te(66), GREEN)
+        centered(dr, 1310, f"{day['month']['en']} {day['paksha']} Paksha", num(46), MUTED)
+    else:  # solar months need the solar ingress; the paksha is enough here
+        centered(dr, 1210, L["pk"][day["paksha"]], te(66), GREEN)
+        centered(dr, 1310, f"{day['paksha']} Paksha", num(46), MUTED)
     out.append(im)
 
     im, dr = leaf("Tithi & Nakshatra")
-    centered(dr, 470, "తిథి  ·  Tithi", te(52), MUTED)
+    centered(dr, 470, f"{CUR['L']['labels']['tithi']}  ·  Tithi", te(52), MUTED)
     centered(dr, 550, t["te"], te(130, "SemiBold"), RED)
     centered(dr, 720, f"{t['en']} till {t['end']}", num(56, "Medium"), INK)
     dr.line((160, 860, W - 160, 860), fill=RULE, width=4)
-    centered(dr, 900, "నక్షత్రం  ·  Nakshatra", te(52), MUTED)
+    centered(dr, 900, f"{CUR['L']['labels']['nakshatra']}  ·  Nakshatra", te(52), MUTED)
     centered(dr, 980, n["te"], te(130, "SemiBold"), GREEN)
     centered(dr, 1150, f"{n['en']} till {n['end']}", num(56, "Medium"), INK)
     centered(dr, 1300, f"Sunrise {day['sunrise']} · Sunset {day['sunset']}", num(44), MUTED)
@@ -114,7 +144,7 @@ def scenes(x: dict) -> list[Image.Image]:
     out.append(im)
 
     im, dr = leaf("Rahu Kalam today")
-    centered(dr, 460, "రాహు కాలం", te(96, "SemiBold"), RED)
+    centered(dr, 460, CUR["L"]["labels"]["rahu"], te(96, "SemiBold"), RED)
     centered(dr, 590, "Avoid starting new work in this window", num(40), MUTED)
     y = 690
     for city, span in x["rahu"]:
@@ -254,7 +284,7 @@ def event_groups(name: str, d: date) -> list[tuple[str, date]]:
     for label, slug in GROUPS:
         c = by[slug]
         days = [compute_day(c, d + timedelta(n - 5)) for n in range(14)]
-        hit = [days[e["i"]]["date"] for e in all_events(days, c.tz) if e["en"] == name]
+        hit = [days[e["i"]]["date"] for e in all_events(days, c.tz, CUR["L"]) if e["en"] == name]
         if hit:
             out.append((label, date.fromisoformat(hit[0])))
     return out
@@ -332,8 +362,8 @@ def fmt_event(x: dict):
     lines = [f"{e['en']} ({e['te']}) by country, from local sunrise:"]
     lines += [f"{g}: {dt.strftime('%A %b ')}{dt.day}" for g, dt in groups]
     lines += ["", "A tithi is counted at your own sunrise, so dates from India-based calendars can be a day off abroad.",
-              "Exact date and times for your city: https://nripanchang.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=event",
-              "", "#Ekadashi #TeluguPanchangam #NRI" if e["kind"] == "ekadashi" else "#TeluguPanchangam #Festival #NRI"]
+              "Exact date and times for your city: " + site_url("event"),
+              "", f"#Ekadashi #{CUR['L']['en']}Panchangam #NRI" if e["kind"] == "ekadashi" else f"#{CUR['L']['en']}Panchangam #Festival #NRI"]
     return segs, dict(title=title[:100], description="\n".join(lines))
 
 
@@ -352,7 +382,7 @@ def fmt_race(x: dict):
 
     def hook(t):
         im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
-        pop(dr, 640, "రాహు కాలం", te(130, "SemiBold"), RED, t, 0.0, TURMERIC)
+        pop(dr, 640, CUR["L"]["labels"]["rahu"], te(110, "SemiBold"), RED, t, 0.0, TURMERIC)
         pop(dr, 860, "Same day.", num(100, "Bold"), INK, t, 0.3, TURMERIC)
         pop(dr, 990, f"{len(rows)} different", num(100, "Bold"), INK, t, 0.8, TURMERIC)
         pop(dr, 1120, "Rahu Kalams.", num(100, "Bold"), RED, t, 1.2, TURMERIC)
@@ -392,10 +422,10 @@ def fmt_race(x: dict):
     lines = [f"Rahu Kalam today, {d.strftime('%A, %B ')}{d.day}, in local time:"]
     lines += [f"{r[0]}: {r[3]}" for r in rows]
     lines += ["", "Rahu Kalam is one eighth of the daytime, so it moves with each city's sunrise and sunset.",
-              "Your city's Rahu Kalam, Yamagandam and tithi: https://nripanchang.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=rahu",
-              "", "#RahuKalam #TeluguPanchangam #NRI"]
+              "Your city's Rahu Kalam, Yamagandam and tithi: " + site_url("rahu"),
+              "", f"#RahuKalam #{CUR['L']['en']}Panchangam #NRI"]
     return ([(2.4, hook), (0.4 + 0.5 * len(rows) + 2.4, chart), (3.2, cta)],
-            dict(title=f"Rahu Kalam today ({ds}) in USA, UK, Dubai, Sydney | రాహు కాలం #shorts"[:100],
+            dict(title=f"Rahu Kalam today ({ds}) in USA, UK, Dubai, Sydney | {CUR['L']['labels']['rahu']} #shorts"[:100],
                  description="\n".join(lines)))
 
 
@@ -406,13 +436,14 @@ def fmt_daily(x: dict):
 
     def hook(t):
         im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
-        pop(dr, 600, "నేటి పంచాంగం", te(120, "SemiBold"), RED, t, 0.0, TURMERIC)
+        pop(dr, 600, TODAY_NATIVE[CUR["L"]["code"]], te(104, "SemiBold"), RED, t, 0.0, TURMERIC)
         pop(dr, 800, "Today's panchangam", num(84, "Bold"), INK, t, 0.25, TURMERIC)
         pop(dr, 920, "in 15 seconds", num(84, "Bold"), INK, t, 0.6, TURMERIC)
         return im
     still = [(lambda im: (lambda t: im))(im) for im in scenes(x)]
     m = meta(x)
-    m["title"] = m["title"].replace("Telugu Panchangam today", "నేటి పంచాంగం | Telugu Panchangam")[:100]
+    L = CUR["L"]
+    m["title"] = m["title"].replace(f"{L['en']} Panchangam today", f"{TODAY_NATIVE[L['code']]} | {L['en']} Panchangam")[:100]
     return [(1.8, hook)] + [(3.4, f) for f in still], m
 
 
@@ -456,18 +487,20 @@ def meta(x: dict) -> dict:
     d, day = x["d"], x["day"]
     ds = d.strftime("%a %b ") + str(d.day) + d.strftime(", %Y")
     e = x["next"]
-    lines = [f"Telugu panchangam for {d.strftime('%A, %B ')}{d.day}, {d.year}.",
+    L = CUR["L"]
+    lines = [f"{L['en']} panchangam for {d.strftime('%A, %B ')}{d.day}, {d.year}.",
              f"Tithi: {day['tithi'][0]['en']} ({day['tithi'][0]['te']}) till {day['tithi'][0]['end']} US Central.",
              f"Nakshatra: {day['nakshatra'][0]['en']} till {day['nakshatra'][0]['end']}.",
              "Rahu Kalam: " + "; ".join(f"{c} {s}" for c, s in x["rahu"]) + "."]
     if e:
         lines.append(f"Next: {e['en']} on {date.fromisoformat(e['date']).strftime('%b ')}{date.fromisoformat(e['date']).day}.")
     lines += ["", "Exact sunrise-based times for 42 cities in the USA, Canada, UK, Australia, the Gulf and Singapore,"
-              " in Telugu, Kannada, Tamil and Malayalam: https://nripanchang.com/?utm_source=youtube&utm_medium=shorts",
-              "", "#TeluguPanchangam #Panchangam #RahuKalam #Tithi #TeluguUSA #Shorts"]
-    return dict(title=f"Telugu Panchangam today, {ds} | Tithi, Rahu Kalam for USA #shorts"[:100],
+              " in Telugu, Kannada, Tamil and Malayalam: " + site_url("daily"),
+              "", f"#{L['en']}Panchangam #Panchangam #RahuKalam #Tithi #{L['en']}USA"]
+    return dict(title=f"{L['en']} Panchangam today, {ds} | Tithi, Rahu Kalam for USA #shorts"[:100],
                 description="\n".join(lines),
-                tags=["telugu panchangam", "panchangam today", "rahu kalam today", "tithi today", "telugu calendar usa",
+                tags=[f"{L['en'].lower()} panchangam", "panchangam today", "rahu kalam today", "tithi today",
+                      f"{L['en'].lower()} calendar usa",
                       "nri panchang", "ekadashi"])
 
 
@@ -475,12 +508,14 @@ def meta(x: dict) -> dict:
 def main() -> None:
     d = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(ZoneInfo("America/New_York")).date()
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(f"short-{d}.mp4")
+    lang = os.environ.get("SHORTS_LANG") or ROTATION[d.toordinal() % len(ROTATION)]
+    CUR["L"] = LANGS[lang]
     x = data_for(d)
     fmt = os.environ.get("SHORTS_FORMAT")
     kind, (segs, m) = (fmt, {"event": fmt_event, "race": fmt_race, "daily": fmt_daily}[fmt](x)) if fmt else choose(x)
     credit = render(segs, out, d)
     base = meta(x)
-    m = dict(base, **m, format=kind)
+    m = dict(base, **m, format=kind, lang=lang)
     if credit:
         m["description"] += "\n\n" + credit
     print(json.dumps(dict(m, file=str(out)), ensure_ascii=False))
