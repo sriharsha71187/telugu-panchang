@@ -508,7 +508,17 @@ def meta(x: dict) -> dict:
 def main() -> None:
     d = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(ZoneInfo("America/New_York")).date()
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(f"short-{d}.mp4")
-    lang = os.environ.get("SHORTS_LANG") or ROTATION[d.toordinal() % len(ROTATION)]
+    lang = os.environ.get("SHORTS_LANG")
+    if not lang:  # today's language, unless another language has a festival or Ekadashi within 2 days
+        k = d.toordinal() % len(ROTATION)
+        order = ROTATION[k:] + ROTATION[:k]
+        lang = order[0]
+        for cand in order:
+            CUR["L"] = LANGS[cand]
+            nx = data_for(d)["next"]
+            if nx and nx["days"] <= (2 if cand == order[0] else 1):
+                lang = cand
+                break
     CUR["L"] = LANGS[lang]
     x = data_for(d)
     fmt = os.environ.get("SHORTS_FORMAT")
