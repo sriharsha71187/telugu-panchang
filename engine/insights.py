@@ -17,6 +17,8 @@ REF_CITIES = {
     "bengaluru": City("bengaluru", "Bengaluru", "Karnataka", "IN", 12.9716, 77.5946, "Asia/Kolkata"),
     "chennai": City("chennai", "Chennai", "Tamil Nadu", "IN", 13.0827, 80.2707, "Asia/Kolkata"),
     "kochi": City("kochi", "Kochi", "Kerala", "IN", 9.9312, 76.2673, "Asia/Kolkata"),
+    "delhi": City("delhi", "Delhi", "Delhi", "IN", 28.6139, 77.2090, "Asia/Kolkata"),
+    "ahmedabad": City("ahmedabad", "Ahmedabad", "Gujarat", "IN", 23.0225, 72.5714, "Asia/Kolkata"),
 }
 
 
