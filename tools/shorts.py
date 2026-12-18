@@ -300,7 +300,7 @@ def fmt_event(x: dict):
     """When a festival or Ekadashi is 0-2 days away: the same day falls on different dates by country."""
     e, d = x["next"], x["d"]
     groups = event_groups(e["en"], d)
-    usa = dict(groups).get("USA", date.fromisoformat(e["date"]))
+    usa = dict(groups).get(comm()["home"], date.fromisoformat(e["date"]))
     gap = (usa - d).days
     when = "is today" if gap == 0 else "is tomorrow" if gap == 1 else "is in 2 days"
     differs = len({g[1] for g in groups}) > 1
@@ -310,7 +310,7 @@ def fmt_event(x: dict):
         im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
         pop(dr, 640, e["te"], te(120, "SemiBold"), RED, t, 0.0, TURMERIC)
         pop(dr, 840, e["en"], num(84, "Bold"), INK, t, 0.15, TURMERIC)
-        pop(dr, 960, when + " in the USA", num(66, "Medium"), INK, t, 0.4, TURMERIC)
+        pop(dr, 960, when + " " + comm()["where"], num(66, "Medium"), INK, t, 0.4, TURMERIC)
         if differs:
             pop(dr, 1180, "...but not everywhere.", num(86, "Bold"), RED, t, 1.1, TURMERIC)
         return im
@@ -362,9 +362,9 @@ def fmt_event(x: dict):
     us_s, other = usa.strftime("%b ") + str(usa.day), [g for g in groups if g[1] != usa]
     if other:
         o = other[0][1]
-        title = f"{e['en']}: USA {us_s}, but {' & '.join(sorted((g for g, _ in other), key=['UK', 'Australia', 'Gulf', 'Singapore', 'Canada'].index)[:2])} {o.strftime('%b ')}{o.day} | {e['te']} #shorts"
+        title = f"{e['en']}: {comm()['home']} {us_s}, but {' & '.join(sorted((g for g, _ in other), key=['UK', 'Australia', 'Gulf', 'Singapore', 'Canada', 'USA'].index)[:2])} {o.strftime('%b ')}{o.day} | {e['te']} #shorts"
     else:
-        title = f"{e['en']} {usa.year}: {usa.strftime('%A %b ')}{usa.day} in USA | {e['te']} #shorts"
+        title = f"{e['en']} {usa.year}: {usa.strftime('%A %b ')}{usa.day} in {comm()['home']} | {e['te']} #shorts"
     lines = [f"{e['en']} ({e['te']}) by country, from local sunrise:"]
     lines += [f"{g}: {dt.strftime('%A %b ')}{dt.day}" for g, dt in groups]
     lines += ["", "A tithi is counted at your own sunrise, so dates from India-based calendars can be a day off abroad.",
@@ -454,7 +454,33 @@ def fmt_daily(x: dict):
 
 
 # ---------- experiment formats (Dec 2026): chat, quiz, facts ----------
-MOM = {"te": "Amma", "ta": "Amma", "kn": "Amma", "ml": "Amma", "hi": "Maa", "gu": "Mummy"}
+MOM = {"te": "Amma", "ta": "Amma", "kn": "Amma", "ml": "Amma", "hi": "Mummy", "gu": "Mummy"}
+# Each community is shown its own diaspora: where most of its families live, its word for mom, its own
+# "send this to the family group" line and hashtags (research notes: marketing-agent/community-concepts.md).
+COMM = {
+    "te": dict(home="USA", where="in the USA", mom="అమ్మ", send="ఫ్యామిలీ గ్రూప్‌కి పంపండి",
+               quiz=[("Bay Area", "san-jose-ca"), ("Dallas", "dallas-tx"), ("New Jersey", "edison-nj"), ("Sydney", "sydney-au")],
+               tags="#TeluguNRI #TeluguInUSA"),
+    "ta": dict(home="USA", where="in the USA", mom="அம்மா", send="குடும்ப குழுவுக்கு அனுப்புங்கள்",
+               quiz=[("Bay Area", "san-jose-ca"), ("Toronto", "toronto-on"), ("Singapore", "singapore"), ("London", "london-uk")],
+               tags="#TamilNRI #TamilDiaspora"),
+    "kn": dict(home="USA", where="in the USA", mom="ಅಮ್ಮ", send="ಕುಟುಂಬದ ಗುಂಪಿಗೆ ಕಳುಹಿಸಿ",
+               quiz=[("Bay Area", "san-jose-ca"), ("Seattle", "seattle-wa"), ("London", "london-uk"), ("Sydney", "sydney-au")],
+               tags="#Kannadiga #KannadaNRI"),
+    "ml": dict(home="Gulf", where="in the Gulf", mom="അമ്മ", send="ഫാമിലി ഗ്രൂപ്പിലേക്ക് അയക്കൂ",
+               quiz=[("Dubai", "dubai-uae"), ("Doha", "doha-qatar"), ("London", "london-uk"), ("Melbourne", "melbourne-au")],
+               tags="#Pravasi #MalayaliNRI #GulfMalayali"),
+    "hi": dict(home="USA", where="in the USA", mom="मम्मी", send="फैमिली ग्रुप में भेजें",
+               quiz=[("New York", "new-york-ny"), ("Toronto", "toronto-on"), ("London", "london-uk"), ("Dubai", "dubai-uae")],
+               tags="#DesiInUSA #HinduCalendar"),
+    "gu": dict(home="USA", where="in the USA", mom="મમ્મી", send="ફેમિલી ગ્રુપમાં મોકલો",
+               quiz=[("New Jersey", "edison-nj"), ("Chicago", "chicago-il"), ("London", "london-uk"), ("Toronto", "toronto-on")],
+               tags="#Gujju #GujaratiNRI #KemCho"),
+}
+
+
+def comm() -> dict:
+    return COMM.get(CUR["L"]["code"], COMM["te"])
 CHAT_BG, ME, THEM = "#efe6d6", "#d6efc4", "#ffffff"
 
 
@@ -501,17 +527,18 @@ def fmt_chat(x: dict):
     if not e or e["days"] > 7:
         raise ValueError("no festival or Ekadashi within 7 days")
     places = dict(event_dates(e["en"], d))
-    usa, ind = places.get("USA"), places.get("India")
+    home = comm()["home"]
+    usa, ind = places.get(home), places.get("India")
     if not usa:
-        raise ValueError("no USA date")
-    other = next(((p, dt) for p, dt in places.items() if dt != usa and p != "USA"), None)
+        raise ValueError(f"no {home} date")
+    other = next(((p, dt) for p, dt in places.items() if dt != usa and p != home), None)
     if not other:
         raise ValueError("same date everywhere")
     code = CUR["L"]["code"]; nat = e["te"]
     wd = lambda dt: dt.strftime("%A")
     num = lambda s, w="Regular": font("num", s, w)
     if other[0] == "India":
-        who, where = MOM[code] + " (India)", "India"
+        who, where = comm()["mom"], "India"
         msgs = [(False, who, f"{e['en']} is on {wd(other[1])}! Keep the fast."),
                 (True, None, f"{MOM[code]}, here it's {wd(usa)}."),
                 (False, who, f"The calendar from home says {wd(other[1])}."),
@@ -527,7 +554,7 @@ def fmt_chat(x: dict):
         im = Image.new("RGB", (W, H), CHAT_BG); dr = ImageDraw.Draw(im)
         dr.rectangle((0, 0, W, 250), fill=INK)
         dr.text((70, 90), "Family group", font=num(60, "Bold"), fill=LEAF)
-        dr.text((70, 170), f"{MOM[code]}, cousins, you", font=num(38), fill="#e8d9bd")
+        dr.text((70, 170), f"{MOM[code]}, cousins, you ({comm()['quiz'][0][0]})", font=num(38), fill="#e8d9bd")
         pop(dr, 300, nat, font("te", 64, "SemiBold"), RED, t, 0.0, CHAT_BG)
         y = 430
         for k, (me, wh, txt) in enumerate(msgs):
@@ -540,10 +567,11 @@ def fmt_chat(x: dict):
                     cx = (W - 200 if me else 130) + 40 * j
                     dr.ellipse((cx, y + 20, cx + 28, y + 48), fill=INK if on else MUTED)
                 break
-            y = bubble(dr, y, txt, me, wh, num(64, "Medium"), num(42, "SemiBold"), ease((t - t0) / 0.25))
+            y = bubble(dr, y, txt, me, wh, num(64, "Medium"), font("te", 42, "SemiBold") if wh and wh.startswith(comm()["mom"]) else num(42, "SemiBold"),
+                       ease((t - t0) / 0.25))
         return im
 
-    rows = [(p, dt) for p, dt in event_dates(e["en"], d) if p in ("India", "USA", "UK", "Australia", "Gulf")]
+    rows = [(p, dt) for p, dt in event_dates(e["en"], d) if p in ("India", "USA", "UK", "Australia", "Gulf", "Singapore")][:5]
 
     def answer(t):
         im, dr = leaf("Both are right")
@@ -566,11 +594,11 @@ def fmt_chat(x: dict):
     segs = [(0.3 + 1.6 * len(msgs) + 0.8, chat), (2.4 + 0.35 * len(rows), answer), (3.2, cta_card("family group"))]
     us_s = usa.strftime("%b ") + str(usa.day)
     cap = [f"{nat}: is it {wd(usa)} or {wd(other[1])}? 😅",
-           "", f"Every family group has this argument. {e['en']} is {wd(usa)} {us_s} in the USA, "
+           "", f"Every family group has this argument. {e['en']} is {wd(usa)} {us_s} {comm()['where']}, "
            f"but {wd(other[1])} in {other[0]}. A tithi is counted at your own sunrise, so both are right.",
            "", "Send this to the family group that argues about it 🙏",
            f"Exact date for your city: link in bio, nripanchang.com{CUR['L']['prefix']}/",
-           "", f"#{'Ekadashi' if e['kind'] == 'ekadashi' else e['en'].split()[0]} #{CUR['L']['site'].replace(' ', '')} #NRI #FamilyGroup"]
+           "", f"#{'Ekadashi' if e['kind'] == 'ekadashi' else e['en'].split()[0]} #{CUR['L']['site'].replace(' ', '')} {comm()['tags']}"]
     return segs, dict(title=f"{e['en']}: {wd(usa)} or {wd(other[1])}? Every family group | {nat} #shorts"[:100],
                       description="\n".join(cap[2:3] + ["", "Exact date for your city: " + site_url("chat")]),
                       caption="\n".join(cap))
@@ -585,6 +613,7 @@ def cta_card(line: str):
         pop(dr, 1000, "Your city's exact dates and times", num(54), LEAF, t, 0.7, INK)
         pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
         pop(dr, 1240, "42 cities · 6 languages · free", num(40), "#e8d9bd", t, 1.2, INK)
+        pop(dr, 380, comm()["send"], font("te", 56, "SemiBold"), "#e8d9bd", t, 0.0, INK)
         return im
     return cta
 
@@ -593,7 +622,7 @@ def fmt_quiz(x: dict):
     """Guess-the-answer: which city's Rahu Kalam starts earliest (local clock)? Answer after a 3-2-1."""
     d = x["d"]; by = {c.slug: c for c in CITIES}
     num = lambda s, w="Regular": font("num", s, w)
-    picks = [("Dallas", "dallas-tx"), ("London", "london-uk"), ("Dubai", "dubai-uae"), ("Sydney", "sydney-au")]
+    picks = comm()["quiz"]
     def mins(s):
         hm, ap = s.split(); h, m = map(int, hm.split(":")); return (h % 12 + (12 if ap == "PM" else 0)) * 60 + m
     rows = [(lab, compute_day(by[s], d)["rahu"]) for lab, s in picks]
@@ -633,7 +662,7 @@ def fmt_quiz(x: dict):
             [f"{'ABCD'[k]}) {lab}" for k, (lab, _) in enumerate(rows)]
     cap = [f"{CUR['L']['labels']['rahu']} quiz 🕰️ Guess before the answer!"] + lines[:1] + lines[1:] + \
           ["", "Comment your guess 👇 Then check your own city's Rahu Kalam: link in bio, "
-           f"nripanchang.com{CUR['L']['prefix']}/", "", f"#RahuKalam #{CUR['L']['site'].replace(' ', '')} #NRI #Quiz"]
+           f"nripanchang.com{CUR['L']['prefix']}/", "", f"#RahuKalam #{CUR['L']['site'].replace(' ', '')} {comm()['tags']}"]
     return segs, dict(title=f"Quiz: where does Rahu Kalam start first today? | {CUR['L']['labels']['rahu']} #shorts"[:100],
                       description="\n".join(lines + ["", "Your city's Rahu Kalam: " + site_url("quiz")]),
                       caption="\n".join(cap))
@@ -643,26 +672,27 @@ def fmt_facts(x: dict):
     """'3 things NRIs get wrong about the panchang', each with a live example from today's data."""
     d = x["d"]; by = {c.slug: c for c in CITIES}
     num = lambda s, w="Regular": font("num", s, w)
-    dal, syd = compute_day(by["dallas-tx"], d)["rahu"], compute_day(by["sydney-au"], d)["rahu"]
+    (hn, hs), (fn_, fs) = comm()["quiz"][0], comm()["quiz"][-1]
+    dal, syd = compute_day(by[hs], d)["rahu"], compute_day(by[fs], d)["rahu"]
     e = x["next"]
     ex2 = "Ekadashi, Sankranti and festivals can fall a day apart from India."
     if e and e["days"] <= 14:
         pl = dict(event_dates(e["en"], d, 20))
-        if pl.get("India") and pl.get("USA") and pl["India"] != pl["USA"]:
-            ex2 = f"{e['en']}: India {pl['India'].strftime('%a %b ')}{pl['India'].day}, USA {pl['USA'].strftime('%a %b ')}{pl['USA'].day}."
-        elif pl.get("USA") and any(v != pl["USA"] for v in pl.values()):
-            o = next(k for k, v in pl.items() if v != pl["USA"])
-            ex2 = f"{e['en']}: USA {pl['USA'].strftime('%a %b ')}{pl['USA'].day}, {o} {pl[o].strftime('%a %b ')}{pl[o].day}."
+        if pl.get("India") and pl.get(comm()["home"]) and pl["India"] != pl[comm()["home"]]:
+            ex2 = f"{e['en']}: India {pl['India'].strftime('%a %b ')}{pl['India'].day}, {comm()['home']} {pl[comm()['home']].strftime('%a %b ')}{pl[comm()['home']].day}."
+        elif pl.get(comm()["home"]) and any(v != pl[comm()["home"]] for v in pl.values()):
+            o = next(k for k, v in pl.items() if v != pl[comm()["home"]])
+            ex2 = f"{e['en']}: {comm()['home']} {pl[comm()['home']].strftime('%a %b ')}{pl[comm()['home']].day}, {o} {pl[o].strftime('%a %b ')}{pl[o].day}."
     ref = REF_CITIES[CUR["L"]["ref_city"]]
     def conv(span):  # India's Rahu Kalam today, read off a Dallas clock
         out = []
         for part in span.split(" to "):
             t_ = datetime.strptime(f"{d} {part}", "%Y-%m-%d %I:%M %p").replace(tzinfo=ZoneInfo(ref.tz))
-            out.append(t_.astimezone(ZoneInfo(by["dallas-tx"].tz)).strftime("%I:%M %p").lstrip("0"))
+            out.append(t_.astimezone(ZoneInfo(by[hs].tz)).strftime("%I:%M %p").lstrip("0"))
         return " to ".join(out)
-    facts = [("Rahu Kalam is not", "a fixed clock time", f"Today: Dallas {dal}. Sydney {syd}."),
+    facts = [("Rahu Kalam is not", "a fixed clock time", f"Today: {hn} {dal}. {fn_} {syd}."),
              ("Your festival date", "can differ from India", ex2),
-             ("Converting India's time", "doesn't work", f"{ref.name}'s Rahu Kalam on a Dallas clock: {conv(compute_day(ref, d)['rahu'])}. Dallas's real one: {dal}.")]
+             ("Converting India's time", "doesn't work", f"{ref.name}'s Rahu Kalam on a {hn} clock: {conv(compute_day(ref, d)['rahu'])}. {hn}'s real one: {dal}.")]
 
     def hook(t):
         im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
@@ -688,7 +718,7 @@ def fmt_facts(x: dict):
     cap = ["3 panchang mistakes NRIs make (number 3 catches everyone) 👇", ""] + lines + \
           ["", "Save this, and send it to someone who still uses a calendar from India 🙏",
            f"Correct times for your city: link in bio, nripanchang.com{CUR['L']['prefix']}/",
-           "", f"#Panchang #{CUR['L']['site'].replace(' ', '')} #NRI #RahuKalam"]
+           "", f"#Panchang #{CUR['L']['site'].replace(' ', '')} {comm()['tags']}"]
     return segs, dict(title=f"3 panchang mistakes NRIs make | {CUR['L']['site']} #shorts"[:100],
                       description="\n".join(lines + ["", "Your city: " + site_url("facts")]),
                       caption="\n".join(cap))
@@ -784,7 +814,7 @@ def main() -> None:
     if "caption" not in m:  # Instagram caption: no clickable links there, so point to the bio
         body = m["description"].split("\n#")[0].replace(site_url(kind), f"link in bio, nripanchang.com{CUR['L']['prefix']}/")
         m["caption"] = (body + "\n\nSend this to your family group 🙏\n\n"
-                        f"#{CUR['L']['site'].replace(' ', '')} #NRI #Panchang")
+                        f"#{CUR['L']['site'].replace(' ', '')} {comm()['tags']} #Panchang")
     if credit:
         m["description"] += "\n\n" + credit
         m["caption"] += "\n\n" + credit
