@@ -57,8 +57,8 @@ a:hover { color: var(--red-2); }
 @media (max-width: 47.99rem) { .logo span { display: none; } .logo b { white-space: nowrap; } }
 .top nav { display: flex; gap: var(--space-md); font-size: var(--text-sm); font-weight: 500; order: 3; width: 100%; }
 @media (min-width: 48rem) { .top nav { order: 0; width: auto; } }
-.top nav.langs { gap: var(--space-3xs); order: 4; width: auto; font-weight: 600; }
-.langs a { text-decoration: none; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-chip); min-height: 36px; display: inline-flex; align-items: center; color: var(--ink); }
+.top nav.langs { gap: var(--space-3xs); order: 4; width: auto; max-width: 100%; flex-wrap: wrap; font-weight: 600; }
+.langs a { text-decoration: none; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-chip); min-height: 36px; display: inline-flex; align-items: center; color: var(--ink); }
 .langs a:hover { background: var(--leaf); }
 .langs a[aria-current] { background: var(--ink); color: var(--leaf); }
 @media (min-width: 48rem) { .top nav.langs { order: 0; } }

@@ -50,6 +50,7 @@ def kala_window(day: dict, kala: str) -> tuple[float, float]:
         "aparahna": (sr + dl * 3 / 5, sr + dl * 4 / 5),
         "pradosha": (ss, ss + nl / 5),
         "nishita": (ss + nl * 7 / 15, ss + nl * 8 / 15),
+        "daylight": (sr, ss),
     }[kala]
 
 
@@ -57,14 +58,18 @@ def coverage(day: dict, kala: str, tithi: int) -> float:
     """Share of the day's kala window during which `tithi` prevails (sunrise: 0 or 1)."""
     if kala in ("sunrise", "sunrise6"):
         return 1.0 if tithi_at(kala_point(day, "sunrise")) == tithi else 0.0
+    if kala == "kojagara":  # Sharad Purnima: the night with Purnima both at dusk and at midnight (as Drik Panchang does)
+        p, n = coverage(day, "pradosha", tithi), coverage(day, "nishita", tithi)
+        return (p > 0) + (n > 0) + n / 100
     a, b = kala_window(day, kala)
     n = 24
     return sum(tithi_at(a + (b - a) * (k + 0.5) / n) == tithi for k in range(n)) / n
 
 
-def _bhadra_end(day: dict) -> float | None:
-    """End of the Vishti karana in the Purnima that runs through this day's evening (tithi value 14.5)."""
-    jd = day["_jd"]["ss"]
+def _bhadra_end(day: dict, jd: float | None = None) -> float | None:
+    """End of the Vishti karana in the Purnima that runs through this day's evening, or through `jd`
+    (tithi value 14.5)."""
+    jd = day["_jd"]["ss"] if jd is None else jd
     v = tithi_value(jd)
     if not 13.5 <= v < 15:
         return None
@@ -102,8 +107,22 @@ def find_lunar(days: list[dict], month: int | None, tithi: int, kala: str) -> li
                 pick = i  # the tithi touches the morning on both days: the first (as Drik Panchang does)
             if tithi == 8 and month == 0 and kala == "madhyahna" and 0 < c1 < 1 and c2 > 0:
                 pick = i + 1  # Rama Navami: partly at midday on both days, the second (as Drik Panchang does)
+            if kala == "daylight" and c1 > 0:
+                pick = i  # Govardhan Puja: Pratipada begins before sunset on the first day (as Drik Panchang does)
+            if kala == "nishita" and month == 6 and c1 == c2 == 0:
+                pick = i + 1  # Kali Chaudas: Chaturdashi misses both midnights, the day it holds at sunrise
             if kala == "aparahna" and c1 > 0 and c2 > 0:
                 pick = i  # Vijayadashami: Dashami in the afternoon on both days, the first (as Drik Panchang does)
+            if kala == "aparahna" and tithi == 14 and i + 1 < len(days):
+                # Raksha Bandhan is not done in Bhadra (the first half of Purnima). If Bhadra still covers the
+                # afternoon of the first day and Purnima holds at least 6 muhurtas (4 h 48 min) after the next
+                # sunrise, the next day (as Drik Panchang does)
+                a_start, a_end = kala_window(days[i], "aparahna")
+                bhadra_end = _bhadra_end(days[i], a_start)
+                sr2 = days[i + 1]["_jd"]["sr"] + 1e-4
+                if bhadra_end is not None and bhadra_end > a_end and tithi_at(sr2) == 14 \
+                        and find_end(tithi_value, sr2, 30) - sr2 >= 0.2:
+                    pick = i + 1
             if kala == "pradosha" and tithi == 14 and pick == i and i + 1 < len(days):
                 # Holika Dahan is not done in Bhadra (Vishti karana, the first half of Purnima). If Bhadra covers
                 # the evening and lasts past the next sunrise, so that even its tail (Bhadra Punchha) is not in
@@ -111,7 +130,8 @@ def find_lunar(days: list[dict], month: int | None, tithi: int, kala: str) -> li
                 bhadra_end = _bhadra_end(days[i])
                 if bhadra_end is not None and bhadra_end > days[i]["_jd"]["sr_next"]:
                     pick = i + 1
-            m, adhika = lunar_month_at(days[pick]["_jd"]["sr"] + 0.5)
+            # an Amavasya belongs to the month it ends, so read the month at sunrise, before the new moon
+            m, adhika = lunar_month_at(days[pick]["_jd"]["sr"] + (1e-3 if tithi == 29 else 0.5))
             hit = month is None or (m == month and not adhika)
             if hit:
                 hits.append(pick)
@@ -369,8 +389,11 @@ def all_events(days: list[dict], tz: str, L: dict | None = None) -> list[dict]:
                 e["note"] = f"Sun enters Makara at {s['time']}"
             ev.append(e)
     for e in eks:
+        mon = e["month"]
+        if L.get("purnimanta") and e["paksha"] == "Krishna":
+            mon = MONTH_EN[(MONTH_EN.index(mon) + 1) % 12]
         ev.append({"slug": "ekadashi", "en": e["name"], "te": lab["ekadashi"], "i": e["i"], "kind": "ekadashi",
-                   "note": f"{e['month']} {e['paksha']}" + (" (Adhika)" if e["adhika"] else ""), "rule": e["rule"]})
+                   "note": f"{mon} {e['paksha']}" + (" (Adhika)" if e["adhika"] else ""), "rule": e["rule"]})
     for i in simple_tithi_days(days, (14,)):
         ev.append({"slug": "purnima", "en": "Purnima", "te": L["purnima"], "i": i, "kind": "vrat"})
     for i in simple_tithi_days(days, (29,)):
