@@ -209,7 +209,9 @@ TRACKS = [("Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg", 149, 
 
 
 def track_for(d: date):
-    return TRACKS[d.toordinal() % len(TRACKS)]
+    # SHORTS_SLOT (0, 1, 2 for the day's posts) gives each post of the day a different recording, so
+    # Instagram doesn't see the same audio on several Reels in one day
+    return TRACKS[(d.toordinal() + int(os.environ.get("SHORTS_SLOT", "0"))) % len(TRACKS)]
 
 
 def music(path: Path, secs: float, d: date) -> str:
