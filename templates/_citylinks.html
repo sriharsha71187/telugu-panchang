@@ -18,7 +18,7 @@
 {% macro remind(city) -%}
 {% set host = base_url.split('://')[1] ~ base ~ '/' ~ city.slug %}
 <section class="section remind" id="remind" aria-labelledby="remind-h">
-  <h2 id="remind-h">Never miss an Ekadashi <span class="te" lang="{{ L.code }}">{{ L.labels.reminder }}</span></h2>
+  <h2 id="remind-h">Never miss an Ekadashi{% if L.labels.reminder %} <span class="te" lang="{{ L.code }}">{{ L.labels.reminder }}</span>{% endif %}</h2>
   <p class="sub">Add {{ city.name }}’s Ekadashi and festival dates to your phone’s calendar. You get a reminder the day before, and new dates appear on their own each year.</p>
   <div class="notify" id="notify" data-ev="notify_click" hidden>
     <button type="button" class="btn btn--primary" id="notify-on">Turn on notifications</button>

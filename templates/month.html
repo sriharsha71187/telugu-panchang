@@ -17,7 +17,7 @@
     {% endfor %}{% endfor %}
   </div>
   <ul class="cal-list">
-  {% for week in month.weeks %}{% for d in week %}{% if d %}<li{% if d.weekday == 0 %} class="sun"{% endif %}><span class="dd">{{ d.date|wd3 }}<b class="num">{{ d.date|dnum }}</b></span><span><b lang="{{ L.code }}">{{ d.tithi[0].te }}</b> <span class="en">{{ d.tithi[0].en }}, {{ d.nakshatra[0].en }}</span>{% for e in d.events %}<span class="ev ev--{{ e.kind }}">{{ e.te }} {{ e.en }}</span>{% endfor %}</span></li>{% endif %}{% endfor %}{% endfor %}
+  {% for week in month.weeks %}{% for d in week %}{% if d %}<li{% if d.weekday == 0 %} class="sun"{% endif %}><span class="dd">{{ d.date|wd3 }}<b class="num">{{ d.date|dnum }}</b></span><span><b lang="{{ L.code }}">{{ d.tithi[0].te }}</b> <span class="en">{% if d.tithi[0].en != d.tithi[0].te %}{{ d.tithi[0].en }}, {% endif %}{{ d.nakshatra[0].en }}</span>{% for e in d.events %}<span class="ev ev--{{ e.kind }}">{{ e.te }}{% if e.en != e.te %} {{ e.en }}{% endif %}</span>{% endfor %}</span></li>{% endif %}{% endfor %}{% endfor %}
   </ul>
 </section>
 {{ ad('leader', 'month-end') }}

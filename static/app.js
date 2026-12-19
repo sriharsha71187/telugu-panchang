@@ -28,12 +28,14 @@ var PANCHANG = (function () {
     out.nextDay = new Date(d.sm[2] * 1000).toLocaleDateString("en-US", { timeZone: tz, month: "short", day: "numeric" });
     return out;
   }
+  // English pages hold the same name in both slots: show the second only when it differs
+  function oth(en, te) { return en === te ? "" : en; }
   function short(t) { return t.split(" ").slice(0, 2).join(" "); }
   function muTable(ps, cur) {
     return [false, true].map(function (night) {
       return '<h3 class="mu-h">' + (night ? "Night, sunset to sunrise on " + ps.nextDay : "Day, sunrise to sunset") + '</h3><ul class="mu-list">' +
         ps.filter(function (p) { return p.night === night; }).map(function (p) {
-          return '<li class="mu-' + p.q + (p === cur ? " mu-current" : "") + '"><span class="mu-n"><b lang="' + LC + '">' + MU.te[p.n] + "</b><span>" + MU.en[p.n] + " · " + MU.meaning[p.n] +
+          return '<li class="mu-' + p.q + (p === cur ? " mu-current" : "") + '"><span class="mu-n"><b lang="' + LC + '">' + MU.te[p.n] + "</b><span>" + (oth(MU.en[p.n], MU.te[p.n]) ? MU.en[p.n] + " · " : "") + MU.meaning[p.n] +
             (p.vela ? " · " + p.vela : "") + (p === cur ? " · now" : "") + '</span></span><span class="mu-t num">' + short(p.start) + " to " + short(p.end) + "</span></li>";
         }).join("") + "</ul>";
     }).join("");
@@ -50,7 +52,7 @@ var PANCHANG = (function () {
   }
   function muLine(m) {
     var p = m.p, good = p.q !== "bad";
-    return (good ? "Right now: " : "Right now, avoid: ") + '<b lang="' + LC + '">' + MU.te[p.n] + "</b> (" + MU.en[p.n] + ", " + MU.meaning[p.n].toLowerCase() + ") till " + p.end +
+    return (good ? "Right now: " : "Right now, avoid: ") + '<b lang="' + LC + '">' + MU.te[p.n] + "</b> (" + (oth(MU.en[p.n], MU.te[p.n]) ? MU.en[p.n] + ", " : "") + MU.meaning[p.n].toLowerCase() + ") till " + p.end +
       (m.next ? ". Then " + MU.en[m.next.n] + (m.next.q === "bad" ? " (avoid)" : "") + "." : ".");
   }
   function masam(te) { return (L.strip && te.slice(-L.strip.length) === L.strip ? te.slice(0, -L.strip.length) : te) + L.masam; }
@@ -61,7 +63,7 @@ var PANCHANG = (function () {
     }).join("");
   }
   function tn(label, x) {
-    return '<div><span class="k" lang="' + LC + '">' + label + '</span><b lang="' + LC + '">' + x.te + '</b><span class="en">' + x.en + '</span><span class="till">till ' + x.end + '</span></div>';
+    return '<div><span class="k" lang="' + LC + '">' + label + '</span><b lang="' + LC + '">' + x.te + '</b><span class="en">' + oth(x.en, x.te) + '</span><span class="till">till ' + x.end + '</span></div>';
   }
   function leaf(d, full) {
     var ev = d.events.length ? '<div class="leaf-events">' + d.events.map(function (e) {
@@ -95,7 +97,7 @@ var PANCHANG = (function () {
   function shareText(c, d, fest) {
     var t = d.tithi[0], lines = [
       L.en + " panchangam for " + c.name + ", " + pretty(d.date),
-      "Tithi: " + t.en + " (" + t.te + ") till " + t.end,
+      "Tithi: " + t.en + (oth(t.te, t.en) ? " (" + t.te + ")" : "") + " till " + t.end,
       "Nakshatra: " + d.nakshatra[0].en + " till " + d.nakshatra[0].end,
       "Rahu kalam: " + d.rahu,
       "Sunrise " + d.sunrise + ", sunset " + d.sunset];
@@ -113,13 +115,13 @@ var PANCHANG = (function () {
         : x.e.page ? c.base + "/festivals/" + x.e.page + ".html" : c.base + "/#festivals";
       html += '<a class="ahead ahead--' + p[0] + '" href="' + href + '" data-ev="countdown_click" data-kind="' + p[0] + '">' +
         '<span class="ahead-n">' + when(x.days) + '</span><span class="ahead-t"><small>' + p[2] + '</small>' +
-        (p[0] === "festival" ? '<b lang="' + LC + '">' + x.e.te + '</b><span>' + x.e.en + ", " + pretty(x.date) + '</span>'
+        (p[0] === "festival" ? '<b lang="' + LC + '">' + x.e.te + '</b><span>' + (oth(x.e.en, x.e.te) ? x.e.en + ", " : "") + pretty(x.date) + '</span>'
           : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + "</span>") + "</span></a>";
     });
     html += "</div>";
     var t = data[i + 1];
     if (t) html += '<p class="leaf-tomorrow"><b>' + (i === today ? "Tomorrow, " : "Next day, ") + pretty(t.date) + ':</b> <span lang="' + LC + '">' +
-      t.tithi[0].te + "</span> (" + t.tithi[0].en + ") till " + t.tithi[0].end + ". Rahu kalam " + t.rahu + ".</p>";
+      t.tithi[0].te + "</span>" + (oth(t.tithi[0].en, t.tithi[0].te) ? " (" + t.tithi[0].en + ")" : "") + " till " + t.tithi[0].end + ". Rahu kalam " + t.rahu + ".</p>";
     if (MU) {
       var m = i === today ? muNow(data, today, c.tz) : null;
       html += '<p class="leaf-mu">' + (m ? MU.name + " now: <b>" + MU.en[m.p.n] + "</b> (" + MU.meaning[m.p.n].toLowerCase() + (m.p.q === "bad" ? ", avoid" : "") + ") till " + m.p.end + ". " : "") +
@@ -156,7 +158,7 @@ var PANCHANG = (function () {
       var cx = x0 + w / 4 + k * w / 2;
       g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(p[0], cx, y0 + 590);
       g.fillStyle = v("--ink"); g.font = "700 54px " + TE; g.fillText(p[1].te, cx, y0 + 652);
-      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(p[1].en, cx, y0 + 697); g.fillText("till " + p[1].end, cx, y0 + 737);
+      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(oth(p[1].en, p[1].te), cx, y0 + 697); g.fillText("till " + p[1].end, cx, y0 + 737);
     });
     g.fillStyle = v("--ink"); g.font = "600 34px " + TE;
     g.fillText(T.sunrise + " " + d.sunrise + "     " + T.sunset + " " + d.sunset, W / 2, y0 + 805);
@@ -171,7 +173,7 @@ var PANCHANG = (function () {
     if (fest) {
       g.fillStyle = v("--red"); g.font = "700 40px " + TE;
       g.fillText(fest.e.te + "  " + inDays(fest.days), W / 2, by + bh + 80);
-      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText(fest.e.en + ", " + pretty(fest.date), W / 2, by + bh + 125);
+      g.fillStyle = v("--muted"); g.font = "500 30px " + TE; g.fillText((oth(fest.e.en, fest.e.te) ? fest.e.en + ", " : "") + pretty(fest.date), W / 2, by + bh + 125);
     }
     g.fillStyle = v("--ink"); g.font = "700 36px " + TE; g.fillText(c.name + "   ·   " + c.url.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 48);
     return cv;
@@ -208,7 +210,7 @@ var PANCHANG = (function () {
       var href = e.page ? c.base + "/festivals/" + e.page + ".html" : e.kind === "ekadashi" && data[k].date.slice(0, 4) == c.year ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html" : "";
       var d = dt(data[k].date), inner = '<span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b><small>' +
         d.toLocaleDateString("en-US", { weekday: "short" }) + "</small></span>" +
-        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b><span>" + e.en + "</span></p>");
+        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b>" + (oth(e.en, e.te) ? "<span>" + e.en + "</span>" : "") + "</p>");
       out.push(href ? '<a href="' + href + '" class="card card--' + e.kind + '">' + inner + "</a>" : '<div class="card card--' + e.kind + '">' + inner + "</div>");
     });
     return out.join("");
