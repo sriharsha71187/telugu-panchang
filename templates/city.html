@@ -32,6 +32,8 @@
     <section class="stack gap-xl">
       <h2>{{ year }} dates for {{ city.name }}</h2>
       <div class="chips">
+        <a href="tomorrow.html">Tomorrow’s panchangam</a>
+        {% if mu %}<a href="{{ mu.page }}">{{ mu.name }} today and tomorrow</a>{% endif %}
         <a href="festivals-{{ year }}.html">Festivals {{ year }}</a>
         <a href="ekadashi-{{ year }}.html">Ekadashi {{ year }}</a>
         <a href="calendar-{{ year }}-01.html">Monthly calendar</a>

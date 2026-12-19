@@ -1,0 +1,8 @@
+{# One day's Choghadiya or Gowri Panchangam periods. static/app.js (muTable) renders the same markup. #}
+{% for night in (false, true) %}
+<h3 class="mu-h">{{ 'Night, sunset to sunrise on ' ~ (d.date|nextday) if night else 'Day, sunrise to sunset' }}</h3>
+<ul class="mu-list">
+{% for p in ps if p.night == night %}<li class="mu-{{ p.q }}"><span class="mu-n"><b lang="{{ L.code }}">{{ mu.te[p.n] }}</b><span>{{ p.en }} · {{ p.meaning }}{% if p.vela %} · {{ p.vela }}{% endif %}</span></span><span class="mu-t num">{{ p.start.split(' ')[:2]|join(' ') }} to {{ p.end.split(' ')[:2]|join(' ') }}</span></li>
+{% endfor %}
+</ul>
+{% endfor %}
