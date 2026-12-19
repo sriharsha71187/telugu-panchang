@@ -1,0 +1,4670 @@
+{
+ "note": "Curated list of temples per city. feeds = the public calendar each one publishes; tools/temple_events.py reads them weekly.",
+ "temples": [
+  {
+   "id": "shri-ganesha-temple",
+   "name": "Shri Ganesha Temple",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "3A Dwyer Rd, Oaklands Park SA 5046, Australia",
+   "website": "https://hindusocietysa.com.au/",
+   "events_url": "https://hindusocietysa.com.au/festivals-observances/",
+   "reviews": 687,
+   "lat": -35.01017,
+   "lng": 138.54147,
+   "place_id": "ChIJpQ8lVWbasGoRgYW_gLPdslI"
+  },
+  {
+   "id": "iskcon-adelaide-temple",
+   "name": "ISKCON Adelaide Temple",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "25 Le Hunte St, Kilburn SA 5084, Australia",
+   "website": "https://iskconadelaide.au/",
+   "events_url": "https://iskconadelaide.au/festival_sponsorship/",
+   "reviews": 517,
+   "lat": -34.86241,
+   "lng": 138.5866,
+   "place_id": "ChIJL12nzkXIsGoRbe7aX38UMpo"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-adelaide",
+   "name": "BAPS Shri Swaminarayan Mandir, Adelaide",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "54/68 George St, Green Fields SA 5107, Australia",
+   "website": "http://www.baps.org/adelaide",
+   "events_url": null,
+   "reviews": 407,
+   "lat": -34.7962,
+   "lng": 138.60031,
+   "place_id": "ChIJffJmX-K2sGoR7IveiDiX0vw"
+  },
+  {
+   "id": "shree-swaminarayan-mandir-bhuj-ssmb-adel",
+   "name": "Shree Swaminarayan Mandir Bhuj (SSMB) - Adelaide, Australia",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "10/14 Clayson Rd, Salisbury East SA 5109, Australia",
+   "website": "https://www.swaminarayanadelaide.org/",
+   "events_url": "https://www.swaminarayanadelaide.org/learning-resources/festivals",
+   "reviews": 240,
+   "lat": -34.78335,
+   "lng": 138.65636,
+   "place_id": "ChIJZ7m2n5KzsGoR391t8oaS_zk"
+  },
+  {
+   "id": "hanuman-temple-south-australia",
+   "name": "Hanuman Temple South Australia",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "38 McCulloch Rd, Monteith SA 5253, Australia",
+   "website": "https://hanumanmandiradelaide.com.au/",
+   "events_url": "https://hanumanmandiradelaide.com.au/pandokhar-sarkar-dham-event/",
+   "reviews": 189,
+   "lat": -35.16777,
+   "lng": 139.34113,
+   "place_id": "ChIJT30Gi9ELt2oRmlH1cii1ni0"
+  },
+  {
+   "id": "shree-vallabhdham-haveli-shreenathji-man",
+   "name": "Shree Vallabhdham Haveli (Shreenathji Mandir)",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "21 Playford Cres, Salisbury North SA 5108, Australia",
+   "website": "https://vsa.org.au/",
+   "events_url": null,
+   "reviews": 77,
+   "lat": -34.74972,
+   "lng": 138.63992,
+   "place_id": "ChIJ11EnDmqzsGoRv_3x8ghN2iY"
+  },
+  {
+   "id": "shirdi-saibaba-temple-adelaide",
+   "name": "Shirdi Saibaba Temple Adelaide",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "274 Supple Rd, Waterloo Corner SA 5110, Australia",
+   "website": "https://www.sainathsa.org/",
+   "events_url": null,
+   "reviews": 18,
+   "lat": -34.70786,
+   "lng": 138.56106,
+   "place_id": "ChIJHz0BOwCxsGoRvBJHZBXMAQU"
+  },
+  {
+   "id": "vedanta-centre-adelaide",
+   "name": "Vedanta Centre - Adelaide",
+   "cities": [
+    "adelaide-au"
+   ],
+   "address": "16 East Terrace, Kensington Gardens SA 5068, Australia",
+   "website": "https://vedantaadelaide.org/",
+   "events_url": "https://vedantaadelaide.org/calendar.php",
+   "reviews": 17,
+   "lat": -34.9188,
+   "lng": 138.66581,
+   "place_id": "ChIJj6dIepXLsGoRFmpwiWXJGvI",
+   "feeds": [
+    {
+     "type": "gcal",
+     "url": "vedantasydney.org_h6lllii76fh13bpjjb193unnmo@group.calendar.google.com"
+    }
+   ]
+  },
+  {
+   "id": "lord-shiva-hindu-temples",
+   "name": "Lord Shiva Hindu Temples",
+   "cities": [
+    "amsterdam-nl"
+   ],
+   "address": "Hoogoorddreef 79, 1101 BB Amsterdam, Netherlands",
+   "website": "https://www.shivatemple.nl/",
+   "events_url": "https://www.shivatemple.nl/event-sponsors.html",
+   "reviews": 645,
+   "lat": 52.30636,
+   "lng": 4.93966,
+   "place_id": "ChIJ15YeCaILxkcRGH6ENU-YY7Y"
+  },
+  {
+   "id": "shirdi-sai-samaj-netherlands",
+   "name": "Shirdi Sai Samaj Netherlands",
+   "cities": [
+    "amsterdam-nl"
+   ],
+   "address": "Dadelpalmstraat 8, 1104 DC Amsterdam, Netherlands",
+   "website": "https://www.shirdisaisamaj.nl/",
+   "events_url": "https://www.shirdisaisamaj.nl/events/",
+   "reviews": 230,
+   "lat": 52.31976,
+   "lng": 4.98212,
+   "place_id": "ChIJrcqvKG0MxkcRb4mqCLcEV1U",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://www.shirdisaisamaj.nl"
+    }
+   ]
+  },
+  {
+   "id": "amsterdam-iskcon",
+   "name": "Amsterdam ISKCON",
+   "cities": [
+    "amsterdam-nl"
+   ],
+   "address": "Albert Cuypstraat 182, 1073 BL Amsterdam, Netherlands",
+   "website": "https://www.iskconamsterdam.nl/",
+   "events_url": null,
+   "reviews": 147,
+   "lat": 52.35571,
+   "lng": 4.89524,
+   "place_id": "ChIJl5CqZ_QJxkcRhxJr4y0xXqs"
+  },
+  {
+   "id": "radha-krishna-mandir-amsterdam",
+   "name": "Radha Krishna Mandir Amsterdam",
+   "cities": [
+    "amsterdam-nl"
+   ],
+   "address": "Saaftingestraat 310, 1069 BW Amsterdam, Netherlands",
+   "website": "https://www.radhakrishnamandir.nl/",
+   "events_url": null,
+   "reviews": 48,
+   "lat": 52.36136,
+   "lng": 4.78994,
+   "place_id": "ChIJk3lqi8LjxUcRXwR1y9VSYhM"
+  },
+  {
+   "id": "hindu-temple-of-atlanta",
+   "name": "Hindu Temple of Atlanta",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "5851 GA-85, Riverdale, GA 30274, USA",
+   "website": "https://hindutempleofatlanta.org/",
+   "events_url": "https://hindutempleofatlanta.org/pages/special-events",
+   "reviews": 2811,
+   "lat": 33.59544,
+   "lng": -84.40854,
+   "place_id": "ChIJXTvjxJH89IgRO-O4cGSKjDg"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-atlanta",
+   "name": "BAPS Shri Swaminarayan Mandir, Atlanta",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "460 Rockbridge Rd NW, Lilburn, GA 30047, USA",
+   "website": "https://www.baps.org/atlanta",
+   "events_url": null,
+   "reviews": 2797,
+   "lat": 33.8854,
+   "lng": -84.16244,
+   "place_id": "ChIJ-fGlhzWk9YgRXYAkxt3vo24"
+  },
+  {
+   "id": "ambaji-usa-shree-shakti-mandir",
+   "name": "Ambaji USA - Shree Shakti Mandir",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "1450 Huie Rd, Lake City, GA 30260, USA",
+   "website": "http://www.ambajiusa.org/",
+   "events_url": "https://www.ambajiusa.org/events/desi-ticket-wala",
+   "reviews": 1072,
+   "lat": 33.60019,
+   "lng": -84.34313,
+   "place_id": "ChIJk6ECjZf-9IgRQAc4SvM89Tk"
+  },
+  {
+   "id": "north-america-shirdi-sai-temple-of-atlan",
+   "name": "North America Shirdi Sai Temple Of Atlanta (NASSTA)",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "700 James Burgess Rd, Suwanee, GA 30024, USA",
+   "website": "https://saitempleatlanta.org/",
+   "events_url": "https://saitempleatlanta.org/panchang/",
+   "reviews": 952,
+   "lat": 34.11921,
+   "lng": -84.11133,
+   "place_id": "ChIJATV2gQ2a9YgRR7y8voayBh4"
+  },
+  {
+   "id": "hanuman-mandir-inc",
+   "name": "Hanuman Mandir INC",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "390 Cumming St B, Alpharetta, GA 30004, USA",
+   "website": "https://srihanuman.org/",
+   "events_url": "https://srihanuman.org/all-upcoming-events",
+   "reviews": 950,
+   "lat": 34.08419,
+   "lng": -84.27798,
+   "place_id": "ChIJlY77_4x19YgRtgWhxDpUmQ8"
+  },
+  {
+   "id": "shiv-mandir-of-atlanta",
+   "name": "Shiv Mandir of Atlanta",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "890 Peachtree Industrial Blvd NE, Sugar Hill, GA 30518, USA",
+   "website": "https://shivmandiratlanta.org/",
+   "events_url": "https://shivmandiratlanta.org/pages/special-events",
+   "reviews": 667,
+   "lat": 34.09213,
+   "lng": -84.04388,
+   "place_id": "ChIJr7i6f7im9YgRj0tlbK-KL38"
+  },
+  {
+   "id": "sri-shiva-durga-temple",
+   "name": "Sri Shiva Durga Temple",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "2611 Bethelview Dr, Cumming, GA 30040, USA",
+   "website": "http://www.shivadurgatemple.org/",
+   "events_url": null,
+   "reviews": 393,
+   "lat": 34.16413,
+   "lng": -84.17957,
+   "place_id": "ChIJiY8FgDGb9YgRkEs1k9nmb6w"
+  },
+  {
+   "id": "sri-maha-lakshmi-temple-of-atlanta-inc",
+   "name": "Sri Maha Lakshmi Temple of Atlanta Inc.",
+   "cities": [
+    "atlanta-ga"
+   ],
+   "address": "1637 Peachtree Pkwy, Cumming, GA 30041, USA",
+   "website": "http://www.srimahalakshmitempleofatlanta.org/",
+   "events_url": "http://www.srimahalakshmitempleofatlanta.org/special-events.html",
+   "reviews": 333,
+   "lat": 34.12144,
+   "lng": -84.17081,
+   "place_id": "ChIJJQ-0Geyb9YgRJB-o2QjYRmw"
+  },
+  {
+   "id": "radha-madhav-dham",
+   "name": "Radha Madhav Dham",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "400 Barsana Rd, Austin, TX 78737, USA",
+   "website": "https://radhamadhavdham.org/",
+   "events_url": null,
+   "reviews": 1487,
+   "lat": 30.1557,
+   "lng": -97.95802,
+   "place_id": "ChIJSeFcvX1PW4YR8Woqa_4ewKs"
+  },
+  {
+   "id": "austin-hindu-temple-community-center",
+   "name": "Austin Hindu Temple - Community Center",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "9801 Decker Lake Rd, Austin, TX 78724, USA",
+   "website": "https://austinhindutemple.org/",
+   "events_url": "https://austinhindutemple.org/calendar-2/",
+   "reviews": 1216,
+   "lat": 30.28234,
+   "lng": -97.61892,
+   "place_id": "ChIJN_SbYwC3RIYRnkm1JeJ16q8",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://austinhindutemple.org/?post_type=tribe_events&ical=1&eventDisplay=list"
+    }
+   ]
+  },
+  {
+   "id": "sri-venkateswara-temple-of-austin",
+   "name": "Sri Venkateswara Temple of Austin",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "2509 W New Hope Dr, Cedar Park, TX 78613, USA",
+   "website": "https://austinbalajitemple.org/contact-us/",
+   "events_url": "https://austinbalajitemple.org/upcoming-events",
+   "reviews": 888,
+   "lat": 30.52305,
+   "lng": -97.86708,
+   "place_id": "ChIJmWkVeSssW4YRTC2NiXbFAgI"
+  },
+  {
+   "id": "sri-shirdi-sai-baba-temple-of-austin",
+   "name": "Sri Shirdi Sai Baba Temple of Austin",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "2509 W New Hope Dr, Cedar Park, TX 78613, USA",
+   "website": "https://saiaustin.org/",
+   "events_url": "https://saiaustin.org/upcoming-events",
+   "reviews": 527,
+   "lat": 30.52212,
+   "lng": -97.8677,
+   "place_id": "ChIJtYUE6issW4YRjE4nrzklLZA"
+  },
+  {
+   "id": "iskcon-round-rock",
+   "name": "ISKCON Round Rock",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "4305 Sam Bass Rd, Round Rock, TX 78681, USA",
+   "website": "https://www.roundrockiskcon.com/",
+   "events_url": "https://www.roundrockiskcon.com/events",
+   "reviews": 196,
+   "lat": 30.53617,
+   "lng": -97.74409,
+   "place_id": "ChIJVVfpRIzRRIYR8n3GSR0wTCA"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-austin",
+   "name": "BAPS Shri Swaminarayan Mandir, Austin",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "12246 Running Bird Ln, Austin, TX 78758, USA",
+   "website": "http://www.baps.org/Austin",
+   "events_url": null,
+   "reviews": 166,
+   "lat": 30.40877,
+   "lng": -97.6932,
+   "place_id": "ChIJdxa4nKbORIYRHsAXmuww5rQ"
+  },
+  {
+   "id": "pashupatinath-temple",
+   "name": "Pashupatinath Temple",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "1251 Co Rd 138, Hutto, TX 78634, USA",
+   "website": "https://ourgans.org/",
+   "events_url": null,
+   "reviews": 148,
+   "lat": 30.49612,
+   "lng": -97.56244,
+   "place_id": "ChIJU7zmOQDbRIYRNX7AUr7nAMA"
+  },
+  {
+   "id": "shiv-durga-shakti-dham",
+   "name": "Shiv Durga Shakti Dham",
+   "cities": [
+    "austin-tx"
+   ],
+   "address": "120 North Hvn, Liberty Hill, TX 78642, USA",
+   "website": "https://www.shivdurgashaktidham.org/",
+   "events_url": null,
+   "reviews": 120,
+   "lat": 30.72742,
+   "lng": -97.88116,
+   "place_id": "ChIJOdFMs4ktW4YRkPJivOVEXYc"
+  },
+  {
+   "id": "iskcon-barcelona-hare-krishna-hindu-temp",
+   "name": "ISKCON Barcelona Hare Krishna Hindu Temple",
+   "cities": [
+    "barcelona-es"
+   ],
+   "address": "Pl. Reial, 12, Entresuelo 2º, Ciutat Vella, 08002 Barcelona, Spain",
+   "website": "https://www.krishnabcn.com/",
+   "events_url": null,
+   "reviews": 197,
+   "lat": 41.37998,
+   "lng": 2.17577,
+   "place_id": "ChIJGdjnwleipBIRJ0CEfXkW-v8"
+  },
+  {
+   "id": "sri-ganesha-hindu-tempel-e-v",
+   "name": "Sri Ganesha Hindu Tempel e.V.",
+   "cities": [
+    "berlin-de"
+   ],
+   "address": "Hasenheide 106, 10967 Berlin, Germany",
+   "website": "https://www.hindutempleberlin.de/de",
+   "events_url": null,
+   "reviews": 1390,
+   "lat": 52.48677,
+   "lng": 13.42079,
+   "place_id": "ChIJNYfjBLhPqEcRteBDd9oOblQ"
+  },
+  {
+   "id": "murugan-temple-2",
+   "name": "Murugan Temple",
+   "cities": [
+    "berlin-de"
+   ],
+   "address": "Blaschkoallee 48, 12359 Berlin-Bezirk Neukölln, Germany",
+   "website": "http://blog.mayurapathy-murugan-berlin.com/",
+   "events_url": null,
+   "reviews": 465,
+   "lat": 52.45275,
+   "lng": 13.44469,
+   "place_id": "ChIJA3cgVtFPqEcRzFzxZZ8oCQI"
+  },
+  {
+   "id": "jagannatha-temple-iskcon-berlin-e-v",
+   "name": "Jagannatha Temple ISKCON Berlin e.V.",
+   "cities": [
+    "berlin-de"
+   ],
+   "address": "Berliner Allee 209, 13088 Berlin, Germany",
+   "website": "https://www.krishnaberlin.com/",
+   "events_url": null,
+   "reviews": 266,
+   "lat": 52.55691,
+   "lng": 13.46656,
+   "place_id": "ChIJHyvqdsdNqEcRjZG0WOyaO3E"
+  },
+  {
+   "id": "hindugemeinde-e-v",
+   "name": "Hindugemeinde e.V.",
+   "cities": [
+    "berlin-de"
+   ],
+   "address": "Kopenhagener Str. 34, 13407 Berlin-Bezirk Reinickendorf, Germany",
+   "website": "http://www.hindu-gemeinde.de/",
+   "events_url": null,
+   "reviews": 26,
+   "lat": 52.57655,
+   "lng": 13.36095,
+   "place_id": "ChIJhyNJtO9RqEcRdy2fcbInEzY"
+  },
+  {
+   "id": "iskm-berlin-krishna-temple-bhakti-yoga",
+   "name": "ISKM Berlin | Krishna Temple & Bhakti-Yoga",
+   "cities": [
+    "berlin-de"
+   ],
+   "address": "Weserstraße 15, 10247 Berlin-Bezirk Friedrichshain-Kreuzberg, Germany",
+   "website": "https://iskmberlin.com/",
+   "events_url": "https://iskmberlin.com/programs.html",
+   "reviews": 19,
+   "lat": 52.51015,
+   "lng": 13.46667,
+   "place_id": "ChIJw5082htPqEcRQNWmlj5rk84"
+  },
+  {
+   "id": "shri-venkateswara-balaji-temple-tividale",
+   "name": "Shri Venkateswara (Balaji) Temple, Tividale",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "101 Dudley Rd E, Tividale, Oldbury B69 3DU, UK",
+   "website": "https://www.venkateswara.org.uk/",
+   "events_url": "https://www.venkateswara.org.uk/community-events",
+   "reviews": 10867,
+   "lat": 52.51333,
+   "lng": -2.03005,
+   "place_id": "ChIJ7xBFuX-XcEgRoImlH5YoPOA"
+  },
+  {
+   "id": "shree-geeta-bhawan",
+   "name": "Shree Geeta Bhawan",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "107-117 Heathfield Rd, Handsworth, Birmingham B19 1HL, UK",
+   "website": "https://www.shreegeetabhawan.com/",
+   "events_url": "https://www.shreegeetabhawan.com/past-events.html",
+   "reviews": 657,
+   "lat": 52.50572,
+   "lng": -1.91101,
+   "place_id": "ChIJm_fuKsa8cEgR987UkCm4BbY"
+  },
+  {
+   "id": "durga-bhawan",
+   "name": "Durga Bhawan",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "360 Spon Ln S, Smethwick B66 1AB, UK",
+   "website": "https://durgabhawan.co.uk/",
+   "events_url": null,
+   "reviews": 321,
+   "lat": 52.5032,
+   "lng": -1.9915,
+   "place_id": "ChIJgTgWD_mXcEgRk6Iy2jpq5HA"
+  },
+  {
+   "id": "hindu-temple-society",
+   "name": "Hindu Temple Society",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "380 Stoney Stanton Rd, Coventry CV6 5DJ, UK",
+   "website": "http://www.hindutemplesociety.co.uk/",
+   "events_url": null,
+   "reviews": 191,
+   "lat": 52.42219,
+   "lng": -1.49662,
+   "place_id": "ChIJy6UgaexLd0gRPR_8S0Vosc0"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-3",
+   "name": "BAPS Shri Swaminarayan Mandir",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "75 Pitmaston Rd, Hall Green, Birmingham B28 9PP, UK",
+   "website": "https://www.baps.org/Global-Network/UK-and-Europe/Birmingham.aspx",
+   "events_url": null,
+   "reviews": 182,
+   "lat": 52.42626,
+   "lng": -1.8316,
+   "place_id": "ChIJF7Q1SoS5cEgRFNYZ_Gd0c38"
+  },
+  {
+   "id": "shree-krishna-mandir",
+   "name": "Shree Krishna Mandir",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "81 Old Meeting St, West Bromwich B70 9SZ, UK",
+   "website": "https://www.shreekrishnamandir.org/",
+   "events_url": "https://www.shreekrishnamandir.org/events",
+   "reviews": 122,
+   "lat": 52.52939,
+   "lng": -2.00667,
+   "place_id": "ChIJu8v_-BaYcEgRkGbv1hk2PGU"
+  },
+  {
+   "id": "mandir-baba-balak-nath-walsall-uk",
+   "name": "Mandir Baba Balak Nath, Walsall (UK)",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "96A Caldmore Rd, Walsall WS1 3PD, UK",
+   "website": "https://www.mandirbababalaknath.co.uk/",
+   "events_url": null,
+   "reviews": 98,
+   "lat": 52.57892,
+   "lng": -1.98172,
+   "place_id": "ChIJhWHUVnOicEgRtieBiwQsGWg"
+  },
+  {
+   "id": "shri-maha-kali-bhameshwari-mandir",
+   "name": "Shri Maha Kali Bhameshwari Mandir",
+   "cities": [
+    "birmingham-uk"
+   ],
+   "address": "158 Dilloways Ln, Willenhall WV13 3JP, UK",
+   "website": "https://bhamkalimandir.org/",
+   "events_url": "https://bhamkalimandir.org/events",
+   "reviews": 62,
+   "lat": 52.57636,
+   "lng": -2.06771,
+   "place_id": "ChIJJztjS_aZcEgR__LPEj3iFas"
+  },
+  {
+   "id": "sri-lakshmi-temple",
+   "name": "Sri Lakshmi Temple",
+   "cities": [
+    "boston-ma"
+   ],
+   "address": "117 Waverly St, Ashland, MA 01721, USA",
+   "website": "https://srilakshmi.org/",
+   "events_url": "https://srilakshmi.org/daily-events/",
+   "reviews": 2899,
+   "lat": 42.26867,
+   "lng": -71.44285,
+   "place_id": "ChIJwcDdwdmJ44kRx0EGylweoQM"
+  },
+  {
+   "id": "iskcon-boston",
+   "name": "ISKCON Boston",
+   "cities": [
+    "boston-ma"
+   ],
+   "address": "72 Commonwealth Ave, Boston, MA 02116, USA",
+   "website": "http://www.iskconboston.org/",
+   "events_url": null,
+   "reviews": 614,
+   "lat": 42.3523,
+   "lng": -71.07496,
+   "place_id": "ChIJGQu9Igt644kROGScVkAvQvY"
+  },
+  {
+   "id": "shivalaya-temple-of-greater-boston",
+   "name": "Shivalaya Temple of Greater Boston",
+   "cities": [
+    "boston-ma"
+   ],
+   "address": "407R Mystic Ave, Medford, MA 02155, USA",
+   "website": "http://www.shivalayaboston.com/",
+   "events_url": null,
+   "reviews": 347,
+   "lat": 42.40147,
+   "lng": -71.09965,
+   "place_id": "ChIJk49PhdR244kRK8hLt7334mI"
+  },
+  {
+   "id": "sri-selva-vinayakar-koyil-ganesha-temple",
+   "name": "Sri Selva Vinayakar Koyil (Ganesha Temple)",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "4915-4923 Mount Lindesay Hwy, South Maclean QLD 4280, Australia",
+   "website": "http://sriselvavinayakar.org/",
+   "events_url": "http://sriselvavinayakar.org/specialevents.htm",
+   "reviews": 2263,
+   "lat": -27.78803,
+   "lng": 153.01321,
+   "place_id": "ChIJR_O7uV83kWsRLFDFgGmRU8Y"
+  },
+  {
+   "id": "shree-laxminarayan-mandir",
+   "name": "Shree Laxminarayan Mandir",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "46 Daymar St, Burbank QLD 4156, Australia",
+   "website": "https://laxminarayanmandir.com.au/",
+   "events_url": "https://laxminarayanmandir.com.au/major-festivals/",
+   "reviews": 630,
+   "lat": -27.54926,
+   "lng": 153.13701,
+   "place_id": "ChIJS-uzyutckWsRaFW_gaFN3e0"
+  },
+  {
+   "id": "iskcon-brisbane-community-centre",
+   "name": "ISKCON Brisbane Community Centre",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "8 Lee Rd, Darra QLD 4076, Australia",
+   "website": "https://iskconbrisbane.com.au/",
+   "events_url": "https://iskconbrisbane.com.au/pages/events-1",
+   "reviews": 270,
+   "lat": -27.56706,
+   "lng": 152.9525,
+   "place_id": "ChIJV2eIJC9OkWsR5y_qYckjVjU"
+  },
+  {
+   "id": "sai-saileshwara",
+   "name": "Sai Saileshwara",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "1614 Sandgate Rd, Virginia QLD 4014, Australia",
+   "website": "https://saisaileshwara.com.au/",
+   "events_url": "https://saisaileshwara.com.au/events/",
+   "reviews": 241,
+   "lat": -27.38621,
+   "lng": 153.06036,
+   "place_id": "ChIJc4sEuH9YkWsR4p-YR1FRgT4"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-brisbane",
+   "name": "BAPS Shri Swaminarayan Mandir, Brisbane",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "45 Clare Rd, Kingston QLD 4114, Australia",
+   "website": "http://www.baps.org/",
+   "events_url": null,
+   "reviews": 193,
+   "lat": -27.65537,
+   "lng": 153.12219,
+   "place_id": "ChIJw9Jr4eJDkWsRcqwU_e76Be0"
+  },
+  {
+   "id": "gayatri-mandir",
+   "name": "GAYATRI MANDIR",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "178 Lyndhurst Rd, Boondall QLD 4034, Australia",
+   "website": "https://www.hindusocietyqld.au/",
+   "events_url": null,
+   "reviews": 139,
+   "lat": -27.34778,
+   "lng": 153.06163,
+   "place_id": "ChIJDeLCofjik2sRdWU92O5ZDYI"
+  },
+  {
+   "id": "hare-krsna-temple-burbank",
+   "name": "Hare Krsna Temple, Burbank",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "1157 Mount Cotton Rd, Burbank QLD 4156, Australia",
+   "website": "https://www.harekrsna.com.au/",
+   "events_url": null,
+   "reviews": 83,
+   "lat": -27.54818,
+   "lng": 153.13482,
+   "place_id": "ChIJxy2RBk5dkWsRn4_kSTgPsGI"
+  },
+  {
+   "id": "shree-vishnu-maya-mandir",
+   "name": "Shree Vishnu Maya Mandir",
+   "cities": [
+    "brisbane-au"
+   ],
+   "address": "86 Scott Ln, North Maclean QLD 4280, Australia",
+   "website": "https://shreevishnumayamandir.org.au/",
+   "events_url": null,
+   "reviews": 58,
+   "lat": -27.77577,
+   "lng": 153.00384,
+   "place_id": "ChIJ18oMcGU3kWsR-UTnp5jHVeE"
+  },
+  {
+   "id": "brussels-mandir",
+   "name": "Brussels Mandir",
+   "cities": [
+    "brussels-be"
+   ],
+   "address": "Rue Colonel Bourg 123/125, 1140 Evere, Belgium",
+   "website": "https://www.brusselsmandir.com/",
+   "events_url": "https://www.brusselsmandir.com/panchang/",
+   "reviews": 318,
+   "lat": 50.85489,
+   "lng": 4.41606,
+   "place_id": "ChIJv4el4a3cw0cRtEqyB5KAx6g"
+  },
+  {
+   "id": "hindu-society-of-calgary",
+   "name": "Hindu Society of Calgary",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "2225 24 Ave NE, Calgary, AB T2E 8M2, Canada",
+   "website": "http://hindusocietyofcalgary.com/",
+   "events_url": "https://hindusocietyofcalgary.com/events/",
+   "reviews": 939,
+   "lat": 51.07401,
+   "lng": -114.00839,
+   "place_id": "ChIJlxpyoyBlcVMRlJYalfMMNeE"
+  },
+  {
+   "id": "iskcon-calgary",
+   "name": "ISKCON Calgary",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "313 4 St NE, Calgary, AB T2E 3S3, Canada",
+   "website": "https://www.iskconcalgary.ca/home",
+   "events_url": null,
+   "reviews": 541,
+   "lat": 51.05497,
+   "lng": -114.05215,
+   "place_id": "ChIJiwuF1VBlcVMRFsZVeFUFBiY"
+  },
+  {
+   "id": "sri-anagha-datta-society-of-calgary",
+   "name": "Sri Anagha Datta Society of Calgary",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "6208 Rundlehorn Dr NE #9, Calgary, AB T1Y 2X1, Canada",
+   "website": "https://www.anaghadatta.org/",
+   "events_url": "https://www.anaghadatta.org/events/",
+   "reviews": 207,
+   "lat": 51.0715,
+   "lng": -113.94368,
+   "place_id": "ChIJOTmLr6xkcVMRrkwGJfjTgQE"
+  },
+  {
+   "id": "karumari-amman-temple-calgary-ne",
+   "name": "Karumari Amman Temple Calgary NE",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "55 Westwinds Crescent NE #329, Calgary, AB T3J 5H2, Canada",
+   "website": "https://karumariamman.ca:443/",
+   "events_url": "https://karumariamman.ca:443/calendar",
+   "reviews": 185,
+   "lat": 51.10676,
+   "lng": -113.96999,
+   "place_id": "ChIJm4SdWYBkcVMRwxMra579jrM"
+  },
+  {
+   "id": "sri-murugan-society-of-alberta",
+   "name": "Sri Murugan Society of Alberta",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "292090 Wagon Wheel Blvd, Calgary, AB T4A 0V3, Canada",
+   "website": "https://www.albertamurugan.org/",
+   "events_url": "https://www.albertamurugan.org/booking",
+   "reviews": 183,
+   "lat": 51.211,
+   "lng": -113.96505,
+   "place_id": "ChIJKc62O1NgcVMRhofjE0vhq7A"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-calgary",
+   "name": "BAPS Shri Swaminarayan Mandir, Calgary",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "292200 Wagon Wheel Blvd, Calgary, AB T4A 0J6, Canada",
+   "website": "https://www.baps.org/Global-Network/North-America/Calgary.aspx",
+   "events_url": null,
+   "reviews": 171,
+   "lat": 51.2109,
+   "lng": -113.97666,
+   "place_id": "ChIJMSvHQelhcVMRgDJz8HnurtE"
+  },
+  {
+   "id": "vadtal-dham-shree-swaminarayan-hindu-tem",
+   "name": "Vadtal Dham Shree Swaminarayan Hindu Temple",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "4805 Westwinds Dr NE, Calgary, AB T3J 4L4, Canada",
+   "website": "https://ssausm.org/",
+   "events_url": "https://ssausm.org/calendar",
+   "reviews": 122,
+   "lat": 51.09974,
+   "lng": -113.96523,
+   "place_id": "ChIJeWUu2mNlcVMRm9KKFMhG6m8"
+  },
+  {
+   "id": "sanatan-hindu-cultural-society",
+   "name": "Sanatan Hindu Cultural Society",
+   "cities": [
+    "calgary-ab"
+   ],
+   "address": "4656 Westwinds Dr NE Unit 705, Calgary, AB T3J 3Z5, Canada",
+   "website": "https://shcscalgary.com/",
+   "events_url": "https://shcscalgary.com/monthly-events/",
+   "reviews": 68,
+   "lat": 51.10069,
+   "lng": -113.96739,
+   "place_id": "ChIJh6xjNxxlcVMRnNOC7kuI6VA"
+  },
+  {
+   "id": "hindu-center-of-charlotte",
+   "name": "Hindu Center of Charlotte",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "7400 City View Dr, Charlotte, NC 28212, USA",
+   "website": "https://www.hcclt.org/",
+   "events_url": "https://www.hcclt.org/calendar",
+   "reviews": 1704,
+   "lat": 35.17985,
+   "lng": -80.73973,
+   "place_id": "ChIJm8ArE5chVIgRQ0kytRUwdX8"
+  },
+  {
+   "id": "shree-sai-gurudev-datta-mandir-charlotte",
+   "name": "Shree Sai Gurudev Datta Mandir (Charlotte Shiridi Sai Mandir)",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "10435 Kerns Rd, Huntersville, NC 28078, USA",
+   "website": "https://www.saimandircharlotte.org/",
+   "events_url": null,
+   "reviews": 480,
+   "lat": 35.37652,
+   "lng": -80.87943,
+   "place_id": "ChIJraDhqg2nVogRr5i-Eg-eMY8"
+  },
+  {
+   "id": "trimurti-temple-devasthanam",
+   "name": "Trimurti Temple Devasthanam",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "6441 Beatties Ford Rd, Charlotte, NC 28216, USA",
+   "website": "https://trimurtitemple.org/",
+   "events_url": "https://trimurtitemple.org/product-category/donation/donate-to-temple-special-events/",
+   "reviews": 468,
+   "lat": 35.3224,
+   "lng": -80.86852,
+   "place_id": "ChIJ-ypIucSmVogRXddI-O0nscM",
+   "feeds": [
+    {
+     "type": "jsonld",
+     "url": "https://trimurtitemple.org/my-calendar/"
+    }
+   ]
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-matthews",
+   "name": "BAPS Shri Swaminarayan Mandir, Matthews",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "4100 Margaret Wallace Rd, Matthews, NC 28105, USA",
+   "website": "http://www.baps.org/Global-Network/North-America/Charlotte.aspx",
+   "events_url": null,
+   "reviews": 150,
+   "lat": 35.16681,
+   "lng": -80.71097,
+   "place_id": "ChIJCcOjcS0iVIgR5wSTeATlESI"
+  },
+  {
+   "id": "shirdi-sai-temple-of-charlotte",
+   "name": "Shirdi Sai Temple of Charlotte",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "2006 NC-218, Indian Trail, NC 28079, USA",
+   "website": "https://charlottesai.org/",
+   "events_url": "https://charlottesai.org/past-events.html",
+   "reviews": 101,
+   "lat": 35.16508,
+   "lng": -80.57182,
+   "place_id": "ChIJ75_u8sA9VIgRXdUQ_CfIovM"
+  },
+  {
+   "id": "shrinath-dham-haveli-vpsc",
+   "name": "Shrinath Dham Haveli (VPSC)",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "1006 Vickie Ln, Matthews, NC 28104, USA",
+   "website": "http://www.charlottehaveli.org/",
+   "events_url": null,
+   "reviews": 59,
+   "lat": 35.09587,
+   "lng": -80.68925,
+   "place_id": "ChIJ4z8T20IkVIgRJefckP2Mnjo"
+  },
+  {
+   "id": "sri-sathya-sai-center-of-charlotte-nc",
+   "name": "Sri Sathya Sai Center Of Charlotte, NC",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "7400 City View Dr, Charlotte, NC 28212, USA",
+   "website": "https://www.charlottesaicenter.org/",
+   "events_url": "https://www.charlottesaicenter.org/center-events-video/",
+   "reviews": 26,
+   "lat": 35.17937,
+   "lng": -80.73985,
+   "place_id": "ChIJ33ptbJchVIgR8cOfAEtk0vg"
+  },
+  {
+   "id": "sri-gururayara-seva-samithi-of-charlotte",
+   "name": "Sri GuruRayara Seva Samithi of Charlotte, USA",
+   "cities": [
+    "charlotte-nc"
+   ],
+   "address": "7400 City View Dr, Charlotte, NC 28212, USA",
+   "website": "http://srsmatha.org/",
+   "events_url": "http://srsmatha.org/projectsupcoming.php",
+   "reviews": 3,
+   "lat": 35.17936,
+   "lng": -80.73989,
+   "place_id": "ChIJnYe6gGohVIgRFbVCsYmvqwM"
+  },
+  {
+   "id": "sri-venkateswara-swami-balaji-temple",
+   "name": "Sri Venkateswara Swami (Balaji) Temple",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "1145 Sullivan Rd, Aurora, IL 60506, USA",
+   "website": "https://www.balaji.org/",
+   "events_url": "https://www.balaji.org/annual-calendar",
+   "reviews": 4734,
+   "lat": 41.79177,
+   "lng": -88.34652,
+   "place_id": "ChIJtW6qcuHkDogRKOqAb5fm3RU"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-chicago",
+   "name": "BAPS Shri Swaminarayan Mandir, Chicago",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "1851 Pramukh Swami Maharaj Rd, Bartlett, IL 60103, USA",
+   "website": "https://www.baps.org/Global-Network/North-America/Chicago.aspx",
+   "events_url": null,
+   "reviews": 3393,
+   "lat": 41.94289,
+   "lng": -88.20549,
+   "place_id": "ChIJBXoYIVUAD4gR9yIOuackJoY"
+  },
+  {
+   "id": "hindu-temple-of-greater-chicago",
+   "name": "Hindu Temple of Greater Chicago",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "10915 Lemont Rd, Lemont, IL 60439, USA",
+   "website": "https://www.htgc.org/",
+   "events_url": null,
+   "reviews": 2394,
+   "lat": 41.68841,
+   "lng": -88.00435,
+   "place_id": "ChIJrVzAKc9EDogRRn8LEL5MpHo"
+  },
+  {
+   "id": "hanuman-mandir-of-greater-chicago",
+   "name": "Hanuman Mandir of Greater Chicago",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "3623 W Lake Ave, Glenview, IL 60026, USA",
+   "website": "https://hanumanchicago.org/",
+   "events_url": "https://hanumanchicago.org/events/",
+   "reviews": 1116,
+   "lat": 42.08675,
+   "lng": -87.84611,
+   "place_id": "ChIJuTzM7o_HD4gRTlO1Pv5ho7A"
+  },
+  {
+   "id": "shree-swaminarayan-hindu-temple-isso",
+   "name": "Shree Swaminarayan Hindu Temple ISSO",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "21W710 Irving Park Rd, Itasca, IL 60143, USA",
+   "website": "https://issochicago.org/",
+   "events_url": "https://issochicago.org/community-engagement/",
+   "reviews": 393,
+   "lat": 41.97696,
+   "lng": -88.04964,
+   "place_id": "ChIJj16ke9OtD4gR_pI_QAPxYQ8"
+  },
+  {
+   "id": "iskcon-chicago-kishore-kishori-temple",
+   "name": "ISKCON Chicago - Kishore Kishori Temple",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "1716 W Lunt Ave, Chicago, IL 60626, USA",
+   "website": "https://iskconchicago.com/",
+   "events_url": "https://iskconchicago.com/events",
+   "reviews": 389,
+   "lat": 42.00932,
+   "lng": -87.67309,
+   "place_id": "ChIJR38ltbbRD4gR97_ddwBpRlo"
+  },
+  {
+   "id": "manav-seva-mandir",
+   "name": "Manav Seva Mandir",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "101 S Church Rd, Bensenville, IL 60106, USA",
+   "website": "http://www.manavsevamandir.org/",
+   "events_url": null,
+   "reviews": 339,
+   "lat": 41.95648,
+   "lng": -87.94871,
+   "place_id": "ChIJgeiPAZSzD4gRgMzQVcafup4"
+  },
+  {
+   "id": "iskcon-temple-of-greater-chicago-napervi",
+   "name": "ISKCON Temple of Greater Chicago (Naperville)",
+   "cities": [
+    "chicago-il"
+   ],
+   "address": "1505 McDowell Rd, Naperville, IL 60563, USA",
+   "website": "http://www.iskconnaperville.org/",
+   "events_url": "http://www.iskconnaperville.org/our-services/sunday-feast/",
+   "reviews": 298,
+   "lat": 41.79741,
+   "lng": -88.1982,
+   "place_id": "ChIJJZbbNOX4DogRRlbFeoVF0yk"
+  },
+  {
+   "id": "sri-saibaba-temple-society-of-ohio",
+   "name": "Sri Saibaba Temple Society Of Ohio",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "2596 Lewis Center Rd, Lewis Center, OH 43035, USA",
+   "website": "https://srisaimandir.org/",
+   "events_url": null,
+   "reviews": 429,
+   "lat": 40.19677,
+   "lng": -82.99312,
+   "place_id": "ChIJVdItNLX2OIgRWEBkijFGMIk"
+  },
+  {
+   "id": "bharatiya-hindu-temple",
+   "name": "Bharatiya Hindu Temple",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "3671 Hyatts Rd, Powell, OH 43065, USA",
+   "website": "https://www.columbushindutemple.org/",
+   "events_url": null,
+   "reviews": 425,
+   "lat": 40.21465,
+   "lng": -83.10698,
+   "place_id": "ChIJa-H5CEbuOIgRTIq4KoWhrrQ"
+  },
+  {
+   "id": "sri-venkateswara-temple-of-central-ohio",
+   "name": "Sri Venkateswara Temple of Central Ohio",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "3466 Piatt Rd, Delaware, OH 43015, USA",
+   "website": "https://www.svtco.org/",
+   "events_url": null,
+   "reviews": 189,
+   "lat": 40.2347,
+   "lng": -83.0101,
+   "place_id": "ChIJ82QK-JbtOIgRSXjQRKkmH40"
+  },
+  {
+   "id": "iskcon-columbus",
+   "name": "ISKCON Columbus",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "379 W 8th Ave, Columbus, OH 43201, USA",
+   "website": "https://www.iskconcolumbus.com/",
+   "events_url": null,
+   "reviews": 166,
+   "lat": 39.99208,
+   "lng": -83.01694,
+   "place_id": "ChIJYwQiLuqOOIgREaKIm-zjlU8"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-columbus",
+   "name": "BAPS Shri Swaminarayan Mandir, Columbus",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "5419 E Broad St, Columbus, OH 43213, USA",
+   "website": "http://www.baps.org/columbus",
+   "events_url": null,
+   "reviews": 122,
+   "lat": 39.97694,
+   "lng": -82.8562,
+   "place_id": "ChIJIfVB9RjrOIgRvCK5GC5-VNE"
+  },
+  {
+   "id": "sri-lakshmi-ganapathi-temple",
+   "name": "Sri Lakshmi Ganapathi Temple",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "2764 Sawbury Blvd, Columbus, OH 43235, USA",
+   "website": "https://www.srilakshmiganapathitemple.org/",
+   "events_url": null,
+   "reviews": 90,
+   "lat": 40.11497,
+   "lng": -83.08855,
+   "place_id": "ChIJUw1QtFrtOIgRgggHsRC8Iik"
+  },
+  {
+   "id": "sri-bhaktha-anjaneya-temple-of-ohio",
+   "name": "Sri Bhaktha Anjaneya Temple of Ohio",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "350 E Orange Rd, Lewis Center, OH 43035, USA",
+   "website": "https://srihanumantempleohio.org/",
+   "events_url": null,
+   "reviews": 54,
+   "lat": 40.17417,
+   "lng": -83.01761,
+   "place_id": "ChIJ1_yr37fzOIgR9raQX7CycQU"
+  },
+  {
+   "id": "kailasa-ohio-temple",
+   "name": "Kailasa Ohio Temple",
+   "cities": [
+    "columbus-oh"
+   ],
+   "address": "820 Pollock Rd, Delaware, OH 43015, USA",
+   "website": "https://kailasaohio.org/",
+   "events_url": "https://kailasaohio.org/calendar/",
+   "reviews": 46,
+   "lat": 40.28017,
+   "lng": -83.06343,
+   "place_id": "ChIJ1wFGrb76OIgRzQaYkbcOuao"
+  },
+  {
+   "id": "krishna-movement-iskcon",
+   "name": "Krishna Movement / Iskcon",
+   "cities": [
+    "copenhagen-dk"
+   ],
+   "address": "Skjulhøj Allé 44, 2720 København, Denmark",
+   "website": "https://krishna.dk/da/",
+   "events_url": null,
+   "reviews": 221,
+   "lat": 55.69507,
+   "lng": 12.48236,
+   "place_id": "ChIJBT7KtntRUkYR4Y9lUQVDawU"
+  },
+  {
+   "id": "bhartiya-mandir",
+   "name": "Bhartiya Mandir",
+   "cities": [
+    "copenhagen-dk"
+   ],
+   "address": "Vieholmen 5, 2740 Skovlunde, Denmark",
+   "website": "https://bhartiyamandir.dk/",
+   "events_url": "https://bhartiyamandir.dk/Booking/Request",
+   "reviews": 138,
+   "lat": 55.72756,
+   "lng": 12.40352,
+   "place_id": "ChIJbyPB12tQUkYR0_n1kXAu7No"
+  },
+  {
+   "id": "sri-vel-murugan-temple",
+   "name": "Sri Vel Murugan Temple",
+   "cities": [
+    "copenhagen-dk"
+   ],
+   "address": "Sorøvej 37, 4295 Stenmagle, Denmark",
+   "website": "http://www.srivelmurugan.dk/",
+   "events_url": null,
+   "reviews": 82,
+   "lat": 55.55313,
+   "lng": 11.61878,
+   "place_id": "ChIJGWgKcPqDUkYRuYuQaZ3LpxE"
+  },
+  {
+   "id": "sri-katpaka-vinayagar-temple",
+   "name": "Sri Katpaka Vinayagar Temple",
+   "cities": [
+    "copenhagen-dk"
+   ],
+   "address": "Slagelsevej 252, 4700 Næstved, Denmark",
+   "website": "https://arkivalieronline.rigsarkivet.dk/en/billedviser?epid=17119565#206468,39198439",
+   "events_url": null,
+   "reviews": 20,
+   "lat": 55.26932,
+   "lng": 11.6432,
+   "place_id": "ChIJrWHQBkq9UkYRgVFfM_q2SrI"
+  },
+  {
+   "id": "karya-siddhi-hanuman-temple",
+   "name": "Karya Siddhi Hanuman Temple",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "12030 Independence Pkwy Bldg b, Frisco, TX 75035, USA",
+   "website": "https://dallashanuman.org/",
+   "events_url": "https://dallashanuman.org/events",
+   "reviews": 6920,
+   "lat": 33.17856,
+   "lng": -96.74858,
+   "place_id": "ChIJcVbFYR0-TIYRRW2b_cnL8YU"
+  },
+  {
+   "id": "radha-krishna-temple-of-dallas",
+   "name": "Radha Krishna Temple of Dallas",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "1450 North Watters Road, Allen, TX 75013, USA",
+   "website": "https://www.radhakrishnatemple.net/",
+   "events_url": "https://www.radhakrishnatemple.net/garud-puran-katha-dallas",
+   "reviews": 2135,
+   "lat": 33.12106,
+   "lng": -96.68016,
+   "place_id": "ChIJS4RRNyEXTIYRS0eUsDR2-KM",
+   "feeds": [
+    {
+     "type": "jsonld",
+     "url": "https://www.radhakrishnatemple.net/dallas-wedding-venue"
+    }
+   ]
+  },
+  {
+   "id": "dfw-hindu-temple",
+   "name": "DFW Hindu Temple",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "1605 N Britain Rd, Irving, TX 75061, USA",
+   "website": "https://dfwhindutemple.org/",
+   "events_url": null,
+   "reviews": 1647,
+   "lat": 32.83135,
+   "lng": -96.94592,
+   "place_id": "ChIJY1AzxxmDToYRSTQmatyLNAc"
+  },
+  {
+   "id": "sri-guruvayurappan-temple-dallas",
+   "name": "Sri Guruvayurappan Temple Dallas",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "1701 Spring Valley Rd, Carrollton, TX 75006, USA",
+   "website": "https://info.guruvayurappan.us/",
+   "events_url": "https://info.guruvayurappan.us/latest",
+   "reviews": 1098,
+   "lat": 32.93951,
+   "lng": -96.89979,
+   "place_id": "ChIJD2KzHEomTIYRVQuXZbTleK4"
+  },
+  {
+   "id": "sri-shirdi-sai-baba-temple-of-dfw",
+   "name": "Sri Shirdi Sai Baba Temple of DFW",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "2699 W Plano Pkwy, Plano, TX 75075, USA",
+   "website": "http://www.shirdisaidallas.org/",
+   "events_url": null,
+   "reviews": 759,
+   "lat": 33.00881,
+   "lng": -96.74374,
+   "place_id": "ChIJA2WnBKIYTIYRU0N5bQ49XRY"
+  },
+  {
+   "id": "shirdi-sai-center-of-texas",
+   "name": "Shirdi Sai Center Of Texas",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "1037 W Rochelle Rd, Irving, TX 75062, USA",
+   "website": "https://shirdisairam.org/",
+   "events_url": null,
+   "reviews": 581,
+   "lat": 32.84505,
+   "lng": -96.95804,
+   "place_id": "ChIJYYhzRvyCToYR0n8HJ5Ep3rU"
+  },
+  {
+   "id": "international-society-for-krishna-consci",
+   "name": "International Society for Krishna Consciousness - ISKCON Dallas",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "5430 Gurley Ave, Dallas, TX 75223, USA",
+   "website": "https://www.iskcondallas.org/",
+   "events_url": "https://www.iskcondallas.org/events",
+   "reviews": 509,
+   "lat": 32.79399,
+   "lng": -96.75002,
+   "place_id": "ChIJhax9jqeYToYRJc7YzcvC_wU"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-dallas",
+   "name": "BAPS Shri Swaminarayan Mandir, Dallas",
+   "cities": [
+    "dallas-tx"
+   ],
+   "address": "4601 State Hwy 161, Irving, TX 75038, USA",
+   "website": "http://www.baps.org/Global-Network/North-America/Dallas.aspx",
+   "events_url": null,
+   "reviews": 446,
+   "lat": 32.87058,
+   "lng": -97.00081,
+   "place_id": "ChIJP564QhuCToYR3aEYL4TJXIg"
+  },
+  {
+   "id": "bharatiya-temple",
+   "name": "Bharatiya Temple",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "6850 N Adams Rd, Troy, MI 48098, USA",
+   "website": "https://www.bharatiya-temple.org/",
+   "events_url": null,
+   "reviews": 1342,
+   "lat": 42.61881,
+   "lng": -83.20837,
+   "place_id": "ChIJ63aPzwHBJIgRbkKQTvjVxDU"
+  },
+  {
+   "id": "sri-shirdi-saibaba-temple",
+   "name": "Sri Shirdi Saibaba Temple",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "28875 7 Mile, Livonia, MI 48152, USA",
+   "website": "https://www.saibabami.org/",
+   "events_url": null,
+   "reviews": 947,
+   "lat": 42.42689,
+   "lng": -83.33057,
+   "place_id": "ChIJQY6j5QW0JIgR31cKZH0If1s"
+  },
+  {
+   "id": "hindu-temple-and-cultural-center",
+   "name": "Hindu Temple and Cultural Center",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "7007 Enterprise Way, Windsor, ON N8T 3N6, Canada",
+   "website": "https://hmccw.org/",
+   "events_url": null,
+   "reviews": 688,
+   "lat": 42.30851,
+   "lng": -82.93992,
+   "place_id": "ChIJq8DicqouO4gRqa1tuvM-yl8"
+  },
+  {
+   "id": "hindu-temple-canton-michigan",
+   "name": "Hindu Temple, Canton Michigan",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "44955 Cherry Hill Rd, Canton Township, MI 48188, USA",
+   "website": "https://www.thehindutemple.org:443/",
+   "events_url": "https://www.thehindutemple.org:443/events",
+   "reviews": 666,
+   "lat": 42.30607,
+   "lng": -83.4828,
+   "place_id": "ChIJISVJisBTO4gRtCTRL6fjG_I",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://www.thehindutemple.org/events.ics"
+    }
+   ]
+  },
+  {
+   "id": "sri-bhaktha-hanuman-temple",
+   "name": "Sri Bhaktha Hanuman Temple",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "30687 Grand River Ave, Farmington Hills, MI 48336, USA",
+   "website": "https://www.sbhtemple.org/Devotee/Home",
+   "events_url": "https://www.sbhtemple.org/Devotee/Events",
+   "reviews": 571,
+   "lat": 42.4521,
+   "lng": -83.34996,
+   "place_id": "ChIJlT0si0axJIgR1DijMzBvaFU"
+  },
+  {
+   "id": "the-eternal-mother-para-shakti-temple",
+   "name": "The Eternal Mother(Para Shakti) Temple",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "551 W Kennett Rd, Pontiac, MI 48340, USA",
+   "website": "https://www.parashakthitemple.org/",
+   "events_url": "https://www.parashakthitemple.org/events.html?event_id=30",
+   "reviews": 494,
+   "lat": 42.66389,
+   "lng": -83.32073,
+   "place_id": "ChIJD-m3WBm-JIgR75lczaQxk3E"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-2",
+   "name": "BAPS Shri Swaminarayan Mandir",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "1767 Northway Ave, Windsor, ON N9B 3M1, Canada",
+   "website": "http://www.baps.org/windsor",
+   "events_url": null,
+   "reviews": 272,
+   "lat": 42.28501,
+   "lng": -83.05449,
+   "place_id": "ChIJe6g8Br8tO4gR8wECweXpEkc"
+  },
+  {
+   "id": "iskcon-farmington-hills-sri-sri-radha-go",
+   "name": "ISKCON Farmington Hills - Sri Sri Radha Gopijana Vallabha Temple",
+   "cities": [
+    "detroit-mi"
+   ],
+   "address": "36600 Grand River Ave, Farmington Hills, MI 48335, USA",
+   "website": "https://www.iskconfarmingtonhills.com/",
+   "events_url": null,
+   "reviews": 244,
+   "lat": 42.46923,
+   "lng": -83.4086,
+   "place_id": "ChIJ5YbkfcWxJIgR43ZSoCJskNc"
+  },
+  {
+   "id": "shiva-temple-2",
+   "name": "Shiva Temple",
+   "cities": [
+    "dubai-uae"
+   ],
+   "address": "Opp.Dubai Museum - Al Fahidi St - Al Souq Al Kabeer - Al Fahidi - Dubai - United Arab Emirates",
+   "website": "https://www.krishnatempledubai.com/",
+   "events_url": null,
+   "reviews": 10628,
+   "lat": 25.26472,
+   "lng": 55.29675,
+   "place_id": "ChIJ3TbG2T5DXz4R5ymC5SLhb7Q"
+  },
+  {
+   "id": "baps-hindu-mandir-abu-dhabi",
+   "name": "BAPS Hindu Mandir, Abu Dhabi",
+   "cities": [
+    "dubai-uae",
+    "abu-dhabi-uae"
+   ],
+   "address": "P6 Al Taf Road - E16 - Abu Mreikhah - Abu Dhabi - United Arab Emirates",
+   "website": "https://www.mandir.ae/",
+   "events_url": null,
+   "reviews": 8157,
+   "lat": 24.61596,
+   "lng": 54.7315,
+   "place_id": "ChIJ0VxvRjxTXj4Rm3GPgSFa7kU"
+  },
+  {
+   "id": "hindu-temple-dubai",
+   "name": "Hindu Temple, Dubai",
+   "cities": [
+    "dubai-uae"
+   ],
+   "address": "Jabal Ali First - Dubai - United Arab Emirates",
+   "website": "https://hindutempledubai.com/",
+   "events_url": null,
+   "reviews": 6787,
+   "lat": 25.02692,
+   "lng": 55.1132,
+   "place_id": "ChIJARHmr2oTXz4RVXJKEr_89Ok"
+  },
+  {
+   "id": "kilimanoor-thanthra-vidya-peedom-dubai-p",
+   "name": "Kilimanoor Thanthra Vidya Peedom Dubai | Pooja Classes, Kerala Hindu Pooja services, Maha Ganapathi Homam(Kerala Style)]",
+   "cities": [
+    "dubai-uae"
+   ],
+   "address": "Al Karama - Dubai - United Arab Emirates",
+   "website": "https://kilimanoorthanthravidyapeedom.com/",
+   "events_url": null,
+   "reviews": 115,
+   "lat": 25.24477,
+   "lng": 55.30606,
+   "place_id": "ChIJRfM0_11DXz4RJOMb9hYZIbg"
+  },
+  {
+   "id": "dubai-pandit-praveen-chaubey",
+   "name": "DUBAI PANDIT PRAVEEN CHAUBEY",
+   "cities": [
+    "dubai-uae"
+   ],
+   "address": "near Krishna temple in bur Dubai Meena Bazar - Al Souq Al Kabeer - Old Textile Market - Dubai - United Arab Emirates",
+   "website": "https://dubaipanditpraveenchaubey.com/",
+   "events_url": "https://dubaipanditpraveenchaubey.com/services/Festival_Puja/",
+   "reviews": 94,
+   "lat": 25.26271,
+   "lng": 55.29607,
+   "place_id": "ChIJNXSE7FhDXz4RZQfk0O_E9jI"
+  },
+  {
+   "id": "pandit-in-dubai-panditji-dubai",
+   "name": "Pandit In Dubai Panditji Dubai",
+   "cities": [
+    "dubai-uae"
+   ],
+   "address": "meena bazar - Sheikh Sabah Al-Ahmad Al-Jaber Al-Sabah St - bur dubai - Al Fahidi - Dubai - United Arab Emirates",
+   "website": "https://www.panditjeedubai.com/",
+   "events_url": null,
+   "reviews": 4,
+   "lat": 25.26027,
+   "lng": 55.29802,
+   "place_id": "ChIJUx4rKQpDXz4RfjGJYzJ9jG8"
+  },
+  {
+   "id": "manish-maharaj",
+   "name": "Manish Maharaj",
+   "cities": [
+    "dubai-uae"
+   ],
+   "address": "777W+VPM - Bur Dubai - Al Fahidi - Dubai - United Arab Emirates",
+   "website": "https://panditindubai.com/",
+   "events_url": null,
+   "reviews": 0,
+   "lat": 25.26471,
+   "lng": 55.29681,
+   "place_id": "ChIJhRG5AwBDXz4RoaqzZxF4gLI"
+  },
+  {
+   "id": "vedic-hindu-cultural-centre-ireland-vhcc",
+   "name": "Vedic Hindu Cultural Centre Ireland (VHCCI)",
+   "cities": [
+    "dublin-ie"
+   ],
+   "address": "Sunbury Industrial Estate, 2D Ballymount Rd Lower, Ballymount Industrial Estate, Dublin, D12 W81V, Ireland",
+   "website": "https://www.hindu.ie/",
+   "events_url": "https://www.hindu.ie/events",
+   "reviews": 681,
+   "lat": 53.31558,
+   "lng": -6.34086,
+   "place_id": "ChIJW5X-63QNZ0gRyQirXnQSCA4"
+  },
+  {
+   "id": "ireland-vinayaka-temple",
+   "name": "Ireland Vinayaka Temple",
+   "cities": [
+    "dublin-ie"
+   ],
+   "address": "Kingswood Community Center, Sylvan Dr, Kingswood, Dublin 24, Ireland",
+   "website": "https://www.ivt.ie/visitus.html",
+   "events_url": null,
+   "reviews": 252,
+   "lat": 53.3068,
+   "lng": -6.36836,
+   "place_id": "ChIJvWH1EpgLZ0gR9_YJS670CPQ"
+  },
+  {
+   "id": "iskcon-dublin-krishna-temple",
+   "name": "ISKCON Dublin Krishna Temple",
+   "cities": [
+    "dublin-ie"
+   ],
+   "address": "83 Middle Abbey St, North City, Dublin 1, D01 EV91, Ireland",
+   "website": "https://www.iskcondublin.com/",
+   "events_url": "https://www.iskcondublin.com/events",
+   "reviews": 235,
+   "lat": 53.34843,
+   "lng": -6.26076,
+   "place_id": "ChIJz5vqY4QOZ0gRw2slyJHPuMg"
+  },
+  {
+   "id": "ramakrishna-vedanta-centre-nivedita-hous",
+   "name": "Ramakrishna Vedanta Centre, Nivedita House",
+   "cities": [
+    "dublin-ie"
+   ],
+   "address": "Opp to Ladyswell School, 17 Dromheath Gardens, Mulhuddart, Dublin 15, D15 E762, Ireland",
+   "website": "https://www.rkmireland.org/",
+   "events_url": null,
+   "reviews": 30,
+   "lat": 53.40529,
+   "lng": -6.39091,
+   "place_id": "ChIJKZMc6usTZ0gRWwcvLS8O0KE"
+  },
+  {
+   "id": "baps-swaminarayan-akshardham",
+   "name": "BAPS Swaminarayan Akshardham",
+   "cities": [
+    "edison-nj",
+    "new-york-ny",
+    "philadelphia-pa"
+   ],
+   "address": "112 N Main St, Windsor, NJ 08561, USA",
+   "website": "https://usa.akshardham.org/",
+   "events_url": null,
+   "reviews": 22160,
+   "lat": 40.25369,
+   "lng": -74.5797,
+   "place_id": "ChIJx1wUNsvfw4kRMbw0NPYc1NY"
+  },
+  {
+   "id": "sri-venkateswara-temple-balaji-mandir-an",
+   "name": "Sri Venkateswara Temple(Balaji Mandir) and Community Center",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "1 Balaji Temple Dr, Bridgewater, NJ 08807, USA",
+   "website": "https://www.venkateswaratemple.org/",
+   "events_url": "https://www.venkateswaratemple.org/Events_1.htm",
+   "reviews": 5613,
+   "lat": 40.62774,
+   "lng": -74.6345,
+   "place_id": "ChIJuYR26MmVw4kRI92HyCViX3k"
+  },
+  {
+   "id": "sri-guruvaayoorappan-temple",
+   "name": "Sri Guruvaayoorappan Temple",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "31 Wooleytown Rd, Morganville, NJ 07751, USA",
+   "website": "https://krishnatemple.org/",
+   "events_url": "https://krishnatemple.org/calendar-us-timing-based/",
+   "reviews": 3065,
+   "lat": 40.37584,
+   "lng": -74.26225,
+   "place_id": "ChIJoXH4MQvNw4kRlQW3PgbwV_E"
+  },
+  {
+   "id": "durga-mandir",
+   "name": "Durga Mandir",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "4240 NJ-27, Princeton, NJ 08540, USA",
+   "website": "http://durgamandirnj.org/",
+   "events_url": null,
+   "reviews": 1897,
+   "lat": 40.38303,
+   "lng": -74.59883,
+   "place_id": "ChIJ7y8-X4vnw4kR9052dL9FIxs"
+  },
+  {
+   "id": "shirdi-sai-cultural-and-community-center",
+   "name": "Shirdi Sai Cultural and Community Center",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "465 Lincoln Highway, 465 NJ-27, Iselin, NJ 08830, USA",
+   "website": "https://www.shirdisainj.org/",
+   "events_url": "https://www.shirdisainj.org/upcoming-events",
+   "reviews": 946,
+   "lat": 40.57509,
+   "lng": -74.31961,
+   "place_id": "ChIJI8NbM5u2w4kRgGWzy-QW-zs"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-edison",
+   "name": "BAPS Shri Swaminarayan Mandir, Edison",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "2500 Woodbridge Ave, Edison, NJ 08817, USA",
+   "website": "https://baps.org/edison",
+   "events_url": null,
+   "reviews": 933,
+   "lat": 40.50363,
+   "lng": -74.38101,
+   "place_id": "ChIJ_e8x30LIw4kR0YadCWmrPKo"
+  },
+  {
+   "id": "sai-datta-peetham",
+   "name": "Sai Datta Peetham",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "1665 Oak Tree Rd, Edison, NJ 08820, USA",
+   "website": "https://www.saidattanj.org/",
+   "events_url": "https://www.saidattanj.org/ListPastEvent.aspx",
+   "reviews": 834,
+   "lat": 40.57047,
+   "lng": -74.34034,
+   "place_id": "ChIJFetc83a3w4kRKHHfb4zXtMg",
+   "feeds": [
+    {
+     "type": "gcal",
+     "url": "saidattanj@gmail.com"
+    }
+   ]
+  },
+  {
+   "id": "gayatri-chetna-center",
+   "name": "Gayatri Chetna Center",
+   "cities": [
+    "edison-nj"
+   ],
+   "address": "240 Centennial Ave, Piscataway, NJ 08854, USA",
+   "website": "https://www.gayatricenter.org/home.php",
+   "events_url": null,
+   "reviews": 602,
+   "lat": 40.54434,
+   "lng": -74.49292,
+   "place_id": "ChIJK0mkoVbHw4kRnT4wVW7oPuw"
+  },
+  {
+   "id": "bhartiya-cultural-society-of-alberta",
+   "name": "Bhartiya Cultural Society Of Alberta",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "9507 39 Ave NW, Edmonton, AB T6E 5T3, Canada",
+   "website": "http://www.edmontonmandir.com/",
+   "events_url": null,
+   "reviews": 853,
+   "lat": 53.4739,
+   "lng": -113.47672,
+   "place_id": "ChIJo35ZA_WYY0ERitVraKteqU0"
+  },
+  {
+   "id": "maha-ganapathy-temple-edmonton",
+   "name": "Maha Ganapathy Temple, Edmonton",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "128 Running Creek Rd NW, Edmonton, AB T6J 7B1, Canada",
+   "website": "https://mgsaedm.com/",
+   "events_url": "https://mgsaedm.com/tamil",
+   "reviews": 418,
+   "lat": 53.44404,
+   "lng": -113.51611,
+   "place_id": "ChIJxSoGF_EeoFMRY_q4Ex9qtBw"
+  },
+  {
+   "id": "shirdi-sai-baba-mandir-spiritual-meditat",
+   "name": "Shirdi Sai Baba Mandir (Spiritual Meditation Centre)",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "5706 127 St SW, Edmonton, AB T6Y 0A8, Canada",
+   "website": "https://www.shirdisaibabaedmonton.ca/",
+   "events_url": "https://www.shirdisaibabaedmonton.ca/upcoming-events",
+   "reviews": 221,
+   "lat": 53.38084,
+   "lng": -113.54212,
+   "place_id": "ChIJJRYpbvEdoFMRJEAWaOyITss"
+  },
+  {
+   "id": "iskcon-edmonton-sri-sri-radha-govindaji-",
+   "name": "ISKCON Edmonton | Sri Sri Radha Govindaji Mandir",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "9353 35 Ave NW, Edmonton, AB T6E 5R5, Canada",
+   "website": "https://iskconedmonton.com/",
+   "events_url": "https://iskconedmonton.com/events/",
+   "reviews": 219,
+   "lat": 53.46829,
+   "lng": -113.47524,
+   "place_id": "ChIJ6TxywiofoFMRzjxA7yXjojw"
+  },
+  {
+   "id": "shree-hindu-swaminarayan-mandir-vadtaldh",
+   "name": "Shree Hindu Swaminarayan Mandir Vadtaldham Edmonton",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "4133 98 St NW, Edmonton, AB T6E 5N5, Canada",
+   "website": "https://www.vadtaldhamedmonton.org/",
+   "events_url": null,
+   "reviews": 199,
+   "lat": 53.47771,
+   "lng": -113.48166,
+   "place_id": "ChIJ9SzSZRIZoFMR6p1scgC-YTk"
+  },
+  {
+   "id": "shree-hindu-swaminarayan-temple-isso-edm",
+   "name": "Shree Hindu Swaminarayan Temple ISSO EDMONTON",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "9311 35 Ave NW, Edmonton, AB T6E 5R5, Canada",
+   "website": "https://www.swaminarayan.in/mandirs/canada/shree-swaminarayan-mandir-edmonton-isso",
+   "events_url": "https://www.swaminarayan.in/events/calendar",
+   "reviews": 142,
+   "lat": 53.4682,
+   "lng": -113.47398,
+   "place_id": "ChIJuyG-tSofoFMRGcb6IFd0xYQ"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-edmonton",
+   "name": "BAPS Shri Swaminarayan Mandir, Edmonton",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "3223 Parsons Rd NW, Edmonton, AB T6N 1B4, Canada",
+   "website": "https://baps.org/edmonton",
+   "events_url": null,
+   "reviews": 133,
+   "lat": 53.46448,
+   "lng": -113.48537,
+   "place_id": "ChIJjeJfj5AfoFMRN4D41F1qKfU"
+  },
+  {
+   "id": "shiv-shakti-mandir",
+   "name": "Shiv Shakti Mandir",
+   "cities": [
+    "edmonton-ab"
+   ],
+   "address": "13327 68 St NW, Edmonton, AB T5C 0G1, Canada",
+   "website": "https://www.fijicentre.com/",
+   "events_url": null,
+   "reviews": 32,
+   "lat": 53.59521,
+   "lng": -113.44577,
+   "place_id": "ChIJz_ENewUjoFMRW5VcfXjtXL4"
+  },
+  {
+   "id": "nagapooshani-ambaal-temple",
+   "name": "Nagapooshani Ambaal Temple",
+   "cities": [
+    "frankfurt-de"
+   ],
+   "address": "Schlitzer Str. 4, 60386 Frankfurt am Main, Germany",
+   "website": "http://www.ammankovil.de/",
+   "events_url": null,
+   "reviews": 216,
+   "lat": 50.12963,
+   "lng": 8.74796,
+   "place_id": "ChIJkUSb7WcJvUcRrRg6b5_mMW8"
+  },
+  {
+   "id": "hari-om-mandir-frankfurt-hcc-e-v",
+   "name": "Hari Om Mandir Frankfurt (HCC e.V.)",
+   "cities": [
+    "frankfurt-de"
+   ],
+   "address": "Morsestraße 32, 60486 Frankfurt am Main, Germany",
+   "website": "https://hariommandirfrankfurt.com/",
+   "events_url": "https://hariommandirfrankfurt.com/events/",
+   "reviews": 190,
+   "lat": 50.11959,
+   "lng": 8.62541,
+   "place_id": "ChIJvxkIdekJvUcRMwEsw8-IUcA"
+  },
+  {
+   "id": "aasamai-mandir",
+   "name": "Aasamai mandir",
+   "cities": [
+    "frankfurt-de"
+   ],
+   "address": "Salzschlirfer Str. 12, 60386 Frankfurt am Main-Frankfurt-Ost, Germany",
+   "website": "https://www.aasamaimandir.com/",
+   "events_url": null,
+   "reviews": 189,
+   "lat": 50.12896,
+   "lng": 8.74402,
+   "place_id": "ChIJnaLEQ0QOvUcRUfakYMLjZrE"
+  },
+  {
+   "id": "iskcon-temple-offenbach",
+   "name": "ISKCON Temple Offenbach",
+   "cities": [
+    "frankfurt-de"
+   ],
+   "address": "Kaiserstraße 26, 63065 Offenbach am Main, Germany",
+   "website": "https://iskcon-frankfurt.de/",
+   "events_url": null,
+   "reviews": 46,
+   "lat": 50.10297,
+   "lng": 8.7592,
+   "place_id": "ChIJ3VA9UAAPvUcR_NLUutXC88E"
+  },
+  {
+   "id": "krishna-liike-iskcon-suomi",
+   "name": "Krishna-liike ISKCON Suomi",
+   "cities": [
+    "helsinki-fi"
+   ],
+   "address": "Vanha Helsingintie 14, 00700 Helsinki, Finland",
+   "website": "https://krishna.fi/",
+   "events_url": null,
+   "reviews": 212,
+   "lat": 60.24655,
+   "lng": 25.01088,
+   "place_id": "ChIJL-551F8IkkYRWlIEzqbTZ2I"
+  },
+  {
+   "id": "suomen-hindut-vallikallio",
+   "name": "Suomen hindut Vallikallio",
+   "cities": [
+    "helsinki-fi"
+   ],
+   "address": "Ajurinkatu 2 E, 02650 Espoo, Finland",
+   "website": "https://suomenhindut.com/",
+   "events_url": null,
+   "reviews": 52,
+   "lat": 60.22756,
+   "lng": 24.81428,
+   "place_id": "ChIJ9-d_HmcIkkYRcQybmi98mAQ"
+  },
+  {
+   "id": "finland-eswarar-temple",
+   "name": "Finland eswarar temple பின்லாந்தீஸ்வரர் ஆலயம்",
+   "cities": [
+    "helsinki-fi"
+   ],
+   "address": "Paippistentie 592, 04170 Sipoo, Finland",
+   "website": "https://www.shivatemplefinland.fi/",
+   "events_url": null,
+   "reviews": 44,
+   "lat": 60.43287,
+   "lng": 25.25056,
+   "place_id": "ChIJHatdVEL_kUYRiGZ5koG3E_c"
+  },
+  {
+   "id": "bhakti-marga-ranga-narasimha-temple",
+   "name": "Bhakti Marga Ranga Narasimha Temple",
+   "cities": [
+    "helsinki-fi"
+   ],
+   "address": "Tinamäentie 15, 04600 Mäntsälä, Finland",
+   "website": "https://bhaktimarga.fi/",
+   "events_url": null,
+   "reviews": 7,
+   "lat": 60.63557,
+   "lng": 25.306,
+   "place_id": "ChIJu1hXQtkdjkYRA7TTHlx_H1o",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://bhaktimarga.fi"
+    }
+   ]
+  },
+  {
+   "id": "palpung-yeshe-gatshal-finland",
+   "name": "Palpung Yeshe Gatshal Finland",
+   "cities": [
+    "helsinki-fi"
+   ],
+   "address": "Sturenkatu 27b, 00510 Helsinki, Finland",
+   "website": "http://www.palpungfinland.org/",
+   "events_url": null,
+   "reviews": 0,
+   "lat": 60.19368,
+   "lng": 24.95637,
+   "place_id": "ChIJ61SdOc8JkkYRXgqKHH7ZCk8"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-houston",
+   "name": "BAPS Shri Swaminarayan Mandir, Houston",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "1150 Brand Ln, Stafford, TX 77477, USA",
+   "website": "https://www.baps.org/Global-Network/North-America/Houston.aspx",
+   "events_url": null,
+   "reviews": 4673,
+   "lat": 29.60707,
+   "lng": -95.5791,
+   "place_id": "ChIJ-yoeKD_mQIYRyx6-FwFhBak"
+  },
+  {
+   "id": "sri-meenakshi-devasthanam",
+   "name": "Sri Meenakshi Devasthanam",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "17130 McLean Rd, Pearland, TX 77584, USA",
+   "website": "https://www.meenakshi.org/",
+   "events_url": null,
+   "reviews": 3349,
+   "lat": 29.52275,
+   "lng": -95.29763,
+   "place_id": "ChIJgS8X2ZKRQIYRT0sHD0drfGw"
+  },
+  {
+   "id": "iskcon-of-houston-temple-and-cultural-ce",
+   "name": "ISKCON of Houston - Temple and Cultural Center",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "1320 W 34th St, Houston, TX 77018, USA",
+   "website": "https://iskconhouston.org/",
+   "events_url": "https://iskconhouston.org/self-discovery-program/",
+   "reviews": 918,
+   "lat": 29.81781,
+   "lng": -95.42358,
+   "place_id": "ChIJBcOXjafHQIYRRcLcD-4hP5Q",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://iskconhouston.org"
+    }
+   ]
+  },
+  {
+   "id": "houston-hindu-temple-gauri-siddhivinayak",
+   "name": "Houston Hindu Temple – Gauri Siddhivinayak Ganpati Mandir TX",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "5645 Hillcroft Ave #701, Houston, TX 77036, USA",
+   "website": "https://www.gaurisiddhivinayak.org/",
+   "events_url": "https://www.gaurisiddhivinayak.org/events",
+   "reviews": 754,
+   "lat": 29.72192,
+   "lng": -95.49905,
+   "place_id": "ChIJpd5vLLXDQIYREIh7sEHbsR8"
+  },
+  {
+   "id": "sri-ashtalakshmi-temple",
+   "name": "Sri Ashtalakshmi Temple",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "10098 Synott Rd, Sugar Land, TX 77498, USA",
+   "website": "https://ashtalakshmi.org/",
+   "events_url": null,
+   "reviews": 518,
+   "lat": 29.67004,
+   "lng": -95.61817,
+   "place_id": "ChIJDTHLWWLnQIYR_SwjafsxRMA"
+  },
+  {
+   "id": "sanatan-shiv-shakti-mandir-of-houston",
+   "name": "Sanatan Shiv Shakti Mandir of Houston",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "6640 Harwin Dr., Houston, TX 77036, USA",
+   "website": "https://www.shivshaktimandir.org/",
+   "events_url": null,
+   "reviews": 476,
+   "lat": 29.72197,
+   "lng": -95.49856,
+   "place_id": "ChIJtxtYUrXDQIYR0x-eqF6bIuc"
+  },
+  {
+   "id": "sri-guruvayurappan-temple-houston",
+   "name": "Sri Guruvayurappan Temple Houston",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "11620 Ormandy St, Houston, TX 77035, USA",
+   "website": "https://www.guruvayur.us/",
+   "events_url": null,
+   "reviews": 363,
+   "lat": 29.63671,
+   "lng": -95.50655,
+   "place_id": "ChIJQQigTqTpQIYR8X_CO7jZWSY"
+  },
+  {
+   "id": "hindu-temple-of-the-woodlands",
+   "name": "Hindu Temple of The Woodlands",
+   "cities": [
+    "houston-tx"
+   ],
+   "address": "7601 S Forestgate Dr, Spring, TX 77382, USA",
+   "website": "https://www.woodlandshindutemple.org/",
+   "events_url": "https://www.woodlandshindutemple.org/organize-and-sponsor-local-events/",
+   "reviews": 356,
+   "lat": 30.18062,
+   "lng": -95.5447,
+   "place_id": "ChIJw3ca1coxR4YRG9wC7GVhsgg"
+  },
+  {
+   "id": "radha-govind-bhakti-yog-mandir",
+   "name": "Radha Govind Bhakti Yog Mandir",
+   "cities": [
+    "krakow-pl"
+   ],
+   "address": "Brzegi 248, 32-002 Brzegi, Poland",
+   "website": "https://kripalu.pl/en",
+   "events_url": "https://kripalu.pl/en/radha-govind-bhakti-yog-mandir/event-calendar",
+   "reviews": 75,
+   "lat": 50.03554,
+   "lng": 20.0926,
+   "place_id": "ChIJYzZUt_pFFkcR4K-SEy0bWYU"
+  },
+  {
+   "id": "hindu-community-of-portugal",
+   "name": "Hindu Community of Portugal",
+   "cities": [
+    "lisbon-pt"
+   ],
+   "address": "Alameda Mahatma Gandhi, 1600-500 Lisboa, Portugal",
+   "website": "https://www.comunidadehindu.org/",
+   "events_url": null,
+   "reviews": 1789,
+   "lat": 38.76991,
+   "lng": -9.1753,
+   "place_id": "ChIJz8qY1sYyGQ0RhUJmv7rNzCA"
+  },
+  {
+   "id": "hare-krishna-lisbon-iskcon-international",
+   "name": "Hare Krishna Lisbon - ISKCON International Society for Krishna Consciousness",
+   "cities": [
+    "lisbon-pt"
+   ],
+   "address": "R. Casimiro Freire 4A, 1900-144 Lisboa, Portugal",
+   "website": "https://www.iskconlisboa.pt/",
+   "events_url": null,
+   "reviews": 670,
+   "lat": 38.73929,
+   "lng": -9.12996,
+   "place_id": "ChIJHQWayJ4zGQ0RQEZTAporkPw"
+  },
+  {
+   "id": "templo-de-shiva",
+   "name": "Templo de Shiva",
+   "cities": [
+    "lisbon-pt"
+   ],
+   "address": "Lisboa PT, Rua Mário Ventura Henriques 15, 2660-279 Santo António dos Cavaleiros, Portugal",
+   "website": "https://www.templodeshiva.pt/",
+   "events_url": "https://www.templodeshiva.pt/eventos/",
+   "reviews": 215,
+   "lat": 38.81169,
+   "lng": -9.18089,
+   "place_id": "ChIJASCF3kYtGQ0R27ZrKrD33hc"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-lisboa",
+   "name": "BAPS Shri Swaminarayan Mandir, Lisboa",
+   "cities": [
+    "lisbon-pt"
+   ],
+   "address": "1700-033, Av. Alm. Gago Coutinho 120, 1950-037 Lisboa, Portugal",
+   "website": "http://www.baps.org/lisbon",
+   "events_url": null,
+   "reviews": 127,
+   "lat": 38.75576,
+   "lng": -9.12998,
+   "place_id": "ChIJweOnskwyGQ0R7WXcil13nnc"
+  },
+  {
+   "id": "bhakti-marga-sri-vigna-haram-lakshmi-nar",
+   "name": "Bhakti Marga Sri Vigna Haram Lakshmi Narayana Temple",
+   "cities": [
+    "lisbon-pt"
+   ],
+   "address": "R. Cidade de Tomar 22B, 1600-265 Lisboa, Portugal",
+   "website": "https://bhaktimarga.pt/eventos/",
+   "events_url": null,
+   "reviews": 12,
+   "lat": 38.78407,
+   "lng": -9.16614,
+   "place_id": "ChIJpSlOWdgzGQ0RL_fZ0vFEPTk",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://bhaktimarga.pt/?post_type=tribe_events&ical=1&eventDisplay=list"
+    }
+   ]
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-london",
+   "name": "BAPS Shri Swaminarayan Mandir, London",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "Pramukh Swami Rd, Neasden, London NW10 8HW, UK",
+   "website": "https://londonmandir.baps.org/",
+   "events_url": "https://londonmandir.baps.org/news/",
+   "reviews": 6641,
+   "lat": 51.54758,
+   "lng": -0.26078,
+   "place_id": "ChIJb4TgNZgRdkgRiZnQW5df0XM"
+  },
+  {
+   "id": "sri-mahalakshmi-temple",
+   "name": "Sri Mahalakshmi Temple",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "241 High St N, London E12 6SJ, UK",
+   "website": "https://www.srimahalakshmitemple.net//",
+   "events_url": "https://www.srimahalakshmitemple.net/documents/BrahmothsavamInvitation2026.pdf",
+   "reviews": 5141,
+   "lat": 51.54034,
+   "lng": 0.05044,
+   "place_id": "ChIJxQRwcEym2EcR4ItXsf5aN4s"
+  },
+  {
+   "id": "london-sri-murugan-temple",
+   "name": "London Sri Murugan Temple",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "78-90 Church Rd, London E12 6AF, UK",
+   "website": "http://www.londonsrimurugan.org/",
+   "events_url": null,
+   "reviews": 3534,
+   "lat": 51.5479,
+   "lng": 0.05655,
+   "place_id": "ChIJ_WNRT1Cm2EcRJ8oumqjSJnA"
+  },
+  {
+   "id": "iskcon-london-radha-krishna-temple",
+   "name": "ISKCON London Radha-Krishna Temple",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "10 Soho St, London W1D 3DL, UK",
+   "website": "https://iskcon.london/",
+   "events_url": "https://iskcon.london/schedule",
+   "reviews": 2693,
+   "lat": 51.51589,
+   "lng": -0.13274,
+   "place_id": "ChIJLe2g2ywbdkgRDrTKK52JRWA"
+  },
+  {
+   "id": "shri-sanatan-hindu-mandir",
+   "name": "Shri Sanatan Hindu Mandir",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "Ealing Rd, Wembley HA0 4TA, UK",
+   "website": "https://svnuk.com/",
+   "events_url": "https://svnuk.com/events1/",
+   "reviews": 2654,
+   "lat": 51.5435,
+   "lng": -0.29818,
+   "place_id": "ChIJMWfUqjsSdkgRd3oM6joKZPg"
+  },
+  {
+   "id": "shri-kanaga-thurkkai-amman-temple",
+   "name": "Shri Kanaga Thurkkai Amman Temple",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "5 Chapel Rd, London W13 9AE, UK",
+   "website": "https://www.ammanealing.org/",
+   "events_url": null,
+   "reviews": 1165,
+   "lat": 51.51038,
+   "lng": -0.31795,
+   "place_id": "ChIJy_iyHoYNdkgR-00kvpY0Rso"
+  },
+  {
+   "id": "shree-ghanapathy-temple-wimbledon",
+   "name": "Shree Ghanapathy Temple, Wimbledon",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "125-133 Effra Rd, London SW19 8PU, UK",
+   "website": "https://shreeghanapathy.co.uk/",
+   "events_url": "https://shreeghanapathy.co.uk/events/",
+   "reviews": 1137,
+   "lat": 51.42336,
+   "lng": -0.18926,
+   "place_id": "ChIJLWHltqkIdkgRj2ujvWCtYpM"
+  },
+  {
+   "id": "shree-swaminarayan-mandir-kingsbury",
+   "name": "Shree Swaminarayan Mandir Kingsbury",
+   "cities": [
+    "london-uk"
+   ],
+   "address": "211 Kingsbury Rd, London NW9 8AQ, UK",
+   "website": "https://www.swaminarayangadi.com/london",
+   "events_url": null,
+   "reviews": 675,
+   "lat": 51.58204,
+   "lng": -0.25778,
+   "place_id": "ChIJPxmXPj8RdkgR61UbQv5Iwew"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-chino-hill",
+   "name": "BAPS Shri Swaminarayan Mandir, Chino Hills",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "15100 Fairfield Ranch Rd, Chino Hills, CA 91709, USA",
+   "website": "http://www.baps.org/LosAngeles",
+   "events_url": null,
+   "reviews": 6696,
+   "lat": 33.9764,
+   "lng": -117.69721,
+   "place_id": "ChIJE8IF_yHN3IARaEQ5vCdOgwA"
+  },
+  {
+   "id": "malibu-hindu-temple",
+   "name": "Malibu Hindu Temple",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "1600 Las Virgenes Canyon Rd, Calabasas, CA 91302, USA",
+   "website": "https://www.malibuhindutemple.org/",
+   "events_url": "https://www.malibuhindutemple.org/past-event/",
+   "reviews": 2777,
+   "lat": 34.09503,
+   "lng": -118.70972,
+   "place_id": "ChIJLZueP0gg6IARJ5H-iuBoMrs"
+  },
+  {
+   "id": "valley-hindu-temple",
+   "name": "Valley Hindu Temple",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "18700 Roscoe Blvd, Northridge, CA 91324, USA",
+   "website": "https://valleyhindutemple.org/",
+   "events_url": null,
+   "reviews": 493,
+   "lat": 34.22037,
+   "lng": -118.5412,
+   "place_id": "ChIJyV_lWrabwoARBUlW8aizkxU"
+  },
+  {
+   "id": "international-society-for-krishna-consci-2",
+   "name": "International Society for Krishna Consciousness of Los Angeles",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "3764 Watseka Ave, Los Angeles, CA 90034, USA",
+   "website": "https://iskconla.com/",
+   "events_url": "https://iskconla.com/events/",
+   "reviews": 476,
+   "lat": 34.02523,
+   "lng": -118.39728,
+   "place_id": "ChIJNTpxwiu6woAR5OJvRDzhGms",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://iskconla.com"
+    }
+   ]
+  },
+  {
+   "id": "shri-shirdi-sai-baba-sansthan-la",
+   "name": "Shri Shirdi Sai Baba Sansthan LA",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "144 S 4th St, Montebello, CA 90640, USA",
+   "website": "https://shirdisaila.org/",
+   "events_url": "https://shirdisaila.org/special-events/",
+   "reviews": 351,
+   "lat": 34.00755,
+   "lng": -118.1042,
+   "place_id": "ChIJ96qErtvRwoARCMcrlyHjCK8"
+  },
+  {
+   "id": "sri-panchamukha-hanuman-temple",
+   "name": "Sri Panchamukha Hanuman Temple",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "23805 Hawthorne Blvd, Torrance, CA 90505, USA",
+   "website": "https://www.hanumantemplela.org/",
+   "events_url": "https://www.hanumantemplela.org/Community Event-events",
+   "reviews": 310,
+   "lat": 33.80862,
+   "lng": -118.35141,
+   "place_id": "ChIJI5mc2wJL3YARJeg4oRWDLck"
+  },
+  {
+   "id": "sanatan-dharma-temple",
+   "name": "Sanatan Dharma Temple",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "15311 Pioneer Blvd, Norwalk, CA 90650, USA",
+   "website": "https://hmpsamaj.org/",
+   "events_url": null,
+   "reviews": 248,
+   "lat": 33.89202,
+   "lng": -118.08295,
+   "place_id": "ChIJlZjG_Tkt3YAReGgBg4PVwX8"
+  },
+  {
+   "id": "hindu-society-of-inland-empire",
+   "name": "Hindu Society of Inland Empire",
+   "cities": [
+    "los-angeles-ca"
+   ],
+   "address": "9292 Magnolia Ave, Riverside, CA 92503, USA",
+   "website": "https://riversidetemple.org/",
+   "events_url": "https://riversidetemple.org/events/weekly-monthly-event/",
+   "reviews": 235,
+   "lat": 33.92234,
+   "lng": -117.44238,
+   "place_id": "ChIJ28UQocWw3IARGeSG64E7YOY"
+  },
+  {
+   "id": "templo-hare-krishna-iskcon",
+   "name": "Templo Hare Krishna ISKCON",
+   "cities": [
+    "madrid-es"
+   ],
+   "address": "C. del Espíritu Santo, 19, Centro, 28004 Madrid, Spain",
+   "website": "https://harekrisnamadrid.es/",
+   "events_url": null,
+   "reviews": 440,
+   "lat": 40.42544,
+   "lng": -3.70433,
+   "place_id": "ChIJRSmm9WIoQg0RvHF1XhMAZGE"
+  },
+  {
+   "id": "shrinathji-shri-krishna-temple",
+   "name": "Shrinathji Shri Krishna Temple",
+   "cities": [
+    "manama-bahrain"
+   ],
+   "address": "Manama, Bahrain",
+   "website": "https://www.temple.bh/",
+   "events_url": "https://www.temple.bh/darshans/upcoming-events/",
+   "reviews": 2420,
+   "lat": 26.23187,
+   "lng": 50.57732,
+   "place_id": "ChIJU9itQV6vST4R-UIXTJo6V4Q"
+  },
+  {
+   "id": "gita-bhavan-hindu-temple",
+   "name": "Gita Bhavan Hindu Temple",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "231 Withington Rd, Manchester M16 8LU, UK",
+   "website": "https://www.gitabhavan.co.uk/",
+   "events_url": "https://www.gitabhavan.co.uk/calendar",
+   "reviews": 1021,
+   "lat": 53.44369,
+   "lng": -2.25673,
+   "place_id": "ChIJm1Hp6giye0gRe2MD7gcV00g"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-manchester",
+   "name": "BAPS Shri Swaminarayan Mandir, Manchester",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "105 Lees Rd, Ashton-under-Lyne OL6 8BQ, UK",
+   "website": "http://www.baps.org/manchester",
+   "events_url": null,
+   "reviews": 207,
+   "lat": 53.50636,
+   "lng": -2.07846,
+   "place_id": "ChIJj5qoTTa2e0gRVYaW7MPuj5w"
+  },
+  {
+   "id": "radha-krishna-mandir",
+   "name": "Radha Krishna Mandir",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "Brunswick Rd, Withington, Manchester M20 4QB, UK",
+   "website": "http://www.radhakrishnamandir.co.uk/",
+   "events_url": null,
+   "reviews": 125,
+   "lat": 53.43309,
+   "lng": -2.22328,
+   "place_id": "ChIJs3DRvkeye0gRud3dkinRo5A"
+  },
+  {
+   "id": "international-society-for-krishna-consci-3",
+   "name": "International Society for Krishna Consciousness (ISKCON)",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "20 Mayfield Rd, Whalley Range, Manchester M16 8FT, UK",
+   "website": "http://www.iskconmanchester.com/",
+   "events_url": null,
+   "reviews": 123,
+   "lat": 53.45213,
+   "lng": -2.25446,
+   "place_id": "ChIJzZAE4AOye0gRpMtX7BSWWj4"
+  },
+  {
+   "id": "shree-swaminarayan-mandir-oldham",
+   "name": "Shree Swaminarayan Mandir Oldham",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "Copster Hill Rd, Oldham OL8 1QB, UK",
+   "website": "https://oldhammandir.faith/",
+   "events_url": "https://oldhammandir.faith/festival/",
+   "reviews": 117,
+   "lat": 53.53097,
+   "lng": -2.11447,
+   "place_id": "ChIJVecUR3e3e0gRrn2ruVlOHIw"
+  },
+  {
+   "id": "shiva-temple-manchester",
+   "name": "Shiva Temple Manchester",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "5 Weybrook Rd, Stockport, Manchester M19 2QD, UK",
+   "website": "https://shivatemplemanchester.co.uk/",
+   "events_url": "https://shivatemplemanchester.co.uk/events.html",
+   "reviews": 13,
+   "lat": 53.43482,
+   "lng": -2.18144,
+   "place_id": "ChIJNzIxHgCze0gRg7M5U5X-YrQ"
+  },
+  {
+   "id": "sree-durga-mandir-trust-manchester",
+   "name": "Sree Durga Mandir Trust Manchester",
+   "cities": [
+    "manchester-uk"
+   ],
+   "address": "Stockport Rd, Longsight, Manchester M12 4QE, UK",
+   "website": "http://mcrdurgapuja.com/",
+   "events_url": "http://mcrdurgapuja.com/pages/events.html",
+   "reviews": 5,
+   "lat": 53.45093,
+   "lng": -2.19308,
+   "place_id": "ChIJWafjYRiye0gR2P4v_AtM4H8"
+  },
+  {
+   "id": "shri-shiva-vishnu-temple",
+   "name": "Shri Shiva Vishnu Temple",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "52 Boundary Rd, Carrum Downs VIC 3201, Australia",
+   "website": "https://www.hsvshivavishnutemple.org.au/",
+   "events_url": "https://www.hsvshivavishnutemple.org.au/pooja/",
+   "reviews": 6552,
+   "lat": -38.08328,
+   "lng": 145.17743,
+   "place_id": "ChIJ425ebwYN1moRTmxFySulJgM"
+  },
+  {
+   "id": "hare-krishna-melbourne-iskcon-temple",
+   "name": "Hare Krishna Melbourne (ISKCON) Temple",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "197 Danks St, Albert Park VIC 3206, Australia",
+   "website": "https://www.harekrishnamelbourne.com.au/",
+   "events_url": null,
+   "reviews": 3097,
+   "lat": -37.84803,
+   "lng": 144.95393,
+   "place_id": "ChIJgUcfvt1n1moRtpzudVFVY0o"
+  },
+  {
+   "id": "shirdi-sai-sansthan",
+   "name": "Shirdi Sai Sansthan",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "32 Halley Ave, Camberwell VIC 3124, Australia",
+   "website": "https://shirdisaimelbourne.org.au/",
+   "events_url": "https://shirdisaimelbourne.org.au/events",
+   "reviews": 996,
+   "lat": -37.84688,
+   "lng": 145.07233,
+   "place_id": "ChIJtdbxFJyvJwARF5Z9O1PachA",
+   "feeds": [
+    {
+     "type": "jsonld",
+     "url": "https://shirdisaimelbourne.org.au/events"
+    }
+   ]
+  },
+  {
+   "id": "sri-vakrathunda-vinayagar-temple",
+   "name": "Sri Vakrathunda Vinayagar Temple",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "1292 Mountain Hwy, The Basin VIC 3154, Australia",
+   "website": "https://www.mvhs.org.au/",
+   "events_url": "https://www.mvhs.org.au/calendar",
+   "reviews": 925,
+   "lat": -37.85516,
+   "lng": 145.31474,
+   "place_id": "ChIJn734tcok1moRuMNrxmboy3w",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://www.mvhs.org.au/temple-calendar-2027.ics"
+    }
+   ]
+  },
+  {
+   "id": "melbourne-murugan-temple",
+   "name": "Melbourne Murugan Temple",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "17-19 Knight Ave, Sunshine North VIC 3020, Australia",
+   "website": "https://melbourne-murugan.org/",
+   "events_url": "https://melbourne-murugan.org/events/thiruvempaavai-2026-aaruththiraa-tharisanam/?occurrence=2026-12-16",
+   "reviews": 871,
+   "lat": -37.7562,
+   "lng": 144.83646,
+   "place_id": "ChIJb_tMOlFe1moRVvxAbPAQToc"
+  },
+  {
+   "id": "sri-sai-siva-vishnu-temple",
+   "name": "SRI SAI SIVA VISHNU TEMPLE",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "16 Sunline Dr, Truganina VIC 3029, Australia",
+   "website": "http://srisaisivavishnutemple.com/",
+   "events_url": null,
+   "reviews": 722,
+   "lat": -37.80583,
+   "lng": 144.74798,
+   "place_id": "ChIJGb8-OOmI1moRU6IuXrL8_Fs"
+  },
+  {
+   "id": "kundrathu-murugan-kumaran-temple",
+   "name": "Kundrathu Murugan Kumaran Temple",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "Australia (Off, 14 Vel St, Deanside VIC 3336, Australia",
+   "website": "http://www.kundrathukumaran.com.au/",
+   "events_url": null,
+   "reviews": 645,
+   "lat": -37.73575,
+   "lng": 144.7047,
+   "place_id": "ChIJN5ZgXFbz1moR0hVYMdmh7aY"
+  },
+  {
+   "id": "kali-mata-mandir",
+   "name": "Kali Mata Mandir",
+   "cities": [
+    "melbourne-au"
+   ],
+   "address": "7 Nova Ct, Craigieburn VIC 3064, Australia",
+   "website": "https://kalimatamandir.com.au/",
+   "events_url": "https://kalimatamandir.com.au/events/",
+   "reviews": 440,
+   "lat": -37.60038,
+   "lng": 144.94848,
+   "place_id": "ChIJQUYfWIZR1moRDtdSNgVHprs"
+  },
+  {
+   "id": "temple-shree-ramji-mandhata",
+   "name": "Temple Shree Ramji Mandhata",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "8155 Rue Durocher, Montréal, QC H3N 2A8, Canada",
+   "website": "https://ramjimandir.com/",
+   "events_url": "https://ramjimandir.com/category/events/",
+   "reviews": 621,
+   "lat": 45.53311,
+   "lng": -73.63595,
+   "place_id": "ChIJIXtZdgMZyUwR6l4_Wp5DLsA"
+  },
+  {
+   "id": "murugan-temple",
+   "name": "Murugan Temple",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "1611 Boul Saint Régis, Dollard-des-Ormeaux, QC H9B 3H7, Canada",
+   "website": "https://montrealmurugan.com/",
+   "events_url": "https://montrealmurugan.com/temple-festivals-and-functions/",
+   "reviews": 472,
+   "lat": 45.4893,
+   "lng": -73.77966,
+   "place_id": "ChIJaaSZEd48yUwRUZ19CLo-5Ks"
+  },
+  {
+   "id": "hindu-mandir",
+   "name": "Hindu Mandir",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "50 Rue Kesmark, Dollard-des-Ormeaux, QC H9B 3K4, Canada",
+   "website": "https://www.hindu-mandir.org/",
+   "events_url": null,
+   "reviews": 425,
+   "lat": 45.4832,
+   "lng": -73.8011,
+   "place_id": "ChIJre6eCO08yUwRM4tUzd-DV8w"
+  },
+  {
+   "id": "iskcon-montreal-centre-hare-krishna",
+   "name": "ISKCON Montreal: Centre Hare Krishna",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "1626 Bd Pie-IX, Montréal, QC H1V 2C5, Canada",
+   "website": "https://www.iskconmontreal.ca/",
+   "events_url": null,
+   "reviews": 412,
+   "lat": 45.54908,
+   "lng": -73.53837,
+   "place_id": "ChIJNYFV_YcbyUwRzNBwZWhxv8Q"
+  },
+  {
+   "id": "soci-t-durkai-amman-koyil",
+   "name": "Société Durkai Amman Koyil",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "271 Rue Jean-Talon O, Montréal, QC H2R 2X8, Canada",
+   "website": "http://www.mtldurkai.com/",
+   "events_url": "http://www.mtldurkai.com/calendar.php?lang=en",
+   "reviews": 176,
+   "lat": 45.53168,
+   "lng": -73.62167,
+   "place_id": "ChIJkTWU6Q0ZyUwRHUmYMfcLvao"
+  },
+  {
+   "id": "saiva-mission-of-quebec",
+   "name": "Saiva Mission of Quebec",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "1611 Boul Saint Régis, Dollard-des-Ormeaux, QC H9B 3H7, Canada",
+   "website": "https://montrealmurugan.com/",
+   "events_url": "https://montrealmurugan.com/temple-festivals-and-functions/",
+   "reviews": 69,
+   "lat": 45.4893,
+   "lng": -73.77966,
+   "place_id": "ChIJI0a3Tec8yUwRjuuqrlKLUDo"
+  },
+  {
+   "id": "le-temple-de-sanatan-religion-sanatan-dh",
+   "name": "LE TEMPLE DE SANATAN RELIGION/Sanatan Dharma Temple",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "6221 Bd Monk, Montréal, QC H4E 3H8, Canada",
+   "website": "https://sanatantemple.ca/",
+   "events_url": "https://sanatantemple.ca/category/upcoming-event/",
+   "reviews": 63,
+   "lat": 45.45654,
+   "lng": -73.59547,
+   "place_id": "ChIJ_yxLeO4QyUwRNtn2hwMnL9E"
+  },
+  {
+   "id": "bangladesh-hindu-temple-of-montreal",
+   "name": "Bangladesh Hindu Temple of Montreal",
+   "cities": [
+    "montreal-qc"
+   ],
+   "address": "3042 Rue Allard, Montréal, QC H4E 2W8, Canada",
+   "website": "https://bhtm.ca/",
+   "events_url": "https://bhtm.ca/events",
+   "reviews": 60,
+   "lat": 45.44984,
+   "lng": -73.59994,
+   "place_id": "ChIJKxSjVeQQyUwR3GGgwmYRESw"
+  },
+  {
+   "id": "sivaalayam",
+   "name": "Sivaalayam",
+   "cities": [
+    "munich-de"
+   ],
+   "address": "Top floor, Bodenseestr. 228, 81243 München, Germany",
+   "website": "https://sivaalayam.org/",
+   "events_url": "https://sivaalayam.org/allevents.php",
+   "reviews": 221,
+   "lat": 48.14353,
+   "lng": 11.42504,
+   "place_id": "ChIJ5xR3Dnl1nkcRsixfscDnBb8"
+  },
+  {
+   "id": "sri-sellapillaiyar-ganesha-temple",
+   "name": "Sri Sellapillaiyar Ganesha Temple",
+   "cities": [
+    "munich-de"
+   ],
+   "address": "Eduard-Friederich-Straße 5, 82256 Fürstenfeldbruck, Germany",
+   "website": "https://sellapillaiyar-muenchen.de/en/",
+   "events_url": "https://sellapillaiyar-muenchen.de/en/calendar/",
+   "reviews": 185,
+   "lat": 48.15981,
+   "lng": 11.22267,
+   "place_id": "ChIJ6UkoQGsrnEcR5MAJNIsLzzY"
+  },
+  {
+   "id": "krishna-temple-iskcon-munich",
+   "name": "Krishna Temple ISKCON Munich",
+   "cities": [
+    "munich-de"
+   ],
+   "address": "Ostring 7, 85614 Kirchseeon-Eglharting, Germany",
+   "website": "http://www.iskcon-muenchen.de/",
+   "events_url": null,
+   "reviews": 76,
+   "lat": 48.08153,
+   "lng": 11.86499,
+   "place_id": "ChIJ_RyF7nbZnUcRSMPgloEloCg"
+  },
+  {
+   "id": "sri-krishna-temple-muscat-oman",
+   "name": "Sri Krishna Temple, Muscat, Oman",
+   "cities": [
+    "muscat-oman"
+   ],
+   "address": "Al Farahidi St, Muscat, Oman",
+   "website": "http://hindutemplesom.com/shri-krishna-temple/",
+   "events_url": null,
+   "reviews": 4143,
+   "lat": 23.60671,
+   "lng": 58.53482,
+   "place_id": "ChIJuSkx-TT4kT4R1WjsiTQcgNc"
+  },
+  {
+   "id": "the-hindu-temple-society-of-north-americ",
+   "name": "The Hindu Temple Society of North America",
+   "cities": [
+    "new-york-ny"
+   ],
+   "address": "45-57 Bowne St, Flushing, NY 11355, USA",
+   "website": "https://nyganeshtemple.org/",
+   "events_url": null,
+   "reviews": 3178,
+   "lat": 40.75281,
+   "lng": -73.81696,
+   "place_id": "ChIJK2i9vj9gwokRdI3JeWARwUc"
+  },
+  {
+   "id": "iskcon-new-york-city-hare-krishna-center",
+   "name": "ISKCON New York City - Hare Krishna Center",
+   "cities": [
+    "new-york-ny"
+   ],
+   "address": "305 Schermerhorn St, Brooklyn, NY 11217, USA",
+   "website": "https://iskconnyc.com/",
+   "events_url": null,
+   "reviews": 758,
+   "lat": 40.6876,
+   "lng": -73.9821,
+   "place_id": "ChIJBQ-T2rJbwokRaXxGJWeRnQE",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://iskconnyc.com"
+    }
+   ]
+  },
+  {
+   "id": "shree-divya-dham",
+   "name": "Shree Divya Dham",
+   "cities": [
+    "new-york-ny"
+   ],
+   "address": "34-63 56th St, Woodside, NY 11377, USA",
+   "website": "https://geeta-divyadhamtemple.com/",
+   "events_url": "https://geeta-divyadhamtemple.com/programs/",
+   "reviews": 389,
+   "lat": 40.75084,
+   "lng": -73.90578,
+   "place_id": "ChIJk1I2zhtfwokRjoVYS-dqqYo"
+  },
+  {
+   "id": "shri-shirdi-sai-baba-temple",
+   "name": "Shri Shirdi Sai Baba Temple",
+   "cities": [
+    "new-york-ny"
+   ],
+   "address": "46-16 Robinson St, Flushing, NY 11355, USA",
+   "website": "https://dwarakamaishirdi.org/",
+   "events_url": null,
+   "reviews": 277,
+   "lat": 40.75118,
+   "lng": -73.8171,
+   "place_id": "ChIJu_el9T9gwokR6Ha5-dtM3BI",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://dwarakamaishirdi.org"
+    }
+   ]
+  },
+  {
+   "id": "shree-satyanarayan-dham",
+   "name": "Shree Satyanarayan Dham",
+   "cities": [
+    "new-york-ny"
+   ],
+   "address": "3035 John F. Kennedy Blvd, Jersey City, NJ 07306, USA",
+   "website": "https://www.shreesatyanarayandham.com/",
+   "events_url": null,
+   "reviews": 276,
+   "lat": 40.73677,
+   "lng": -74.06324,
+   "place_id": "ChIJJdPkgjpXwokRJGzCw8Ft3tY"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-new-york",
+   "name": "BAPS Shri Swaminarayan Mandir, New York",
+   "cities": [
+    "new-york-ny"
+   ],
+   "address": "43-38 Bowne St, Flushing, NY 11355, USA",
+   "website": "https://www.baps.org/Global-Network/North-America/NewYork.aspx",
+   "events_url": null,
+   "reviews": 184,
+   "lat": 40.75444,
+   "lng": -73.81972,
+   "place_id": "ChIJQXUBgBVgwokRsLUDvAoP3cQ"
+  },
+  {
+   "id": "hindu-temple-of-ottawa-carleton",
+   "name": "Hindu Temple of Ottawa Carleton",
+   "cities": [
+    "ottawa-on"
+   ],
+   "address": "4835 Bank St, Gloucester, ON K1X 1G6, Canada",
+   "website": "http://www.hindutemple.ca/",
+   "events_url": null,
+   "reviews": 704,
+   "lat": 45.31029,
+   "lng": -75.58674,
+   "place_id": "ChIJx5b3zBkKzkwRak_pP75Zozw"
+  },
+  {
+   "id": "ottawa-sivan-temple",
+   "name": "Ottawa Sivan Temple",
+   "cities": [
+    "ottawa-on"
+   ],
+   "address": "2104 Roger Stevens Dr, North Gower, ON K0A 2T0, Canada",
+   "website": "http://www.ottawasivantemple.com/",
+   "events_url": null,
+   "reviews": 168,
+   "lat": 45.13871,
+   "lng": -75.69697,
+   "place_id": "ChIJJwSMkUjvzUwRD_VLAzjzmkU"
+  },
+  {
+   "id": "vishva-shakti-durga-mandir-association",
+   "name": "Vishva Shakti Durga Mandir Association",
+   "cities": [
+    "ottawa-on"
+   ],
+   "address": "55 Clarey Ave, Ottawa, ON K1S 3S1, Canada",
+   "website": "https://www.durgatemple.ca/",
+   "events_url": "https://www.durgatemple.ca/events",
+   "reviews": 148,
+   "lat": 45.40081,
+   "lng": -75.68629,
+   "place_id": "ChIJcz3AxsAFzkwRxI_qI9Rh8O8"
+  },
+  {
+   "id": "iskcon-ottawa-international-society-for-",
+   "name": "Iskcon Ottawa, International Society for Krishna Consciousness",
+   "cities": [
+    "ottawa-on"
+   ],
+   "address": "212 Somerset St. E Unit B, Ottawa, ON K1N 6V4, Canada",
+   "website": "https://iskconottawa.ca/",
+   "events_url": null,
+   "reviews": 97,
+   "lat": 45.42248,
+   "lng": -75.67879,
+   "place_id": "ChIJZW88CAkFzkwRojVg4XmPGF8"
+  },
+  {
+   "id": "siva-vishnu-temple-of-ottawa",
+   "name": "Siva Vishnu Temple of Ottawa",
+   "cities": [
+    "ottawa-on"
+   ],
+   "address": "6179 Perth St, Ottawa, ON K0A 2Z0, Canada",
+   "website": "https://www.sivavishnutemple.com/",
+   "events_url": "https://www.sivavishnutemple.com/events",
+   "reviews": 95,
+   "lat": 45.19335,
+   "lng": -75.84153,
+   "place_id": "ChIJCSA9UHv7zUwRwPB11fTxv3o",
+   "feeds": [
+    {
+     "type": "squarespace",
+     "url": "https://www.sivavishnutemple.com/events"
+    }
+   ]
+  },
+  {
+   "id": "sri-sathya-sai-baba-centre-of-ottawa-car",
+   "name": "Sri Sathya Sai Baba Centre of Ottawa - Carleton",
+   "cities": [
+    "ottawa-on"
+   ],
+   "address": "1694 Hunt Club Rd, Ottawa, ON K1T 3R7, Canada",
+   "website": "http://www.sathyasaiottawa.org/",
+   "events_url": null,
+   "reviews": 40,
+   "lat": 45.35961,
+   "lng": -75.63076,
+   "place_id": "ChIJM-0MuN4IzkwRyBmP7X3NJuc"
+  },
+  {
+   "id": "temple-ganesh",
+   "name": "Temple Ganesh",
+   "cities": [
+    "paris-fr"
+   ],
+   "address": "17 Rue Pajol, 75018 Paris, France",
+   "website": "https://www.templeganesh.fr/",
+   "events_url": null,
+   "reviews": 619,
+   "lat": 48.88594,
+   "lng": 2.36069,
+   "place_id": "ChIJW7Xe-Xpu5kcR6C1oIhJT1rU"
+  },
+  {
+   "id": "iskcon-temple-paris",
+   "name": "ISKCON Temple Paris",
+   "cities": [
+    "paris-fr"
+   ],
+   "address": "230 Av. de la Division Leclerc, 95200 Sarcelles, France",
+   "website": "https://iskconparis.org/",
+   "events_url": null,
+   "reviews": 268,
+   "lat": 48.98985,
+   "lng": 2.37386,
+   "place_id": "ChIJkVRRPYlp5kcRSFvtjZz3Wsk"
+  },
+  {
+   "id": "baps-swaminarayan-hindu-mandir-paris",
+   "name": "BAPS Swaminarayan Hindu Mandir, Paris",
+   "cities": [
+    "paris-fr"
+   ],
+   "address": "All. Madame de Montespan, 77600 Bussy-Saint-Georges, France",
+   "website": "https://www.bapsmandirparis.fr/",
+   "events_url": null,
+   "reviews": 208,
+   "lat": 48.83861,
+   "lng": 2.73021,
+   "place_id": "ChIJK0gi9IkD5kcRLZwUwwVQ7UE"
+  },
+  {
+   "id": "vishwanath-temple",
+   "name": "Vishwanath Temple",
+   "cities": [
+    "paris-fr"
+   ],
+   "address": "18 R. des Petites Écuries, 75010 Paris, France",
+   "website": "https://dharmasangh.fr/",
+   "events_url": null,
+   "reviews": 21,
+   "lat": 48.8736,
+   "lng": 2.35235,
+   "place_id": "ChIJSUFYHgBv5kcR0yXGvUqQ4aQ"
+  },
+  {
+   "id": "perth-hindu-temple",
+   "name": "Perth Hindu Temple",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "271 Warton Rd, Canning Vale WA 6155, Australia",
+   "website": "https://hindu.org.au/",
+   "events_url": "https://hindu.org.au/festivals/",
+   "reviews": 1812,
+   "lat": -32.08291,
+   "lng": 115.94944,
+   "place_id": "ChIJXRrAYOCVMioRlwbxXKYKdAc"
+  },
+  {
+   "id": "perth-bala-murugan-temple",
+   "name": "Perth Bala Murugan Temple",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "12 Mandogalup Rd, Mandogalup WA 6167, Australia",
+   "website": "https://www.perthmurugan.org.au/OurTimings.html",
+   "events_url": "https://www.perthmurugan.org.au/PerthBalaMuruganEvents.html",
+   "reviews": 392,
+   "lat": -32.20637,
+   "lng": 115.84551,
+   "place_id": "ChIJoyJTgHuaMioRVlpsYiEFbdI"
+  },
+  {
+   "id": "shree-swaminarayan-mandir-temple-perth-a",
+   "name": "Shree Swaminarayan Mandir (Temple) Perth Australia Inc.",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "211 Marshall Rd, Bennett Springs WA 6063, Australia",
+   "website": "https://www.sstperth.org/",
+   "events_url": "https://www.sstperth.org/news-and-events/events",
+   "reviews": 299,
+   "lat": -31.85663,
+   "lng": 115.95102,
+   "place_id": "ChIJMcUxjCu3MioRx2COXR6t1BU"
+  },
+  {
+   "id": "shakktidhaam",
+   "name": "Shakktidhaam",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "58 Luisini Rd, Wangara WA 6065, Australia",
+   "website": "https://www.shakktidhaam.com.au/",
+   "events_url": "https://www.shakktidhaam.com.au/events",
+   "reviews": 153,
+   "lat": -31.79893,
+   "lng": 115.82715,
+   "place_id": "ChIJOxD0XfOtMioRhTHnTgWzL1g"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-perth",
+   "name": "BAPS Shri Swaminarayan Mandir, Perth",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "3 Buckingham Dr, Wangara WA 6065, Australia",
+   "website": "https://www.baps.org/Global-Network/Asia-Pacific/Perth.aspx",
+   "events_url": null,
+   "reviews": 135,
+   "lat": -31.7871,
+   "lng": 115.81324,
+   "place_id": "ChIJTyT4ySGvMioRDG5NcRTovyU"
+  },
+  {
+   "id": "iskcon-perth",
+   "name": "ISKCON Perth",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "155/159 Canning Rd, Kalamunda WA 6076, Australia",
+   "website": "https://iskconperth.com/",
+   "events_url": null,
+   "reviews": 113,
+   "lat": -31.98787,
+   "lng": 116.0645,
+   "place_id": "ChIJVSTGLPPAMioRWCJcP5rya-Q"
+  },
+  {
+   "id": "shree-jalaram-sanatan-mandir-community-c",
+   "name": "Shree Jalaram Sanatan Mandir & Community Centre",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "4 Accomplish Wy, Gnangara WA 6077, Australia",
+   "website": "https://jalarambapa.com.au/",
+   "events_url": "https://jalarambapa.com.au/events/",
+   "reviews": 88,
+   "lat": -31.78948,
+   "lng": 115.86069,
+   "place_id": "ChIJhcIRXnyyMioR9IO1sZLyoDg"
+  },
+  {
+   "id": "mata-durga-temple-kelmscott-perth",
+   "name": "Mata Durga Temple,Kelmscott,Perth",
+   "cities": [
+    "perth-au"
+   ],
+   "address": "Unit 11/2756 Albany Hwy, Kelmscott WA 6111, Australia",
+   "website": "https://www.matadurgatemple.org/",
+   "events_url": "https://www.matadurgatemple.org/events-membership",
+   "reviews": 70,
+   "lat": -32.11189,
+   "lng": 116.01417,
+   "place_id": "ChIJHUIiwb2VMioRNuZYItbS5NQ"
+  },
+  {
+   "id": "bharatiya-temple-2",
+   "name": "Bharatiya Temple",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "1612 County Line Rd, Montgomeryville, PA 18936, USA",
+   "website": "https://b-temple.org/",
+   "events_url": null,
+   "reviews": 714,
+   "lat": 40.24928,
+   "lng": -75.20219,
+   "place_id": "ChIJadHAbH6mxokReQBOl90VCX8"
+  },
+  {
+   "id": "mahalakshmi-devasthanam",
+   "name": "Mahalakshmi Devasthanam",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "760 Yorklyn Rd, Hockessin, DE 19707, USA",
+   "website": "https://hindutemplede.org/",
+   "events_url": "http://hindutemplede.org/events/?et_fb=1&PageSpeed=off",
+   "reviews": 398,
+   "lat": 39.79054,
+   "lng": -75.68816,
+   "place_id": "ChIJwdp0Y_j_xokRHOk3E5vUCdU"
+  },
+  {
+   "id": "sai-temple-malvern",
+   "name": "Sai Temple - Malvern",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "170 Planebrook Rd, Malvern, PA 19355, USA",
+   "website": "http://saitemplemalvern.com/",
+   "events_url": null,
+   "reviews": 381,
+   "lat": 40.0376,
+   "lng": -75.57312,
+   "place_id": "ChIJZ0ZOt9jyxokRUqjTjgFs7lU"
+  },
+  {
+   "id": "sri-raja-ganapathi-temple",
+   "name": "Sri RAJA GANAPATHI TEMPLE",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "774 Paulsboro Rd, Swedesboro, NJ 08085, USA",
+   "website": "https://srgt.org/",
+   "events_url": "https://srgt.org/sri-rajaganapthi-temple-calendar-2025-pdf.php?tit=calendar-2025",
+   "reviews": 362,
+   "lat": 39.79868,
+   "lng": -75.30027,
+   "place_id": "ChIJ16HzKbTdxokRGhF-ObIgslI"
+  },
+  {
+   "id": "samarpan-temple-and-community-center",
+   "name": "Samarpan Temple and Community Center",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "2746 Mechanicsville Rd, Bensalem, PA 19020, USA",
+   "website": "https://www.samarpantemple.org/",
+   "events_url": "https://www.samarpantemple.org/calender/",
+   "reviews": 286,
+   "lat": 40.1077,
+   "lng": -74.95799,
+   "place_id": "ChIJb25WtYS2xokRRoeZ2gGJzzk"
+  },
+  {
+   "id": "iskcon-philadelphia",
+   "name": "ISKCON Philadelphia",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "41 W Allens Ln, Philadelphia, PA 19119, USA",
+   "website": "https://www.iskconphiladelphia.com/",
+   "events_url": "https://www.iskconphiladelphia.com/events",
+   "reviews": 229,
+   "lat": 40.06038,
+   "lng": -75.19343,
+   "place_id": "ChIJuYiIqaO5xokRZbUIe-sAkrk",
+   "feeds": [
+    {
+     "type": "squarespace",
+     "url": "https://www.iskconphiladelphia.com/events"
+    }
+   ]
+  },
+  {
+   "id": "sri-shiva-vishnu-temple-at-collegeville-",
+   "name": "Sri Shiva Vishnu Temple, at Collegeville PA",
+   "cities": [
+    "philadelphia-pa"
+   ],
+   "address": "3801 Ridge Pike #3121, Collegeville, PA 19426, USA",
+   "website": "http://www.ssvtemple.org/",
+   "events_url": "https://www.ssvtemple.org/events/",
+   "reviews": 193,
+   "lat": 40.17632,
+   "lng": -75.43603,
+   "place_id": "ChIJxda8l4qjxokRai7X8Tt2uOk"
+  },
+  {
+   "id": "maha-ganapati-temple-of-arizona",
+   "name": "Maha Ganapati Temple of Arizona",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "51293 W Teel Rd, Maricopa, AZ 85139, USA",
+   "website": "https://www.ganapati.org/",
+   "events_url": "https://www.ganapati.org/upcoming-events",
+   "reviews": 949,
+   "lat": 32.95569,
+   "lng": -112.11876,
+   "place_id": "ChIJefTYiefuKocRUrn3Oqq6Xvo"
+  },
+  {
+   "id": "sri-venkata-krishna-kshetra-temple",
+   "name": "Sri Venkata Krishna Kshetra Temple",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "615 S Beck Ave, Tempe, AZ 85281, USA",
+   "website": "https://svktemple.com/",
+   "events_url": null,
+   "reviews": 767,
+   "lat": 33.42393,
+   "lng": -111.95621,
+   "place_id": "ChIJTeyAlNUOK4cROP3kYoDeHXI"
+  },
+  {
+   "id": "shirdi-saibaba-temple-arizona",
+   "name": "Shirdi Saibaba Temple Arizona",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "17110 N 17th Ave, Phoenix, AZ 85023, USA",
+   "website": "http://www.shirdisaibabaaz.org/",
+   "events_url": "http://www.shirdisaibabaaz.org/Events.html",
+   "reviews": 569,
+   "lat": 33.6416,
+   "lng": -112.09647,
+   "place_id": "ChIJtaxkOtpuK4cRf4POZ0uqYRw"
+  },
+  {
+   "id": "bharatiya-ekta-mandir",
+   "name": "Bharatiya Ekta Mandir",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "2804 W Maryland Ave, Phoenix, AZ 85017, USA",
+   "website": "https://www.ektamandiraz.org/",
+   "events_url": "https://www.ektamandiraz.org/religious-events",
+   "reviews": 341,
+   "lat": 33.53214,
+   "lng": -112.11925,
+   "place_id": "ChIJCZ7_CLhsK4cRjlQ8OhA4jQ4",
+   "feeds": [
+    {
+     "type": "jsonld",
+     "url": "https://www.ektamandiraz.org/religious-events"
+    }
+   ]
+  },
+  {
+   "id": "hindu-temple-of-arizona",
+   "name": "Hindu Temple of Arizona",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "3033 Hayden Rd, Scottsdale, AZ 85251, USA",
+   "website": "https://hindutempleaz.org/",
+   "events_url": "https://hindutempleaz.org/timetable/",
+   "reviews": 240,
+   "lat": 33.48302,
+   "lng": -111.90856,
+   "place_id": "ChIJD4I5ttMLK4cRz_IAWAr6wCQ",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://hindutempleaz.org"
+    }
+   ]
+  },
+  {
+   "id": "iskcon-phoenix-radha-krishna-temple",
+   "name": "ISKCON Phoenix - Radha Krishna Temple",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "100 S Weber Dr, Chandler, AZ 85226, USA",
+   "website": "https://iskconphoenix.com/",
+   "events_url": "https://iskconphoenix.com/SecondaryPage?pid=8096",
+   "reviews": 204,
+   "lat": 33.3023,
+   "lng": -111.97065,
+   "place_id": "ChIJ2cTi5A0EK4cRgF7B0MbyUzU"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir",
+   "name": "BAPS Shri Swaminarayan Mandir",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "3620 N Black Cyn Hwy, Phoenix, AZ 85017, USA",
+   "website": "http://www.baps.org/phoenix",
+   "events_url": null,
+   "reviews": 194,
+   "lat": 33.49075,
+   "lng": -112.11396,
+   "place_id": "ChIJ8wAvHBITK4cRW4MpEr20XqI"
+  },
+  {
+   "id": "shiva-vishnu-temple-and-cultural-center",
+   "name": "Shiva Vishnu Temple and Cultural Center",
+   "cities": [
+    "phoenix-az"
+   ],
+   "address": "1989 W Elliot Rd Ste 7, Chandler, AZ 85224, USA",
+   "website": "https://www.arizonashivavishnu.org/",
+   "events_url": "https://www.arizonashivavishnu.org/general-7",
+   "reviews": 83,
+   "lat": 33.34885,
+   "lng": -111.87515,
+   "place_id": "ChIJNXZWA0MHK4cRb_F_hnjA1Ak"
+  },
+  {
+   "id": "sri-venkateswara-temple-of-north-carolin",
+   "name": "Sri Venkateswara Temple of North Carolina",
+   "cities": [
+    "raleigh-nc"
+   ],
+   "address": "121 Balaji Pl, Cary, NC 27513, USA",
+   "website": "https://www.svtemplenc.org/",
+   "events_url": null,
+   "reviews": 2188,
+   "lat": 35.80122,
+   "lng": -78.80531,
+   "place_id": "ChIJH78SMUbyrIkRQSQym6uJJEM"
+  },
+  {
+   "id": "sri-shirdi-sai-baba-mandir-of-north-caro",
+   "name": "Sri Shirdi Sai Baba Mandir of North Carolina",
+   "cities": [
+    "raleigh-nc"
+   ],
+   "address": "1150 SW Maynard Rd, Cary, NC 27513, USA",
+   "website": "https://ssmnc.org/",
+   "events_url": "https://ssmnc.org/daily-events/",
+   "reviews": 469,
+   "lat": 35.77704,
+   "lng": -78.8037,
+   "place_id": "ChIJDb5pA_ryrIkRSg71Tma3ppY"
+  },
+  {
+   "id": "hindu-society-of-north-carolina",
+   "name": "Hindu Society of North Carolina",
+   "cities": [
+    "raleigh-nc"
+   ],
+   "address": "309 Aviation Pkwy, Morrisville, NC 27560, USA",
+   "website": "https://hsnctemple.org/",
+   "events_url": "https://hsnctemple.org/export-events/27325_15/?key=b88e1e5614",
+   "reviews": 429,
+   "lat": 35.8286,
+   "lng": -78.81933,
+   "place_id": "ChIJ68r6yPXxrIkRstypt_bLVYE"
+  },
+  {
+   "id": "baps-shri-swaminarayan-hindu-mandir-rale",
+   "name": "BAPS Shri Swaminarayan Hindu Mandir, Raleigh",
+   "cities": [
+    "raleigh-nc"
+   ],
+   "address": "1020 Aviation Pkwy, Morrisville, NC 27560, USA",
+   "website": "http://www.baps.org/Raleigh",
+   "events_url": null,
+   "reviews": 255,
+   "lat": 35.83925,
+   "lng": -78.80859,
+   "place_id": "ChIJR3QrdpHxrIkRdMMVUuWKF0w"
+  },
+  {
+   "id": "shri-krishna-vrundavana-nc",
+   "name": "Shri Krishna Vrundavana NC",
+   "cities": [
+    "raleigh-nc"
+   ],
+   "address": "9417 Chapel Hill Rd, Cary, NC 27513, USA",
+   "website": "https://skvnc.org/",
+   "events_url": "https://skvnc.org/event-calendar/",
+   "reviews": 56,
+   "lat": 35.80091,
+   "lng": -78.80419,
+   "place_id": "ChIJZ2544tDzrIkR8EoftBx_m0s"
+  },
+  {
+   "id": "shiva-vishnu-temple",
+   "name": "Shiva-Vishnu Temple",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "1232 Arrowhead Ave, Livermore, CA 94551, USA",
+   "website": "https://www.livermoretemple.org/",
+   "events_url": null,
+   "reviews": 5049,
+   "lat": 37.71317,
+   "lng": -121.73233,
+   "place_id": "ChIJ5fknCdjmj4ARjIcU6VvTJ6g"
+  },
+  {
+   "id": "hindu-temple-community-center",
+   "name": "Hindu Temple & Community Center",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "450 Persian Dr, Sunnyvale, CA 94089, USA",
+   "website": "http://www.sunnyvale-hindutemple.org/new-temple-site/index.html",
+   "events_url": "http://www.sunnyvale-hindutemple.org/new-temple-site/festivals.php",
+   "reviews": 3438,
+   "lat": 37.40501,
+   "lng": -122.01411,
+   "place_id": "ChIJN7bEtsm3j4ARwuHBiCF55S4"
+  },
+  {
+   "id": "sri-siddhi-vinayaka-cultural-center",
+   "name": "Sri Siddhi Vinayaka Cultural Center",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "40155 Blacow Rd, Fremont, CA 94538, USA",
+   "website": "https://www.svcctemple.org/SVCCTempleFremont",
+   "events_url": "https://www.svcctemple.org/SVCCTempleFremont/Calendar",
+   "reviews": 1852,
+   "lat": 37.52756,
+   "lng": -121.98213,
+   "place_id": "ChIJHwiPCK7Aj4ARuq9cPL-aonk"
+  },
+  {
+   "id": "sanka-mochan-hanum-n-temple",
+   "name": "Sankaṭ Mochan Hanumān Temple",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "445 Summit Rd, Watsonville, CA 95076, USA",
+   "website": "https://temple.mountmadonna.org/",
+   "events_url": "https://temple.mountmadonna.org/events-page",
+   "reviews": 1587,
+   "lat": 37.02559,
+   "lng": -121.74458,
+   "place_id": "ChIJR_AJ1-cYjoARYXjfBuNMXPM"
+  },
+  {
+   "id": "shirdi-sai-darbar",
+   "name": "Shirdi Sai Darbar",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "255 San Geronimo Way, Sunnyvale, CA 94085, USA",
+   "website": "https://shirdisaidarbar.org/",
+   "events_url": "https://shirdisaidarbar.org/pdf/Calendar_2026.pdf",
+   "reviews": 1306,
+   "lat": 37.3799,
+   "lng": -122.01437,
+   "place_id": "ChIJPT_fdRS2j4AR5KvD0NEt4IM"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-milpitas",
+   "name": "BAPS Shri Swaminarayan Mandir, Milpitas",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "1430 California Cir, Milpitas, CA 95035, USA",
+   "website": "http://baps.org/SanJose",
+   "events_url": null,
+   "reviews": 1167,
+   "lat": 37.4489,
+   "lng": -121.91875,
+   "place_id": "ChIJOfus0r7Ij4ARJtZL2f6sb2Y"
+  },
+  {
+   "id": "shri-krishna-vrundavana-temple",
+   "name": "Shri Krishna Vrundavana Temple",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "43 Sunol St, San Jose, CA 95126, USA",
+   "website": "https://skvtemple.org/",
+   "events_url": null,
+   "reviews": 915,
+   "lat": 37.33064,
+   "lng": -121.90685,
+   "place_id": "ChIJpynhl17Lj4ARroS5sD1_-Rk"
+  },
+  {
+   "id": "shirdi-sai-parivaar",
+   "name": "Shirdi Sai Parivaar",
+   "cities": [
+    "san-jose-ca"
+   ],
+   "address": "1221 California Cir, Milpitas, CA 95035, USA",
+   "website": "https://shirdisaiparivaar.org/",
+   "events_url": "https://shirdisaiparivaar.org/mortgage-beare-program/",
+   "reviews": 706,
+   "lat": 37.44644,
+   "lng": -121.91808,
+   "place_id": "ChIJMeOxqLjIj4ARsGxMtb26CgY",
+   "feeds": [
+    {
+     "type": "jsonld",
+     "url": "https://shirdisaiparivaar.org/events/"
+    }
+   ]
+  },
+  {
+   "id": "hindu-temple-cultural-center",
+   "name": "Hindu Temple & Cultural Center",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "3818 212th St SE, Bothell, WA 98021, USA",
+   "website": "https://www.htccwa.org/",
+   "events_url": "https://www.htccwa.org/calendar.html",
+   "reviews": 1952,
+   "lat": 47.80462,
+   "lng": -122.1818,
+   "place_id": "ChIJkfQkqSQPkFQRzxCVys_kb7c"
+  },
+  {
+   "id": "jaya-hanuman-temple-and-cultural-center",
+   "name": "Jaya Hanuman Temple and Cultural Center",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "655 156th Ave SE Ste 100, Bellevue, WA 98007, USA",
+   "website": "https://www.jayahanumantemple.org/",
+   "events_url": "https://www.jayahanumantemple.org/calender",
+   "reviews": 1200,
+   "lat": 47.60391,
+   "lng": -122.13165,
+   "place_id": "ChIJawc4vgttkFQRVPA2zEfPRP0"
+  },
+  {
+   "id": "veda-sri-venkateswara-temple",
+   "name": "VEDA Sri Venkateswara Temple",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "7305 208th Ave NE, Redmond, WA 98053, USA",
+   "website": "https://www.vedatemple.org/",
+   "events_url": "https://www.vedatemple.org/images/HinduCalender/2026VEDACalendar-web.pdf",
+   "reviews": 682,
+   "lat": 47.66993,
+   "lng": -122.06434,
+   "place_id": "ChIJR6LlN8dykFQRu6BaullqV_0"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-redmond",
+   "name": "BAPS Shri Swaminarayan Mandir, Redmond",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "15440 NE 95th St, Redmond, WA 98052, USA",
+   "website": "http://baps.org/Seattle",
+   "events_url": null,
+   "reviews": 566,
+   "lat": 47.68644,
+   "lng": -122.13365,
+   "place_id": "ChIJN3CNnU8NkFQRxg4FTcdHIh8"
+  },
+  {
+   "id": "bellevue-hindu-temple-and-cultural-cente",
+   "name": "Bellevue Hindu Temple And Cultural Center",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "14270 NE 21st St, Bellevue, WA 98007, USA",
+   "website": "http://www.bellevuehindutemple.com/",
+   "events_url": null,
+   "reviews": 485,
+   "lat": 47.62953,
+   "lng": -122.15026,
+   "place_id": "ChIJi_wGQQdtkFQRvijFtJJTCVQ"
+  },
+  {
+   "id": "lakshmi-venkateswara-temple",
+   "name": "Lakshmi Venkateswara Temple",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "18109 NE 76th St #105, Redmond, WA 98052, USA",
+   "website": "http://www.lvtemple.org/",
+   "events_url": null,
+   "reviews": 202,
+   "lat": 47.67167,
+   "lng": -122.09866,
+   "place_id": "ChIJI_37OcdykFQRiXklBlq7s1o"
+  },
+  {
+   "id": "sri-balaji-temple-cultural-center",
+   "name": "Sri Balaji Temple Cultural Center",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "12501 NE Bel Red Rd, Bellevue, WA 98005, USA",
+   "website": "https://www.sribalajitemple.com/",
+   "events_url": null,
+   "reviews": 133,
+   "lat": 47.61983,
+   "lng": -122.17271,
+   "place_id": "ChIJYanSNuJtkFQR5mZum9A4Ypc"
+  },
+  {
+   "id": "shirdi-sai-dham",
+   "name": "Shirdi Sai Dham",
+   "cities": [
+    "seattle-wa"
+   ],
+   "address": "1805 136th Pl NE #101, Bellevue, WA 98005, USA",
+   "website": "https://saiparivarfoundation.org/",
+   "events_url": null,
+   "reviews": 127,
+   "lat": 47.62658,
+   "lng": -122.15838,
+   "place_id": "ChIJRy922f9skFQRlV6d0hH7Ocw"
+  },
+  {
+   "id": "sri-veeramakaliamman-temple",
+   "name": "Sri Veeramakaliamman Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "141 Serangoon Rd, Singapore 218042",
+   "website": "http://www.srivkt.org/",
+   "events_url": null,
+   "reviews": 9176,
+   "lat": 1.30789,
+   "lng": 103.85248,
+   "place_id": "ChIJ8zLPY8cZ2jEROE-GeGiS7GQ"
+  },
+  {
+   "id": "sri-mariamman-temple",
+   "name": "Sri Mariamman Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "244 S Bridge Rd, Singapore 058793",
+   "website": "https://smt.org.sg:443/",
+   "events_url": "https://smt.org.sg:443/Hall/Index/21?PurName=Cultural%20Events",
+   "reviews": 5993,
+   "lat": 1.28269,
+   "lng": 103.84515,
+   "place_id": "ChIJ0yjU0QwZ2jER6gg0ImuCTRU"
+  },
+  {
+   "id": "sri-srinivasa-perumal-temple",
+   "name": "Sri Srinivasa Perumal Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "397 Serangoon Rd, Singapore 218123",
+   "website": "https://sspt.org.sg/",
+   "events_url": "https://sspt.org.sg/Hall/Index/21?PurName=Cultural%20Events",
+   "reviews": 5728,
+   "lat": 1.31327,
+   "lng": 103.85607,
+   "place_id": "ChIJS4JLYM8Z2jERUetgLiSW_Q8"
+  },
+  {
+   "id": "sri-sivan-temple",
+   "name": "Sri Sivan Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "24 Geylang East Ave 2, Singapore 389752",
+   "website": "https://sst.org.sg:443/",
+   "events_url": null,
+   "reviews": 2906,
+   "lat": 1.31844,
+   "lng": 103.88873,
+   "place_id": "ChIJz46D4yIY2jERT2ClyKkbF2U"
+  },
+  {
+   "id": "sri-layan-sithi-vinayagar-temple",
+   "name": "Sri Layan Sithi Vinayagar Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "73 Keong Saik Rd., Singapore 089167",
+   "website": "https://sttemple.com/",
+   "events_url": "https://sttemple.com/stt-festivals",
+   "reviews": 2553,
+   "lat": 1.28148,
+   "lng": 103.84166,
+   "place_id": "ChIJCUktX3IZ2jERLYhrleJAiuw",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://sttemple.com/wp-content/uploads/2026/04/All_Events_English-2026_2027.ics"
+    }
+   ]
+  },
+  {
+   "id": "sri-senpaga-vinayagar-temple",
+   "name": "Sri Senpaga Vinayagar Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "19 Ceylon Rd, Singapore 429613",
+   "website": "https://www.ssvt.org.sg/",
+   "events_url": "https://www.ssvt.org.sg/assets/images/Mahotsavam_Notice_2022_v1.pdf",
+   "reviews": 2107,
+   "lat": 1.30562,
+   "lng": 103.90248,
+   "place_id": "ChIJb66Ge20Y2jERt_57IWk0X8w"
+  },
+  {
+   "id": "sri-vadapathira-kaliamman-temple",
+   "name": "Sri Vadapathira Kaliamman Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "555 Serangoon Rd, Singapore 218174",
+   "website": "https://www.svkt.sg/",
+   "events_url": null,
+   "reviews": 1959,
+   "lat": 1.31532,
+   "lng": 103.85797,
+   "place_id": "ChIJFbJimM8Z2jERYu87yqyGYyw"
+  },
+  {
+   "id": "holy-tree-sri-balasubramaniar-temple",
+   "name": "Holy Tree Sri Balasubramaniar Temple",
+   "cities": [
+    "singapore"
+   ],
+   "address": "10 Yishun Industrial Park A, Singapore 768772",
+   "website": "https://www.htsbt.org.sg/",
+   "events_url": "https://www.htsbt.org.sg/aadi-festival-2025/",
+   "reviews": 1926,
+   "lat": 1.44208,
+   "lng": 103.83183,
+   "place_id": "ChIJK9g9SoYU2jER7jRPcWxmBOc"
+  },
+  {
+   "id": "hindu-mandir-of-stockholm",
+   "name": "Hindu Mandir of Stockholm",
+   "cities": [
+    "stockholm-se"
+   ],
+   "address": "Åkervägen 1, 191 40 Sollentuna, Sweden",
+   "website": "https://www.mandirstockholm.com/",
+   "events_url": "https://www.mandirstockholm.com/festival-events",
+   "reviews": 311,
+   "lat": 59.41194,
+   "lng": 17.96045,
+   "place_id": "ChIJX02sn5WeX0YR59yYwG8Kgt8"
+  },
+  {
+   "id": "ganesha-temple",
+   "name": "Ganesha Temple",
+   "cities": [
+    "stockholm-se"
+   ],
+   "address": "Brunskogsbacken 17, 123 71 Farsta, Sweden",
+   "website": "https://swedenganeshatemple.com/",
+   "events_url": null,
+   "reviews": 263,
+   "lat": 59.23375,
+   "lng": 18.10228,
+   "place_id": "ChIJAQAAwIV5X0YRAnpvan306fY"
+  },
+  {
+   "id": "iskcon-new-radhakunda-stockholm",
+   "name": "ISKCON New Radhakunda Stockholm",
+   "cities": [
+    "stockholm-se"
+   ],
+   "address": "Korsnäs gård, 147 92 Grödinge, Sweden",
+   "website": "http://krishna.se/",
+   "events_url": null,
+   "reviews": 119,
+   "lat": 59.15424,
+   "lng": 17.803,
+   "place_id": "ChIJjzaXgO9tX0YRD3AJbeQEg1I"
+  },
+  {
+   "id": "hare-krishna-temple",
+   "name": "Hare Krishna Temple",
+   "cities": [
+    "stockholm-se"
+   ],
+   "address": "Lövåsvägen 8, 167 33 Bromma, Sweden",
+   "website": "https://www.harekrishnastockholm.com/",
+   "events_url": null,
+   "reviews": 16,
+   "lat": 59.33857,
+   "lng": 17.96726,
+   "place_id": "ChIJO6vIBx12X0YRFYyrk9ALggY"
+  },
+  {
+   "id": "sweden-shiva-temple",
+   "name": "Sweden Shiva Temple",
+   "cities": [
+    "stockholm-se"
+   ],
+   "address": "Polarisvägen 21A, 175 65 Järfälla, Sweden",
+   "website": "https://www.swedenshivatemple.com/",
+   "events_url": "https://www.swedenshivatemple.com/events/",
+   "reviews": 9,
+   "lat": 59.38687,
+   "lng": 17.83005,
+   "place_id": "ChIJdSkhHACfX0YRKq5oh7jPeY0"
+  },
+  {
+   "id": "sri-sithivinayagar-kovil-stuttgart-e-v",
+   "name": "Sri Sithivinayagar Kovil Stuttgart e.V",
+   "cities": [
+    "stuttgart-de"
+   ],
+   "address": "Lehmfeldstraße 18, 70374 Stuttgart, Germany",
+   "website": "https://www.sri-sithivinayagar-kovil-ev.de/",
+   "events_url": null,
+   "reviews": 300,
+   "lat": 48.82036,
+   "lng": 9.23995,
+   "place_id": "ChIJ11hi5nDFmUcREXirK2Fvzyw"
+  },
+  {
+   "id": "vedic-culture-hindu-temple",
+   "name": "Vedic culture - Hindu Temple",
+   "cities": [
+    "stuttgart-de"
+   ],
+   "address": "Kreuzotterweg 2, 70499 Weilimdorf, Germany",
+   "website": "https://stuttgart-hindutemple.org/",
+   "events_url": "https://stuttgart-hindutemple.org/events/",
+   "reviews": 106,
+   "lat": 48.80196,
+   "lng": 9.08675,
+   "place_id": "ChIJyXE7zX_ZmUcRrCiOod8SxjE",
+   "feeds": [
+    {
+     "type": "jsonld",
+     "url": "https://stuttgart-hindutemple.org/event/sunday-satsang-regular-program/"
+    }
+   ]
+  },
+  {
+   "id": "sri-venkateshwara-temple-stuttgart",
+   "name": "Sri Venkateshwara Temple Stuttgart",
+   "cities": [
+    "stuttgart-de"
+   ],
+   "address": "Wankelstraße 4/A, 71272 Renningen, Germany",
+   "website": "https://svtstuttgart.de/",
+   "events_url": "https://svtstuttgart.de/events/",
+   "reviews": 81,
+   "lat": 48.78048,
+   "lng": 8.89991,
+   "place_id": "ChIJz7DTbGljl0cRx-j9LPNF3mo"
+  },
+  {
+   "id": "sri-sitti-vinayagar-hindu-tempel",
+   "name": "Sri Sitti-Vinayagar Hindu-Tempel - ஸ்ரீ சித்திவிநாயகர் ஆலயம்",
+   "cities": [
+    "stuttgart-de"
+   ],
+   "address": "Waiblinger Str. 30, 70372 Stuttgart-Bad Cannstatt, Germany",
+   "website": "https://www.ganapathytemple.de/",
+   "events_url": null,
+   "reviews": 78,
+   "lat": 48.80394,
+   "lng": 9.22146,
+   "place_id": "ChIJHbwCYxfFmUcR94QuE4bBSxY"
+  },
+  {
+   "id": "sri-venkateswara-temple-helensburgh-limi",
+   "name": "Sri Venkateswara Temple Helensburgh Limited NSW Australia",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "1 Temple Rd, Helensburgh NSW 2508, Australia",
+   "website": "https://www.svtsydney.org/",
+   "events_url": "https://www.svtsydney.org/./index.php?dispatch=events.search&view=dayGridMonth",
+   "reviews": 5844,
+   "lat": -34.21069,
+   "lng": 150.97675,
+   "place_id": "ChIJ4RbDyZfdEmsRGTF1MBssoKw"
+  },
+  {
+   "id": "sydney-murugan-temple",
+   "name": "Sydney Murugan Temple",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "217 Great Western Hwy, Mays Hill NSW 2145, Australia",
+   "website": "https://www.sydneymurugan.org.au/",
+   "events_url": "https://www.sydneymurugan.org.au/events/",
+   "reviews": 5729,
+   "lat": -33.81992,
+   "lng": 150.98408,
+   "place_id": "ChIJl0qJw8WiEmsRC3IW8uAVfA4",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://www.sydneymurugan.org.au/?post_type=tribe_events&ical=1&eventDisplay=list"
+    }
+   ]
+  },
+  {
+   "id": "shri-shiva-mandir",
+   "name": "Shri Shiva Mandir",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "201 Eagleview Rd, Minto NSW 2566, Australia",
+   "website": "http://www.shrishivamandir.org.au/",
+   "events_url": null,
+   "reviews": 2984,
+   "lat": -34.0359,
+   "lng": 150.85595,
+   "place_id": "ChIJh_91YgbsEmsRa470XucLWsw"
+  },
+  {
+   "id": "iskcon-sydney",
+   "name": "ISKCON Sydney",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "180 Falcon St, North Sydney NSW 2060, Australia",
+   "website": "https://www.iskcon.com.au/",
+   "events_url": "https://www.iskcon.com.au/schedule/events-schedule/childrens-program",
+   "reviews": 1738,
+   "lat": -33.8288,
+   "lng": 151.20945,
+   "place_id": "ChIJf164uequEmsRkUbw0TIfT1E"
+  },
+  {
+   "id": "regents-park-sai-temple",
+   "name": "Regents Park Sai Temple",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "25 Rose Cres, Regents Park NSW 2143, Australia",
+   "website": "https://www.shirdisai.org.au/",
+   "events_url": null,
+   "reviews": 975,
+   "lat": -33.88005,
+   "lng": 151.01758,
+   "place_id": "ChIJb9dyDPa8EmsRD1hsNPa_Ye8"
+  },
+  {
+   "id": "baps-shri-swaminarayan-hindu-mandir-and-",
+   "name": "BAPS Shri Swaminarayan Hindu Mandir and Cultural Precinct, Sydney",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "230 Aldington Rd, Kemps Creek NSW 2178, Australia",
+   "website": "https://www.baps.org/sydney/home",
+   "events_url": null,
+   "reviews": 796,
+   "lat": -33.8503,
+   "lng": 150.79743,
+   "place_id": "ChIJuUdakIGREmsR2gGfEDFEBGk"
+  },
+  {
+   "id": "mukti-gupteshwar",
+   "name": "Mukti-Gupteshwar",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "203 Eagleview Rd, Minto NSW 2566, Australia",
+   "website": "http://www.muktigupteshwar.org/",
+   "events_url": null,
+   "reviews": 767,
+   "lat": -34.03697,
+   "lng": 150.8556,
+   "place_id": "ChIJ4_WFGATsEmsRrOqBKWiG11c"
+  },
+  {
+   "id": "sri-karphaga-vinayakar-temple",
+   "name": "Sri Karphaga Vinayakar Temple",
+   "cities": [
+    "sydney-au"
+   ],
+   "address": "123 The Crescent, Homebush West NSW 2140, Australia",
+   "website": "http://www.vinayakar.org.au/",
+   "events_url": null,
+   "reviews": 647,
+   "lat": -33.86486,
+   "lng": 151.06723,
+   "place_id": "ChIJDSAOTEa7EmsRZxc-Tk-YZvk"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-toronto",
+   "name": "BAPS Shri Swaminarayan Mandir, Toronto",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "61 Claireville Dr, Etobicoke, ON M9W 5Z7, Canada",
+   "website": "http://www.baps.org/toronto",
+   "events_url": null,
+   "reviews": 8896,
+   "lat": 43.73867,
+   "lng": -79.62677,
+   "place_id": "ChIJZyQ0lwo7K4gRomY0co5fjqk"
+  },
+  {
+   "id": "hare-krishna-temple-international-societ",
+   "name": "Hare Krishna Temple - International Society For Krishna Consciousness (ISKCON)",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "243 Avenue Rd, Toronto, ON M5R 2J6, Canada",
+   "website": "https://torontokrishna.com/",
+   "events_url": "https://torontokrishna.com/2026/12/2027-calendar.html",
+   "reviews": 3424,
+   "lat": 43.67687,
+   "lng": -79.39728,
+   "place_id": "ChIJ0XGO1KA0K4gR7I8uKE8hcl8"
+  },
+  {
+   "id": "hindu-heritage-centre",
+   "name": "Hindu Heritage Centre",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "6300 Mississauga Rd, Mississauga, ON L5N 1A7, Canada",
+   "website": "https://www.hinduvision.com/",
+   "events_url": "https://www.hinduvision.com/events",
+   "reviews": 3417,
+   "lat": 43.59365,
+   "lng": -79.73079,
+   "place_id": "ChIJ85ni8NJBK4gRwk8s2OW7bYc"
+  },
+  {
+   "id": "hindu-temple-society-of-canada",
+   "name": "Hindu Temple Society of Canada",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "10865 Bayview Ave, Richmond Hill, ON L4S 1M1, Canada",
+   "website": "http://www.rhht.ca/",
+   "events_url": null,
+   "reviews": 3330,
+   "lat": 43.8967,
+   "lng": -79.41843,
+   "place_id": "ChIJkVnWGY8qK4gRC2Pb1YKwrgQ"
+  },
+  {
+   "id": "hindu-sabha-mandir",
+   "name": "Hindu Sabha Mandir",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "9225 The Gore Rd, Brampton, ON L6P 0B6, Canada",
+   "website": "https://hindusabhatemple.com/",
+   "events_url": "https://hindusabhatemple.com/calendar/",
+   "reviews": 3055,
+   "lat": 43.77757,
+   "lng": -79.6681,
+   "place_id": "ChIJpWX7UrQ8K4gRvVa04HKZ7xQ",
+   "feeds": [
+    {
+     "type": "ics",
+     "url": "https://hindusabhatemple.com/?ipec_ics=feed"
+    }
+   ]
+  },
+  {
+   "id": "vishnu-mandir",
+   "name": "Vishnu Mandir",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "8640 Yonge St, Richmond Hill, ON L4C 6Z4, Canada",
+   "website": "https://vishnumandir.com/",
+   "events_url": "https://vishnumandir.com/events/category/hindu-calendar/",
+   "reviews": 2833,
+   "lat": 43.83806,
+   "lng": -79.43,
+   "place_id": "ChIJA-uQiq8rK4gR-S0gt9Fct_w",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://vishnumandir.com"
+    }
+   ]
+  },
+  {
+   "id": "the-shirdi-sai-mandir-and-cultural-centr",
+   "name": "The Shirdi Sai Mandir and Cultural Centre",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "2721 Markham Rd Unit 8, Scarborough, ON M1X 1L5, Canada",
+   "website": "https://www.theshirdisaimandir.ca/",
+   "events_url": "https://www.theshirdisaimandir.ca/event-calendar/",
+   "reviews": 2520,
+   "lat": 43.82069,
+   "lng": -79.24466,
+   "place_id": "ChIJzdtW7tXW1IkRLE9SJ0PCCOI"
+  },
+  {
+   "id": "sri-siva-satyanarayana-swamy-temple",
+   "name": "Sri Siva Satyanarayana Swamy Temple",
+   "cities": [
+    "toronto-on"
+   ],
+   "address": "1325 Matheson Blvd E, Mississauga, ON L4W 1R1, Canada",
+   "website": "http://sivatemple.ca/",
+   "events_url": "http://sivatemple.ca/category/festivals/",
+   "reviews": 1626,
+   "lat": 43.63938,
+   "lng": -79.63259,
+   "place_id": "ChIJZYT1xr44K4gR3f6n0JRtwHI"
+  },
+  {
+   "id": "shri-lakshmi-narayan-mandir-surrey",
+   "name": "Shri Lakshmi Narayan Mandir, Surrey",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "8321 140 St, Surrey, BC V3W 5K9, Canada",
+   "website": "https://hindumandirsurrey.com/",
+   "events_url": "https://hindumandirsurrey.com/festival-calendar-2023/",
+   "reviews": 1848,
+   "lat": 49.15306,
+   "lng": -122.83578,
+   "place_id": "ChIJ-VckWfPZhVQR6vz7zN_HQ8A"
+  },
+  {
+   "id": "iskcon-vancouver",
+   "name": "ISKCON Vancouver",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "5462 Marine Dr, Burnaby, BC V5J 3G8, Canada",
+   "website": "https://iskconvancouver.org/",
+   "events_url": "https://iskconvancouver.org/pages/devotee-care-program",
+   "reviews": 1723,
+   "lat": 49.20513,
+   "lng": -122.98492,
+   "place_id": "ChIJfaPyMhZ2hlQRCKcuRZg2cJ0"
+  },
+  {
+   "id": "hanuman-temple",
+   "name": "Hanuman Temple",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "13415 Comber Way #4, Surrey, BC V3W 5V8, Canada",
+   "website": "https://www.yogahanuman.org/",
+   "events_url": null,
+   "reviews": 1425,
+   "lat": 49.13435,
+   "lng": -122.85062,
+   "place_id": "ChIJySku19LbhVQRzX7WE94cdsE"
+  },
+  {
+   "id": "hindu-temple-burnaby",
+   "name": "Hindu Temple Burnaby",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "5420 Marine Dr, Burnaby, BC V5J 3G8, Canada",
+   "website": "https://www.hindutempleburnaby.net/",
+   "events_url": null,
+   "reviews": 785,
+   "lat": 49.2046,
+   "lng": -122.98538,
+   "place_id": "ChIJf7ipkD12hlQRv92HOny43S8"
+  },
+  {
+   "id": "sri-ganesh-temple-society-of-bc",
+   "name": "Sri Ganesh Temple Society of BC",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "3525 Fraser St, Vancouver, BC V5V 4C5, Canada",
+   "website": "http://www.sriganeshabc.com/",
+   "events_url": null,
+   "reviews": 300,
+   "lat": 49.25327,
+   "lng": -123.09036,
+   "place_id": "ChIJPdznd_5zhlQR6ttXT-fo6Zc"
+  },
+  {
+   "id": "richmond-murugan-temple",
+   "name": "Richmond Murugan Temple",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "16680 River Rd, Richmond, BC V6V 1L6, Canada",
+   "website": "https://richmondmurugantemple.org/",
+   "events_url": "https://richmondmurugantemple.org/events",
+   "reviews": 221,
+   "lat": 49.20101,
+   "lng": -123.03902,
+   "place_id": "ChIJLVFrVsN1hlQRcp1GNBp0Isg"
+  },
+  {
+   "id": "shiv-mandir",
+   "name": "Shiv Mandir",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "5600 Dorset St, Burnaby, BC V5J 4N3, Canada",
+   "website": "https://www.shivmandirburnaby.ca/",
+   "events_url": "https://www.shivmandirburnaby.ca/calendar",
+   "reviews": 141,
+   "lat": 49.22067,
+   "lng": -122.98263,
+   "place_id": "ChIJHwQFW092hlQRqi_J-Pf3UAk"
+  },
+  {
+   "id": "subramaniya-swamy-temple",
+   "name": "Subramaniya Swamy Temple",
+   "cities": [
+    "vancouver-bc"
+   ],
+   "address": "8840 No 5 Rd, Richmond, BC V6Y 2V4, Canada",
+   "website": "https://www.subramaniyaswamytemple.ca/",
+   "events_url": "https://www.subramaniyaswamytemple.ca/festival-calendar-2026",
+   "reviews": 139,
+   "lat": 49.14813,
+   "lng": -123.09151,
+   "place_id": "ChIJBQ7KWfrfhVQRmbIBKQ-F0C8"
+  },
+  {
+   "id": "hare-kryszna-mi-dzynarodowe-towarzystwo-",
+   "name": "Hare Kryszna - Międzynarodowe Towarzystwo Świadomości Kryszny",
+   "cities": [
+    "warsaw-pl"
+   ],
+   "address": "Zakręt 11, 05-500 Mysiadło, Poland",
+   "website": "https://www.harekryszna.pl/",
+   "events_url": "https://www.harekryszna.pl/program-dnia/",
+   "reviews": 320,
+   "lat": 52.10204,
+   "lng": 21.02792,
+   "place_id": "ChIJKROYTf0tGUcR00enL011kZg"
+  },
+  {
+   "id": "murugan-temple-of-north-america",
+   "name": "Murugan Temple of North America",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "6300 Princess Garden Pkwy, Lanham, MD 20706, USA",
+   "website": "https://murugan.swirepay.com/",
+   "events_url": null,
+   "reviews": 1229,
+   "lat": 38.96957,
+   "lng": -76.86759,
+   "place_id": "ChIJ4-z9ppjBt4kRxrhuMKop6Hc"
+  },
+  {
+   "id": "rajdhani-mandir",
+   "name": "Rajdhani Mandir",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "4525 Pleasant Valley Rd, Chantilly, VA 20151, USA",
+   "website": "https://rajdhanimandir.org/",
+   "events_url": "https://rajdhanimandir.org/regular-events/",
+   "reviews": 1045,
+   "lat": 38.89577,
+   "lng": -77.47929,
+   "place_id": "ChIJ2wTwn1dBtokRs_MooTZiE2s",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://rajdhanimandir.org"
+    }
+   ]
+  },
+  {
+   "id": "durga-temple-of-virginia",
+   "name": "Durga Temple of Virginia",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "8400 Durga Pl, Fairfax Station, VA 22039, USA",
+   "website": "https://www.durgatemple.org/",
+   "events_url": null,
+   "reviews": 893,
+   "lat": 38.72861,
+   "lng": -77.25111,
+   "place_id": "ChIJ05i2RaNTtokRyVoluEBVC3I"
+  },
+  {
+   "id": "sri-siva-vishnu-temple",
+   "name": "Sri Siva Vishnu Temple",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "6905 Cipriano Rd, Lanham, MD 20706, USA",
+   "website": "https://ssvt.org/",
+   "events_url": "https://ssvt.org/annual-calendar/",
+   "reviews": 794,
+   "lat": 38.98462,
+   "lng": -76.85343,
+   "place_id": "ChIJ94XVYorBt4kRifYvJbfi35U",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://ssvt.org"
+    }
+   ]
+  },
+  {
+   "id": "sri-bhaktha-anjaneya-temple",
+   "name": "Sri Bhaktha Anjaneya Temple",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "4143 Ayodhya Way, Ijamsville, MD 21754, USA",
+   "website": "https://sbat.org/",
+   "events_url": "https://sbat.org/cal2026",
+   "reviews": 733,
+   "lat": 39.34627,
+   "lng": -77.28881,
+   "place_id": "ChIJpc1oM6HWyYkRsmoCs6s5u7I"
+  },
+  {
+   "id": "sv-lotus-temple",
+   "name": "SV Lotus Temple",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "12501 Braddock Rd, Fairfax, VA 22030, USA",
+   "website": "https://www.svlotustemple.org/",
+   "events_url": null,
+   "reviews": 593,
+   "lat": 38.82603,
+   "lng": -77.38013,
+   "place_id": "ChIJe_xIEmJFtokRyurTiaF4Vrs"
+  },
+  {
+   "id": "iskcon-of-dc",
+   "name": "ISKCON of DC",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "10310 Oaklyn Dr, Potomac, MD 20854, USA",
+   "website": "https://www.iskconofdc.org/",
+   "events_url": "https://www.iskconofdc.org/events",
+   "reviews": 482,
+   "lat": 39.00264,
+   "lng": -77.21391,
+   "place_id": "ChIJhe4Q58M0tokROhM2_0Ik-Oo"
+  },
+  {
+   "id": "washington-kali-temple",
+   "name": "Washington Kali Temple",
+   "cities": [
+    "washington-dc"
+   ],
+   "address": "16126 New Columbia Pike, Burtonsville, MD 20866, USA",
+   "website": "https://kalitemplewashington.org/",
+   "events_url": "https://kalitemplewashington.org/sponsor-event/",
+   "reviews": 479,
+   "lat": 39.12202,
+   "lng": -76.92918,
+   "place_id": "ChIJBfiZ3YLbt4kRdFbna9olEJw"
+  },
+  {
+   "id": "hindu-temple-dr-raj-pandey-hindu-centre-",
+   "name": "Hindu Temple & Dr. Raj Pandey Hindu Centre - Hindu Society of Manitoba",
+   "cities": [
+    "winnipeg-mb"
+   ],
+   "address": "999 St Anne's Rd, Winnipeg, MB R2N 4G5, Canada",
+   "website": "https://www.hsmtemple.com/",
+   "events_url": "https://www.hsmtemple.com/our-event",
+   "reviews": 432,
+   "lat": 49.81924,
+   "lng": -97.07994,
+   "place_id": "ChIJ-VxrYjN26lIRmLmkCQWGFMc"
+  },
+  {
+   "id": "baps-shri-swaminarayan-mandir-winnipeg",
+   "name": "BAPS Shri Swaminarayan Mandir, Winnipeg",
+   "cities": [
+    "winnipeg-mb"
+   ],
+   "address": "1488 Red River Dr, Howden, MB R0G 0S0, Canada",
+   "website": "https://www.baps.org/winnipeg/home",
+   "events_url": null,
+   "reviews": 98,
+   "lat": 49.69395,
+   "lng": -97.13473,
+   "place_id": "ChIJaR9N-XDdwVIRv6yvY26a7oA"
+  },
+  {
+   "id": "iskcon-mb-shri-hari-vaikuntha-dham",
+   "name": "ISKCON MB (Shri Hari Vaikuntha Dham)",
+   "cities": [
+    "winnipeg-mb"
+   ],
+   "address": "1390 Roy Ave, Winnipeg, MB R3E 1E6, Canada",
+   "website": "https://www.iskconwinnipeg.com/",
+   "events_url": "https://www.iskconwinnipeg.com/events",
+   "reviews": 51,
+   "lat": 49.91592,
+   "lng": -97.18408,
+   "place_id": "ChIJuc-N-Gp26lIRjIrB0KBQqUw"
+  },
+  {
+   "id": "sri-sathya-sai-baba-centre-of-winnipeg",
+   "name": "Sri Sathya Sai Baba Centre of Winnipeg",
+   "cities": [
+    "winnipeg-mb"
+   ],
+   "address": "790 Banning St, Winnipeg, MB R3E 2H9, Canada",
+   "website": "https://www.winnipegsaicentre.org/",
+   "events_url": "https://www.winnipegsaicentre.org/events",
+   "reviews": 14,
+   "lat": 49.89728,
+   "lng": -97.17202,
+   "place_id": "ChIJJwPZAOtz6lIR-axzrtifppE"
+  },
+  {
+   "id": "krishna-tempel-z-rich-iskcon",
+   "name": "Krishna Tempel Zürich (ISKCON)",
+   "cities": [
+    "zurich-ch"
+   ],
+   "address": "Bergstrasse 54, 8032 Zürich, Switzerland",
+   "website": "https://www.krishna.ch/",
+   "events_url": null,
+   "reviews": 255,
+   "lat": 47.37268,
+   "lng": 8.56299,
+   "place_id": "ChIJd0yDA7egmkcRhINo4EJe_ww"
+  },
+  {
+   "id": "shiva-temple",
+   "name": "Shiva Temple",
+   "cities": [
+    "zurich-ch"
+   ],
+   "address": "Industriestrasse 34, 8152 Opfikon, Switzerland",
+   "website": "https://sivankovil.ch/",
+   "events_url": null,
+   "reviews": 233,
+   "lat": 47.43117,
+   "lng": 8.55656,
+   "place_id": "ChIJ_7mH56YKkEcRZ6moBDhs_QU",
+   "feeds": [
+    {
+     "type": "tribe",
+     "url": "https://sivankovil.ch"
+    }
+   ]
+  },
+  {
+   "id": "sri-vishnu-thurkkai-amman-alayam",
+   "name": "Sri Vishnu Thurkkai Amman Alayam",
+   "cities": [
+    "zurich-ch"
+   ],
+   "address": "Edikerstrasse 24, 8635 Dürnten, Switzerland",
+   "website": "https://www.srivishnuthurkkaswiss.com/de",
+   "events_url": null,
+   "reviews": 60,
+   "lat": 47.28707,
+   "lng": 8.84363,
+   "place_id": "ChIJlUT6yrm5mkcRxnYvHR4_jbQ"
+  },
+  {
+   "id": "sri-ayyappan-devasthanam-swiss",
+   "name": "Sri Ayyappan Devasthanam Swiss",
+   "cities": [
+    "zurich-ch"
+   ],
+   "address": "Hans Stutzstrasse 1, 8903 Birmensdorf, Switzerland",
+   "website": "http://www.ayyappanswiss.ch/",
+   "events_url": null,
+   "reviews": 11,
+   "lat": 47.36415,
+   "lng": 8.42864,
+   "place_id": "ChIJWbOMRoEPkEcR2U6sUwerRdc"
+  },
+  {
+   "id": "murugan-temple-z-rich",
+   "name": "Murugan Temple Zürich",
+   "cities": [
+    "zurich-ch"
+   ],
+   "address": "Sennweidstrasse 1b, 8608 Bubikon, Switzerland",
+   "website": "https://www.murugantemple.ch/en/",
+   "events_url": "https://www.murugantemple.ch/wp-content/uploads/2025/04/Calendar2025.pdf",
+   "reviews": 0,
+   "lat": 47.27243,
+   "lng": 8.82296,
+   "place_id": "ChIJu724Y7e5mkcRY3SlpNRmPeg"
+  },
+  {
+   "id": "anny-weiler",
+   "name": "Anny Weiler",
+   "cities": [
+    "zurich-ch"
+   ],
+   "address": "Witikonerstr. 368, 8053 Zürich, Switzerland",
+   "website": "http://www.annyweiler.ch/Kontakt.html",
+   "events_url": null,
+   "reviews": 0,
+   "lat": 47.35895,
+   "lng": 8.59198,
+   "place_id": "ChIJb9tnEtSmmkcRiPhL8YieNYQ"
+  }
+ ]
+}
