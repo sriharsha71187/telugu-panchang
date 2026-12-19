@@ -17,7 +17,6 @@
   <div>
     <h1 class="h1">{{ L.en }} calendar for your city <span class="te" lang="{{ L.code }}">{{ L.labels.home_h1 }}</span></h1>
     <p class="lead">Tithi, rahu kalam and festival dates, worked out for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on {{ ugadi|pretty }}.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.{% endif %}</p>
-    {{ ad('leader', 'home-top') }}
     <section class="stack" aria-labelledby="up-h">
       <h2 id="up-h">Coming up in {{ week_city.name }}</h2>
       <div class="cards cards--2">{% for e in upcoming %}{{ datecard(e) }}{% endfor %}</div>

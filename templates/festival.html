@@ -15,7 +15,6 @@
     <h1>{{ en }} {{ year }} <span class="te" lang="{{ L.code }}">{{ te }}</span></h1>
     {% if not one_date %}<p class="note">The date depends on where you live{% if differs %}, and this year it differs even between cities in the same country{% endif %}. Check yours below.</p>{% endif %}
     {% if guide %}<p class="gap-md"><a href="{{ root }}/guides/{{ guide.slug }}.html">Read the guide: {{ guide.title }}</a></p>{% endif %}
-    {{ ad('leader', 'festival-top') }}
     {% for label, zrows in groups %}
     <h2 class="zone-h gap-lg">{{ label }}</h2>
     {% set zd = zrows|map(attribute='1.date')|unique|list %}
@@ -28,6 +27,7 @@
     </ul>
     {% endif %}
     {% endfor %}
+    {{ ad('rect', 'festival-end', 'ad--phone-only') }}
     <nav class="section" aria-label="Other festivals">
       <div class="prevnext">
         {% if prev_f %}<a href="{{ base }}/festivals/{{ prev_f.slug }}-{{ year }}.html"><small>Before</small><b lang="{{ L.code }}">{{ prev_f.te }}</b><span>{{ prev_f.en }}, {{ prev_f.date|pretty }}</span></a>{% else %}<span></span>{% endif %}

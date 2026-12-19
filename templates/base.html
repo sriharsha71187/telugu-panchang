@@ -1,8 +1,8 @@
 {% macro ad(kind, slot, extra='') -%}
-<aside class="ad ad--{{ kind }} {{ extra }}" aria-label="Advertisement"><p class="ad-label">Advertisement</p><div class="ad-box" data-ad-slot="{{ slot }}">{% if ads_client %}<ins class="adsbygoogle" style="display:block" data-ad-client="{{ ads_client }}" data-ad-slot="{{ slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>{% else %}Ad space{% endif %}</div></aside>
+<aside class="ad ad--{{ kind }} {{ extra }}" aria-label="Advertisement" data-place="{{ slot }}"><p class="ad-label">Advertisement</p><div class="ad-box">{% if ads_client and ad_units.get(kind) %}<ins class="adsbygoogle" style="display:block" data-ad-client="{{ ads_client }}" data-ad-slot="{{ ad_units[kind] }}"{% if kind == 'rail' %} data-ad-format="vertical"{% else %} data-ad-format="{{ 'horizontal' if kind == 'leader' else 'rectangle' }}" data-full-width-responsive="false"{% endif %}></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>{% else %}Ad space{% endif %}</div></aside>
 {%- endmacro %}
 <!doctype html>
-<html lang="en" class="{{ 'ads-live' if ads_client else '' }}">
+<html lang="en" class="{{ 'ads-live' if ads_client and ad_units else '' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Panchangam">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ canonical }}">
+{% if ads_client %}<meta name="google-adsense-account" content="{{ ads_client }}">{% endif %}
 <script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
