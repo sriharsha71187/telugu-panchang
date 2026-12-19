@@ -8,6 +8,51 @@ var PANCHANG = (function () {
     return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   }
   function dt(iso) { return new Date(iso + "T12:00:00"); }
+  // Choghadiya or Gowri Panchangam (engine/muhurta.py): 8 day and 8 night parts named by weekday
+  var MU = L.mu;
+  function dayIn(tz, t) {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
+  }
+  function hm(sec, tz, ref) {
+    var t = new Date(Math.floor((sec + 30) / 60) * 60000);
+    var s = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }).format(t).replace(/\s/g, " ");
+    return dayIn(tz, t) === ref ? s : s + " " + t.toLocaleDateString("en-US", { timeZone: tz, month: "short", day: "numeric" });
+  }
+  function muPeriods(d, tz) {
+    var seq = MU.seq[d.weekday], out = [];
+    for (var k = 0; k < 16; k++) {
+      var a = d.sm[k < 8 ? 0 : 1], b = d.sm[k < 8 ? 1 : 2], part = (b - a) / 8, s = a + (k % 8) * part, n = seq[k];
+      var vela = MU.kind !== "chog" ? "" : k < 8 && MU.vv[d.weekday] === k + 1 ? "Vaar Vela" : k < 8 && n === 4 ? "Kaal Vela" : k >= 8 && n === 2 ? "Kaal Ratri" : "";
+      out.push({ n: n, s: s, e: s + part, start: hm(s, tz, d.date), end: hm(s + part, tz, d.date), night: k >= 8, vela: vela, q: MU.q[n] });
+    }
+    out.nextDay = new Date(d.sm[2] * 1000).toLocaleDateString("en-US", { timeZone: tz, month: "short", day: "numeric" });
+    return out;
+  }
+  function short(t) { return t.split(" ").slice(0, 2).join(" "); }
+  function muTable(ps, cur) {
+    return [false, true].map(function (night) {
+      return '<h3 class="mu-h">' + (night ? "Night, sunset to sunrise on " + ps.nextDay : "Day, sunrise to sunset") + '</h3><ul class="mu-list">' +
+        ps.filter(function (p) { return p.night === night; }).map(function (p) {
+          return '<li class="mu-' + p.q + (p === cur ? " mu-current" : "") + '"><span class="mu-n"><b lang="' + LC + '">' + MU.te[p.n] + "</b><span>" + MU.en[p.n] + " · " + MU.meaning[p.n] +
+            (p.vela ? " · " + p.vela : "") + (p === cur ? " · now" : "") + '</span></span><span class="mu-t num">' + short(p.start) + " to " + short(p.end) + "</span></li>";
+        }).join("") + "</ul>";
+    }).join("");
+  }
+  // the period running now, from the panchang day that holds this moment (before sunrise it is yesterday's night)
+  function muNow(data, today, tz) {
+    var now = Date.now() / 1000;
+    for (var k = Math.max(0, today - 1); k <= today && k < data.length; k++) {
+      if (!data[k].sm) continue;
+      var ps = muPeriods(data[k], tz);
+      for (var j = 0; j < 16; j++) if (now >= ps[j].s && now < ps[j].e) return { ps: ps, p: ps[j], next: ps[j + 1], k: k };
+    }
+    return null;
+  }
+  function muLine(m) {
+    var p = m.p, good = p.q !== "bad";
+    return (good ? "Right now: " : "Right now, avoid: ") + '<b lang="' + LC + '">' + MU.te[p.n] + "</b> (" + MU.en[p.n] + ", " + MU.meaning[p.n].toLowerCase() + ") till " + p.end +
+      (m.next ? ". Then " + MU.en[m.next.n] + (m.next.q === "bad" ? " (avoid)" : "") + "." : ".");
+  }
   function masam(te) { return (L.strip && te.slice(-L.strip.length) === L.strip ? te.slice(0, -L.strip.length) : te) + L.masam; }
   function band(d) {
     return [["rahu", T.rahu], ["yamagandam", T.yama], ["gulika", T.gulika]].map(function (p) {
@@ -75,6 +120,11 @@ var PANCHANG = (function () {
     var t = data[i + 1];
     if (t) html += '<p class="leaf-tomorrow"><b>' + (i === today ? "Tomorrow, " : "Next day, ") + pretty(t.date) + ':</b> <span lang="' + LC + '">' +
       t.tithi[0].te + "</span> (" + t.tithi[0].en + ") till " + t.tithi[0].end + ". Rahu kalam " + t.rahu + ".</p>";
+    if (MU) {
+      var m = i === today ? muNow(data, today, c.tz) : null;
+      html += '<p class="leaf-mu">' + (m ? MU.name + " now: <b>" + MU.en[m.p.n] + "</b> (" + MU.meaning[m.p.n].toLowerCase() + (m.p.q === "bad" ? ", avoid" : "") + ") till " + m.p.end + ". " : "") +
+        '<a href="' + c.base + "/" + c.slug + "/" + MU.page + '" data-ev="muhurta_click" data-kind="' + MU.kind + '">' + (m ? "Full table" : MU.name + " for today and tomorrow") + "</a></p>";
+    }
     html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(shareText(c, data[i], fest)) +
       '" target="_blank" rel="noopener" data-ev="share_whatsapp">' + WA_ICON + '<span>Share on WhatsApp</span></a>' +
       '<button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button>' +
@@ -276,25 +326,47 @@ var PANCHANG = (function () {
     try { localStorage.setItem("panchang-city", JSON.stringify({ slug: slug, tz: tz, name: name })); } catch (e) {}
   }
   return {
-    city: function (base, slug, tz, name, year, origin) {
+    city: function (base, slug, tz, name, year, origin, offset) {
       remember(slug, tz, name);
       keep(); sw(base);
       notifySetup({ base: base, slug: slug, tz: tz, name: name });
       swSend({ type: "city", base: base, slug: slug, tz: tz, name: name });
-      var c = { base: base, year: year, slug: slug, name: name, url: origin + base + "/" + slug + "/" };
+      var c = { base: base, year: year, slug: slug, name: name, tz: tz, url: origin + base + "/" + slug + "/" };
       load(base, slug, function (data) {
-        var today = indexOf(data, todayIn(tz)), i = today;
+        var today = indexOf(data, todayIn(tz)), i = Math.min(today + (offset || 0), data.length - 1);
         var box = document.getElementById("today");
         var prev = document.getElementById("prev"), next = document.getElementById("next"), now = document.getElementById("now");
         function show() {
           box.innerHTML = leaf(data[i], true);
           renderExtras(c, data, i, today);
-          prev.disabled = i === 0; next.disabled = i === data.length - 1; now.disabled = i === today;
+          prev.disabled = i === 0; next.disabled = i === data.length - 1; if (now) now.disabled = i === today;
         }
         show();
         prev.onclick = function () { if (i > 0) { i--; show(); } };
         next.onclick = function () { if (i < data.length - 1) { i++; show(); } };
-        now.onclick = function () { i = today; show(); };
+        if (now) now.onclick = function () { i = today; show(); };
+      });
+    },
+    muhurta: function (base, slug, tz, name) {
+      remember(slug, tz, name);
+      keep(); sw(base);
+      load(base, slug, function (data) {
+        var today = indexOf(data, todayIn(tz)), sel = 0, nowBox = document.getElementById("mu-now");
+        var tabs = [document.getElementById("mu-0"), document.getElementById("mu-1")];
+        function show() {
+          var d = data[Math.min(today + sel, data.length - 1)], m = sel === 0 ? muNow(data, today, tz) : null;
+          var box = document.getElementById("mu-day-0");
+          box.innerHTML = muTable(muPeriods(d, tz), m && m.k === today ? m.p : null);
+          document.getElementById("mu-day-1").hidden = true; box.hidden = false;
+          document.getElementById("mu-date").textContent = dt(d.date).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+          document.getElementById("mu-rahu").textContent = d.rahu;
+          document.getElementById("mu-sr").textContent = d.sunrise;
+          document.getElementById("mu-ss").textContent = d.sunset;
+          nowBox.hidden = !m; if (m) nowBox.innerHTML = muLine(m);
+          tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === sel)); });
+        }
+        tabs.forEach(function (b, k) { b.onclick = function () { sel = k; show(); if (window.gtag) gtag("event", "muhurta_day", { kind: MU.kind, day: k ? "tomorrow" : "today" }); }; });
+        show();
       });
     },
     home: function (base, year, cities) {
@@ -311,7 +383,7 @@ var PANCHANG = (function () {
       }
       var locate = document.getElementById("locate-btn");
       function show(city, how) {
-        var c = { base: base, year: year, slug: city.slug, name: city.name, url: location.origin + base + "/" + city.slug + "/" };
+        var c = { base: base, year: year, slug: city.slug, name: city.name, tz: city.tz, url: location.origin + base + "/" + city.slug + "/" };
         load(base, city.slug, function (data) {
           var today = indexOf(data, todayIn(city.tz));
           document.getElementById("today").innerHTML = leaf(data[today], false);

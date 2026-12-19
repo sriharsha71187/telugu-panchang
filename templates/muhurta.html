@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_citylinks.html" import citylinks with context %}
+{% block title %}{% if mu.kind == 'chog' %}Choghadiya today in {{ city.place }}: {{ 'aaj ka' if L.code == 'hi' else 'aaj na' }} choghadiya and tomorrow{% else %}Nalla Neram today in {{ city.place }}: Gowri Panchangam and tomorrow{% endif %} | {{ site }}{% endblock %}
+{% block desc %}{% if mu.kind == 'chog' %}Today’s and tomorrow’s Choghadiya for {{ city.place }}: Amrit, Shubh, Labh and Char times by day and night, with Rahu kalam, calculated for local sunrise and sunset.{% else %}Today’s and tomorrow’s Nalla Neram for {{ city.place }} from the Gowri Panchangam: good and bad times by day and night, calculated for local sunrise and sunset.{% endif %}{% endblock %}
+{% block body %}
+<div class="layout layout--rail">
+  <div>
+    <article class="leaf mu" aria-label="{{ mu.table }} for {{ city.name }}">
+      <div class="leaf-top"><span id="mu-date">{{ days_mu[0][0].date|long }}</span><span lang="{{ L.code }}">{{ mu.native }}</span></div>
+      <div class="leaf-nav mu-tabs"><button id="mu-0" type="button" aria-pressed="true">Today</button><button id="mu-1" type="button" aria-pressed="false">Tomorrow</button></div>
+      <p class="mu-now" id="mu-now" hidden></p>
+      {% for d, ps in days_mu %}<div class="mu-day" id="mu-day-{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>{% include "_mu_table.html" %}</div>{% endfor %}
+      <p class="leaf-foot">Rahu kalam <span class="num" id="mu-rahu">{{ days_mu[0][0].rahu }}</span>. Sunrise <span class="num" id="mu-sr">{{ days_mu[0][0].sunrise }}</span>, sunset <span class="num" id="mu-ss">{{ days_mu[0][0].sunset }}</span>.</p>
+    </article>
+    {{ ad('rect', 'muhurta-after-table', 'ad--phone-only') }}
+  </div>
+  <div>
+    <h1>{{ mu.name }} for {{ city.name }} <span class="te" lang="{{ L.code }}">{{ mu.native }}</span></h1>
+    <p class="sub">{{ city.region }}. All times are local ({{ city.tz.split('/')[1].replace('_',' ') }} time zone).</p>
+    <section class="stack gap-xl">
+      <h2>How to read it</h2>
+      {% if mu.kind == 'chog' %}
+      <p class="city-intro">Choghadiya splits the daytime, from sunrise to sunset, into eight equal parts, and the night, from sunset to the next sunrise, into eight more. Amrit, Shubh and Labh are good for starting work, travel or a purchase, and Char is neutral and good for travel. Avoid Udveg, Kaal and Rog. Many families also avoid Vaar Vela and Kaal Vela by day and Kaal Ratri at night, which are marked in the table.</p>
+      <p class="city-intro">Because the parts follow your own sunrise and sunset, Choghadiya in {{ city.name }} is not the same as in Ahmedabad or Delhi, even on the same date. Every time here is calculated for {{ city.name }}.</p>
+      {% else %}
+      <p class="city-intro">The Gowri Panchangam splits the daytime, from sunrise to sunset, into eight equal parts, and the night into eight more. Amirdham, Uthi, Laabam, Dhanam and Sugam are Nalla Neram, the good times to begin something. Avoid Rogam, Soram and Visham, and Rahu kalam.</p>
+      <p class="city-intro">Printed Tamil calendars give Nalla Neram for a 6 AM sunrise in Tamil Nadu. Here every part follows sunrise and sunset in {{ city.name }}, so the times fit where you live.</p>
+      {% endif %}
+      <ul class="mu-legend"><li class="mu-good">Good</li>{% if mu.kind == 'chog' %}<li class="mu-neutral">Neutral</li>{% endif %}<li class="mu-bad">Avoid</li></ul>
+    </section>
+    {{ citylinks(city, 'mu') }}
+  </div>
+  <div class="rail">{{ ad('rail', 'muhurta-rail') }}</div>
+</div>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script>PANCHANG.muhurta("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}");</script>
+{% endblock %}

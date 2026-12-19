@@ -8,6 +8,7 @@ language (it began as the Telugu field), so templates and app.js need no per-lan
 """
 from __future__ import annotations
 
+from .muhurta import config as muhurta_config
 from .panchang import (MONTH_EN, MONTH_TE, NAK_TE, TITHI_TE, VARA_TE)
 
 # (slug, English name, native name, amanta month idx 0=Chaitra, tithi idx 0..29, kala)
@@ -368,4 +369,4 @@ def masam(L: dict, native: str) -> str:
 def client_labels(L: dict) -> dict:
     """What static/app.js needs to draw the leaf in language L."""
     return dict(code=L["code"], en=L["en"], font=L["font"], masam=L["masam"], strip=L["strip"],
-                adhika=L["adhika"], pk=L["pk"], labels=L["labels"])
+                adhika=L["adhika"], pk=L["pk"], labels=L["labels"], mu=muhurta_config(L["code"]))

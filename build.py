@@ -24,6 +24,7 @@ except ImportError:
 from engine.cities import CITIES, NORTH_AMERICA, grouped, split_zone, zone_of
 from engine.festivals import all_events, solar_months
 from engine.lang import LANGS, client_labels, localize_day, masam
+from engine.muhurta import config as mu_config, periods, sun_epochs
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
 from engine.insights import REF_CITIES
@@ -220,6 +221,7 @@ def main() -> None:
     env.filters["pretty"] = lambda s: pretty(date.fromisoformat(s))
     env.filters["short"] = lambda s: pretty(date.fromisoformat(s))
     env.filters["md"] = lambda s: date.fromisoformat(s).strftime("%b ") + str(date.fromisoformat(s).day)
+    env.filters["nextday"] = lambda s: (date.fromisoformat(s) + timedelta(days=1)).strftime("%b ") + str((date.fromisoformat(s) + timedelta(days=1)).day)
     env.filters["mon"] = lambda s: date.fromisoformat(s).strftime("%b")
     env.filters["dnum"] = lambda s: date.fromisoformat(s).day
     env.filters["wd3"] = lambda s: date.fromisoformat(s).strftime("%a")
@@ -281,7 +283,7 @@ def main() -> None:
         alt = {code: BASE_PATH + a.replace("index.html", "") for code, a in alt.items()}
         canonical = f"{BASE_URL}{BASE_PATH}/{full}".replace("index.html", "")
         g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base, site=L["site"],
-                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt)
+                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, mu=mu_config(L["code"]))
         write(full, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
         if not full.startswith("404"):
             urls.append(canonical)
@@ -320,6 +322,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
         [L["varalakshmi"][0]] if L.get("varalakshmi") else []) + (["holi"] if L.get("holi") else []) + [
         x[0] for x in L["sankranti"]] + [x[0] for x in L["day_before"].values()]
     info = INFO[L["code"]]
+    mu = mu_config(L["code"])
     C = dict(base=base, major=major, L=L)
     by_festival: dict[str, list] = {}
     city_events = {c.slug: all_events(city_days[c.slug], c.tz, L) for c in CITIES}
@@ -343,6 +346,8 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
                                 **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in major
                                    and e["date"].startswith(str(YEAR)) else {}))
                            for e in ev_by_date.get(d["date"], [])]
+            if mu:  # sunrise, sunset and next sunrise, for Choghadiya or Nalla Neram in the browser
+                r["sm"] = sun_epochs(d)
             public.append(r)
         write(f"{pre}{city.slug}/data.json", json.dumps(public, ensure_ascii=False, separators=(",", ":")))
 
@@ -378,6 +383,16 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
              zone=split_zone(city), zone_size=len(zone_members[split_zone(city)]),
              india=ins.india_diff(events, ref_events, YEAR), ref=ref,
              upcoming=[linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
+        # tomorrow's leaf on its own page, for "panchangam tomorrow" searches (app.js moves it to the visitor's tomorrow)
+        i = public.index(sample)
+        if i + 1 < len(public):
+            page(L, f"{city.slug}/tomorrow.html", "tomorrow.html", city=city, sample=public[i + 1],
+                 x=dict(ahead(C, public, i, city), tomorrow=public[i + 2] if i + 2 < len(public) else None),
+                 next_label="Next day")
+        if mu and i + 1 < len(public):
+            page(L, f"{city.slug}/{mu['page']}", "muhurta.html", city=city, sample=public[i],
+                 days_mu=[(public[i], periods(days[i], city.tz, mu["kind"])),
+                          (public[i + 1], periods(days[i + 1], city.tz, mu["kind"]))])
         for mo in months:
             page(L, f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
                  months=months)
@@ -426,11 +441,14 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
             guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
         if guide:
             guide = dict(guide, slug=guide["slug"].format(year=YEAR), title=guide["title"].format(year=YEAR))
-        fest_pages[-1].update(guide=guide, rows=rows, groups=groups)
+        fest_pages[-1].update(guide=guide, rows=rows, groups=groups,
+                              **fest_answer(L, en, te, rows, next((e["date"] for e in ref_events if e["slug"] == slug and e["kind"] == "festival"
+                                                                   and e["date"].startswith(str(YEAR))), None)))
     fest_pages.sort(key=lambda f: f["date"])
     for k, fp in enumerate(fest_pages):
         page(L, f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
              guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
+             answer=fp["answer"], native_answer=fp["native_answer"], page_title=fp["page_title"],
              prev_f=fest_pages[k - 1] if k else None, next_f=fest_pages[k + 1] if k + 1 < len(fest_pages) else None)
 
     facts, guides = None, []
@@ -463,6 +481,67 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
     page(L, "index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
          week_city=week_city, ugadi=ugadi, guides=guides, f=facts, fest_guides=fest_guides,
          cities_js=json.dumps([[c.slug, c.name, c.tz, c.lat, c.lon] for c in CITIES], ensure_ascii=False))
+
+
+ZONE_NAME = {"USA": "the USA", "United Kingdom": "the UK", "Gulf": "the Gulf"}
+HI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+GU_MONTHS = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઑગસ્ટ", "સપ્ટેમ્બર", "ઑક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"]
+
+
+def long_day(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return d.strftime("%A, %B ") + str(d.day)
+
+
+def either(ds: list[str], fmt=None) -> str:
+    """One date, or two as "Thu, Mar 5 or Fri, Mar 6"."""
+    return " or ".join((fmt or (lambda x: pretty(date.fromisoformat(x))))(d) for d in ds)
+
+
+def native_date(L: dict, ds: list[str]) -> str:
+    months = HI_MONTHS if L["code"] == "hi" else GU_MONTHS
+    parts = [f"{date.fromisoformat(d).day} {months[date.fromisoformat(d).month - 1]} ({L['vara'][(date.fromisoformat(d).weekday() + 1) % 7]})"
+             for d in ds]
+    return (" या " if L["code"] == "hi" else " અથવા ").join(parts)
+
+
+def fest_answer(L: dict, en: str, native: str, rows: list, india: str | None) -> dict:
+    """The one-line answer at the top of a festival page, and the page title built from it.
+    Titles copy how people search: "Ugadi 2027 date in USA", and "Holi 2027 kab hai" in Hindi."""
+    zones = []
+    for label, _ in grouped(CITIES):
+        ds = sorted({e["date"] for c, e in rows if zone_of(c) == label})
+        if ds:
+            zones.append((ZONE_NAME.get(label, label), ds))
+    if india:
+        zones.insert(next((k for k, (z, _) in enumerate(zones) if z == "the Gulf"), len(zones)), ("India", [india]))
+    by_date: dict[str, list[str]] = {}
+    split = []
+    for z, ds in zones:
+        if len(ds) == 1:
+            by_date.setdefault(ds[0], []).append(z)
+        else:
+            split.append((z, ds))
+    clauses = [f"{long_day(d)} in {', '.join(zs[:-1]) + ' and ' + zs[-1] if len(zs) > 1 else zs[0]}" for d, zs in sorted(by_date.items())]
+    answer = f"{en} {YEAR} is on " + ", and on ".join(clauses) + "." if clauses else f"The date of {en} {YEAR} depends on the city."
+    by_split: dict[tuple, list[str]] = {}
+    for z, ds in split:
+        by_split.setdefault(tuple(ds), []).append(z)
+    for ds, zs in by_split.items():
+        answer += f" In {' and '.join(zs)} it falls on {either(list(ds), long_day)}, depending on the city."
+    usa = dict(zones).get("the USA")
+    when = f": {either(usa)}" if usa else ""
+    if L["code"] == "hi":
+        title = f"{en} {YEAR} kab hai? Date in USA, UK, Canada{when}"
+    else:
+        title = f"{en} {YEAR} date in USA, Canada, UK{when}"
+    native_answer = ""
+    if L["code"] in ("hi", "gu") and usa:
+        if L["code"] == "hi":
+            native_answer = f"{native} {YEAR} कब है? अमेरिका में {native_date(L, usa)}" + (f"; भारत में {native_date(L, [india])}" if india else "") + "।"
+        else:
+            native_answer = f"{native} {YEAR} ક્યારે છે? અમેરિકામાં {native_date(L, usa)}" + (f"; ભારતમાં {native_date(L, [india])}" if india else "") + "."
+    return dict(answer=answer, native_answer=native_answer, page_title=title)
 
 
 def linked(C: dict, e: dict, city) -> dict:
