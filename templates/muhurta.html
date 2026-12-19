@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% from "_citylinks.html" import citylinks with context %}
-{% block title %}{% if mu.kind == 'chog' %}Choghadiya today in {{ city.place }}: {{ 'aaj ka' if L.code == 'hi' else 'aaj na' }} choghadiya and tomorrow{% else %}Nalla Neram today in {{ city.place }}: Gowri Panchangam and tomorrow{% endif %} | {{ site }}{% endblock %}
+{% block title %}{% if mu.kind == 'chog' %}Choghadiya today in {{ city.place }}: {{ {'hi': 'aaj ka choghadiya', 'gu': 'aaj na choghadiya'}.get(L.code, 'day and night timings') }} and tomorrow{% else %}Nalla Neram today in {{ city.place }}: Gowri Panchangam and tomorrow{% endif %} | {{ site }}{% endblock %}
 {% block desc %}{% if mu.kind == 'chog' %}Today’s and tomorrow’s Choghadiya for {{ city.place }}: Amrit, Shubh, Labh and Char times by day and night, with Rahu kalam, calculated for local sunrise and sunset.{% else %}Today’s and tomorrow’s Nalla Neram for {{ city.place }} from the Gowri Panchangam: good and bad times by day and night, calculated for local sunrise and sunset.{% endif %}{% endblock %}
 {% block body %}
 <div class="layout layout--rail">
@@ -16,7 +16,7 @@
     {{ ad('rect', 'muhurta-after-table', 'ad--phone-only') }}
   </div>
   <div>
-    <h1>{{ mu.name }} for {{ city.name }} <span class="te" lang="{{ L.code }}">{{ mu.native }}</span></h1>
+    <h1>{{ mu.name }} for {{ city.name }}{% if mu.native != mu.name %} <span class="te" lang="{{ L.code }}">{{ mu.native }}</span>{% endif %}</h1>
     <p class="sub">{{ city.region }}. All times are local ({{ city.tz.split('/')[1].replace('_',' ') }} time zone).</p>
     <section class="stack gap-xl">
       <h2>How to read it</h2>

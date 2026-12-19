@@ -6,7 +6,7 @@
 {% block desc %}{{ L.en }} festival dates {{ year }} for {{ city.name }}: {{ L.fest_desc }} and more, with Purnima, Amavasya and Pradosham.{% endblock %}
 {% block body %}
 <div class="page-head">
-  <h1>{{ L.en }} festivals {{ year }} in {{ city.name }} <span class="te" lang="{{ L.code }}">{{ L.labels.festivals }}</span></h1>
+  <h1>{{ L.en }} festivals {{ year }} in {{ city.name }}{% if L.labels.festivals %} <span class="te" lang="{{ L.code }}">{{ L.labels.festivals }}</span>{% endif %}</h1>
 </div>
 <div class="cards cards--2">{% for e in festivals %}{{ datecard(e, e.note) }}{% endfor %}</div>
 {{ ad('leader', 'festivals-mid') }}

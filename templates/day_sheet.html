@@ -3,8 +3,8 @@
 <div class="leaf-vara" lang="{{ L.code }}">{{ sample.vara.te }}<small>{{ sample.vara.en }}, {{ pk[sample.paksha] }}</small></div>
 {% if sample.events %}<div class="leaf-events">{% for e in sample.events %}<span class="chip chip--{{ e.kind }}">{{ e.te }}</span>{% endfor %}</div>{% endif %}
 <div class="leaf-tn">
-  <div><span class="k" lang="{{ L.code }}">{{ L.labels.tithi }}</span><b lang="{{ L.code }}">{{ sample.tithi[0].te }}</b><span class="en">{{ sample.tithi[0].en }}</span><span class="till">till {{ sample.tithi[0].end }}</span></div>
-  <div><span class="k" lang="{{ L.code }}">{{ L.labels.nakshatra }}</span><b lang="{{ L.code }}">{{ sample.nakshatra[0].te }}</b><span class="en">{{ sample.nakshatra[0].en }}</span><span class="till">till {{ sample.nakshatra[0].end }}</span></div>
+  <div><span class="k" lang="{{ L.code }}">{{ L.labels.tithi }}</span><b lang="{{ L.code }}">{{ sample.tithi[0].te }}</b><span class="en">{{ sample.tithi[0].en|other(sample.tithi[0].te) }}</span><span class="till">till {{ sample.tithi[0].end }}</span></div>
+  <div><span class="k" lang="{{ L.code }}">{{ L.labels.nakshatra }}</span><b lang="{{ L.code }}">{{ sample.nakshatra[0].te }}</b><span class="en">{{ sample.nakshatra[0].en|other(sample.nakshatra[0].te) }}</span><span class="till">till {{ sample.nakshatra[0].end }}</span></div>
 </div>
 <div class="leaf-sun"><span><span lang="{{ L.code }}">{{ L.labels.sunrise }}</span> <b class="num">{{ sample.sunrise }}</b></span><span><span lang="{{ L.code }}">{{ L.labels.sunset }}</span> <b class="num">{{ sample.sunset }}</b></span></div>
 <div class="leaf-band">

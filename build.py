@@ -205,7 +205,21 @@ GU_INFO = {
     "labh-pancham": "Kartak Sud Pancham, when shops and businesses reopen after Diwali.",
     "dev-diwali": "Kartak Purnima, the Diwali of the gods, celebrated with lamps.",
 }
-INFO = {"te": FESTIVAL_INFO, "kn": KN_INFO, "ta": TA_INFO, "ml": ML_INFO, "hi": HI_INFO, "gu": GU_INFO}
+# English pages use amanta month names (the dark fortnight is named for the month before the new moon)
+EN_INFO = dict({k: v for k, v in HI_INFO.items() if "purnimanta" not in v},
+    **{"ugadi-gudi-padwa": "Chaitra Shukla Pratipada, the lunar New Year: Ugadi in Andhra Pradesh, Telangana and Karnataka, Gudi Padwa in Maharashtra, and the start of Chaitra Navratri.",
+       "makar-sankranti": "The Sun enters Makara (Capricorn): Makar Sankranti across India, Pongal in Tamil Nadu and Uttarayan in Gujarat.",
+       "maha-shivaratri": "Magha Krishna Chaturdashi (amanta), the great night of Shiva, observed at midnight.",
+       "krishna-janmashtami": "Birth of Sri Krishna on Shravana Krishna Ashtami (amanta; Bhadrapada in North India).",
+       "karwa-chauth": "Ashwin Krishna Chaturthi (amanta; Kartik in North India), a fast kept by married women until moonrise.",
+       "dhanteras": "Ashwin Krishna Trayodashi (amanta; Kartik in North India), the first day of Diwali, for buying gold and utensils.",
+       "naraka-chaturdashi": "The day before Lakshmi Puja: Choti Diwali in the North, and the main Deepavali day with an oil bath before sunrise in the South.",
+       "diwali": "The new moon ending Ashwin (amanta; Kartik in North India). Lakshmi Puja is performed in the evening (pradosha).",
+       "navratri": "Ashwin Shukla Pratipada, Ghatasthapana and the first of the nine nights of the Goddess.",
+       "kartik-purnima": "Full moon of Kartik, a major day for lamps: Dev Deepawali in Varanasi and Karthika Purnima in the South.",
+       "holi": "Festival of colours, the day after Holika Dahan.",
+       "hanuman-jayanti": "Birth of Hanuman, kept in most of India on Chaitra Purnima (Telugu and Tamil families keep other dates)."})
+INFO = {"en": EN_INFO, "te": FESTIVAL_INFO, "kn": KN_INFO, "ta": TA_INFO, "ml": ML_INFO, "hi": HI_INFO, "gu": GU_INFO}
 
 
 def pretty(d: date) -> str:
@@ -227,6 +241,8 @@ def main() -> None:
     env.filters["wd3"] = lambda s: date.fromisoformat(s).strftime("%a")
     env.filters["monthyear"] = lambda s: date.fromisoformat(s).strftime("%B %Y")
     env.filters["masam"] = lambda te, L: masam(L, te)
+    # English pages carry the same name in both slots: show the second one only when it says something new
+    env.filters["other"] = lambda en, te: "" if en == te else en
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
     import hashlib

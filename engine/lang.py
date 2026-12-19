@@ -9,7 +9,7 @@ language (it began as the Telugu field), so templates and app.js need no per-lan
 from __future__ import annotations
 
 from .muhurta import config as muhurta_config
-from .panchang import (MONTH_EN, MONTH_TE, NAK_TE, TITHI_TE, VARA_TE)
+from .panchang import (MONTH_EN, MONTH_TE, NAK_EN, NAK_TE, TITHI_EN, TITHI_TE, VARA_EN, VARA_TE)
 
 # (slug, English name, native name, amanta month idx 0=Chaitra, tithi idx 0..29, kala)
 TE_FESTIVALS = [
@@ -157,6 +157,32 @@ GU_FESTIVALS = [
     ("maha-shivaratri", "Maha Shivaratri", "મહાશિવરાત્રી", 10, 28, "nishita"),
     ("holika-dahan", "Holika Dahan", "હોળી", 11, 14, "pradosha"),
 ]
+
+# English: one pan-Indian list, amanta months like the rest of the site. Names are English only, so
+# "te" (the native-script slot) carries the same English name and templates show it once.
+EN_FESTIVALS = [(slug, en, en, m, t, k) for slug, en, m, t, k in [
+    ("ugadi-gudi-padwa", "Ugadi and Gudi Padwa", 0, 0, "sunrise"),
+    ("ram-navami", "Ram Navami", 0, 8, "madhyahna"),
+    ("hanuman-jayanti", "Hanuman Jayanti", 0, 14, "sunrise"),
+    ("akshaya-tritiya", "Akshaya Tritiya", 1, 2, "purvahna"),
+    ("guru-purnima", "Guru Purnima", 3, 14, "sunrise"),
+    ("raksha-bandhan", "Raksha Bandhan", 4, 14, "aparahna"),
+    ("krishna-janmashtami", "Krishna Janmashtami", 4, 22, "sunrise"),
+    ("ganesh-chaturthi", "Ganesh Chaturthi", 5, 3, "madhyahna"),
+    ("navratri", "Navratri begins", 6, 0, "sunrise"),
+    ("durga-ashtami", "Durga Ashtami", 6, 7, "sunrise"),
+    ("dussehra", "Dussehra (Vijayadashami)", 6, 9, "aparahna"),
+    ("karwa-chauth", "Karwa Chauth", 6, 18, "pradosha"),
+    ("dhanteras", "Dhanteras", 6, 27, "pradosha"),
+    ("naraka-chaturdashi", "Naraka Chaturdashi (Choti Diwali)", 6, 28, "sunrise"),
+    ("diwali", "Diwali (Lakshmi Puja)", 6, 29, "pradosha"),
+    ("govardhan-puja", "Govardhan Puja", 7, 0, "daylight"),
+    ("bhai-dooj", "Bhai Dooj", 7, 1, "aparahna"),
+    ("kartik-purnima", "Kartik Purnima", 7, 14, "sunrise"),
+    ("vasant-panchami", "Vasant Panchami", 10, 4, "purvahna"),
+    ("maha-shivaratri", "Maha Shivaratri", 10, 28, "nishita"),
+    ("holika-dahan", "Holika Dahan", 11, 14, "pradosha"),
+]]
 
 LANGS = {
     "te": dict(
@@ -329,6 +355,28 @@ LANGS = {
                    ("vasi-uttarayan", "Vasi Uttarayan", "વાસી ઉત્તરાયણ", 1)],
         day_before={},
     ),
+    "en": dict(
+        code="en", prefix="/english", file="hindu", en="Hindu", native="English", font="Anek Latin",
+        font_fallback="system-ui", site="Hindu Panchang", logo="Hindu Calendar", calendar="lunar", latin=True,
+        ref_city="delhi",
+        tithi=TITHI_EN, purnima="Purnima", amavasya="Amavasya", nakshatra=NAK_EN, vara=VARA_EN, month=MONTH_EN,
+        vara_alt=["Ravivara", "Somavara", "Mangalavara", "Budhavara", "Guruvara", "Shukravara", "Shanivara"],
+        masam="", strip="", adhika="Adhika", pk={"Shukla": "Shukla Paksha (waxing moon)", "Krishna": "Krishna Paksha (waning moon)"},
+        labels=dict(tithi="Tithi", nakshatra="Nakshatra", sunrise="Sunrise", sunset="Sunset", rahu="Rahu Kalam",
+                    yama="Yamagandam", gulika="Gulika Kalam", festival="Festival", festivals="", ekadashi="Ekadashi fast",
+                    ekadashi_dates="", reminder="", home_h1="", samvatsara="", pradosham="Pradosham",
+                    keep="Today's panchang, one tap away"),
+        festivals=EN_FESTIVALS, new_year=("ugadi-gudi-padwa", "Ugadi and Gudi Padwa"),
+        fest_desc="Makar Sankranti, Holi, Ram Navami, Raksha Bandhan, Janmashtami, Ganesh Chaturthi, Navratri, Dussehra, Diwali",
+        about=("Every date and time is calculated for sunrise in your city and shown in English. Months are amanta, "
+               "running from one new moon to the next as in South India, Maharashtra and Gujarat, so the dark "
+               "fortnight carries the name of the month before it, where North Indian purnimanta calendars use the "
+               "month after. Festival dates are the same either way. Ekadashi follows the Smarta rules, and each "
+               "city page compares its dates with Delhi."),
+        holi=("Holi", "Holi"), varalakshmi=None,
+        sankranti=[("lohri", "Lohri", "Lohri", -1), ("makar-sankranti", "Makar Sankranti and Pongal", "Makar Sankranti and Pongal", 0)],
+        day_before={},
+    ),
 }
 
 
@@ -346,6 +394,8 @@ def localize_day(day: dict, L: dict, solar: tuple[int, int] | None = None) -> di
     if L["code"] == "te":
         return r
     r["vara"] = dict(r["vara"], te=L["vara"][r["weekday"]])
+    if L.get("vara_alt"):
+        r["vara"]["en"] = L["vara_alt"][r["weekday"]]
     r["tithi"] = [dict(t, te=tithi_native(L, t["idx"])) for t in r["tithi"]]
     r["nakshatra"] = [dict(n, te=L["nakshatra"][n["idx"]]) for n in r["nakshatra"]]
     if L["calendar"] == "lunar":
@@ -368,5 +418,5 @@ def masam(L: dict, native: str) -> str:
 
 def client_labels(L: dict) -> dict:
     """What static/app.js needs to draw the leaf in language L."""
-    return dict(code=L["code"], en=L["en"], font=L["font"], masam=L["masam"], strip=L["strip"],
+    return dict(code=L["code"], en=L["en"], latin=bool(L.get("latin")), font=L["font"], masam=L["masam"], strip=L["strip"],
                 adhika=L["adhika"], pk=L["pk"], labels=L["labels"], mu=muhurta_config(L["code"]))
