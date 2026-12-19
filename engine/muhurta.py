@@ -66,7 +66,7 @@ def gowri_names(weekday: int) -> list[int]:
 
 
 # ---------------------------------------------------------------- periods
-KIND = {"hi": "chog", "gu": "chog", "ta": "gowri"}
+KIND = {"en": "chog", "hi": "chog", "gu": "chog", "ta": "gowri"}
 
 
 def periods(day: dict, tz: str, kind: str) -> list[dict]:
@@ -106,7 +106,7 @@ def config(code: str) -> dict | None:
         return None
     t = CHOG if kind == "chog" else GOWRI
     return dict(kind=kind, page=PAGE[kind], name="Choghadiya" if kind == "chog" else "Nalla Neram",
-                native={"hi": "चौघड़िया", "gu": "ચોઘડિયા", "ta": "நல்ல நேரம்"}[code],
+                native={"en": "Choghadiya", "hi": "चौघड़िया", "gu": "ચોઘડિયા", "ta": "நல்ல நேரம்"}[code],
                 table="Choghadiya" if kind == "chog" else "Gowri Panchangam",
                 en=t["en"], te=t[code], q=t["q"], meaning=t["meaning"],
                 seq=[(chog_names if kind == "chog" else gowri_names)(w) for w in range(7)],

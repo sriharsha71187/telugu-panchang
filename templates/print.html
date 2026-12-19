@@ -4,14 +4,14 @@
 {% block desc %}A one-page {{ year }} {{ L.en }} calendar for {{ city.place }}, with every festival, Ekadashi, Purnima and Amavasya. Print it or save it as a PDF.{% endblock %}
 {% block body %}
 <div class="page-head print-head">
-  <h1>{{ L.en }} calendar {{ year }}, {{ city.name }} <span class="te" lang="{{ L.code }}">{{ samvatsara }} {{ L.labels.samvatsara }}</span></h1>
+  <h1>{{ L.en }} calendar {{ year }}, {{ city.name }} {% if L.labels.samvatsara %}<span class="te" lang="{{ L.code }}">{{ samvatsara }} {{ L.labels.samvatsara }}</span>{% endif %}</h1>
   <p class="sub">Festivals, Ekadashi, Purnima and Amavasya for sunrise in {{ city.name }}. From nripanchang.com</p>
   <p class="gap-md no-print"><button type="button" class="btn btn--primary" onclick="window.print()" data-ev="print_calendar">Print or save as PDF</button></p>
 </div>
 <div class="yearlist">
 {% for m in months %}<section class="ym">
   <h2>{{ m.name }}</h2>
-  <ul>{% for e in m.events %}<li class="yl yl--{{ e.kind }}"><span class="num">{{ e.date|dnum }} {{ e.date|wd3 }}</span><span>{% if e.kind == 'ekadashi' %}{{ e.en }}{% else %}<b lang="{{ L.code }}">{{ e.te }}</b> {{ e.en }}{% endif %}</span></li>{% endfor %}</ul>
+  <ul>{% for e in m.events %}<li class="yl yl--{{ e.kind }}"><span class="num">{{ e.date|dnum }} {{ e.date|wd3 }}</span><span>{% if e.kind == 'ekadashi' %}{{ e.en }}{% else %}<b lang="{{ L.code }}">{{ e.te }}</b> {{ e.en|other(e.te) }}{% endif %}</span></li>{% endfor %}</ul>
 </section>{% endfor %}
 </div>
 <div class="no-print">{{ citylinks(city, 'print') }}</div>
