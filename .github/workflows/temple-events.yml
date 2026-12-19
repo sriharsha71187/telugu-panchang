@@ -1,0 +1,47 @@
+name: Refresh temple events
+
+# Every Monday: read each temple's public calendar (data/temples.json), save the
+# upcoming events to data/temple_events.json, and rebuild the site so every
+# city's "Temple events" page shows the new week.
+on:
+  schedule:
+    - cron: "30 8 * * 1"   # Monday 08:30 UTC (after Sunday-night calendar updates in the US)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the refreshed events file
+  actions: write    # start the site build (a push made with GITHUB_TOKEN does not trigger it)
+
+concurrency:
+  group: temple-events
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements-events.txt
+      - name: Fetch temple calendars
+        run: python tools/temple_events.py --verbose
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          git add data/temple_events.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh temple events for the week of $(date -u +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild the site
+        # rebuild even without new events: the pages show "this week" relative to the build date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

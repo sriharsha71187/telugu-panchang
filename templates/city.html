@@ -22,6 +22,14 @@
       <h2 id="up-h">Coming up</h2>
       <div class="cards">{% for e in upcoming %}{{ datecard(e) }}{% endfor %}</div>
     </section>
+    {% if temples %}
+    <section class="stack gap-xl" aria-labelledby="tw-h">
+      <div class="section-head"><h2 id="tw-h">This week at {{ city.name }} temples</h2><a href="{{ root }}/{{ city.slug }}/temples.html" data-ev="temples_open">{{ 'All temple events' if temples.week else 'Temples near ' ~ city.name }}</a></div>
+      {% if temples.week %}<ul class="tev-list">{% for r in temples.week[:4] %}
+        <li class="tev"><span class="tev-time">{{ r.day|short }}{% if r.time %}<small>{{ r.time }}</small>{% endif %}</span><span class="tev-what">{% if r.url %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank" data-ev="temple_event" data-city="{{ city.slug }}">{{ r.title }}</a>{% else %}<b>{{ r.title }}</b>{% endif %}<small>{{ r.temple.name }}</small></span></li>{% endfor %}
+      </ul>{% else %}<p class="sub">{{ temples.temples|length }} temples in and around {{ city.name }}, with links to their own event calendars.</p>{% endif %}
+    </section>
+    {% endif %}
     <section class="stack gap-xl">
       <h2>{{ city.name }} in {{ year }}</h2>
       <p class="city-intro">In {{ year }}, sunrise in {{ city.name }} comes as early as {{ sun.early.time }} ({{ sun.early.date|short }}) and as late as {{ sun.late.time }} ({{ sun.late.date|short }}). The day is longest on {{ sun.long.date|short }} at {{ sun.long.len }} and shortest on {{ sun.short.date|short }} at {{ sun.short.len }}, so Rahu kalam here runs from {{ sun.rahu_short }} to {{ sun.rahu_long }} minutes.

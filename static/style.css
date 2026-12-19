@@ -398,3 +398,17 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .mu-legend .mu-bad { background: none; }
 .leaf-mu { padding: var(--space-sm) var(--space-md) 0; font-size: var(--text-sm); }
 .leaf-mu b { color: var(--ink); }
+
+/* temple events (city page block and /{city}/temples.html) */
+.tev-list { list-style: none; padding: 0; display: grid; gap: var(--space-2xs); margin-top: var(--space-xs); }
+.tev { background: var(--leaf); border-radius: var(--radius); display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); align-items: baseline; }
+.tev-time { font: 700 var(--text-sm)/1.3 var(--font-num); color: var(--green); }
+.tev-time small { display: block; font-weight: 500; color: var(--ink-2); }
+.tev-what a, .tev-what b { font-weight: 700; }
+.tev-what small { display: block; font-size: var(--text-sm); color: var(--ink-2); margin-top: var(--space-2xs); }
+.tev-day { font: 700 var(--text-md)/1.3 var(--font-num); margin-top: var(--space-md); }
+.temple-list { list-style: none; padding: 0; display: grid; gap: var(--space-xs); margin-top: var(--space-xs); }
+.temple-list li { background: var(--leaf); border-radius: var(--radius); padding: var(--space-sm) var(--space-md); display: grid; gap: var(--space-2xs); }
+.temple-links { font-size: var(--text-sm); }
+.temple-links .tag { color: var(--green); font-weight: 600; }
+@media (max-width: 30rem) { .tev { grid-template-columns: 1fr; gap: var(--space-2xs); } }
