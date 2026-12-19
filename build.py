@@ -312,7 +312,8 @@ def main() -> None:
             alt = {code: LANGS[code]["prefix"] + "/" + (rel if rel in made[code] else "") for code in LANGS}
         alt = {code: BASE_PATH + a.replace("index.html", "") for code, a in alt.items()}
         canonical = f"{BASE_URL}{BASE_PATH}/{full}".replace("index.html", "")
-        g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base, site=L["site"],
+        g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base,
+                 site="NRI Panchang" if ctx.get("shared_page") and not rel.startswith("guides/") else L["site"],
                  pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, mu=mu_config(L["code"]))
         write(full, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
         if not full.startswith("404"):
