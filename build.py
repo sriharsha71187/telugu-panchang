@@ -35,7 +35,7 @@ BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 YEAR = int(os.environ.get("YEAR", "2027"))
 # AdSense publisher id ("ca-pub-..."): loads the AdSense script in <head> (site verification, review) and writes ads.txt.
-ADS_CLIENT = ""
+ADS_CLIENT = "ca-pub-3038855108658252"
 # AdSense ad unit ids per slot kind, e.g. "leader=1234567890,rect=...,rail=...". A slot kind shows only once it has a unit id,
 # so the site carries no empty ad boxes during review. Placement is manual (not Auto ads) to keep pages uncluttered.
 ADS_UNITS = ""
