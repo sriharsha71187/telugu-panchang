@@ -27,6 +27,7 @@ from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.muhurta import config as mu_config, periods, sun_epochs
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
+from engine import temples as tp
 from engine.insights import REF_CITIES
 from guides import GUIDES
 
@@ -259,8 +260,10 @@ def main() -> None:
     for c in CITIES:
         zone_members.setdefault(split_zone(c), []).append(c)
     te_facts = {}
+    temples = tp.load()
+    shared["temple_cities"] = set(temples)
     for L in LANGS.values():
-        build_language(L, page, write, city_days, ref_days, zone_members, te_facts)
+        build_language(L, page, write, city_days, ref_days, zone_members, te_facts, temples)
 
     # shared pages in English, written once at the root (they describe the Telugu site's calculations)
     TE = LANGS["te"]
@@ -272,6 +275,17 @@ def main() -> None:
     page(TE, "methodology.html", "methodology.html", f=facts, shared_page=True)
     for name in ("contact", "terms", "privacy", "404"):
         page(TE, f"{name}.html", f"{name}.html", shared_page=True)
+    # temple events per city, refreshed weekly by .github/workflows/temple-events.yml (English, written once)
+    today = date.today().isoformat()
+    week_end = (date.today() + timedelta(days=6)).isoformat()
+    for city in CITIES:
+        t = temples.get(city.slug)
+        if not t:
+            continue
+        obs = [e for e in te_facts["city_events"][city.slug] if today <= e["date"] <= week_end and e["kind"] != "vrat"]
+        page(TE, f"{city.slug}/temples.html", "temples.html", city=city, t=t, week=tp.by_day(t["week"]),
+             later=tp.by_day(t["later"]), obs=obs,
+             ld=json.dumps(tp.event_ld(city, t["week"] + t["later"]), ensure_ascii=False).replace("</", "<\\/"))
 
     urls: list[str] = []
     for L, rel, full, tpl, ctx in jobs:
@@ -313,7 +327,7 @@ def main() -> None:
     print(f"Built {len(urls)} pages into {OUT}")
 
 
-def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) -> None:
+def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, temples) -> None:
     """Every city, festival and calendar page of one language."""
     base = BASE_PATH + L["prefix"]
     pre = L["prefix"].strip("/")
@@ -381,7 +395,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
         page(L, f"{city.slug}/index.html", "city.html", city=city, sample=sample,
              x=city_ahead, sun=ins.sun_stats(city, days, YEAR), dst=ins.dst_moves(city.tz, YEAR), own_splits=own,
              zone=split_zone(city), zone_size=len(zone_members[split_zone(city)]),
-             india=ins.india_diff(events, ref_events, YEAR), ref=ref,
+             india=ins.india_diff(events, ref_events, YEAR), ref=ref, temples=temples.get(city.slug),
              upcoming=[linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= date.today().isoformat()][:8])
         # tomorrow's leaf on its own page, for "panchangam tomorrow" searches (app.js moves it to the visitor's tomorrow)
         i = public.index(sample)
@@ -476,7 +490,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts) 
         )
         guides = [dict(gd, slug=gd["slug"].format(year=YEAR), title=gd["title"].format(year=YEAR),
                        desc=gd["desc"].format(year=YEAR)) for gd in GUIDES]
-        te_facts.update(facts=facts, guides=guides)
+        te_facts.update(facts=facts, guides=guides, city_events=city_events)
     fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
     page(L, "index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
          week_city=week_city, ugadi=ugadi, guides=guides, f=facts, fest_guides=fest_guides,

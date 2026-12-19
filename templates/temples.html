@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_citylinks.html" import citylinks with context %}
+{% macro row(r) -%}
+<li class="tev">
+  <span class="tev-time">{% if r.time %}{{ r.time }}{% else %}All day{% endif %}{% if r.until %}<small>to {{ r.until }}</small>{% endif %}</span>
+  <span class="tev-what">{% if r.url %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank" data-ev="temple_event" data-city="{{ city.slug }}">{{ r.title }}</a>{% else %}<b>{{ r.title }}</b>{% endif %}
+    <small>{{ r.temple.name }}{% if r.repeats > 1 %} · also on {{ r.repeats - 1 }} more {{ 'day' if r.repeats == 2 else 'days' }} this month{% endif %}</small></span>
+</li>
+{%- endmacro %}
+{% block title %}Hindu temple events in {{ city.name }} this week | {{ site }}{% endblock %}
+{% block desc %}What is on at Hindu temples in and around {{ city.name }} this week: pujas, festivals and programs from the temples’ own calendars, updated every week, with addresses and links.{% endblock %}
+{% block head %}{% if ld != '[]' %}<script type="application/ld+json">{{ ld|safe }}</script>{% endif %}{% endblock %}
+{% block body %}
+<div class="layout layout--rail">
+  <div>
+    <h1>Temple events in {{ city.name }}</h1>
+    <p class="lead">What is on at Hindu temples in and around {{ city.name }}, taken from each temple’s own published calendar{% if t.updated %} and updated every week (last on {{ t.updated|long }}){% endif %}.</p>
+    <p class="sub">Times are local. Temples change plans, so check the temple’s page before you go.</p>
+
+    {% if obs %}
+    <section class="section" aria-labelledby="obs-h">
+      <h2 id="obs-h">This week’s dates</h2>
+      <p class="sub">Calculated for {{ city.name }}. Most temples mark these with special pujas.</p>
+      <ul class="tev-list">{% for e in obs %}
+        <li class="tev"><span class="tev-time">{{ e.date|pretty }}</span><span class="tev-what"><a href="{{ root }}/{{ city.slug }}/festivals-{{ year }}.html">{{ e.en }}</a> <small lang="te">{{ e.te }}</small></span></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="section" aria-labelledby="wk-h">
+      <h2 id="wk-h">This week at local temples</h2>
+      {% if week %}
+      {% for day, rows in week %}
+      <h3 class="tev-day">{{ day|long }}</h3>
+      <ul class="tev-list">{% for r in rows %}{{ row(r) }}{% endfor %}</ul>
+      {% endfor %}
+      {% elif t.has_feeds %}
+      <p class="sub">None of the temples below have listed events for this week yet. Their calendars are linked below.</p>
+      {% else %}
+      <p class="sub">The temples near {{ city.name }} do not publish a calendar we can read, so we list them below with a link to each one’s own events page.</p>
+      {% endif %}
+    </section>
+
+    {{ ad('rect', 'temples-after-week') }}
+
+    {% if later %}
+    <section class="section" aria-labelledby="lt-h">
+      <h2 id="lt-h">Later this month</h2>
+      {% for day, rows in later %}
+      <h3 class="tev-day">{{ day|long }}</h3>
+      <ul class="tev-list">{% for r in rows %}{{ row(r) }}{% endfor %}</ul>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <section class="section" aria-labelledby="tl-h">
+      <h2 id="tl-h">Temples in and around {{ city.name }}</h2>
+      <ul class="temple-list">{% for tm in t.temples %}
+        <li>
+          <b>{{ tm.name }}</b>
+          <span class="sub">{{ tm.address }}</span>
+          <span class="temple-links"><a href="{{ tm.website }}" rel="nofollow noopener" target="_blank" data-ev="temple_site" data-city="{{ city.slug }}">Website</a>{% if tm.events_url and tm.events_url != tm.website %} · <a href="{{ tm.events_url }}" rel="nofollow noopener" target="_blank" data-ev="temple_site" data-city="{{ city.slug }}">Events page</a>{% endif %} · <a href="https://www.google.com/maps/search/?api=1&amp;query={{ tm.name|urlencode }}&amp;query_place_id={{ tm.place_id }}" rel="nofollow noopener" target="_blank">Map</a>{% if tm.feeds %} · <span class="tag">events listed here</span>{% endif %}</span>
+        </li>{% endfor %}
+      </ul>
+      <p class="sub gap-md">Is your temple missing, or does it publish a calendar we could read? <a href="{{ root }}/contact.html">Tell us</a>.</p>
+    </section>
+    {{ citylinks(city, 'temples') }}
+  </div>
+  <div class="rail">{{ ad('rail', 'temples-rail') }}</div>
+</div>
+{% endblock %}
