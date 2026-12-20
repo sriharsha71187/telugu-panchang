@@ -201,37 +201,102 @@ def _bell(t: np.ndarray, at: float) -> np.ndarray:
     return on * sum(a * np.exp(-tt / d) * np.sin(2 * np.pi * f * r * tt) for r, a, d in parts)
 
 
-# Real veena recordings released CC0 (public domain) on Wikimedia Commons; one excerpt per day, in rotation.
-# (file page, start second). Fetched on first use; if the download fails the synthesized tanpura is used.
-TRACKS = [("Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg", 149, "Pranatarthi Haram, Veena Raja Rao and Veena Gopala Rao"),
-          ("Veena_Kinhal_-_01_-_Haratanaya_Sree.ogg", 227, "Haratanaya Sree, Veena Kinhal"),
-          ("Shri_Nilotpala_Nayike,_rendered_on_the_Veena_by_L_Ramakishnan.ogg", 261, "Shri Nilotpala Nayike, L Ramakrishnan (veena)")]
+# Real recordings of traditional instruments, free to use: CC0 / public domain, or CC BY with the credit
+# line below (it goes into every caption and description). Wikimedia Commons files are fetched through
+# Special:FilePath, Freesound ones from their public preview. start = a steady 25 s+ stretch chosen by
+# loudness and checked for talking. langs = the communities each one fits; "en" gets a pan-Indian mix.
+COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+FS = "https://cdn.freesound.org/previews/"
+TRACKS = {
+    # veena (Commons, CC0)
+    "veena-pranatarthi": (COMMONS + "Pranatarthi_Haram_by_Veena_Raja_Rao_and_Veena_Gopala_Rao.ogg", 149,
+                          "Pranatarthi Haram, Veena Raja Rao and Veena Gopala Rao (veena)", "CC0, Wikimedia Commons", "te en"),
+    "veena-haratanaya": (COMMONS + "Veena_Kinhal_-_01_-_Haratanaya_Sree.ogg", 227,
+                         "Haratanaya Sree, Veena Kinhal (veena)", "CC0, Wikimedia Commons", "kn te"),
+    "veena-nilotpala": (COMMONS + "Shri_Nilotpala_Nayike,_rendered_on_the_Veena_by_L_Ramakishnan.ogg", 261,
+                        "Shri Nilotpala Nayike, L Ramakrishnan (veena)", "CC0, Wikimedia Commons", "kn ml"),
+    "veena-kiravani": (COMMONS + "Kiravani-L_Ramakrishnan.ogg", 746,
+                       "Kiravani, L Ramakrishnan (veena)", "CC0, Wikimedia Commons", "ml kn"),
+    "veena-viriboni": (COMMONS + "Viriboni,_rendered_on_the_Veena.ogg", 10,
+                       "Viriboni, Pushpa Srivatsan (veena)", "CC0, Wikimedia Commons", "te"),
+    # Carnatic concerts, Chennai / Hyderabad (CompMusic recordings by Xavier Serra, CC BY 4.0)
+    "venu-flute": (FS + "125/125852_43-hq.mp3", 176,
+                   "Venu flute alapana, T Sashidhar, Music Academy Madras, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125852", "ta en kn ml hi gu"),
+    "flute-violin-mridangam": (FS + "125/125851_43-hq.mp3", 407,
+                               "T Sashidhar (flute), V V Ravi (violin), R Ramesh (mridangam), rec. Xavier Serra",
+                               "CC BY 4.0, freesound.org/s/125851", "kn te"),
+    "violin-ravi": (FS + "125/125854_43-hq.mp3", 207,
+                    "Violin alapana, V V Ravi, Music Academy Madras, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125854", "ta ml"),
+    "violin-vasu": (FS + "125/125856_43-hq.mp3", 182,
+                    "Violin Vasu, raga improvisation at IIIT Hyderabad, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125856", "te"),
+    "violin-sowmya": (FS + "125/125977_43-hq.mp3", 15,
+                      "Violin solo in an S Sowmya concert, IIT Madras, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125977", "ml"),
+    "mridangam-kanjira": (FS + "125/125976_43-hq.mp3", 253,
+                          "Mridangam and kanjira, S Sowmya concert, IIT Madras, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125976", "ta"),
+    "mridangam-akshay": (FS + "180/180613_43-hq.mp3", 165,
+                         "Mridangam solo, Akshay Anantapadmanabhan, Chennai, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/180613", "kn"),
+    "violin-lavanya": (COMMONS + "Kharaharapriya.wav", 55,
+                       "Kharaharapriya on violin, Lavanya Kothandaraman, Mylapore", "CC BY 3.0, Wikimedia Commons", "ta"),
+    # temple and festival music
+    "nadaswaram-temple": (FS + "125/125857_43-hq.mp3", 30,
+                          "Nadaswaram and thavil at a Chennai temple, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125857", "ta en"),
+    "nadaswaram-temple2": (FS + "125/125858_43-hq.mp3", 5,
+                           "Nadaswaram and thavil at a Chennai temple, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125858", "ta"),
+    "nadaswaram-wedding": (FS + "320/320245_43-hq.mp3", 122,
+                           "Wedding nadaswaram and thavil, Chennai, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/320245", "ta te"),
+    "nadaswaram-gangireddu": (FS + "683/683487_3335721-hq.mp3", 41,
+                              "Nadaswaram with the Gangireddu / Kole Basava ox, Bengaluru", "CC BY 4.0, freesound.org/s/683487", "kn te"),
+    "thavil-nadaswaram-deeparadhana": (COMMONS + "Thakil_%26_Nadaswaram_during_temple_Deeparadhana.ogg", 188,
+                                       "Thakil and nadaswaram at temple deeparadhana, rec. Vis M", "CC BY 4.0, Wikimedia Commons", "ml"),
+    "chenda-melam": (COMMONS + "Chenda_melam_at_temple_02.ogg", 404,
+                     "Chenda melam at a Kerala temple, rec. Vis M", "CC BY 4.0, Wikimedia Commons", "ml en"),
+    # Hindustani and North / West Indian
+    "sitar-alap": (FS + "125/125985_43-hq.mp3", 102,
+                   "Sitar alap, Sourav Ganguly, ITC Sangeet Research Academy, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125985", "hi gu en"),
+    "tabla-talwalkar": (FS + "125/125995_43-hq.mp3", 110,
+                        "Tabla, Pandit Suresh Talwalkar with pakhawaj and harmonium, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125995", "hi gu"),
+    "tabla-talwalkar2": (FS + "125/125997_43-hq.mp3", 107,
+                         "Tabla, Pandit Suresh Talwalkar with pakhawaj and harmonium, rec. Xavier Serra", "CC BY 4.0, freesound.org/s/125997", "hi gu"),
+    "dhol-tasha": (FS + "712/712286_6742895-hq.mp3", 298,
+                   "Dhol tasha, Thane, Maharashtra, rec. prospekt42", "CC0, freesound.org/s/712286", "gu hi en"),
+}
 
 
-def track_for(d: date):
-    # SHORTS_SLOT (0, 1, 2 for the day's posts) gives each post of the day a different recording, so
-    # Instagram doesn't see the same audio on several Reels in one day
-    return TRACKS[(d.toordinal() + int(os.environ.get("SHORTS_SLOT", "0"))) % len(TRACKS)]
+def track_pool(lang: str) -> list:
+    return [k for k, v in TRACKS.items() if lang in v[4].split()] or list(TRACKS)
+
+
+def track_for(d: date, lang: str | None = None):
+    # A different recording for each post of the day (SHORTS_SLOT 0, 1, 2), walking through the community's
+    # pool day by day, so neither Instagram nor viewers hear the same audio again soon. SHORTS_TRACK forces one.
+    lang = lang or CUR["L"]["code"]
+    key = os.environ.get("SHORTS_TRACK")
+    if key not in TRACKS:
+        pool = track_pool(lang)
+        key = pool[(d.toordinal() * 3 + int(os.environ.get("SHORTS_SLOT", "0"))) % len(pool)]
+    return (key,) + TRACKS[key]
 
 
 def music(path: Path, secs: float, d: date) -> str:
-    """Write the day's music to path (wav). Returns a credit line, or "" when the synthesized tanpura was used."""
-    name, start, credit = track_for(d)
-    cache = FONT_DIR / name
+    """Write the post's music to path (wav). Returns a credit line, or "" when the synthesized tanpura was used."""
+    key, url, start, credit, lic, _ = track_for(d)
+    cache = FONT_DIR / ("music-" + key + Path(url.split("?")[0]).suffix.replace("%26", ""))
+    old = FONT_DIR / url.rsplit("/", 1)[-1]  # files cached under their Commons name by earlier versions
+    if not cache.exists() and old.exists():
+        cache = old
     try:
         if not cache.exists():
-            import urllib.parse
-            req = urllib.request.Request("https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name),
-                                         headers={"User-Agent": "nripanchang-shorts/1.0 (https://nripanchang.com)"})
-            data = urllib.request.urlopen(req, timeout=60).read()
+            req = urllib.request.Request(url, headers={"User-Agent": "nripanchang-shorts/1.0 (https://nripanchang.com)"})
+            data = urllib.request.urlopen(req, timeout=90).read()
             FONT_DIR.mkdir(parents=True, exist_ok=True)
             cache.write_bytes(data)
         subprocess.run([ffmpeg_bin(), "-y", "-loglevel", "error", "-ss", str(start), "-t", f"{secs:.2f}", "-i", str(cache),
-                        "-af", f"loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.5,afade=t=out:st={max(0, secs - 1.5):.2f}:d=1.5",
+                        "-af", f"highpass=f=40,loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.5,afade=t=out:st={max(0, secs - 1.5):.2f}:d=1.5",
                         "-ac", "2", "-ar", "44100", str(path)], check=True)
-        return f"Music: {credit} (CC0, Wikimedia Commons)"
+        print(f"music: {key}", file=sys.stderr)
+        return f"Music: {credit} ({lic})"
     except Exception as exc:  # offline or blocked: fall back to the tanpura alone
-        print(f"music fallback: {exc}", file=sys.stderr)
+        print(f"music fallback ({key}): {exc}", file=sys.stderr)
         drone(path, secs)
         return ""
 
