@@ -789,6 +789,79 @@ def fmt_facts(x: dict):
                       caption="\n".join(cap))
 
 
+def tidbit_pool(lang: str) -> list:
+    from tidbits import TIDBITS
+    return [t for t in TIDBITS if lang in t.get("langs", lang).split()]
+
+
+def fmt_tidbit(x: dict):
+    """One true, interesting thing about how the panchang works (tools/tidbits.py). No site push on screen:
+    the last card invites a follow for tomorrow's tidbit; the caption carries one quiet link line."""
+    d = x["d"]
+    num = lambda s, w="Regular": font("num", s, w)
+    pool = tidbit_pool(CUR["L"]["code"])
+    want = os.environ.get("SHORTS_TIDBIT")
+    order = list(LANGS).index(CUR["L"]["code"]) if CUR["L"]["code"] in LANGS else 0
+    tb = next((t for t in pool if t["id"] == want), None) or \
+        pool[(d.toordinal() * 5 + order * 7 + int(os.environ.get("SHORTS_SLOT", "0")) * 3) % len(pool)]
+    cards = tb["today"](x) if tb.get("today") else tb["cards"]
+
+    def page(header):
+        im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
+        dr.rounded_rectangle((70, 300, W - 70, H - 300), 18, fill=LEAF)
+        dr.rounded_rectangle((70, 300, W - 70, 470), 18, fill=RED)
+        dr.rectangle((70, 450, W - 70, 470), fill=RED)
+        for xx in range(110, W - 100, 46):
+            dr.ellipse((xx, 284, xx + 14, 298), fill=INK)
+        centered(dr, 340, header, num(64, "SemiBold"), LEAF)
+        centered(dr, 150, "Panchang tidbit", num(64, "Bold"), INK)
+        return im, dr
+
+    def hook(t):
+        im = Image.new("RGB", (W, H), TURMERIC); dr = ImageDraw.Draw(im)
+        pop(dr, 300, "Panchang tidbit", num(56, "SemiBold"), INK, t, 0.0, TURMERIC)
+        y = 640
+        for i, line in enumerate(tb["hook"]):
+            for l in wrap(dr, line, num(100, "Bold"), W - 160):
+                pop(dr, y, l, num(100, "Bold"), INK if i == 0 else RED, t, 0.15 + 0.25 * i, TURMERIC); y += 130
+        return im
+
+    def card(k):
+        kick, big, body = cards[k]
+        def f(t):
+            im, dr = page(f"{k + 1} of {len(cards)}")
+            bl = wrap(dr, big, num(96, "Bold"), W - 220); ll = wrap(dr, body, num(52, "Medium"), W - 260)
+            y = 470 + (H - 300 - 470 - (120 + 120 * len(bl) + 60 + 74 * len(ll))) // 2  # centre on the leaf
+            pop(dr, y, kick, num(64, "SemiBold"), MUTED, t, 0.0); y += 120
+            for l in bl:
+                pop(dr, y, l, num(96, "Bold"), RED, t, 0.25); y += 120
+            y += 60
+            for l in ll:
+                pop(dr, y, l, num(52, "Medium"), INK, t, 0.8); y += 74
+            return im
+        return f
+
+    def outro(t):
+        im = Image.new("RGB", (W, H), INK); dr = ImageDraw.Draw(im)
+        pop(dr, 640, "One panchang tidbit", num(84, "Bold"), LEAF, t, 0.0, INK)
+        pop(dr, 760, "every day", num(110, "Bold"), TURMERIC, t, 0.2, INK)
+        pop(dr, 960, "Follow · Save · Share", num(60, "Medium"), LEAF, t, 0.6, INK)
+        pop(dr, 1500, "NRI Panchang", num(48, "SemiBold"), "#e8d9bd", t, 0.9, INK)
+        return im
+
+    segs = [(2.4, hook)] + [(4.2, card(k)) for k in range(len(cards))] + [(2.4, outro)]
+    lines = [f"{i + 1}. {a}: {b}. {c}" for i, (a, b, c) in enumerate(cards)]
+    word = CUR["L"]["en"]
+    cap = [tb["lead"], ""] + lines + ["", "Save it for later and send it to someone who'd enjoy it 🙏",
+           "One panchang tidbit every day. Follow for tomorrow's.", "",
+           f"(Panchang for your city: link in bio)", "",
+           f"#Panchang #PanchangTidbit #{word}Panchangam #Hindu #HinduCalendar #DidYouKnow {comm()['tags']}"]
+    title = f"{tb['hook'][0]} {tb['hook'][1]} | Panchang tidbit #shorts"
+    return segs, dict(title=title[:100], tidbit=tb["id"],
+                      description="\n".join([tb["lead"], ""] + lines + ["", "Panchang for your city: " + site_url("tidbit")]),
+                      caption="\n".join(cap))
+
+
 def choose(x: dict):
     e = x["next"]
     if e and e["days"] <= 2:
@@ -797,7 +870,7 @@ def choose(x: dict):
 
 
 FORMATS = {"event": fmt_event, "race": fmt_race, "daily": fmt_daily, "chat": fmt_chat, "quiz": fmt_quiz,
-           "facts": fmt_facts}
+           "facts": fmt_facts, "tidbit": fmt_tidbit}
 
 
 def render(segs, out: Path, d: date) -> str:
