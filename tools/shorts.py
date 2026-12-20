@@ -41,6 +41,7 @@ FONTS = {"te": "ofl/anektelugu/AnekTelugu%5Bwdth,wght%5D.ttf", "kn": "ofl/anekka
          "num": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"}
 # The video's language rotates by day so all four communities get Shorts. "te" in font() means "the native script".
 # Hindi and Gujarati join automatically once engine/lang.py defines them.
+N_CITIES, N_LANGS = len(CITIES), len(LANGS)
 ROTATION = [c for c in ["te", "ta", "kn", "ml", "hi", "gu"] if c in LANGS]
 TODAY_NATIVE = {"te": "నేటి పంచాంగం", "kn": "ಇಂದಿನ ಪಂಚಾಂಗ", "ta": "இன்றைய பஞ்சாங்கம்", "ml": "ഇന്നത്തെ പഞ്ചാംഗം",
                 "hi": "आज का पंचांग", "gu": "આજનું પંચાંગ"}
@@ -111,7 +112,7 @@ def leaf(header: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     centered(dr, 270, header, font("num", 70, "SemiBold"), LEAF)
     centered(dr, 120, "NRI Panchang", font("num", 60, "Bold"), INK)
     centered(dr, H - 280, "nripanchang.com", font("num", 64, "Bold"), INK)
-    centered(dr, H - 190, "Panchangam for 42 cities outside India", font("num", 40), INK)
+    centered(dr, H - 190, f"Panchangam for {N_CITIES} cities outside India", font("num", 40), INK)
     return im, dr
 
 
@@ -417,7 +418,7 @@ def fmt_event(x: dict):
         pop(dr, 660, "family group", num(110, "Bold"), TURMERIC, t, 0.2, INK)
         pop(dr, 1000, "Your city's exact date and times", num(54), LEAF, t, 0.7, INK)
         pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
-        pop(dr, 1240, "42 cities · Telugu, Kannada, Tamil, Malayalam · free", num(38), "#e8d9bd", t, 1.2, INK)
+        pop(dr, 1240, f"{N_CITIES} cities · {N_LANGS} languages · free", num(38), "#e8d9bd", t, 1.2, INK)
         return im
 
     segs = [(2.6, hook), (5.2 if differs else 3.5, table)]
@@ -677,7 +678,7 @@ def cta_card(line: str):
         pop(dr, 660, line, num(110, "Bold"), TURMERIC, t, 0.2, INK)
         pop(dr, 1000, "Your city's exact dates and times", num(54), LEAF, t, 0.7, INK)
         pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
-        pop(dr, 1240, "42 cities · 6 languages · free", num(40), "#e8d9bd", t, 1.2, INK)
+        pop(dr, 1240, f"{N_CITIES} cities · {N_LANGS} languages · free", num(40), "#e8d9bd", t, 1.2, INK)
         pop(dr, 380, comm()["send"], font("te", 56, "SemiBold"), "#e8d9bd", t, 0.0, INK)
         return im
     return cta
@@ -913,8 +914,8 @@ def meta(x: dict) -> dict:
              "Rahu Kalam: " + "; ".join(f"{c} {s}" for c, s in x["rahu"]) + "."]
     if e:
         lines.append(f"Next: {e['en']} on {date.fromisoformat(e['date']).strftime('%b ')}{date.fromisoformat(e['date']).day}.")
-    lines += ["", "Exact sunrise-based times for 42 cities in the USA, Canada, UK, Australia, the Gulf and Singapore,"
-              " in Telugu, Kannada, Tamil and Malayalam: " + site_url("daily"),
+    lines += ["", f"Exact sunrise-based times for {N_CITIES} cities in the USA, Canada, UK, Europe, Australia, the Gulf and Singapore,"
+              f" in {N_LANGS} languages: " + site_url("daily"),
               "", f"#{L['en']}Panchangam #Panchangam #RahuKalam #Tithi #{L['en']}USA"]
     return dict(title=f"{L['en']} Panchangam today, {ds} | Tithi, Rahu Kalam for USA #shorts"[:100],
                 description="\n".join(lines),
