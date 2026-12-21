@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_citylinks.html" import citylinks with context %}
+{% macro names(p) -%}
+{% for d, es in p.days %}{% for e in es %}<b lang="{{ L.code }}">{{ e.te }}</b>{% set a = e.en|other(e.te) %}{% if a %} <span class="en">{{ a }}</span>{% endif %}{{ ", " if not loop.last }}{% endfor %}{{ ", " if not loop.last }}{% endfor %}
+{%- endmacro %}
+{% macro plan(p) -%}
+{% if p.kind == "weekend" %}On the weekend, no leave needed{% if p.length >= 3 %} ({{ p.length }} days in a row){% endif %}.
+{% elif p.kind == "long" %}Take {{ p.leave|length }} day{{ "s" if p.leave|length > 1 }} off ({% for d in p.leave %}{{ d|short }}{{ ", " if not loop.last }}{% endfor %}): {{ p.length }} days in a row, {{ p.start|md }} to {{ p.end|md }}.
+{% else %}{{ "Midweek" if p.leave|length == 1 else "Weekdays" }}: {{ p.leave|length }} day{{ "s" if p.leave|length > 1 }} off for the festival itself.{% endif %}
+{%- endmacro %}
+{% block title %}{{ L.en }} festival long weekends {{ year }} in {{ city.name }}: plan your leave | {{ site }}{% endblock %}
+{% block desc %}{{ L.en }} festivals in {{ year }} that fall on a weekend in {{ city.name }}, and the ones that become a 3 or 4 day weekend with one or two days off.{% endblock %}
+{% block body %}
+<div class="page-head">
+  <h1>{{ L.en }} festival long weekends {{ year }} in {{ city.name }}</h1>
+  <p class="lead">In {{ city.name }}, {{ n_fest.weekend }} of {{ n_fest.all }} festivals fall on a weekend in {{ year }}, and {{ n_fest.long }} more give you a long weekend for a day or two off. Dates are for {{ city.name }}’s own sunrise, so some differ from India.</p>
+</div>
+<section class="section">
+  <h2>Best long weekends</h2>
+  <div class="rows lw">
+  {% for p in best %}
+    <div class="panel lw-row"><p class="lw-when num">{{ p.start|md }} to {{ p.end|md }}<small>{{ p.length }} days, {{ p.leave|length }} off</small></p><p>{{ names(p) }}<span class="meta block">{{ plan(p) }}</span></p></div>
+  {% else %}
+    <p class="sub">No festival in {{ year }} sits next to a weekend in {{ city.name }}.</p>
+  {% endfor %}
+  </div>
+</section>
+{{ ad('leader', 'weekends-mid') }}
+<section class="section">
+  <h2>Every festival in {{ year }}, by date</h2>
+  <table class="lw-table">
+    <thead><tr><th>Date</th><th>Festival</th><th>Plan</th></tr></thead>
+    <tbody>
+    {% for p in plans %}
+      <tr><td class="nowrap">{% for d, es in p.days %}{{ d|short }}{{ "<br>"|safe if not loop.last }}{% endfor %}</td><td>{{ names(p) }}</td><td>{{ plan(p) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="meta gap-md">Weekends here are {{ "Friday and Saturday" if fri_sat else "Saturday and Sunday" }}. Public holidays are not counted, so a festival next to one can give an even longer break. A day off before or after a festival is suggested only when it joins the festival to a weekend.</p>
+</section>
+{{ citylinks(city, 'weekends') }}
+{% endblock %}

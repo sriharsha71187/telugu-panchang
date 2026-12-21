@@ -412,3 +412,24 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .temple-links { font-size: var(--text-sm); }
 .temple-links .tag { color: var(--green); font-weight: 600; }
 @media (max-width: 30rem) { .tev { grid-template-columns: 1fr; gap: var(--space-2xs); } }
+
+/* long weekends */
+.lw { display: grid; gap: var(--space-xs); }
+.lw-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: var(--space-md); align-items: start; padding-block: var(--space-sm); }
+.lw-row p { margin: 0; }
+.lw-when { font-weight: 700; }
+.lw-when small { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--muted); }
+.nowrap { white-space: nowrap; }
+@media (max-width: 30rem) { .lw-row { grid-template-columns: 1fr; gap: var(--space-2xs); } }
+/* widget page */
+.wg-builder { display: grid; gap: var(--space-lg); align-items: start; }
+@media (min-width: 52rem) { .wg-builder { grid-template-columns: 1fr 360px; } }
+.wg-builder label { display: block; font-weight: 600; margin-top: var(--space-sm); }
+.wg-builder select, .wg-builder textarea { width: 100%; font: inherit; padding: var(--space-xs); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--leaf); }
+.wg-builder textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: var(--text-xs); min-height: 8rem; }
+@media (max-width: 40rem) {
+  .lw-table thead { display: none; }
+  .lw-table tr { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: var(--space-sm); border-bottom: 1px solid var(--rule); padding-block: var(--space-xs); }
+  .lw-table td { border: 0; padding: 0; }
+  .lw-table td:last-child { grid-column: 2; color: var(--ink-2); }
+}
