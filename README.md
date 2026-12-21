@@ -1,10 +1,11 @@
-# Telugu Panchangam for cities outside India (USA, Canada, UK, Europe, Australia, Gulf, Singapore)
+# NRI Panchang for cities outside India (USA, Canada, UK, Europe, Australia, Gulf, Singapore)
 
-Static site with daily Telugu panchangam, festival dates and Ekadashi dates calculated for each city's local sunrise.
+Static site with a daily panchang, festival dates and Ekadashi dates calculated for each city's local sunrise.
 
 - `engine/panchang.py`: tithi, nakshatra, yoga, karana, sunrise/sunset, rahu kalam (Swiss Ephemeris, Lahiri ayanamsa, amanta months)
 - `engine/festivals.py`: festival and Ekadashi rules (Smarta)
 - `engine/cities.py`: city list
+- `engine/lang.py`: languages. English is the default at `/`; the others live under `/telugu/`, `/hindi/`, `/tamil/` and so on
 - `build.py`: generates `site/` (HTML, per-city JSON, .ics feeds, sitemap)
 
 Build locally:

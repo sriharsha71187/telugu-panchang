@@ -1,7 +1,7 @@
 /* NRI Panchang widget: today's panchang for one city, for temple and community websites.
 
    Embed:
-   <div class="nri-panchang" data-city="dallas-tx" data-lang="te"><a href="https://nripanchang.com/dallas-tx/">Telugu Panchangam for Dallas</a></div>
+   <div class="nri-panchang" data-city="dallas-tx" data-lang="te"><a href="https://nripanchang.com/telugu/dallas-tx/">Telugu Panchangam for Dallas</a></div>
    <script src="https://nripanchang.com/widget.js" async></script>
 
    data-lang: te, kn, ta, ml, hi, gu or en. The link inside the div stays visible below the card (and is what

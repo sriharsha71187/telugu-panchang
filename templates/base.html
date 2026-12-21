@@ -15,7 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="Panchangam">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ canonical }}">
-{% block head %}{% endblock %}
+{% if hreflang|length > 1 %}{% for code, href in hreflang.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ base_url }}{{ href }}">
+{% endfor %}{% if hreflang.en is defined %}<link rel="alternate" hreflang="x-default" href="{{ base_url }}{{ hreflang.en }}">
+{% endif %}{% endif %}{% block head %}{% endblock %}
 {% if ads_client %}<meta name="google-adsense-account" content="{{ ads_client }}">{% endif %}
 <script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

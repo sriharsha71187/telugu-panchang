@@ -23,7 +23,7 @@
       <h2 id="obs-h">This week’s dates</h2>
       <p class="sub">Calculated for {{ city.name }}. Most temples mark these with special pujas.</p>
       <ul class="tev-list">{% for e in obs %}
-        <li class="tev"><span class="tev-time">{{ e.date|pretty }}</span><span class="tev-what"><a href="{{ root }}/{{ city.slug }}/festivals-{{ year }}.html">{{ e.en }}</a> <small lang="te">{{ e.te }}</small></span></li>{% endfor %}
+        <li class="tev"><span class="tev-time">{{ e.date|pretty }}</span><span class="tev-what"><a href="{{ root }}/{{ city.slug }}/festivals-{{ year }}.html">{{ e.en }}</a></span></li>{% endfor %}
       </ul>
     </section>
     {% endif %}

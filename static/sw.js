@@ -5,7 +5,7 @@
 var STORE = "panchang-settings", KEY = "/__panchang/settings";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
-self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener("activate", function (e) { e.waitUntil(migrate().then(function () { return self.clients.claim(); })); });
 
 function load() {
   return caches.open(STORE).then(function (c) { return c.match(KEY); })
@@ -15,6 +15,16 @@ function save(s) {
   return caches.open(STORE).then(function (c) {
     return c.put(KEY, new Response(JSON.stringify(s), { headers: { "content-type": "application/json" } }));
   });
+}
+// Until December 2026 Telugu lived at the root and English under /english: move a saved city to its language's new address once.
+function migrate() {
+  return load().then(function (s) {
+    if (!s || s.moved || typeof s.base !== "string") return;
+    if (/\/english$/.test(s.base)) s.base = s.base.replace(/\/english$/, "");
+    else if (!/\/(telugu|kannada|tamil|malayalam|hindi|gujarati)$/.test(s.base)) s.base += "/telugu";
+    s.moved = true;
+    return save(s);
+  }).catch(function () {});
 }
 function todayIn(tz) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -54,7 +64,7 @@ self.addEventListener("message", function (e) {
   var m = e.data || {};
   if (m.type === "city") e.waitUntil(load().then(function (s) {
     s = s || {};
-    s.base = m.base; s.slug = m.slug; s.tz = m.tz; s.name = m.name;
+    s.base = m.base; s.slug = m.slug; s.tz = m.tz; s.name = m.name; s.moved = true;
     if (typeof m.on === "boolean") s.on = m.on;
     return save(s);
   }).then(check));

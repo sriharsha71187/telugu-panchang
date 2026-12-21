@@ -19,7 +19,7 @@
 {{ ad('rect', 'guide-mid', 'ad--phone-only') }}
 <h2>The patterns in {{ year }}</h2>
 <ul>
-{% for s in f.splits %}<li><strong>{{ s.name }}</strong>: {% set g0 = s.groups[0] %}{% set g1 = s.groups[-1] %}{{ g0.cities|length }} {{ 'city' if g0.cities|length == 1 else 'cities' }} on {{ g0.date|short }}, {{ g1.cities|length }} on {{ g1.date|short }}.{% if s.name == 'Maha Shivaratri' %} The rule is midnight (nishita), and Chaturdashi begins right in the middle of the night, so the West Coast and the rest of the continent land on different nights. <a href="{{ base }}/guides/maha-shivaratri-{{ year }}.html">More on Maha Shivaratri</a>.{% elif s.kind == 'ekadashi' %} An Ekadashi rule (sunrise, or the Trisparsha and Unmilini exceptions) gives a different answer either side of the line. <a href="{{ base }}/guides/ekadashi-date-rules.html">How Ekadashi dates are decided</a>.{% endif %}</li>
+{% for s in f.splits %}<li><strong>{{ s.name }}</strong>: {% set g0 = s.groups[0] %}{% set g1 = s.groups[-1] %}{{ g0.cities|length }} {{ 'city' if g0.cities|length == 1 else 'cities' }} on {{ g0.date|short }}, {{ g1.cities|length }} on {{ g1.date|short }}.{% if s.name == 'Maha Shivaratri' %} The rule is midnight (nishita), and Chaturdashi begins right in the middle of the night, so the West Coast and the rest of the continent land on different nights. <a href="{{ root }}/guides/maha-shivaratri-{{ year }}.html">More on Maha Shivaratri</a>.{% elif s.kind == 'ekadashi' %} An Ekadashi rule (sunrise, or the Trisparsha and Unmilini exceptions) gives a different answer either side of the line. <a href="{{ root }}/guides/ekadashi-date-rules.html">How Ekadashi dates are decided</a>.{% endif %}</li>
 {% endfor %}
 </ul>
 <p>The split is rarely a neat East/West line. Latitude matters too, because it moves sunrise by up to an hour across the seasons. That is why, for some observances, Seattle sides with Texas while San Jose and Los Angeles go the other way.</p>
@@ -28,6 +28,6 @@
 <ul>
 <li>Keep the date for the city you are in. That is the usual practice: a panchang is calculated for the place where you are.</li>
 <li>If you join a temple event in another city, follow the temple’s date for that event, and your own city’s date for fasting at home.</li>
-<li>For a family call to India, remember the Indian date is often a day later than yours. See <a href="{{ base }}/guides/india-vs-usa-festival-dates-{{ year }}.html">India vs North America dates</a>.</li>
+<li>For a family call to India, remember the Indian date is often a day later than yours. See <a href="{{ root }}/guides/india-vs-usa-festival-dates-{{ year }}.html">India vs North America dates</a>.</li>
 </ul>
 {% endblock %}

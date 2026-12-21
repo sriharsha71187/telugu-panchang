@@ -266,8 +266,11 @@ def main() -> None:
     made: dict[str, set] = {code: set() for code in LANGS}
 
     def page(L: dict, rel: str, tpl: str, **ctx) -> None:
-        full = (L["prefix"].strip("/") + "/" + rel).lstrip("/")
-        made[L["code"]].add(rel)
+        if ctx.get("shared_page"):
+            full = rel  # at the root whatever language it links to
+        else:
+            full = (L["prefix"].strip("/") + "/" + rel).lstrip("/")
+            made[L["code"]].add(rel)
         jobs.append((L, rel, full, tpl, ctx))
 
     n_days = (END - START).days + 1
@@ -276,26 +279,26 @@ def main() -> None:
     zone_members: dict[str, list] = {}
     for c in CITIES:
         zone_members.setdefault(split_zone(c), []).append(c)
-    te_facts = {}
+    te_facts, en_events = {}, {}
     temples = tp.load()
     shared["temple_cities"] = set(temples)
     for L in LANGS.values():
-        build_language(L, page, write, city_days, ref_days, zone_members, te_facts, temples)
+        build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples)
 
-    # shared pages in English, written once at the root (they describe the Telugu site's calculations)
-    TE = LANGS["te"]
+    # shared pages, written once at the root. The guides are about the Telugu calendar, so they link to its city pages.
+    TE, EN = LANGS["te"], LANGS["en"]
     facts, guides = te_facts["facts"], te_facts["guides"]
     for gd in guides:
         page(TE, f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
     page(TE, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
-    page(TE, "about.html", "about.html", f=facts, shared_page=True)
-    page(TE, "widget.html", "widget.html", shared_page=True,
+    page(EN, "about.html", "about.html", f=facts, shared_page=True)
+    page(EN, "widget.html", "widget.html", shared_page=True,
          city_opts=json.dumps([[c.slug, c.name] for c in CITIES], ensure_ascii=False),
          lang_opts=json.dumps([[o["code"], o["en"] if o["code"] != "en" else "English (all-India)", o["prefix"]]
                                for o in LANGS.values()], ensure_ascii=False))
-    page(TE, "methodology.html", "methodology.html", f=facts, shared_page=True)
+    page(EN, "methodology.html", "methodology.html", f=facts, shared_page=True)
     for name in ("contact", "terms", "privacy", "404"):
-        page(TE, f"{name}.html", f"{name}.html", shared_page=True)
+        page(EN, f"{name}.html", f"{name}.html", shared_page=True)
     # temple events per city, refreshed weekly by .github/workflows/temple-events.yml (English, written once)
     today = date.today().isoformat()
     week_end = (date.today() + timedelta(days=6)).isoformat()
@@ -303,8 +306,8 @@ def main() -> None:
         t = temples.get(city.slug)
         if not t:
             continue
-        obs = [e for e in te_facts["city_events"][city.slug] if today <= e["date"] <= week_end and e["kind"] != "vrat"]
-        page(TE, f"{city.slug}/temples.html", "temples.html", city=city, t=t, week=tp.by_day(t["week"]),
+        obs = [e for e in en_events[city.slug] if today <= e["date"] <= week_end and e["kind"] != "vrat"]
+        page(EN, f"{city.slug}/temples.html", "temples.html", city=city, t=t, week=tp.by_day(t["week"]),
              later=tp.by_day(t["later"]), obs=obs,
              ld=json.dumps(tp.event_ld(city, t["week"] + t["later"]), ensure_ascii=False).replace("</", "<\\/"))
 
@@ -316,13 +319,17 @@ def main() -> None:
         else:
             alt = {code: LANGS[code]["prefix"] + "/" + (rel if rel in made[code] else "") for code in LANGS}
         alt = {code: BASE_PATH + a.replace("index.html", "") for code, a in alt.items()}
+        # search engines: which address holds this page in each language, English when none fits
+        hreflang = {} if ctx.get("shared_page") else {code: alt[code] for code in LANGS if rel in made[code]}
         canonical = f"{BASE_URL}{BASE_PATH}/{full}".replace("index.html", "")
         g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base,
                  site="NRI Panchang" if ctx.get("shared_page") and not rel.startswith("guides/") else L["site"],
-                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, mu=mu_config(L["code"]))
+                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, hreflang=hreflang, mu=mu_config(L["code"]))
         write(full, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
         if not full.startswith("404"):
             urls.append(canonical)
+
+    write_redirects(write, made, {full for _, _, full, *_ in jobs})
 
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
@@ -350,6 +357,28 @@ def main() -> None:
     print(f"Built {len(urls)} pages into {OUT}")
 
 
+def write_redirects(write, made: dict, live: set) -> None:
+    """Keep the addresses from before English became the default (December 2026) working: English pages lived under
+    /english/ and Telugu pages at the root. GitHub Pages cannot send a 301, so each old address gets a small page that
+    forwards at once and names the new address as canonical, which search engines treat as a permanent move.
+    Telugu addresses that English also uses (such as /dallas-tx/) now show the English page."""
+    moves = [(f"english/{rel}", rel) for rel in made["en"]]
+    moves += [(rel, f"telugu/{rel}") for rel in made["te"] if rel not in live and f"telugu/{rel}" in live]
+    for old, new in moves:
+        path = f"{BASE_PATH}/{new}".replace("index.html", "")
+        write(old, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title>'
+                   f'<link rel="canonical" href="{BASE_URL}{path}">'
+                   f'<script>location.replace("{path}"+location.search+location.hash)</script>'
+                   f'<meta http-equiv="refresh" content="0;url={path}"></head>'
+                   f'<body><p>This page has moved to <a href="{path}">{BASE_URL}{path}</a>.</p></body></html>')
+    # calendar apps do not follow such pages, so subscribed .ics files stay at their old addresses in full
+    for city in CITIES:
+        for name in (f"telugu-calendar-{YEAR}.ics", "telugu-calendar.ics"):
+            shutil.copy(OUT / "telugu" / city.slug / name, OUT / city.slug / name)
+        for name in (f"hindu-calendar-{YEAR}.ics", "hindu-calendar.ics", "ekadashi.ics"):
+            shutil.copy(OUT / city.slug / name, OUT / "english" / city.slug / name)
+
+
 def write_widget_data(write, L, city, public, events) -> None:
     """Small month files for the embeddable widget (static/widget.js): widget/{lang}/{city}/{YYYY-MM}.json.
     Month files instead of one file per city keep each fetch to a few kilobytes and never go stale between builds."""
@@ -368,7 +397,7 @@ def write_widget_data(write, L, city, public, events) -> None:
             ensure_ascii=False, separators=(",", ":")))
 
 
-def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, temples) -> None:
+def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples) -> None:
     """Every city, festival and calendar page of one language."""
     base = BASE_PATH + L["prefix"]
     pre = L["prefix"].strip("/")
@@ -381,6 +410,8 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
     C = dict(base=base, major=major, L=L)
     by_festival: dict[str, list] = {}
     city_events = {c.slug: all_events(city_days[c.slug], c.tz, L) for c in CITIES}
+    if L["code"] == "en":
+        en_events.update(city_events)
     ref = REF_CITIES[L["ref_city"]]
     ref_events = all_events(ref_days[L["ref_city"]], ref.tz, L)
     zone_splits = {z: ins.city_splits(cs, city_events, YEAR) for z, cs in zone_members.items()}
@@ -512,7 +543,9 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
              answer=fp["answer"], native_answer=fp["native_answer"], page_title=fp["page_title"],
              prev_f=fest_pages[k - 1] if k else None, next_f=fest_pages[k + 1] if k + 1 < len(fest_pages) else None)
 
-    facts, guides = None, []
+    facts = None
+    guides = [dict(gd, slug=gd["slug"].format(year=YEAR), title=gd["title"].format(year=YEAR),
+                   desc=gd["desc"].format(year=YEAR)) for gd in GUIDES] if L["code"] in ("en", "te") else []
     if L["code"] == "te":
         # guides: facts recomputed from the engine every build
         hyd_events = ref_events
@@ -535,9 +568,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             city=by_slug, names=names, info=info,
             dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
         )
-        guides = [dict(gd, slug=gd["slug"].format(year=YEAR), title=gd["title"].format(year=YEAR),
-                       desc=gd["desc"].format(year=YEAR)) for gd in GUIDES]
-        te_facts.update(facts=facts, guides=guides, city_events=city_events)
+        te_facts.update(facts=facts, guides=guides)
     fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
     page(L, "index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
          week_city=week_city, ugadi=ugadi, guides=guides, f=facts, fest_guides=fest_guides,

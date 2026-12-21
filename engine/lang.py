@@ -1,7 +1,8 @@
 """Languages the site is published in.
 
 Each language reuses the same astronomy (engine/panchang.py) and gets its own names, labels,
-festival list and URL prefix. The Telugu site lives at the root and keeps its existing URLs.
+festival list and URL prefix. English is the default and lives at the root;
+build.py redirects the URLs from before that (Telugu at the root, English under /english/).
 
 In the published data the native-script name of anything is stored under the key "te" for every
 language (it began as the Telugu field), so templates and app.js need no per-language keys.
@@ -185,8 +186,30 @@ EN_FESTIVALS = [(slug, en, en, m, t, k) for slug, en, m, t, k in [
 ]]
 
 LANGS = {
+    "en": dict(
+        code="en", prefix="", file="hindu", en="Hindu", native="English", font="Anek Latin",
+        font_fallback="system-ui", site="Hindu Panchang", logo="Hindu Calendar", calendar="lunar", latin=True,
+        ref_city="delhi",
+        tithi=TITHI_EN, purnima="Purnima", amavasya="Amavasya", nakshatra=NAK_EN, vara=VARA_EN, month=MONTH_EN,
+        vara_alt=["Ravivara", "Somavara", "Mangalavara", "Budhavara", "Guruvara", "Shukravara", "Shanivara"],
+        masam="", strip="", adhika="Adhika", pk={"Shukla": "Shukla Paksha (waxing moon)", "Krishna": "Krishna Paksha (waning moon)"},
+        labels=dict(tithi="Tithi", nakshatra="Nakshatra", sunrise="Sunrise", sunset="Sunset", rahu="Rahu Kalam",
+                    yama="Yamagandam", gulika="Gulika Kalam", festival="Festival", festivals="", ekadashi="Ekadashi fast",
+                    ekadashi_dates="", reminder="", home_h1="", samvatsara="", pradosham="Pradosham",
+                    keep="Today's panchang, one tap away"),
+        festivals=EN_FESTIVALS, new_year=("ugadi-gudi-padwa", "Ugadi and Gudi Padwa"),
+        fest_desc="Makar Sankranti, Holi, Ram Navami, Raksha Bandhan, Janmashtami, Ganesh Chaturthi, Navratri, Dussehra, Diwali",
+        about=("Every date and time is calculated for sunrise in your city and shown in English. Months are amanta, "
+               "running from one new moon to the next as in South India, Maharashtra and Gujarat, so the dark "
+               "fortnight carries the name of the month before it, where North Indian purnimanta calendars use the "
+               "month after. Festival dates are the same either way. Ekadashi follows the Smarta rules, and each "
+               "city page compares its dates with Delhi."),
+        holi=("Holi", "Holi"), varalakshmi=None,
+        sankranti=[("lohri", "Lohri", "Lohri", -1), ("makar-sankranti", "Makar Sankranti and Pongal", "Makar Sankranti and Pongal", 0)],
+        day_before={},
+    ),
     "te": dict(
-        code="te", prefix="", file="telugu", en="Telugu", native="తెలుగు", font="Anek Telugu", font_fallback="Noto Sans Telugu",
+        code="te", prefix="/telugu", file="telugu", en="Telugu", native="తెలుగు", font="Anek Telugu", font_fallback="Noto Sans Telugu",
         site="Telugu Panchangam", logo="తెలుగు క్యాలెండర్", calendar="lunar", ref_city="hyderabad",
         tithi=TITHI_TE, purnima="పౌర్ణమి", amavasya="అమావాస్య", nakshatra=NAK_TE, vara=VARA_TE, month=MONTH_TE,
         masam=" మాసం", strip="ం", adhika="అధిక", pk={"Shukla": "శుక్ల పక్షం", "Krishna": "కృష్ణ పక్షం"},
@@ -353,28 +376,6 @@ LANGS = {
         holi=("Dhuleti (Holi)", "ધુળેટી"), varalakshmi=None,
         sankranti=[("uttarayan", "Uttarayan (Makar Sankranti)", "ઉત્તરાયણ", 0),
                    ("vasi-uttarayan", "Vasi Uttarayan", "વાસી ઉત્તરાયણ", 1)],
-        day_before={},
-    ),
-    "en": dict(
-        code="en", prefix="/english", file="hindu", en="Hindu", native="English", font="Anek Latin",
-        font_fallback="system-ui", site="Hindu Panchang", logo="Hindu Calendar", calendar="lunar", latin=True,
-        ref_city="delhi",
-        tithi=TITHI_EN, purnima="Purnima", amavasya="Amavasya", nakshatra=NAK_EN, vara=VARA_EN, month=MONTH_EN,
-        vara_alt=["Ravivara", "Somavara", "Mangalavara", "Budhavara", "Guruvara", "Shukravara", "Shanivara"],
-        masam="", strip="", adhika="Adhika", pk={"Shukla": "Shukla Paksha (waxing moon)", "Krishna": "Krishna Paksha (waning moon)"},
-        labels=dict(tithi="Tithi", nakshatra="Nakshatra", sunrise="Sunrise", sunset="Sunset", rahu="Rahu Kalam",
-                    yama="Yamagandam", gulika="Gulika Kalam", festival="Festival", festivals="", ekadashi="Ekadashi fast",
-                    ekadashi_dates="", reminder="", home_h1="", samvatsara="", pradosham="Pradosham",
-                    keep="Today's panchang, one tap away"),
-        festivals=EN_FESTIVALS, new_year=("ugadi-gudi-padwa", "Ugadi and Gudi Padwa"),
-        fest_desc="Makar Sankranti, Holi, Ram Navami, Raksha Bandhan, Janmashtami, Ganesh Chaturthi, Navratri, Dussehra, Diwali",
-        about=("Every date and time is calculated for sunrise in your city and shown in English. Months are amanta, "
-               "running from one new moon to the next as in South India, Maharashtra and Gujarat, so the dark "
-               "fortnight carries the name of the month before it, where North Indian purnimanta calendars use the "
-               "month after. Festival dates are the same either way. Ekadashi follows the Smarta rules, and each "
-               "city page compares its dates with Delhi."),
-        holi=("Holi", "Holi"), varalakshmi=None,
-        sankranti=[("lohri", "Lohri", "Lohri", -1), ("makar-sankranti", "Makar Sankranti and Pongal", "Makar Sankranti and Pongal", 0)],
         day_before={},
     ),
 }
