@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% from "_citylinks.html" import citylinks with context %}
-{% block title %}{{ site }} tomorrow in {{ city.place }}: tithi, nakshatra, rahu kalam{% if L.code == 'hi' %} (kal ka panchang){% endif %}{% endblock %}
+{% block title %}{{ L.site }} tomorrow in {{ city.place }}: tithi, nakshatra, rahu kalam{% if L.code == 'hi' %} (kal ka panchang){% endif %}{% endblock %}
 {% block desc %}Tomorrow’s {{ L.en }} panchangam for {{ city.place }}: tithi, nakshatra, rahu kalam, yamagandam, sunrise and sunset, calculated for {{ city.name }}{% if mu %}, with tomorrow’s {{ mu.name }}{% endif %}.{% endblock %}
 {% block body %}
 <div class="layout layout--rail">
