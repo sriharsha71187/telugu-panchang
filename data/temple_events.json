@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-21",
  "window_days": 35,
  "temples": {
   "vedanta-centre-adelaide": {
@@ -13,18 +13,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "shirdi-sai-samaj-netherlands": {
    "events": [
-    {
-     "title": "Annadhana Seva @ Amsterdam",
-     "start": "2026-12-19T11:30",
-     "end": "2026-12-19T20:30",
-     "all_day": false,
-     "url": "https://www.shirdisaisamaj.nl/event/annadhana-seva-amsterdam-17/",
-     "repeats": 1
-    },
     {
      "title": "Datta Jayanti on 23rd December 2026",
      "start": "2026-12-23T08:00",
@@ -42,26 +34,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "austin-hindu-temple-community-center": {
    "events": [
-    {
-     "title": "Vaikunta Ekadashi Celebrations",
-     "start": "2026-12-20T05:00",
-     "end": "2026-12-20T20:00",
-     "all_day": false,
-     "url": "https://austinhindutemple.org/event/vaikunta-ekadashi-celebrations/",
-     "repeats": 1
-    },
-    {
-     "title": "Geetha Jayanthi - Geetha Chanting",
-     "start": "2026-12-20T11:00",
-     "end": "2026-12-20T14:00",
-     "all_day": false,
-     "url": "https://austinhindutemple.org/event/geetha-jayanthi-geetha-chanting/",
-     "repeats": 1
-    },
     {
      "title": "Sri Satyanarayana Vrata",
      "start": "2026-12-23T18:00",
@@ -87,18 +63,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "trimurti-temple-devasthanam": {
    "events": [
-    {
-     "title": "Sri Lalitha Sahasranamam & Sri Vishnu Sahasranamam Parayanam",
-     "start": "2026-12-19T19:30",
-     "end": "2026-12-19T20:30",
-     "all_day": false,
-     "url": "https://www.trimurtitemple.org/product-category/services/archana/",
-     "repeats": 1
-    },
     {
      "title": "Vaikunta Ekadasi",
      "start": "2026-12-20T09:00",
@@ -172,54 +140,14 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "radha-krishna-temple-of-dallas": {
    "events": [],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "hindu-temple-canton-michigan": {
    "events": [
-    {
-     "title": "Balaji Abhishekam and Pooja",
-     "start": "2026-12-19T09:00",
-     "end": "2026-12-19T12:00",
-     "all_day": false,
-     "url": "https://www.thehindutemple.org/events/balaji-abhishekam-and-pooja/2026-12-19",
-     "repeats": 5
-    },
-    {
-     "title": "Navagraha Abhishek Puja",
-     "start": "2026-12-19T10:30",
-     "end": "2026-12-19T12:00",
-     "all_day": false,
-     "url": "https://www.thehindutemple.org/events/navagraha-abhishek-puja--313/2026-12-19",
-     "repeats": 1
-    },
-    {
-     "title": "Gita Jayanti Celebrations",
-     "start": "2026-12-19T14:30",
-     "end": "2026-12-19T17:30",
-     "all_day": false,
-     "url": "https://www.thehindutemple.org/events/gita-jayanti-celebrations--314/2026-12-19",
-     "repeats": 1
-    },
-    {
-     "title": "Bhajan and Sankeertan",
-     "start": "2026-12-20T10:00",
-     "end": "2026-12-20T12:00",
-     "all_day": false,
-     "url": "https://www.thehindutemple.org/events/bhajan-and-sankeertan/2026-12-20",
-     "repeats": 5
-    },
-    {
-     "title": "Enrichment Class - Math",
-     "start": "2026-12-20T16:00",
-     "end": "2026-12-20T18:00",
-     "all_day": false,
-     "url": "https://www.thehindutemple.org/events/enrichment-class-math/2026-12-20",
-     "repeats": 1
-    },
     {
      "title": "Shiva Pooja/Rudrabhishekam",
      "start": "2026-12-21T19:00",
@@ -266,7 +194,23 @@
      "end": "2026-12-25T20:00",
      "all_day": false,
      "url": "https://www.thehindutemple.org/events/lalitha-sahasranama-chanting/2026-12-25",
-     "repeats": 4
+     "repeats": 5
+    },
+    {
+     "title": "Balaji Abhishekam and Pooja",
+     "start": "2026-12-26T09:00",
+     "end": "2026-12-26T12:00",
+     "all_day": false,
+     "url": "https://www.thehindutemple.org/events/balaji-abhishekam-and-pooja/2026-12-26",
+     "repeats": 5
+    },
+    {
+     "title": "Bhajan and Sankeertan",
+     "start": "2026-12-27T10:00",
+     "end": "2026-12-27T12:00",
+     "all_day": false,
+     "url": "https://www.thehindutemple.org/events/bhajan-and-sankeertan/2026-12-27",
+     "repeats": 5
     },
     {
      "title": "New year Celebrations - Sundarakand Path",
@@ -285,7 +229,7 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "sai-datta-peetham": {
    "events": [
@@ -298,52 +242,12 @@
      "repeats": 1
     },
     {
-     "title": "Abhishekam to Kanchi Kamakshi Mata & Lalitha Matha Followed by Lalitha Sahasra Nama Parayana",
-     "start": "2026-12-18T18:30",
-     "end": "2026-12-18T20:30",
-     "all_day": false,
-     "url": "",
-     "repeats": 6
-    },
-    {
-     "title": "Sri Venkateswara Swamy Suprabhatam",
-     "start": "2026-12-19T07:30",
-     "end": "2026-12-19T08:00",
-     "all_day": false,
-     "url": "",
-     "repeats": 5
-    },
-    {
-     "title": "Abhishekam to Sri Venkateswara Swamy",
-     "start": "2026-12-19T09:00",
-     "end": "2026-12-19T10:00",
-     "all_day": false,
-     "url": "",
-     "repeats": 5
-    },
-    {
-     "title": "Taila Abhishekam to Saniswara Swamy",
-     "start": "2026-12-19T10:15",
-     "end": "2026-12-19T11:15",
-     "all_day": false,
-     "url": "",
-     "repeats": 5
-    },
-    {
-     "title": "Hanuman Archana followed by Hanuman Chalisa Parayana (3 times)",
-     "start": "2026-12-19T19:30",
-     "end": "2026-12-19T20:30",
-     "all_day": false,
-     "url": "",
-     "repeats": 5
-    },
-    {
      "title": "Abhishekam to Baba & Dattaparampara",
      "start": "2026-12-20T08:00",
      "end": "2026-12-20T09:00",
      "all_day": false,
      "url": "",
-     "repeats": 5
+     "repeats": 6
     },
     {
      "title": "Abhishekam to Heramba Ganapahi",
@@ -351,7 +255,7 @@
      "end": "2026-12-20T20:00",
      "all_day": false,
      "url": "",
-     "repeats": 5
+     "repeats": 6
     },
     {
      "title": "Abhishekam to Pancha Mukha Siva",
@@ -418,6 +322,46 @@
      "repeats": 5
     },
     {
+     "title": "Abhishekam to Kanchi Kamakshi Mata & Lalitha Matha Followed by Lalitha Sahasra Nama Parayana",
+     "start": "2026-12-25T18:30",
+     "end": "2026-12-25T20:30",
+     "all_day": false,
+     "url": "",
+     "repeats": 5
+    },
+    {
+     "title": "Sri Venkateswara Swamy Suprabhatam",
+     "start": "2026-12-26T07:30",
+     "end": "2026-12-26T08:00",
+     "all_day": false,
+     "url": "",
+     "repeats": 5
+    },
+    {
+     "title": "Abhishekam to Sri Venkateswara Swamy",
+     "start": "2026-12-26T09:00",
+     "end": "2026-12-26T10:00",
+     "all_day": false,
+     "url": "",
+     "repeats": 5
+    },
+    {
+     "title": "Taila Abhishekam to Saniswara Swamy",
+     "start": "2026-12-26T10:15",
+     "end": "2026-12-26T11:15",
+     "all_day": false,
+     "url": "",
+     "repeats": 5
+    },
+    {
+     "title": "Hanuman Archana followed by Hanuman Chalisa Parayana (3 times)",
+     "start": "2026-12-26T19:30",
+     "end": "2026-12-26T20:30",
+     "all_day": false,
+     "url": "",
+     "repeats": 5
+    },
+    {
      "title": "Abhishekam to Hanuman Followed by Hanuman Chalisa 3 times",
      "start": "2026-12-29T18:30",
      "end": "2026-12-29T20:00",
@@ -426,34 +370,10 @@
      "repeats": 4
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "bhakti-marga-ranga-narasimha-temple": {
    "events": [
-    {
-     "title": "ATMA KRIYA YOGA -KURSSI – TAMPERE",
-     "start": "2026-12-18T16:00",
-     "end": "2026-12-20T16:00",
-     "all_day": false,
-     "url": "https://bhaktimarga.fi/event/atma-kriya-yoga-kurssi-tampere/",
-     "repeats": 1
-    },
-    {
-     "title": "OM CHANTING – MÄNTSÄLÄ",
-     "start": "2026-12-18T17:00",
-     "end": "2026-12-18T18:00",
-     "all_day": false,
-     "url": "https://bhaktimarga.fi/event/om-chanting-mantsala/2026-12-18/",
-     "repeats": 2
-    },
-    {
-     "title": "TÄYDENKUUN AJAN MAHA ABHISHEKAM – MÄNTSÄLÄ",
-     "start": "2026-12-18T18:00",
-     "end": "2026-12-18T20:00",
-     "all_day": false,
-     "url": "https://bhaktimarga.fi/event/taydenkuun-ajan-maha-abhishekam-mantsala/2026-12-18/",
-     "repeats": 2
-    },
     {
      "title": "OM CHANTING – IISALMI",
      "start": "2026-12-20T12:00",
@@ -541,9 +461,25 @@
      "all_day": false,
      "url": "https://bhaktimarga.fi/event/om-chanting-joensuu-3/2027-01-19/",
      "repeats": 1
+    },
+    {
+     "title": "OM CHANTING – MÄNTSÄLÄ",
+     "start": "2027-01-22T17:00",
+     "end": "2027-01-22T18:00",
+     "all_day": false,
+     "url": "https://bhaktimarga.fi/event/om-chanting-mantsala/2027-01-22/",
+     "repeats": 1
+    },
+    {
+     "title": "TÄYDENKUUN AJAN MAHA ABHISHEKAM – MÄNTSÄLÄ",
+     "start": "2027-01-22T18:00",
+     "end": "2027-01-22T20:00",
+     "all_day": false,
+     "url": "https://bhaktimarga.fi/event/taydenkuun-ajan-maha-abhishekam-mantsala/2027-01-22/",
+     "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "iskcon-of-houston-temple-and-cultural-ce": {
    "events": [
@@ -596,34 +532,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "bhakti-marga-sri-vigna-haram-lakshmi-nar": {
    "events": [
-    {
-     "title": "Fim de Semana Especial | Gita Jayanti",
-     "start": "2026-12-18T08:00",
-     "end": "2026-12-20T16:00",
-     "all_day": false,
-     "url": "https://bhaktimarga.pt/evento/fim-de-semana-especial-gita-jayanti/",
-     "repeats": 1
-    },
-    {
-     "title": "Curso de SatyaNarayana Vrata Puja",
-     "start": "2026-12-19T09:30",
-     "end": "2026-12-20T18:00",
-     "all_day": false,
-     "url": "https://bhaktimarga.pt/evento/curso-de-satyanarayana-vrata-puja-2/",
-     "repeats": 1
-    },
-    {
-     "title": "Orações Semanais - Domingo",
-     "start": "2026-12-20T09:00",
-     "end": "2026-12-20T12:00",
-     "all_day": false,
-     "url": "https://bhaktimarga.pt/evento/rituais-oracoes-semanais-domingo-12-2/2026-12-20/",
-     "repeats": 4
-    },
     {
      "title": "Bhagavad Gita Express",
      "start": "2026-12-23T07:10",
@@ -646,7 +558,7 @@
      "end": "2026-12-25T22:00",
      "all_day": false,
      "url": "https://bhaktimarga.pt/evento/rituais-oracoes-semanais-sexta-feira-12-2/2026-12-25/",
-     "repeats": 3
+     "repeats": 4
     },
     {
      "title": "Aprender as orações da Bhakti Marga - ONLINE",
@@ -654,7 +566,7 @@
      "end": "2026-12-26T09:45",
      "all_day": false,
      "url": "https://bhaktimarga.pt/evento/aprender-as-oracoes-da-bhakti-marga-online/2026-12-26/",
-     "repeats": 3
+     "repeats": 4
     },
     {
      "title": "Yajna a Maha-Lakshmi (Ashram)",
@@ -662,6 +574,14 @@
      "end": "2026-12-26T18:30",
      "all_day": false,
      "url": "https://bhaktimarga.pt/evento/yajna-a-maha-lakshmi-ashram-12-2/2026-12-26/",
+     "repeats": 4
+    },
+    {
+     "title": "Orações Semanais - Domingo",
+     "start": "2026-12-27T09:00",
+     "end": "2026-12-27T12:00",
+     "all_day": false,
+     "url": "https://bhaktimarga.pt/evento/rituais-oracoes-semanais-domingo-12-2/2026-12-27/",
      "repeats": 3
     },
     {
@@ -673,7 +593,7 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "international-society-for-krishna-consci-2": {
    "events": [
@@ -686,7 +606,7 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "shirdi-sai-sansthan": {
    "events": [
@@ -705,9 +625,17 @@
      "all_day": true,
      "url": "https://shirdisaimelbourne.org.au/events/new-year-celebrations-2027/",
      "repeats": 1
+    },
+    {
+     "title": "MAKARA VILLAKKU",
+     "start": "2027-01-09",
+     "end": "2027-01-09",
+     "all_day": true,
+     "url": "https://shirdisaimelbourne.org.au/events/makara-villakku-2027/",
+     "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "sri-vakrathunda-vinayagar-temple": {
    "events": [
@@ -862,9 +790,17 @@
      "all_day": true,
      "url": "",
      "repeats": 1
+    },
+    {
+     "title": "Thai Poosam",
+     "start": "2027-01-23",
+     "end": "2027-01-23",
+     "all_day": true,
+     "url": "",
+     "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "iskcon-new-york-city-hare-krishna-center": {
    "events": [
@@ -885,25 +821,25 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "shri-shirdi-sai-baba-temple": {
    "events": [
     {
-     "title": "Sai Sathya Vritha Katha",
-     "start": "2026-12-18T19:00",
-     "end": "2026-12-18T20:00",
+     "title": "Annadan",
+     "start": "2026-12-20T10:00",
+     "end": "2026-12-20T12:00",
      "all_day": false,
-     "url": "https://dwarakamaishirdi.org/event/sai-sathya-vritha-katha-48/",
-     "repeats": 1
+     "url": "https://dwarakamaishirdi.org/event/annadan-167/",
+     "repeats": 12
     },
     {
-     "title": "Vikunta Ekadasi",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "all_day": true,
-     "url": "https://dwarakamaishirdi.org/event/vikunta-ekadasi/",
-     "repeats": 1
+     "title": "Abhishek at 10 AM",
+     "start": "2026-12-20T10:00",
+     "end": "2026-12-20T10:30",
+     "all_day": false,
+     "url": "https://dwarakamaishirdi.org/event/abhishek-310-13/",
+     "repeats": 11
     },
     {
      "title": "Pradosham",
@@ -938,26 +874,10 @@
      "repeats": 2
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "siva-vishnu-temple-of-ottawa": {
    "events": [
-    {
-     "title": "Thiruvempavai 2026 – Margazhi Special Puja",
-     "start": "2026-12-16T06:00",
-     "end": "2026-12-23T08:30",
-     "all_day": false,
-     "url": "https://www.sivavishnutemple.com/events/2026/12/thiruvempavai-2026-margazhi-special-puja",
-     "repeats": 1
-    },
-    {
-     "title": "VAIKUNTA EKADASI 2026",
-     "start": "2026-12-20T05:30",
-     "end": "2026-12-20T12:30",
-     "all_day": false,
-     "url": "https://www.sivavishnutemple.com/events/2026/12/vaikunta-ekadasi-2026",
-     "repeats": 1
-    },
     {
      "title": "Arudhra Dharshan 2026 – Thiruvathirai Celebration",
      "start": "2026-12-24T06:00",
@@ -967,18 +887,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "iskcon-philadelphia": {
    "events": [
-    {
-     "title": "Advent of Srimad Bhagavata Gita",
-     "start": "2026-12-20T16:30",
-     "end": "2026-12-20T18:00",
-     "all_day": false,
-     "url": "https://www.iskconphiladelphia.com/events/advent-of-srimad-bhagavata-gita",
-     "repeats": 1
-    },
     {
      "title": "Srila Bhaktisiddhanta Disappearance Day",
      "start": "2026-12-27T10:30",
@@ -988,18 +900,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "bharatiya-ekta-mandir": {
    "events": [
-    {
-     "title": "Sunday Mahaprasad",
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "all_day": true,
-     "url": "https://www.ektamandiraz.org/events/sunday-mahaprashad",
-     "repeats": 1
-    },
     {
      "title": "Hanuman Chalisa",
      "start": "2026-12-22",
@@ -1014,6 +918,14 @@
      "end": "2026-12-27",
      "all_day": true,
      "url": "https://www.ektamandiraz.org/events/sundarakand",
+     "repeats": 1
+    },
+    {
+     "title": "Sunday Mahaprasad",
+     "start": "2026-12-27",
+     "end": "2026-12-27",
+     "all_day": true,
+     "url": "https://www.ektamandiraz.org/events/sunday-mahaprashad",
      "repeats": 1
     },
     {
@@ -1033,18 +945,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "hindu-temple-of-arizona": {
    "events": [
-    {
-     "title": "Venkateswara Swami Puja",
-     "start": "2026-12-19T10:00",
-     "end": "2026-12-19T12:00",
-     "all_day": false,
-     "url": "https://hindutempleaz.org/event/venkateswara-swami-puja/2026-12-19/",
-     "repeats": 5
-    },
     {
      "title": "Balaji and Krishan Ji Puja",
      "start": "2026-12-20T11:00",
@@ -1070,12 +974,20 @@
      "repeats": 1
     },
     {
+     "title": "Venkateswara Swami Puja",
+     "start": "2026-12-26T10:00",
+     "end": "2026-12-26T12:00",
+     "all_day": false,
+     "url": "https://hindutempleaz.org/event/venkateswara-swami-puja/2026-12-26/",
+     "repeats": 5
+    },
+    {
      "title": "Shiv Ji Puja",
      "start": "2026-12-27T11:00",
      "end": "2026-12-27T12:30",
      "all_day": false,
      "url": "https://hindutempleaz.org/event/shiv-ji-puja/2026-12-27/",
-     "repeats": 1
+     "repeats": 2
     },
     {
      "title": "Sri Ram Parivar Puja",
@@ -1102,11 +1014,11 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "shirdi-sai-parivaar": {
    "events": [],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "sri-layan-sithi-vinayagar-temple": {
    "events": [
@@ -1271,39 +1183,23 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "vedic-culture-hindu-temple": {
    "events": [
     {
      "title": "Sunday Satsang – Regular Program",
-     "start": "2026-12-20T11:00",
-     "end": "2026-12-20T15:00",
+     "start": "2026-12-27T11:00",
+     "end": "2026-12-27T15:00",
      "all_day": false,
      "url": "https://stuttgart-hindutemple.org/event/sunday-satsang-regular-program/",
      "repeats": 5
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "sydney-murugan-temple": {
    "events": [
-    {
-     "title": "Thiruvempavai 4th day",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "all_day": true,
-     "url": "https://www.sydneymurugan.org.au/event/thiruvempavai-4th-day/",
-     "repeats": 1
-    },
-    {
-     "title": "Thiruvempavai 5th day Swarkvayel Ekathasi Viratham",
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "all_day": true,
-     "url": "https://www.sydneymurugan.org.au/event/thiruvempavai-5th-day-swarkvayel-ekathasi-viratham/",
-     "repeats": 1
-    },
     {
      "title": "Thiruvempavai 6th day Karthikai Viratham Prathosa Viratham",
      "start": "2026-12-21",
@@ -1439,9 +1335,25 @@
      "all_day": true,
      "url": "https://www.sydneymurugan.org.au/event/pooranai-viratham-6/",
      "repeats": 1
+    },
+    {
+     "title": "Thai Poosam",
+     "start": "2027-01-23",
+     "end": "2027-01-23",
+     "all_day": true,
+     "url": "https://www.sydneymurugan.org.au/event/thai-poosam/",
+     "repeats": 1
+    },
+    {
+     "title": "Ehathina Eladcharchanai",
+     "start": "2027-01-24",
+     "end": "2027-01-24",
+     "all_day": true,
+     "url": "https://www.sydneymurugan.org.au/event/ehathina-eladcharchanai/",
+     "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "hindu-sabha-mandir": {
    "events": [
@@ -1486,42 +1398,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "vishnu-mandir": {
    "events": [
-    {
-     "title": "Durga Puja",
-     "start": "2026-12-18T18:00",
-     "end": "2026-12-18T19:30",
-     "all_day": false,
-     "url": "https://vishnumandir.com/events/durga-puja/2026-12-18/",
-     "repeats": 6
-    },
-    {
-     "title": "Shiv and Navagraha Puja",
-     "start": "2026-12-19T09:00",
-     "end": "2026-12-19T10:00",
-     "all_day": false,
-     "url": "https://vishnumandir.com/events/shiv-and-navagraha-puja/2026-12-19/",
-     "repeats": 5
-    },
-    {
-     "title": "Ayyapa Puja",
-     "start": "2026-12-19T10:00",
-     "end": "2026-12-19T12:00",
-     "all_day": false,
-     "url": "https://vishnumandir.com/events/ayyapa-puja/2026-12-19/",
-     "repeats": 5
-    },
-    {
-     "title": "Hanuman Chalisa and Aarti",
-     "start": "2026-12-19T18:30",
-     "end": "2026-12-19T19:30",
-     "all_day": false,
-     "url": "https://vishnumandir.com/events/hanuman-chalisa-and-aarti/2026-12-19/",
-     "repeats": 5
-    },
     {
      "title": "Mokshada Ekadashi",
      "start": "2026-12-20",
@@ -1552,7 +1432,7 @@
      "end": "2026-12-20T12:00",
      "all_day": false,
      "url": "https://vishnumandir.com/events/pujas-followed-by-lunch/2026-12-20/",
-     "repeats": 5
+     "repeats": 6
     },
     {
      "title": "Shiv Puja, Shivling Abhishek & Meditation",
@@ -1611,6 +1491,38 @@
      "repeats": 1
     },
     {
+     "title": "Durga Puja",
+     "start": "2026-12-25T18:00",
+     "end": "2026-12-25T19:30",
+     "all_day": false,
+     "url": "https://vishnumandir.com/events/durga-puja/2026-12-25/",
+     "repeats": 5
+    },
+    {
+     "title": "Shiv and Navagraha Puja",
+     "start": "2026-12-26T09:00",
+     "end": "2026-12-26T10:00",
+     "all_day": false,
+     "url": "https://vishnumandir.com/events/shiv-and-navagraha-puja/2026-12-26/",
+     "repeats": 5
+    },
+    {
+     "title": "Ayyapa Puja",
+     "start": "2026-12-26T10:00",
+     "end": "2026-12-26T12:00",
+     "all_day": false,
+     "url": "https://vishnumandir.com/events/ayyapa-puja/2026-12-26/",
+     "repeats": 5
+    },
+    {
+     "title": "Hanuman Chalisa and Aarti",
+     "start": "2026-12-26T18:30",
+     "end": "2026-12-26T19:30",
+     "all_day": false,
+     "url": "https://vishnumandir.com/events/hanuman-chalisa-and-aarti/2026-12-26/",
+     "repeats": 5
+    },
+    {
      "title": "Jalarambapa Bhajans",
      "start": "2026-12-27T16:00",
      "end": "2026-12-27T17:00",
@@ -1624,6 +1536,14 @@
      "end": "2026-12-31",
      "all_day": true,
      "url": "https://vishnumandir.com/events/december-2026-new-years-eve/",
+     "repeats": 1
+    },
+    {
+     "title": "2026–2027 HUMANITARIAN EDUCATION INITIATIVE",
+     "start": "2026-12-31",
+     "end": "2026-12-31",
+     "all_day": true,
+     "url": "https://vishnumandir.com/events/2026-2027-humanitarian-education-initiative/",
      "repeats": 1
     },
     {
@@ -1747,18 +1667,10 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "rajdhani-mandir": {
    "events": [
-    {
-     "title": "Swamy Ayyappa Puja – Ayyappa Pooja & Abhishekam",
-     "start": "2026-12-19T06:00",
-     "end": "2026-12-19T08:00",
-     "all_day": false,
-     "url": "https://rajdhanimandir.org/event/swamy-ayyappa-puja-ayyappa-pooja-abhishekam-11/",
-     "repeats": 3
-    },
     {
      "title": "Vaikuntha Ekadasi Celebrations",
      "start": "2026-12-20",
@@ -1800,6 +1712,14 @@
      "repeats": 1
     },
     {
+     "title": "Swamy Ayyappa Puja – Ayyappa Pooja & Abhishekam",
+     "start": "2027-01-02T06:00",
+     "end": "2027-01-02T08:00",
+     "all_day": false,
+     "url": "https://rajdhanimandir.org/event/swamy-ayyappa-puja-ayyappa-pooja-abhishekam-12/",
+     "repeats": 2
+    },
+    {
      "title": "Sadabahaar Senior Group Meeting",
      "start": "2027-01-03T11:00",
      "end": "2027-01-03T14:00",
@@ -1824,7 +1744,7 @@
      "repeats": 2
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "sri-siva-vishnu-temple": {
    "events": [
@@ -1845,11 +1765,27 @@
      "repeats": 1
     },
     {
+     "title": "Dhattatreya Jayanthi",
+     "start": "2026-12-23T10:00",
+     "end": "2026-12-23T17:00",
+     "all_day": false,
+     "url": "https://ssvt.org/event/dhattatreya-jayanthi/",
+     "repeats": 1
+    },
+    {
      "title": "Arudra Dharshanam",
      "start": "2026-12-24T06:00",
      "end": "2026-12-24T17:00",
      "all_day": false,
      "url": "https://ssvt.org/event/arudra-dharshanam/",
+     "repeats": 1
+    },
+    {
+     "title": "New Year Day 2027",
+     "start": "2027-01-01",
+     "end": "2027-01-01",
+     "all_day": true,
+     "url": "https://ssvt.org/event/new-year-day-2027/",
      "repeats": 1
     },
     {
@@ -1861,7 +1797,7 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   },
   "shiva-temple": {
    "events": [
@@ -1898,7 +1834,7 @@
      "repeats": 1
     }
    ],
-   "fetched": "2026-12-19"
+   "fetched": "2026-12-21"
   }
  }
 }
