@@ -9,12 +9,14 @@
 {% elif p.kind == "long" %}Take {{ p.leave|length }} day{{ "s" if p.leave|length > 1 }} off ({% for d in p.leave %}{{ d|short }}{{ ", " if not loop.last }}{% endfor %}): {{ p.length }} days in a row, {{ p.start|md }} to {{ p.end|md }}.
 {% else %}{{ "Midweek" if p.leave|length == 1 else "Weekdays" }}: {{ p.leave|length }} day{{ "s" if p.leave|length > 1 }} off for the festival itself.{% endif %}
 {%- endmacro %}
+{% from "_share.html" import share %}
 {% block title %}{{ L.en }} festival long weekends {{ year }} in {{ city.name }}: plan your leave | {{ site }}{% endblock %}
 {% block desc %}{{ L.en }} festivals in {{ year }} that fall on a weekend in {{ city.name }}, and the ones that become a 3 or 4 day weekend with one or two days off.{% endblock %}
 {% block body %}
 <div class="page-head">
   <h1>{{ L.en }} festival long weekends {{ year }} in {{ city.name }}</h1>
   <p class="lead">In {{ city.name }}, {{ n_fest.weekend }} of {{ n_fest.all }} festivals fall on a weekend in {{ year }}, and {{ n_fest.long }} more give you a long weekend for a day or two off. Dates are for {{ city.name }}’s own sunrise, so some differ from India.</p>
+  {{ share(L.en ~ ' festival long weekends ' ~ year ~ ' in ' ~ city.name ~ ': ' ~ n_fest.weekend ~ ' festivals fall on a weekend, and ' ~ n_fest.long ~ ' more make a long weekend with a day or two off', canonical, 'weekends') }}
 </div>
 <section class="section">
   <h2>Best long weekends</h2>

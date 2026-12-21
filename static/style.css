@@ -300,6 +300,13 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .leaf-tomorrow b { color: var(--ink); }
 .leaf-share { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: var(--space-md); border-bottom: 2px dashed var(--rule); }
 .leaf-share .btn { flex: 1 1 auto; white-space: nowrap; justify-content: center; font: 700 var(--text-sm)/1.2 var(--font-te); cursor: pointer; padding-inline: var(--space-md); transition: background-color var(--dur); }
+/* the same buttons on festival, guide, calendar and list pages (templates/_share.html) */
+.share { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block: var(--space-md); }
+.share .btn { justify-content: center; font: 700 var(--text-sm)/1.2 var(--font-te); cursor: pointer; padding-inline: var(--space-md); transition: background-color var(--dur); }
+@media (max-width: 29.99rem) { .share .btn { flex: 1 1 auto; } }
+/* share.js marks browsers that have a share sheet; the rest get "Copy link" */
+.share-sheet, .can-share .share-copy { display: none; }
+.can-share .share-sheet { display: inline; }
 .btn--wa { background: var(--green); border-color: var(--green); color: var(--leaf); }
 .btn--wa:hover { background: var(--ink); border-color: var(--ink); color: var(--leaf); }
 .btn--quiet { background: var(--leaf); color: var(--ink); }

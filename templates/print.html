@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_citylinks.html" import citylinks with context %}
+{% from "_share.html" import share %}
 {% block title %}Printable {{ L.en }} Calendar {{ year }} for {{ city.name }}: festivals and Ekadashi | {{ site }}{% endblock %}
 {% block desc %}A one-page {{ year }} {{ L.en }} calendar for {{ city.place }}, with every festival, Ekadashi, Purnima and Amavasya. Print it or save it as a PDF.{% endblock %}
 {% block body %}
@@ -7,6 +8,7 @@
   <h1>{{ L.en }} calendar {{ year }}, {{ city.name }} {% if L.labels.samvatsara %}<span class="te" lang="{{ L.code }}">{{ samvatsara }} {{ L.labels.samvatsara }}</span>{% endif %}</h1>
   <p class="sub">Festivals, Ekadashi, Purnima and Amavasya for sunrise in {{ city.name }}. From nripanchang.com</p>
   <p class="gap-md no-print"><button type="button" class="btn btn--primary" onclick="window.print()" data-ev="print_calendar">Print or save as PDF</button></p>
+  {{ share('Printable ' ~ year ~ ' ' ~ L.en ~ ' calendar for ' ~ city.name ~ ', with every festival and Ekadashi', canonical, 'print') }}
 </div>
 <div class="yearlist">
 {% for m in months %}<section class="ym">

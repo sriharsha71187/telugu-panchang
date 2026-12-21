@@ -8,6 +8,7 @@
     <small>{{ r.temple.name }}{% if r.repeats > 1 %} · also on {{ r.repeats - 1 }} more {{ 'day' if r.repeats == 2 else 'days' }} this month{% endif %}</small></span>
 </li>
 {%- endmacro %}
+{% from "_share.html" import share %}
 {% block title %}Hindu temple events in {{ city.name }} this week | {{ site }}{% endblock %}
 {% block desc %}What is on at Hindu temples in and around {{ city.name }} this week: pujas, festivals and programs from the temples’ own calendars, updated every week, with addresses and links.{% endblock %}
 {% block head %}{% if ld != '[]' %}<script type="application/ld+json">{{ ld|safe }}</script>{% endif %}{% endblock %}
@@ -17,6 +18,7 @@
     <h1>Temple events in {{ city.name }}</h1>
     <p class="lead">What is on at Hindu temples in and around {{ city.name }}, taken from each temple’s own published calendar{% if t.updated %} and updated every week (last on {{ t.updated|long }}){% endif %}.</p>
     <p class="sub">Times are local. Temples change plans, so check the temple’s page before you go.</p>
+    {{ share('Hindu temple events in and around ' ~ city.name ~ ', updated every week', canonical, 'temples') }}
 
     {% if obs %}
     <section class="section" aria-labelledby="obs-h">

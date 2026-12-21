@@ -2,12 +2,14 @@
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard with context %}
 {% from "_citylinks.html" import citylinks, remind with context %}
+{% from "_share.html" import share %}
 {% block title %}Ekadashi Dates {{ year }} in {{ city.place }} | {{ site }}{% endblock %}
 {% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, calculated for sunrise in {{ city.place }}. Dates abroad can differ from India.{% endblock %}
 {% block body %}
 <div class="page-head">
   <h1>Ekadashi {{ year }} in {{ city.name }}{% if L.labels.ekadashi_dates %} <span class="te" lang="{{ L.code }}">{{ L.labels.ekadashi_dates }}</span>{% endif %}</h1>
   <p class="lead">Smarta Ekadashi dates for sunrise in {{ city.name }}. Some Vaishnava and ISKCON communities fast a day later in a few months.</p>
+  {{ share('Ekadashi ' ~ year ~ ' dates in ' ~ city.name ~ ', calculated for local sunrise', canonical, 'ekadashi') }}
 </div>
 <div class="cards cards--2">{% for e in items %}{{ datecard(e, e.note) }}{% endfor %}</div>
 {{ ad('leader', 'ekadashi-end') }}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
+{% from "_share.html" import share %}
 {% block title %}{{ guide.title }} | {{ site }}{% endblock %}
 {% block desc %}{{ guide.desc }}{% endblock %}
 {% block body %}
@@ -9,9 +10,11 @@
     <h1 class="page-title page-title--s">{{ guide.title }}</h1>
     <p class="lead gap-md">{% block lead %}{% endblock %}</p>
     <p class="byline">Dates and times in this guide are calculated by this site’s own engine for each city. <a href="{{ root }}/methodology.html">How we calculate</a>.</p>
+    {{ share(guide.title ~ '\n' ~ guide.desc, canonical, 'guide') }}
     <div class="prose">
 {% block article %}{% endblock %}
     </div>
+    {{ share(guide.title ~ '\n' ~ guide.desc, canonical, 'guide_end') }}
     <section class="section">
       <h2>Today’s panchangam in your city</h2>
       <div class="chips">{% for c in cities %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div>

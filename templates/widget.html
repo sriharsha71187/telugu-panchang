@@ -1,9 +1,11 @@
 {% extends "base.html" %}
+{% from "_share.html" import share %}
 {% block title %}Free panchang widget for temple and community websites | {{ site }}{% endblock %}
 {% block desc %}Show today’s tithi, nakshatra, sunrise and Rahu Kalam for your city on your temple or association website. Free, one line of code, in 7 languages, updated every day.{% endblock %}
 {% block body %}
 <h1 class="page-title page-title--s">Free panchang widget for your temple’s website</h1>
 <p class="lead">Show today’s tithi, nakshatra, sunrise, sunset, Rahu Kalam and the next festival for your city, calculated for your city’s own sunrise. Paste two lines of code once and it updates itself every day.</p>
+{{ share('Free panchang widget for temple and community websites, in ' ~ langs|length ~ ' languages', canonical, 'widget') }}
 <div class="wg-builder gap-lg">
   <div>
     <label for="wg-lang">Language</label>
