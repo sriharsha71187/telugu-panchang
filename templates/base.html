@@ -10,9 +10,10 @@
 <meta name="description" content="{% block desc %}{{ L.en }} panchangam, festival dates and Ekadashi dates calculated for cities in the USA, Canada, the UK, Europe, Australia, the Gulf and Singapore.{% endblock %}">
 <meta name="theme-color" content="#f4c247">
 <link rel="manifest" href="{{ root }}/manifest.webmanifest">
-<link rel="icon" href="{{ root }}/icons/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="{{ root }}/icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Panchangam">
+<link rel="icon" href="{{ root }}/icons/nri-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{{ root }}/icons/nri-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="{{ root }}/icons/nri-180.png">
+<meta name="apple-mobile-web-app-title" content="NRI Panchang">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ canonical }}">
 {% if hreflang|length > 1 %}{% for code, href in hreflang.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ base_url }}{{ href }}">
@@ -23,7 +24,7 @@
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{{ self.desc() }}">
 <meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ base_url }}{{ root }}/icons/icon-512.png">
+<meta property="og:image" content="{{ base_url }}{{ root }}/icons/nri-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
@@ -54,7 +55,7 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
 <body>
 <header class="top">
   <div class="container">
-    <a class="logo" href="{{ base }}/"><b lang="{{ L.code }}">{{ L.logo }}</b><span>{{ L.site }} for your city abroad</span></a>
+    <a class="logo" href="{{ base }}/"><b>{{ site }}</b>{% if L.code == "en" %}<span>{{ L.logo }} for your city abroad</span>{% else %}<span lang="{{ L.code }}">{{ L.logo }}</span>{% endif %}</a>
     <nav aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav>
     <nav class="langs" aria-label="Language">{% for o in langs %}<a href="{{ alt[o.code] }}" lang="{{ o.code }}" hreflang="{{ o.code }}"{% if o.code == L.code %} aria-current="true"{% endif %} data-ev="lang_switch" data-kind="{{ o.code }}" style="font-family:'{{ o.font }}',sans-serif">{{ o.native }}</a>{% endfor %}</nav>
     <label class="sr-only" for="citypick">Your city</label>

@@ -2,7 +2,7 @@
 {% from "base.html" import ad with context %}
 {% from "cards.html" import datecard with context %}
 {% from "_diff.html" import differentiators with context %}
-{% block title %}{{ L.en }} Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf: daily panchangam, festivals, Ekadashi | {{ site }}{% endblock %}
+{% block title %}{% if L.code == "en" %}{{ site }}: {{ L.en }} Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf{% else %}{{ L.en }} Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf: daily panchangam, festivals, Ekadashi | {{ site }}{% endif %}{% endblock %}
 {% block body %}
 <div class="layout">
   <div>

@@ -318,7 +318,7 @@ var PANCHANG = (function () {
             try { localStorage.setItem("panchang-notify", c.slug); } catch (e) {}
             city.on = true;
             if (reg.active) reg.active.postMessage(city);
-            reg.showNotification("Reminders on for " + c.name, { body: "We’ll remind you of Ekadashi and festival days.", icon: ROOT + "/icons/icon-192.png", tag: "panchang-welcome" });
+            reg.showNotification("Reminders on for " + c.name, { body: "We’ll remind you of Ekadashi and festival days.", icon: ROOT + "/icons/nri-192.png", tag: "panchang-welcome" });
             done(periodic);
           });
         });

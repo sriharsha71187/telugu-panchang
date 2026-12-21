@@ -36,6 +36,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "site"
 BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
+SITE = "NRI Panchang"  # the site's name in every language
 YEAR = int(os.environ.get("YEAR", "2027"))
 # AdSense publisher id ("ca-pub-..."): loads the AdSense script in <head> (site verification, review) and writes ads.txt.
 ADS_CLIENT = "ca-pub-3038855108658252"
@@ -323,7 +324,7 @@ def main() -> None:
         hreflang = {} if ctx.get("shared_page") else {code: alt[code] for code in LANGS if rel in made[code]}
         canonical = f"{BASE_URL}{BASE_PATH}/{full}".replace("index.html", "")
         g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base,
-                 site="NRI Panchang" if ctx.get("shared_page") and not rel.startswith("guides/") else L["site"],
+                 site=SITE,
                  pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, hreflang=hreflang, mu=mu_config(L["code"]))
         write(full, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
         if not full.startswith("404"):
@@ -336,15 +337,16 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
     shutil.copy(ROOT / "static" / "share.js", OUT / "share.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
+    shutil.copy(ROOT / "static" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
     shutil.copy(ROOT / "static" / "widget.js", OUT / "widget.js")
     write("manifest.webmanifest", json.dumps({
-        "name": "NRI Panchang", "short_name": "Panchangam", "lang": "en",
+        "name": SITE, "short_name": SITE, "lang": "en",
         "description": "Today's tithi, nakshatra and rahu kalam for your city outside India.",
         "start_url": f"{BASE_PATH}/?utm_source=homescreen", "scope": f"{BASE_PATH}/", "display": "standalone",
         "background_color": "#f4c247", "theme_color": "#f4c247",
-        "icons": [{"src": f"{BASE_PATH}/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-                  {"src": f"{BASE_PATH}/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
+        "icons": [{"src": f"{BASE_PATH}/icons/nri-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": f"{BASE_PATH}/icons/nri-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
         ensure_ascii=False, indent=1))
     if INDEXNOW_KEY:
         write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
