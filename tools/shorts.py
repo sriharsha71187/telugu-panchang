@@ -41,6 +41,7 @@ FONTS = {"te": "ofl/anektelugu/AnekTelugu%5Bwdth,wght%5D.ttf", "kn": "ofl/anekka
          "num": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"}
 # The video's language rotates by day so all four communities get Shorts. "te" in font() means "the native script".
 # Hindi and Gujarati join automatically once engine/lang.py defines them.
+N_CITIES, N_LANGS = len(CITIES), len(LANGS)
 ROTATION = [c for c in ["te", "ta", "kn", "ml", "hi", "gu"] if c in LANGS]
 TODAY_NATIVE = {"te": "నేటి పంచాంగం", "kn": "ಇಂದಿನ ಪಂಚಾಂಗ", "ta": "இன்றைய பஞ்சாங்கம்", "ml": "ഇന്നത്തെ പഞ്ചാംഗം",
                 "hi": "आज का पंचांग", "gu": "આજનું પંચાંગ"}
@@ -111,7 +112,7 @@ def leaf(header: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     centered(dr, 270, header, font("num", 70, "SemiBold"), LEAF)
     centered(dr, 120, "NRI Panchang", font("num", 60, "Bold"), INK)
     centered(dr, H - 280, "nripanchang.com", font("num", 64, "Bold"), INK)
-    centered(dr, H - 190, "Panchangam for 42 cities outside India", font("num", 40), INK)
+    centered(dr, H - 190, f"Panchangam for {N_CITIES} cities outside India", font("num", 40), INK)
     return im, dr
 
 
@@ -417,7 +418,7 @@ def fmt_event(x: dict):
         pop(dr, 660, "family group", num(110, "Bold"), TURMERIC, t, 0.2, INK)
         pop(dr, 1000, "Your city's exact date and times", num(54), LEAF, t, 0.7, INK)
         pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
-        pop(dr, 1240, "42 cities · Telugu, Kannada, Tamil, Malayalam · free", num(38), "#e8d9bd", t, 1.2, INK)
+        pop(dr, 1240, f"{N_CITIES} cities · {N_LANGS} languages · free", num(38), "#e8d9bd", t, 1.2, INK)
         return im
 
     segs = [(2.6, hook), (5.2 if differs else 3.5, table)]
@@ -677,7 +678,7 @@ def cta_card(line: str):
         pop(dr, 660, line, num(110, "Bold"), TURMERIC, t, 0.2, INK)
         pop(dr, 1000, "Your city's exact dates and times", num(54), LEAF, t, 0.7, INK)
         pop(dr, 1090, "nripanchang.com", num(96, "Bold"), TURMERIC, t, 0.9, INK)
-        pop(dr, 1240, "42 cities · 6 languages · free", num(40), "#e8d9bd", t, 1.2, INK)
+        pop(dr, 1240, f"{N_CITIES} cities · {N_LANGS} languages · free", num(40), "#e8d9bd", t, 1.2, INK)
         pop(dr, 380, comm()["send"], font("te", 56, "SemiBold"), "#e8d9bd", t, 0.0, INK)
         return im
     return cta
@@ -873,7 +874,41 @@ FORMATS = {"event": fmt_event, "race": fmt_race, "daily": fmt_daily, "chat": fmt
            "facts": fmt_facts, "tidbit": fmt_tidbit}
 
 
+CTA_TEXT = "Like & follow for daily updates"
+CTA_SECS = 3.0
+
+
+def with_cta(fn, secs: float):
+    """Wrap the last segment: a red 'Like & follow' pill with a heart rises over its final CTA_SECS seconds."""
+    f = font("num", 50, "SemiBold")
+    tw = ImageDraw.Draw(Image.new("RGB", (8, 8))).textlength(CTA_TEXT, font=f)
+    pw, ph = int(tw + 190), 104
+    pill = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pill)
+    pd.rounded_rectangle((0, 0, pw - 1, ph - 1), ph // 2, fill=RED)
+    cx, cy, r = 62, ph // 2 + 2, 17  # heart: two circles and a triangle
+    pd.ellipse((cx - 2 * r + 2, cy - r - 8, cx + 2, cy + r - 8 - 6), fill=LEAF)
+    pd.ellipse((cx - 2, cy - r - 8, cx + 2 * r - 2, cy + r - 8 - 6), fill=LEAF)
+    pd.polygon([(cx - 2 * r + 3, cy - 6), (cx + 2 * r - 3, cy - 6), (cx, cy + r + 8)], fill=LEAF)
+    pd.text((112, ph // 2), CTA_TEXT, font=f, fill=LEAF, anchor="lm")
+    y0 = H - 600
+
+    def g(t):
+        im = fn(t)
+        dt = t - (secs - CTA_SECS)
+        if dt < 0:
+            return im
+        im = (im if isinstance(im, Image.Image) else Image.fromarray(np.asarray(im, dtype=np.uint8))).convert("RGB").copy()
+        k = min(1.0, dt / 0.35)
+        im.paste(pill, ((W - pw) // 2, int(y0 + (1 - k) * 60)), pill)
+        return im
+    return g
+
+
 def render(segs, out: Path, d: date) -> str:
+    if segs:  # every Reel ends asking for a like and a follow (user ask 2026-12-21)
+        secs, fn = segs[-1]
+        segs = list(segs[:-1]) + [(secs, with_cta(fn, secs))]
     fade = 8
     total = sum(s for s, _ in segs)
     with tempfile.TemporaryDirectory() as tmp:
@@ -913,8 +948,8 @@ def meta(x: dict) -> dict:
              "Rahu Kalam: " + "; ".join(f"{c} {s}" for c, s in x["rahu"]) + "."]
     if e:
         lines.append(f"Next: {e['en']} on {date.fromisoformat(e['date']).strftime('%b ')}{date.fromisoformat(e['date']).day}.")
-    lines += ["", "Exact sunrise-based times for 42 cities in the USA, Canada, UK, Australia, the Gulf and Singapore,"
-              " in Telugu, Kannada, Tamil and Malayalam: " + site_url("daily"),
+    lines += ["", f"Exact sunrise-based times for {N_CITIES} cities in the USA, Canada, UK, Europe, Australia, the Gulf and Singapore,"
+              f" in {N_LANGS} languages: " + site_url("daily"),
               "", f"#{L['en']}Panchangam #Panchangam #RahuKalam #Tithi #{L['en']}USA"]
     return dict(title=f"{L['en']} Panchangam today, {ds} | Tithi, Rahu Kalam for USA #shorts"[:100],
                 description="\n".join(lines),
@@ -953,6 +988,12 @@ def main() -> None:
         body = m["description"].split("\n#")[0].replace(site_url(kind), f"link in bio, nripanchang.com{CUR['L']['prefix']}/")
         m["caption"] = (body + "\n\nSend this to your family group 🙏\n\n"
                         f"#{CUR['L']['site'].replace(' ', '')} {comm()['tags']} #Panchang")
+    m["description"] = m["description"].replace("\n\n#", "\n\n👍 Like and subscribe for daily panchang updates.\n\n#", 1)
+    m["caption"] = m["caption"].replace("\n\n#", "\n\n❤️ Like and follow @nripanchang for daily updates.\n\n#", 1)
+    for k, line in (("description", "👍 Like and subscribe for daily panchang updates."),
+                    ("caption", "❤️ Like and follow @nripanchang for daily updates.")):
+        if line not in m[k]:
+            m[k] += "\n\n" + line
     if credit:
         m["description"] += "\n\n" + credit
         m["caption"] += "\n\n" + credit
