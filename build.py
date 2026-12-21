@@ -248,7 +248,7 @@ def main() -> None:
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
     import hashlib
-    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js"))).hexdigest()[:8]
+    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js"))).hexdigest()[:8]
     shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
                   cities=CITIES, zones=grouped(CITIES), today=date.today().isoformat(),
                   month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
@@ -334,6 +334,7 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
     shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
+    shutil.copy(ROOT / "static" / "share.js", OUT / "share.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
     shutil.copy(ROOT / "static" / "widget.js", OUT / "widget.js")
@@ -667,9 +668,9 @@ def ahead(C: dict, public: list, i: int, city) -> dict:
     if fest:
         lines.append(f"Next festival: {fest['en']} " + ("today" if fest["days"] == 0 else "tomorrow" if fest["days"] == 1
                                                          else f"in {fest['days']} days"))
-    lines.append(url + "?utm_source=whatsapp&utm_medium=share")
+    text = "\n".join(lines)
     return dict(slug=city.slug, tomorrow=public[i + 1] if i + 1 < len(public) else None, fest=fest, ek=nxt("ekadashi"),
-                wa="\n".join(lines))
+                share=text, url=url, wa=f"{text}\n{url}?utm_source=whatsapp&utm_medium=share")
 
 
 def ics(city, events, name="Telugu festivals and Ekadashi", L=None) -> str:
