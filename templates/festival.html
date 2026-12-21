@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
+{% from "_share.html" import share %}
 {% block title %}{{ page_title }} | {{ site }}{% endblock %}
 {% block desc %}{{ answer }} Dates for {{ cities|length }} cities, calculated for local sunrise.{% endblock %}
 {% block head %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -19,6 +20,7 @@
     <h1>{{ en }} {{ year }}{% if te != en %} <span class="te" lang="{{ L.code }}">{{ te }}</span>{% endif %}</h1>
     <p class="lead answer">{{ answer }}</p>
     {% if native_answer %}<p class="lead answer" lang="{{ L.code }}">{{ native_answer }}</p>{% endif %}
+    {{ share((te ~ '\n' if te != en else '') ~ answer ~ ('\n' ~ native_answer if native_answer else ''), canonical, 'festival') }}
     {% if not one_date %}<p class="note">The date depends on where you live{% if differs %}, and this year it differs even between cities in the same country{% endif %}. Check yours below.</p>{% endif %}
     {% if guide %}<p class="gap-md"><a href="{{ root }}/guides/{{ guide.slug }}.html">Read the guide: {{ guide.title }}</a></p>{% endif %}
     {% for label, zrows in groups %}

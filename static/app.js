@@ -102,7 +102,6 @@ var PANCHANG = (function () {
       "Rahu kalam: " + d.rahu,
       "Sunrise " + d.sunrise + ", sunset " + d.sunset];
     if (fest) lines.push("Next festival: " + fest.e.en + " " + inDays(fest.days));
-    lines.push(c.url + "?utm_source=whatsapp&utm_medium=share");
     return lines.join("\n");
   }
   // c = { base, year, slug, name, url }; i = the day on the leaf; today = the visitor's today
@@ -127,8 +126,11 @@ var PANCHANG = (function () {
       html += '<p class="leaf-mu">' + (m ? MU.name + " now: <b>" + MU.en[m.p.n] + "</b> (" + MU.meaning[m.p.n].toLowerCase() + (m.p.q === "bad" ? ", avoid" : "") + ") till " + m.p.end + ". " : "") +
         '<a href="' + c.base + "/" + c.slug + "/" + MU.page + '" data-ev="muhurta_click" data-kind="' + MU.kind + '">' + (m ? "Full table" : MU.name + " for today and tomorrow") + "</a></p>";
     }
-    html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(shareText(c, data[i], fest)) +
+    var text = shareText(c, data[i], fest);
+    html += '<div class="leaf-share"><a class="btn btn--wa" href="https://wa.me/?text=' + encodeURIComponent(text + "\n" + c.url + "?utm_source=whatsapp&utm_medium=share") +
       '" target="_blank" rel="noopener" data-ev="share_whatsapp">' + WA_ICON + '<span>Share on WhatsApp</span></a>' +
+      '<button type="button" class="btn btn--quiet share-more" data-share-url="' + esc(c.url) + '" data-share-text="' + esc(text) +
+      '" data-ev="share_link" data-kind="leaf"><span class="share-sheet"><span class="sr-only">Share in </span>Other apps</span><span class="share-copy">Copy link</span></button>' +
       '<button type="button" class="btn btn--quiet" data-share-img data-ev="share_image">Save as picture</button>' +
       '<a class="btn btn--quiet leaf-remind" href="' + c.base + "/" + c.slug + '/#remind" data-ev="remind_click">Ekadashi reminders on your phone</a></div>';
     return html;
