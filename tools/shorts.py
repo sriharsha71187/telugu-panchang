@@ -874,7 +874,41 @@ FORMATS = {"event": fmt_event, "race": fmt_race, "daily": fmt_daily, "chat": fmt
            "facts": fmt_facts, "tidbit": fmt_tidbit}
 
 
+CTA_TEXT = "Like & follow for daily updates"
+CTA_SECS = 3.0
+
+
+def with_cta(fn, secs: float):
+    """Wrap the last segment: a red 'Like & follow' pill with a heart rises over its final CTA_SECS seconds."""
+    f = font("num", 50, "SemiBold")
+    tw = ImageDraw.Draw(Image.new("RGB", (8, 8))).textlength(CTA_TEXT, font=f)
+    pw, ph = int(tw + 190), 104
+    pill = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pill)
+    pd.rounded_rectangle((0, 0, pw - 1, ph - 1), ph // 2, fill=RED)
+    cx, cy, r = 62, ph // 2 + 2, 17  # heart: two circles and a triangle
+    pd.ellipse((cx - 2 * r + 2, cy - r - 8, cx + 2, cy + r - 8 - 6), fill=LEAF)
+    pd.ellipse((cx - 2, cy - r - 8, cx + 2 * r - 2, cy + r - 8 - 6), fill=LEAF)
+    pd.polygon([(cx - 2 * r + 3, cy - 6), (cx + 2 * r - 3, cy - 6), (cx, cy + r + 8)], fill=LEAF)
+    pd.text((112, ph // 2), CTA_TEXT, font=f, fill=LEAF, anchor="lm")
+    y0 = H - 600
+
+    def g(t):
+        im = fn(t)
+        dt = t - (secs - CTA_SECS)
+        if dt < 0:
+            return im
+        im = (im if isinstance(im, Image.Image) else Image.fromarray(np.asarray(im, dtype=np.uint8))).convert("RGB").copy()
+        k = min(1.0, dt / 0.35)
+        im.paste(pill, ((W - pw) // 2, int(y0 + (1 - k) * 60)), pill)
+        return im
+    return g
+
+
 def render(segs, out: Path, d: date) -> str:
+    if segs:  # every Reel ends asking for a like and a follow (user ask 2026-12-21)
+        secs, fn = segs[-1]
+        segs = list(segs[:-1]) + [(secs, with_cta(fn, secs))]
     fade = 8
     total = sum(s for s, _ in segs)
     with tempfile.TemporaryDirectory() as tmp:
@@ -954,6 +988,12 @@ def main() -> None:
         body = m["description"].split("\n#")[0].replace(site_url(kind), f"link in bio, nripanchang.com{CUR['L']['prefix']}/")
         m["caption"] = (body + "\n\nSend this to your family group 🙏\n\n"
                         f"#{CUR['L']['site'].replace(' ', '')} {comm()['tags']} #Panchang")
+    m["description"] = m["description"].replace("\n\n#", "\n\n👍 Like and subscribe for daily panchang updates.\n\n#", 1)
+    m["caption"] = m["caption"].replace("\n\n#", "\n\n❤️ Like and follow @nripanchang for daily updates.\n\n#", 1)
+    for k, line in (("description", "👍 Like and subscribe for daily panchang updates."),
+                    ("caption", "❤️ Like and follow @nripanchang for daily updates.")):
+        if line not in m[k]:
+            m[k] += "\n\n" + line
     if credit:
         m["description"] += "\n\n" + credit
         m["caption"] += "\n\n" + credit
