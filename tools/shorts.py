@@ -934,6 +934,12 @@ def render(segs, out: Path, d: date) -> str:
         # mux the music in a second pass (one pass with a piped video and -shortest cut videos short)
         subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(tmp / "v.mp4"), "-i", str(tmp / "a.wav"),
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)], check=True)
+        # Cover for the grid: the opening card fully drawn (frame 0 is an empty page while its text fades in).
+        # Pass it to Instagram as cover_url; frame 0 left the profile grid blank (founder screenshot 2026-12-21).
+        secs0, fn0 = segs[0]
+        tc = secs0 - (CTA_SECS + 0.1 if len(segs) == 1 else 0.4)
+        cover = Image.fromarray(np.asarray(fn0(max(0.0, tc)), dtype=np.uint8))
+        cover.save(out.with_suffix(".cover.jpg"), quality=90)
     return credit
 
 
