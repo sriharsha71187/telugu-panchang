@@ -15,6 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="Panchangam">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="canonical" href="{{ canonical }}">
+{% if hreflang|length > 1 %}{% for code, href in hreflang.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ base_url }}{{ href }}">
+{% endfor %}{% if hreflang.en is defined %}<link rel="alternate" hreflang="x-default" href="{{ base_url }}{{ hreflang.en }}">
+{% endif %}{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site }}">
 <meta property="og:title" content="{{ self.title() }}">

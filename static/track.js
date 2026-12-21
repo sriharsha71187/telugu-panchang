@@ -19,7 +19,7 @@
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Cookie notice");
     box.innerHTML = '<p>We use cookies to count visits and see which pages help people, and later to show ads. ' +
-      '<a href="' + (window.PANCHANG_BASE || "") + '/privacy.html">Privacy policy</a></p>' +
+      '<a href="' + (window.PANCHANG_ROOT || "") + '/privacy.html">Privacy policy</a></p>' +
       '<div class="consent-actions"><button type="button" class="btn btn--primary" data-v="granted">OK</button>' +
       '<button type="button" class="btn" data-v="denied">No thanks</button></div>';
     box.addEventListener("click", function (e) {
