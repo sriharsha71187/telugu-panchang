@@ -28,6 +28,7 @@ from engine.muhurta import config as mu_config, periods, sun_epochs
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
 from engine import temples as tp
+from engine import weekends as wkd
 from engine.insights import REF_CITIES
 from guides import GUIDES
 
@@ -288,6 +289,10 @@ def main() -> None:
         page(TE, f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
     page(TE, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
     page(TE, "about.html", "about.html", f=facts, shared_page=True)
+    page(TE, "widget.html", "widget.html", shared_page=True,
+         city_opts=json.dumps([[c.slug, c.name] for c in CITIES], ensure_ascii=False),
+         lang_opts=json.dumps([[o["code"], o["en"] if o["code"] != "en" else "English (all-India)", o["prefix"]]
+                               for o in LANGS.values()], ensure_ascii=False))
     page(TE, "methodology.html", "methodology.html", f=facts, shared_page=True)
     for name in ("contact", "terms", "privacy", "404"):
         page(TE, f"{name}.html", f"{name}.html", shared_page=True)
@@ -324,6 +329,7 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
+    shutil.copy(ROOT / "static" / "widget.js", OUT / "widget.js")
     write("manifest.webmanifest", json.dumps({
         "name": "NRI Panchang", "short_name": "Panchangam", "lang": "en",
         "description": "Today's tithi, nakshatra and rahu kalam for your city outside India.",
@@ -342,6 +348,24 @@ def main() -> None:
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write(".nojekyll", "")
     print(f"Built {len(urls)} pages into {OUT}")
+
+
+def write_widget_data(write, L, city, public, events) -> None:
+    """Small month files for the embeddable widget (static/widget.js): widget/{lang}/{city}/{YYYY-MM}.json.
+    Month files instead of one file per city keep each fetch to a few kilobytes and never go stale between builds."""
+    fest = sorted((e["date"], e["en"], e["te"]) for e in events if e["kind"] == "festival")
+    url = f"{BASE_URL}{BASE_PATH}{L['prefix']}/{city.slug}/"
+    months: dict[str, list] = {}
+    for r in public:
+        t, n = r["tithi"][0], r["nakshatra"][0]
+        months.setdefault(r["date"][:7], []).append([
+            r["date"], t["te"], t["en"], t["end"], n["te"], n["en"], n["end"], r["sunrise"], r["sunset"], r["rahu"],
+            [[e["en"], e["te"]] for e in r["events"] if e["kind"] == "festival"]])
+    for ym, days in months.items():
+        nxt = [list(f) for f in fest if f[0] > days[-1][0]][:3]
+        write(f"widget/{L['code']}/{city.slug}/{ym}.json", json.dumps(
+            {"c": city.name, "z": city.tz, "u": url, "l": L["en"], "d": days, "n": nxt},
+            ensure_ascii=False, separators=(",", ":")))
 
 
 def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, temples) -> None:
@@ -381,6 +405,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
                 r["sm"] = sun_epochs(d)
             public.append(r)
         write(f"{pre}{city.slug}/data.json", json.dumps(public, ensure_ascii=False, separators=(",", ":")))
+        write_widget_data(write, L, city, public, events)
 
         year_days = [r for r in public if r["date"].startswith(str(YEAR))]
         if city is CITIES[0]:
@@ -429,6 +454,11 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
                  months=months)
         page(L, f"{city.slug}/ekadashi-{YEAR}.html", "ekadashi.html", city=city,
              items=[e for e in year_events if e["kind"] == "ekadashi"])
+        lw = wkd.plans([e for e in year_events if e["kind"] == "festival" and e["slug"] in major], city.country, YEAR)
+        page(L, f"{city.slug}/long-weekends-{YEAR}.html", "long_weekends.html", city=city, plans=lw,
+             best=sorted((p for p in lw if p["kind"] == "long"), key=lambda p: (len(p["leave"]), -p["length"], p["start"])),
+             fri_sat=city.country in wkd.FRI_SAT,
+             n_fest={k: sum(len(es) for p in lw if k in ("all", p["kind"]) for _, es in p["days"]) for k in ("all", "weekend", "long")})
         page(L, f"{city.slug}/festivals-{YEAR}.html", "festivals_city.html", city=city,
              festivals=[e for e in year_events if e["kind"] == "festival"],
              vrats=[e for e in year_events if e["kind"] == "vrat"])

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Free panchang widget for temple and community websites | {{ site }}{% endblock %}
+{% block desc %}Show today’s tithi, nakshatra, sunrise and Rahu Kalam for your city on your temple or association website. Free, one line of code, in 7 languages, updated every day.{% endblock %}
+{% block body %}
+<h1 class="page-title page-title--s">Free panchang widget for your temple’s website</h1>
+<p class="lead">Show today’s tithi, nakshatra, sunrise, sunset, Rahu Kalam and the next festival for your city, calculated for your city’s own sunrise. Paste two lines of code once and it updates itself every day.</p>
+<div class="wg-builder gap-lg">
+  <div>
+    <label for="wg-lang">Language</label>
+    <select id="wg-lang"></select>
+    <label for="wg-city">City</label>
+    <select id="wg-city"></select>
+    <label for="wg-code">Copy this into your website</label>
+    <textarea id="wg-code" readonly></textarea>
+    <p class="gap-sm"><button type="button" class="btn btn--primary" id="wg-copy" data-ev="widget_copy">Copy code</button> <span class="meta" id="wg-msg" role="status"></span></p>
+  </div>
+  <div>
+    <p class="meta">Preview</p>
+    <div id="wg-preview"></div>
+  </div>
+</div>
+<div class="prose gap-xl">
+<h2>How to add it</h2>
+<ol>
+<li>Choose your language and city above, then copy the code.</li>
+<li>Paste it where the widget should appear. In WordPress, add a <b>Custom HTML</b> block; in Wix, use <b>Embed code</b>; in Squarespace, a <b>Code</b> block; in Google Sites, <b>Embed</b> then <b>Embed code</b>.</li>
+<li>Publish. The widget is about 340 pixels wide and fits a sidebar or a page column.</li>
+</ol>
+<h2>Questions</h2>
+<p><b>Does it cost anything?</b> No. There is no sign-up and no account.</p>
+<p><b>Does it track my visitors?</b> No. The widget loads a small file of dates from our site and sets no cookies.</p>
+<p><b>Our temple follows a different calendar.</b> Dates follow the Smarta rules explained on <a href="{{ root }}/methodology.html">How we calculate</a>. If your priest’s dates differ, please <a href="{{ root }}/contact.html">tell us</a>.</p>
+<p><b>Is our city missing?</b> Pick the nearest city in the same time zone, or ask us to add yours.</p>
+</div>
+<script>
+(function () {
+  var CITIES = {{ city_opts|safe }}, LANGS = {{ lang_opts|safe }};
+  var base = "{{ base_url }}{{ root }}";
+  var lang = document.getElementById("wg-lang"), city = document.getElementById("wg-city"),
+      code = document.getElementById("wg-code"), prev = document.getElementById("wg-preview");
+  LANGS.forEach(function (l) { lang.add(new Option(l[1], l[0])); });
+  CITIES.forEach(function (c) { city.add(new Option(c[1], c[0])); });
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function update() {
+    var l = LANGS.filter(function (x) { return x[0] === lang.value; })[0];
+    var c = CITIES.filter(function (x) { return x[0] === city.value; })[0];
+    var label = (l[0] === "en" ? "Hindu Panchang" : l[1] + " Panchangam") + " for " + c[1];
+    var html = '<div class="nri-panchang" data-city="' + c[0] + '" data-lang="' + l[0] + '"><a href="' + base + l[2] + "/" + c[0] + '/">' + esc(label) + "</a> by NRI Panchang</div>\n" +
+               '<script src="' + base + '/widget.js" async><\/script>';
+    code.value = html;
+    prev.innerHTML = '<div class="nri-panchang" data-city="' + c[0] + '" data-lang="' + l[0] + '"><a href="' + "{{ root }}" + l[2] + "/" + c[0] + '/">' + esc(label) + "</a> by NRI Panchang</div>";
+    if (window.NRI_PANCHANG_INIT) window.NRI_PANCHANG_INIT();
+  }
+  var q = new URLSearchParams(location.search);
+  if (q.get("lang")) lang.value = q.get("lang");
+  if (q.get("city")) city.value = q.get("city");
+  if (!lang.value) lang.selectedIndex = 0;
+  if (!city.value) city.selectedIndex = 0;
+  lang.addEventListener("change", update);
+  city.addEventListener("change", update);
+  document.getElementById("wg-copy").addEventListener("click", function () {
+    code.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(code.value) : Promise.reject()).then(
+      function () { document.getElementById("wg-msg").textContent = "Copied."; },
+      function () { document.execCommand("copy"); document.getElementById("wg-msg").textContent = "Copied."; });
+  });
+  update();
+})();
+</script>
+<script src="{{ root }}/widget.js" async></script>
+{% endblock %}
