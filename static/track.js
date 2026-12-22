@@ -18,8 +18,8 @@
     box.className = "consent";
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Cookie notice");
-    box.innerHTML = '<p>We use cookies to count visits and see which pages help people, and later to show ads. ' +
-      '<a href="' + (window.PANCHANG_ROOT || "") + '/privacy.html">Privacy policy</a></p>' +
+    box.innerHTML = '<p>Cookies count visits and, later, help show ads. ' +
+      '<a href="' + (window.PANCHANG_ROOT || "") + '/privacy.html">Privacy</a></p>' +
       '<div class="consent-actions"><button type="button" class="btn btn--primary" data-v="granted">OK</button>' +
       '<button type="button" class="btn" data-v="denied">No thanks</button></div>';
     box.addEventListener("click", function (e) {

@@ -34,7 +34,9 @@
 <script>if(/[?&]ads=preview/.test(location.search))document.documentElement.classList.add('ads-preview');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ L.font|replace(" ", "+") }}:wght@400;500;600;700;800{% for o in langs if o.code != L.code %}&family={{ o.font|replace(" ", "+") }}:wght@600&text={{ o.native|urlencode }}{% endfor %}&family=Fraunces:opsz,wght@9..144,800&display=swap">
+{# text= limits every family in a request, so the page's own fonts and the other languages' names are asked for separately #}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ L.font|replace(" ", "+") }}:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,800&display=swap">
+{% set others = langs|rejectattr("code", "equalto", L.code)|list %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{% for o in others %}family={{ o.font|replace(" ", "+") }}:wght@600&{% endfor %}text={{ others|map(attribute="native")|join|urlencode }}&display=swap">
 <link rel="stylesheet" href="{{ root }}/style.css?v={{ v }}">
 {% if L.code != "te" %}<style>:root{--font-te:"{{ L.font }}","{{ L.font_fallback }}",system-ui,sans-serif}</style>{% endif %}
 <script>window.PANCHANG_L={{ lj|safe }};window.PANCHANG_ROOT="{{ root }}";</script>
@@ -55,16 +57,25 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
 <body>
 <header class="top">
   <div class="container">
-    <a class="logo" href="{{ base }}/"><b>{{ site }}</b>{% if L.code == "en" %}<span>{{ L.logo }} for your city abroad</span>{% else %}<span lang="{{ L.code }}">{{ L.logo }}</span>{% endif %}</a>
-    <nav aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav>
-    <nav class="langs" aria-label="Language">{% for o in langs %}<a href="{{ alt[o.code] }}" lang="{{ o.code }}" hreflang="{{ o.code }}"{% if o.code == L.code %} aria-current="true"{% endif %} data-ev="lang_switch" data-kind="{{ o.code }}" style="font-family:'{{ o.font }}',sans-serif">{{ o.native }}</a>{% endfor %}</nav>
-    <label class="sr-only" for="citypick">Your city</label>
+    <a class="logo" href="{{ base }}/"><b>{{ site }}</b>{% if not home %}{% if L.code == "en" %}<span>{{ L.logo }} for your city abroad</span>{% else %}<span lang="{{ L.code }}">{{ L.logo }}</span>{% endif %}{% endif %}</a>
+    <div class="menu menu--lang"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-lang" aria-label="Language: {{ L.native }}"><span lang="{{ L.code }}">{{ L.native }}</span><svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></button>
+    <nav class="menu-box langs" id="menu-lang" aria-label="Language">{% for o in langs %}<a href="{{ alt[o.code] }}" lang="{{ o.code }}" hreflang="{{ o.code }}"{% if o.code == L.code %} aria-current="true"{% endif %} data-ev="lang_switch" data-kind="{{ o.code }}" style="font-family:'{{ o.font }}',sans-serif">{{ o.native }}</a>{% endfor %}</nav></div>
+    <div class="menu menu--main"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-main">Menu<svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></button>
+    <nav class="menu-box" id="menu-main" aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav></div>
+    {% if not home %}<label class="sr-only" for="citypick">Your city</label>
     <select class="citypick" id="citypick" onchange="location.href='{{ base }}/'+this.value+'/'">
       {% if not city %}<option value="" selected disabled>Choose your city</option>{% endif %}
       {% for label, cs in zones %}<optgroup label="{{ label }}">{% for c in cs %}<option value="{{ c.slug }}"{% if city and c.slug == city.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}
-    </select>
+    </select>{% endif %}
   </div>
 </header>
+<script>
+/* header menus: one open at a time, closed by a tap elsewhere, a link or Escape */
+(function(){var bs=[].slice.call(document.querySelectorAll(".menu-btn"));
+function set(b,on){b.setAttribute("aria-expanded",on);}
+document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest(".menu-btn"):null;bs.forEach(function(b){set(b,b===t&&b.getAttribute("aria-expanded")!=="true");});});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;bs.forEach(function(b){if(b.getAttribute("aria-expanded")==="true"){set(b,false);b.focus();}});});})();
+</script>
 <main>
 <div class="container">
 {% block body %}{% endblock %}

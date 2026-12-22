@@ -180,11 +180,12 @@ var PANCHANG = (function () {
     return lines.join("\n");
   }
   // c = { base, year, slug, name, url }; i = the day on the leaf; today = the visitor's today
+  // c.home: the home page shows the festival above the leaf (nextFestival()), so it is left out here
   function extras(c, data, i, today) {
     var fest = nextOf(data, today, "festival"), ek = nextOf(data, today, "ekadashi"), html = '<div class="leaf-ahead">';
     [["festival", fest, "Next festival"], ["ekadashi", ek, "Next Ekadashi"]].forEach(function (p) {
       var x = p[1];
-      if (!x) return;
+      if (!x || (c.home && p[0] === "festival")) return;
       var href = p[0] === "ekadashi" ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html"
         : x.e.page ? c.base + "/festivals/" + x.e.page + ".html" : c.base + "/#festivals";
       html += '<a class="ahead ahead--' + p[0] + '" href="' + href + '" data-ev="countdown_click" data-kind="' + p[0] + '">' +
@@ -280,14 +281,31 @@ var PANCHANG = (function () {
     var b = box.querySelector("[data-share-img]");
     if (b) b.onclick = function () { savePicture(c, data[i], nextOf(data, today, "festival")); };
   }
+  // The same festival's date in India. Same rule as india_line() in build.py.
+  function indiaLine(e, iso, india) {
+    var near = (india[e.en] || []).filter(function (x) { return Math.abs(dt(x) - dt(iso)) < 3.5 * 864e5; });
+    return !near.length ? "" : near.indexOf(iso) >= 0 ? "Same date in India" : pretty(near[0]) + " in India";
+  }
+  // the card at the top of the home page (templates/home.html has the same markup)
+  function nextFestival(c, data, today) {
+    var x = nextOf(data, today, "festival");
+    if (!x) return "";
+    var d = dt(x.date), abroad = indiaLine(x.e, x.date, c.india);
+    return '<a class="next-fest" href="' + (x.e.page ? c.base + "/festivals/" + x.e.page + ".html" : c.base + "/#festivals") +
+      '" data-ev="countdown_click" data-kind="festival_top"><span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b></span><span class="t"><small>' +
+      (x.days === 0 ? "Festival today" : "Next festival, " + inDays(x.days)) + '</small><b lang="' + LC + '">' + x.e.te + "</b>" + (oth(x.e.en, x.e.te) ? "<span>" + x.e.en + "</span>" : "") +
+      "<span><strong>" + pretty(x.date) + "</strong> in " + shortCity(c.name) + "." + (abroad ? " " + abroad + "." : "") + "</span></span></a>";
+  }
+  function shortCity(name) { return name.split(" (")[0]; }
   function cards(c, data, today) {
     var out = [];
     for (var k = today; k < data.length && out.length < 6; k++) data[k].events.forEach(function (e) {
       if (e.kind === "vrat" || out.length >= 6) return;
       var href = e.page ? c.base + "/festivals/" + e.page + ".html" : e.kind === "ekadashi" && data[k].date.slice(0, 4) == c.year ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html" : "";
+      var sub = [oth(e.en, e.te), e.kind === "festival" ? indiaLine(e, data[k].date, c.india) : ""].filter(Boolean).join(". ");
       var d = dt(data[k].date), inner = '<span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b><small>' +
         d.toLocaleDateString("en-US", { weekday: "short" }) + "</small></span>" +
-        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b>" + (oth(e.en, e.te) ? "<span>" + e.en + "</span>" : "") + "</p>");
+        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</p>");
       out.push(href ? '<a href="' + href + '" class="card card--' + e.kind + '">' + inner + "</a>" : '<div class="card card--' + e.kind + '">' + inner + "</div>");
     });
     return out.join("");
@@ -475,7 +493,7 @@ var PANCHANG = (function () {
         show();
       });
     },
-    home: function (base, year, cities) {
+    home: function (base, year, cities, india) {
       keep(); sw(base);
       var bySlug = {};
       cities.forEach(function (r) { bySlug[r[0]] = r; });
@@ -487,15 +505,34 @@ var PANCHANG = (function () {
         saved = { slug: r[0], name: r[1], tz: r[2] };
         how = TZ_CITY[zone] ? "timezone" : "default";
       }
-      var locate = document.getElementById("locate-btn");
+      var locate = document.getElementById("locate-btn"), pick = document.getElementById("citypick"), request = 0;
+      // keep the (invisible) city list exactly over the city name in the headline
+      function place() {
+        var a = document.getElementById("pick").getBoundingClientRect(), b = pick.parentNode.getBoundingClientRect();
+        pick.style.left = a.left - b.left + "px"; pick.style.top = a.top - b.top + "px";
+        pick.style.width = a.width + "px"; pick.style.height = a.height + "px";
+      }
+      place();
+      if (window.ResizeObserver) { var ro = new ResizeObserver(place); ro.observe(document.getElementById("pick")); ro.observe(pick.parentNode); }
+      else window.addEventListener("resize", place);
+      pick.onchange = function () {
+        var r = bySlug[pick.value], city = { slug: r[0], name: r[1], tz: r[2] };
+        remember(city.slug, city.tz, city.name);
+        locate.textContent = "Use my location";
+        show(city, "picked");
+      };
       function show(city, how) {
-        var c = { base: base, year: year, slug: city.slug, name: city.name, tz: city.tz, url: location.origin + base + "/" + city.slug + "/" };
+        var c = { base: base, year: year, slug: city.slug, name: city.name, tz: city.tz, url: location.origin + base + "/" + city.slug + "/", home: true, india: india };
+        pick.value = city.slug;
+        var latest = ++request;
         load(base, city.slug, function (data) {
+          if (latest !== request) return; // another city was picked meanwhile
           var today = indexOf(data, todayIn(city.tz));
+          document.getElementById("next-fest").innerHTML = nextFestival(c, data, today);
           document.getElementById("today").innerHTML = leaf(data[today], false);
           renderExtras(c, data, today, today);
           document.getElementById("leaf-city").textContent = city.name;
-          document.getElementById("leaf-city-2").textContent = city.name;
+          document.getElementById("leaf-city-2").textContent = shortCity(city.name);
           document.getElementById("leaf-link").href = base + "/" + city.slug + "/";
           var h = document.getElementById("up-h"), up = h && h.nextElementSibling;
           if (h) h.textContent = "Coming up in " + city.name;
@@ -506,7 +543,7 @@ var PANCHANG = (function () {
       }
       show(saved, how);
       if (locate) {
-        if (!navigator.geolocation) locate.hidden = true;
+        if (!navigator.geolocation) locate.parentNode.hidden = true;
         locate.onclick = function () {
           locate.textContent = "Finding you…";
           navigator.geolocation.getCurrentPosition(function (p) {
