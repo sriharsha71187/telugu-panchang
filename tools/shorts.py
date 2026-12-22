@@ -756,7 +756,7 @@ def fmt_facts(x: dict):
             t_ = datetime.strptime(f"{d} {part}", "%Y-%m-%d %I:%M %p").replace(tzinfo=ZoneInfo(ref.tz))
             out.append(t_.astimezone(ZoneInfo(by[hs].tz)).strftime("%I:%M %p").lstrip("0"))
         return " to ".join(out)
-    facts = [("Rahu Kalam is not", "a fixed clock time", f"Today: {hn} {dal}. {fn_} {syd}."),
+    facts = [("Rahu Kalam is not", "a fixed clock time", f"{DAY_WORD}: {hn} {dal}. {fn_} {syd}."),
              ("Your festival date", "can differ from India", ex2),
              ("Converting India's time", "doesn't work", f"{ref.name}'s Rahu Kalam on a {hn} clock: {conv(compute_day(ref, d)['rahu'])}. {hn}'s real one: {dal}.")]
 
@@ -903,6 +903,11 @@ def with_cta(fn, secs: float):
         im.paste(pill, ((W - pw) // 2, int(y0 + (1 - k) * 60)), pill)
         return im
     return g
+
+
+# Label for "today" in time-of-day examples. Slot runs after noon Pacific render tomorrow's date, so they pass
+# SHORTS_DAY_LABEL="Tue Dec 22" to avoid saying "Today" about tomorrow (self-review timing rule, 2026-12-21).
+DAY_WORD = os.environ.get("SHORTS_DAY_LABEL", "Today")
 
 
 def render(segs, out: Path, d: date) -> str:
