@@ -137,6 +137,39 @@ def timings(day: dict, city: City) -> dict:
             "amrita": text(amrita), "lg": [lag[0][0], marks[0]] + [b - a for a, b in zip(marks, marks[1:])]}
 
 
+# the timings of the varjyam-durmuhurtham page: field in the published day, good/neutral/bad, English name
+PERIODS = [("rahu", "bad", "Rahu Kalam"), ("yamagandam", "bad", "Yamagandam"), ("gulika", "neutral", "Gulika Kalam"),
+           ("abhijit", "good", "Abhijit Muhurtam"), ("amrita", "good", "Amrita Kalam"),
+           ("durmuhurtam", "bad", "Durmuhurtham"), ("varjyam", "bad", "Varjyam")]
+
+
+def clock_span(text: str) -> tuple[int, int]:
+    """"9:26 AM to 10:06 AM" as minutes from midnight of the panchang day; a date in the text means the day after.
+    static/app.js (clockSpan) reads the same text."""
+    def minutes(t):
+        hm, ap = t.split(" ")[:2]
+        h, m = map(int, hm.split(":"))
+        return h % 12 * 60 + m + (720 if ap == "PM" else 0)
+
+    a, b = text.split(" to ")
+    start, end = minutes(a), minutes(b)
+    dated = len(b.split(" ")) > 2
+    if dated:
+        end += 1440
+        if len(a.split(" ")) > 2 or start < end - 1440:  # "1:20 AM to 2:44 AM Dec 23": both after midnight
+            start += 1440
+    return start, end
+
+
+def day_periods(day: dict) -> list[dict]:
+    """Every timing of a published day in time order: index into PERIODS, and its text."""
+    out = []
+    for n, (key, _, _) in enumerate(PERIODS):
+        spans = day[key] or []
+        out += [{"n": n, "text": t, "s": clock_span(t)[0]} for t in ([spans] if isinstance(spans, str) else spans)]
+    return sorted(out, key=lambda p: (p["s"], p["n"]))
+
+
 def lagna_rows(day: dict, tz: str) -> list[dict]:
     """The lagnam table of a published day: sign index with local start and end times."""
     z, ref = ZoneInfo(tz), date.fromisoformat(day["date"])

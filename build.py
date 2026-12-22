@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 from calendar import Calendar
 from datetime import date, timedelta
@@ -22,7 +23,7 @@ except ImportError:
     pass
 
 from engine.cities import CITIES, NORTH_AMERICA, grouped, split_zone, zone_of
-from engine.daily import lagna_rows, timings
+from engine.daily import day_periods, lagna_rows, timings
 from engine.festivals import all_events, solar_months
 from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.muhurta import config as mu_config, periods, sun_epochs
@@ -245,6 +246,9 @@ def main() -> None:
     env.filters["wd3"] = lambda s: date.fromisoformat(s).strftime("%a")
     env.filters["monthyear"] = lambda s: date.fromisoformat(s).strftime("%B %Y")
     env.filters["lagnas"] = lagna_rows
+    env.filters["periods"] = day_periods
+    # keep "10:06 AM" and "Dec 23" on one line in narrow table cells (app.js solid)
+    env.filters["solid"] = lambda t: re.sub(r" (?=[AP]M|\d+$)", "\u00a0", t)
     env.filters["masam"] = lambda te, L: masam(L, te)
     # English pages carry the same name in both slots: show the second one only when it says something new
     env.filters["other"] = lambda en, te: "" if en == te else en
@@ -488,6 +492,10 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             page(L, f"{city.slug}/{mu['page']}", "muhurta.html", city=city, sample=public[i],
                  days_mu=[(public[i], periods(days[i], city.tz, mu["kind"])),
                           (public[i + 1], periods(days[i + 1], city.tz, mu["kind"]))])
+        if i + 1 < len(public):  # app.js moves both pages to the visitor's own today
+            for kind, name in (("periods", "varjyam-durmuhurtham"), ("lagnam", "lagnam")):
+                page(L, f"{city.slug}/{name}.html", "timings.html", city=city, kind=kind, days_t=public[i:i + 2],
+                     week=public[i:i + 7])
         for mo in months:
             page(L, f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
                  months=months)
