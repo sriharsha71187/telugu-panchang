@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_citylinks.html" import citylinks with context %}
+{% from "_share.html" import share %}
+{# Two pages per city: kind "periods" (Varjyam, Durmuhurtham and the day's other timings) and "lagnam" (the lagna table).
+   static/app.js (timings) redraws both for the visitor's own date. #}
+{% set north = L.code in ('hi', 'gu') %}
+{% set topic = ('Lagna' if north else 'Lagnam') if kind == 'lagnam' else ('Amrit Kaal and Dur Muhurat' if north else 'Varjyam and Durmuhurtham') %}
+{% block title %}{% if kind == 'lagnam' %}{{ topic }} today in {{ city.place }}: {{ 'aaj ka lagna, ' if L.code == 'hi' }}udaya lagna table and timings{% else %}{{ topic }} today in {{ city.place }}: {{ 'Varjyam and Rahu kalam' if north else 'timings with Rahu kalam' }}{% endif %} | {{ site }}{% endblock %}
+{% block desc %}{% if kind == 'lagnam' %}Today’s and tomorrow’s lagna table for {{ city.place }}: which sign is rising, from Mesha to Meena, with start and end times calculated for {{ city.name }}.{% else %}Today’s and tomorrow’s Varjyam, Durmuhurtham, Amrita kalam, Rahu kalam, Yamagandam and Abhijit times for {{ city.place }}, and the next seven days, calculated for local sunrise.{% endif %}{% endblock %}
+{% macro rows(d) %}<ul class="mu-list">{% if kind == 'lagnam' %}{% for r in d|lagnas(city.tz) %}<li><span class="mu-n"><b lang="{{ L.code }}">{{ L.rashi[r.n] }}</b><span>{% if L.rashi[r.n] != L.rashi_en[r.n] %}{{ L.rashi_en[r.n] }} · {% endif %}{{ L.rashi_west[r.n] }}</span></span><span class="mu-t num">{{ r.start.split(' ')[:2]|join(' ') }} to {{ r.end }}</span></li>{% endfor %}{% else %}{% for p in d|periods %}{% set k = L.periods[p.n] %}<li class="mu-{{ k[1] }}"><span class="mu-n"><b lang="{{ L.code }}">{{ k[3] }}</b><span>{{ k[2]|other(k[3]) }}</span></span><span class="mu-t num">{{ p.text }}</span></li>{% endfor %}{% endif %}</ul>{% endmacro %}
+{% block body %}
+<div class="layout layout--rail">
+  <div>
+    <article class="leaf mu" aria-label="{{ topic }} for {{ city.name }}">
+      <div class="leaf-top"><span id="mu-date">{{ days_t[0].date|long }}</span></div>
+      <div class="leaf-nav mu-tabs"><button id="mu-0" type="button" aria-pressed="true">Today</button><button id="mu-1" type="button" aria-pressed="false">Tomorrow</button></div>
+      <p class="mu-now" id="mu-now" hidden></p>
+      {% for d in days_t %}<div class="mu-day" id="mu-day-{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>{{ rows(d) }}</div>{% endfor %}
+      <p class="leaf-foot">Sunrise <span class="num" id="mu-sr">{{ days_t[0].sunrise }}</span>, sunset <span class="num" id="mu-ss">{{ days_t[0].sunset }}</span>. A date after a time means the next calendar day, before sunrise.</p>
+    </article>
+    {{ ad('rect', 'timings-after-table', 'ad--phone-only') }}
+  </div>
+  <div>
+    {% set key = 'lagnam' if kind == 'lagnam' else 'amrita' if north else 'varjyam' %}
+    <h1>{{ topic }} today in {{ city.name }}{% if L.daily[key] != L.daily_en[key] %} <span class="te" lang="{{ L.code }}">{{ L.daily[key] }}{% if kind == 'periods' %}, {{ L.daily.durmuhurtam }}{% endif %}</span>{% endif %}</h1>
+    <p class="sub">{{ city.region }}. All times are local ({{ city.tz.split('/')[1].replace('_',' ') }} time zone).</p>
+    {{ share(topic ~ ' for today and tomorrow in ' ~ city.name ~ ', calculated for local sunrise', canonical, 'timings') }}
+    {% if kind == 'periods' %}
+    <section class="stack gap-xl">
+      <h2>Next seven days in {{ city.name }}</h2>
+      <div class="sheet week-sheet"><table class="day-table week"><thead><tr><th>Day</th><th>Varjyam</th><th>Durmuhurtham</th></tr></thead><tbody id="t-week">{% for d in week %}<tr><td>{{ d.date|pretty }}</td><td>{{ d.varjyam|map('solid')|join('<br>'|safe) if d.varjyam else 'None' }}</td><td>{{ d.durmuhurtam|map('solid')|join('<br>'|safe) }}</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+    <section class="stack gap-xl">
+      <h2>What these times mean</h2>
+      <p class="city-intro"><strong>Varjyam</strong> is about an hour and a half, set by the day’s nakshatra, when families avoid starting anything important. It moves every day, and some days have none or two. <strong>Durmuhurtham</strong> is also avoided. It is one or two muhurthams fixed by weekday, each a fifteenth of the daytime or of the night.</p>
+      <p class="city-intro"><strong>Amrita kalam</strong> comes from the nakshatra like Varjyam, but is a good time to begin something, and so is Abhijit muhurtam around midday. Avoid Rahu kalam and Yamagandam. Customs differ on Gulika kalam.</p>
+      <p class="city-intro">These times follow local sunrise and sunset and the Moon’s position, in {{ city.name }} time, so the times in an Indian calendar or TV panchangam do not apply here. <a href="{{ root }}/methodology.html">How we calculate them</a>.</p>
+      <ul class="mu-legend"><li class="mu-good">Good</li><li class="mu-neutral">Customs differ</li><li class="mu-bad">Avoid</li></ul>
+    </section>
+    {% else %}
+    <section class="stack gap-xl">
+      <h2>How to read the table</h2>
+      <p class="city-intro">Lagnam, or udaya lagna, is the sign of the zodiac rising on the eastern horizon. All twelve rise in a day, so each lasts about two hours. The table begins with the lagnam at sunrise in {{ city.name }} and ends with the one at the next sunrise.</p>
+      <p class="city-intro">Some signs rise faster than others, and how much depends on latitude. The start times also come about four minutes earlier each day. A lagna table printed for Hyderabad, Chennai or Delhi therefore does not fit {{ city.name }}. This one uses the sidereal zodiac with Lahiri ayanamsa. <a href="{{ root }}/methodology.html">How we calculate it</a>.</p>
+      <p class="city-intro">Priests choose a lagnam for a wedding, gruhapravesam or upanayanam together with the birth details of the people involved. Use this table to follow the day, and ask a priest for a personal muhurtham.</p>
+    </section>
+    {% endif %}
+    {{ citylinks(city, kind) }}
+  </div>
+  <div class="rail">{{ ad('rail', 'timings-rail') }}</div>
+</div>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script>PANCHANG.timings("{{ base }}","{{ city.slug }}","{{ city.tz }}","{{ city.name }}","{{ kind }}");</script>
+{% endblock %}

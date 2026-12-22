@@ -9,7 +9,7 @@ language (it began as the Telugu field), so templates and app.js need no per-lan
 """
 from __future__ import annotations
 
-from .daily import SIGNS, SIGNS_WESTERN
+from .daily import PERIODS, SIGNS, SIGNS_WESTERN
 from .muhurta import config as muhurta_config
 from .panchang import (MONTH_EN, MONTH_TE, NAK_EN, NAK_TE, TITHI_EN, TITHI_TE, VARA_EN, VARA_TE)
 
@@ -405,6 +405,8 @@ LANGS = {
 
 for _code, _lang in LANGS.items():
     _lang.update(rashi=RASHI[_code], daily=DAILY[_code], daily_en=DAILY["en"], rashi_en=SIGNS, rashi_west=SIGNS_WESTERN)
+    _own = {"rahu": _lang["labels"]["rahu"], "yamagandam": _lang["labels"]["yama"], "gulika": _lang["labels"]["gulika"], **_lang["daily"]}
+    _lang["periods"] = [[key, q, en, _own.get(key, en)] for key, q, en in PERIODS]
 
 
 def tithi_native(L: dict, idx: int) -> str:
@@ -447,4 +449,5 @@ def client_labels(L: dict) -> dict:
     """What static/app.js needs to draw the leaf in language L."""
     return dict(code=L["code"], en=L["en"], latin=bool(L.get("latin")), font=L["font"], masam=L["masam"], strip=L["strip"],
                 adhika=L["adhika"], pk=L["pk"], labels=L["labels"], daily=L["daily"], daily_en=L["daily_en"],
-                rashi=L["rashi"], rashi_en=L["rashi_en"], rashi_west=L["rashi_west"], mu=muhurta_config(L["code"]))
+                rashi=L["rashi"], rashi_en=L["rashi_en"], rashi_west=L["rashi_west"],
+                periods=L["periods"], mu=muhurta_config(L["code"]))

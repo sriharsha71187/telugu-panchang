@@ -3,7 +3,7 @@
 <nav class="section citylinks" aria-labelledby="cl-{{ city.slug }}">
   <h2 id="cl-{{ city.slug }}">More for {{ city.name }}</h2>
   <div class="chips">
-    {% set extra = [('tomorrow', base ~ '/' ~ city.slug ~ '/tomorrow.html', 'Tomorrow')] + ([('mu', base ~ '/' ~ city.slug ~ '/' ~ mu.page, mu.name ~ ' today')] if mu else []) %}
+    {% set extra = [('tomorrow', base ~ '/' ~ city.slug ~ '/tomorrow.html', 'Tomorrow')] + ([('mu', base ~ '/' ~ city.slug ~ '/' ~ mu.page, mu.name ~ ' today')] if mu else []) + [('periods', base ~ '/' ~ city.slug ~ '/varjyam-durmuhurtham.html', 'Varjyam and Durmuhurtham today'), ('lagnam', base ~ '/' ~ city.slug ~ '/lagnam.html', 'Lagnam today')] %}
     {% for key, href, label in [('today', base ~ '/' ~ city.slug ~ '/', 'Today’s panchangam')] + extra + [
                                 ('month', base ~ '/' ~ city.slug ~ '/calendar-' ~ year ~ '-' ~ month_now ~ '.html', 'This month’s calendar'),
                                 ('ekadashi', base ~ '/' ~ city.slug ~ '/ekadashi-' ~ year ~ '.html', 'Ekadashi ' ~ year),

@@ -91,13 +91,53 @@ var PANCHANG = (function () {
   function lagnaBox(d, tz, now, open) {
     if (!d.lg) return "";
     return '<details class="leaf-lagna" data-ev="lagnam_open"' + (open ? " open" : "") + "><summary>" + named("lagnam") + " through the day" +
-      (now ? '<small>Now <b lang="' + LC + '">' + L.rashi[now.n] + "</b> till " + hm(now.e, tz, d.date) + "</small>" : "") + '</summary><ul class="mu-list">' +
-      lagnas(d).map(function (r) {
-        var cur = now && now.s === r.s;
-        return "<li" + (cur ? ' class="mu-current"' : "") + '><span class="mu-n"><b lang="' + LC + '">' + L.rashi[r.n] + "</b><span>" +
-          (oth(L.rashi_en[r.n], L.rashi[r.n]) ? L.rashi_en[r.n] + " · " : "") + L.rashi_west[r.n] + (cur ? " · now" : "") +
-          '</span></span><span class="mu-t num">' + short(hm(r.s, tz, d.date)) + " to " + hm(r.e, tz, d.date) + "</span></li>";
-      }).join("") + "</ul></details>";
+      (now ? '<small>Now <b lang="' + LC + '">' + L.rashi[now.n] + "</b> till " + hm(now.e, tz, d.date) + "</small>" : "") + "</summary>" + lagnaRows(d, tz, now) + "</details>";
+  }
+  // "9:26 AM to 10:06 AM" as minutes from midnight of the panchang day (engine/daily.py clock_span)
+  function clockSpan(text) {
+    function min(t) { var p = t.split(" "), h = p[0].split(":"); return h[0] % 12 * 60 + +h[1] + (p[1] === "PM" ? 720 : 0); }
+    var ab = text.split(" to "), s = min(ab[0]), e = min(ab[1]);
+    if (ab[1].split(" ").length > 2) { e += 1440; if (ab[0].split(" ").length > 2 || s < e - 1440) s += 1440; }
+    return [s, e];
+  }
+  function dayPeriods(d) {
+    var out = [];
+    L.periods.forEach(function (p, n) {
+      [].concat(d[p[0]] || []).forEach(function (t) { var x = clockSpan(t); out.push({ n: n, text: t, s: x[0], e: x[1], q: p[1], en: p[2], te: p[3] }); });
+    });
+    return out.sort(function (a, b) { return a.s - b.s || a.n - b.n; });
+  }
+  function solid(t) { return t.replace(/ (?=[AP]M|\d+$)/g, "\u00a0"); } // no line break inside "10:06 AM" or "Dec 23"
+  function wallMinutes(tz) {
+    var p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":");
+    return +p[0] * 60 + +p[1];
+  }
+  function periodRows(d, min) {
+    return '<ul class="mu-list">' + dayPeriods(d).map(function (p) {
+      var cur = min !== null && min >= p.s && min < p.e;
+      return '<li class="mu-' + p.q + (cur ? " mu-current" : "") + '"><span class="mu-n"><b lang="' + LC + '">' + p.te + "</b><span>" + [oth(p.en, p.te), cur ? "now" : ""].filter(Boolean).join(" · ") +
+        '</span></span><span class="mu-t num">' + p.text + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  // what is running now (before sunrise, yesterday's late periods too), or the next time to avoid
+  function periodNow(data, today, min) {
+    var all = dayPeriods(data[today]);
+    if (today > 0) all = all.concat(dayPeriods(data[today - 1]).map(function (p) { p.s -= 1440; p.e -= 1440; return p; }));
+    function name(p) { return '<b lang="' + LC + '">' + p.te + "</b>" + (oth(p.en, p.te) ? " (" + p.en + ")" : ""); }
+    function end(p) { return p.text.split(" to ")[1].split(" ").slice(0, 2).join(" "); }
+    function line(q) { return all.filter(function (p) { return p.q === q && min >= p.s && min < p.e; }).map(function (p) { return name(p) + " till " + end(p); }).join(", "); }
+    var bad = line("bad"), good = line("good");
+    if (bad) return "Right now, avoid: " + bad + ".";
+    var next = all.filter(function (p) { return p.q === "bad" && p.s > min; }).sort(function (a, b) { return a.s - b.s; })[0];
+    return (good ? "Right now: " + good + "." : "Nothing to avoid right now.") + (next ? " Next to avoid: " + name(next) + " from " + short(next.text) + "." : "");
+  }
+  function lagnaRows(d, tz, now) {
+    return '<ul class="mu-list">' + lagnas(d).map(function (r) {
+      var cur = now && now.s === r.s;
+      return "<li" + (cur ? ' class="mu-current"' : "") + '><span class="mu-n"><b lang="' + LC + '">' + L.rashi[r.n] + "</b><span>" +
+        (oth(L.rashi_en[r.n], L.rashi[r.n]) ? L.rashi_en[r.n] + " · " : "") + L.rashi_west[r.n] + (cur ? " · now" : "") +
+        '</span></span><span class="mu-t num">' + short(hm(r.s, tz, d.date)) + " to " + hm(r.e, tz, d.date) + "</span></li>";
+    }).join("") + "</ul>";
   }
   function leaf(d, full, lagna) {
     var ev = d.events.length ? '<div class="leaf-events">' + d.events.map(function (e) {
@@ -385,6 +425,32 @@ var PANCHANG = (function () {
         prev.onclick = function () { if (i > 0) { i--; show(); } };
         next.onclick = function () { if (i < data.length - 1) { i++; show(); } };
         if (now) now.onclick = function () { i = today; show(); };
+      });
+    },
+    // templates/timings.html: kind "periods" (Varjyam, Durmuhurtham and the rest) or "lagnam"
+    timings: function (base, slug, tz, name, kind) {
+      remember(slug, tz, name);
+      keep(); sw(base);
+      load(base, slug, function (data) {
+        var today = indexOf(data, todayIn(tz)), sel = 0, nowBox = document.getElementById("mu-now"), week = document.getElementById("t-week");
+        if (!data[today].lg) return; // an older saved copy of data.json: keep the page as built
+        var tabs = [document.getElementById("mu-0"), document.getElementById("mu-1")];
+        function show() {
+          var d = data[Math.min(today + sel, data.length - 1)], lag = kind === "lagnam", now = lag && !sel ? lagnaNow(data, today) : null, min = sel ? null : wallMinutes(tz);
+          document.getElementById("mu-day-0").innerHTML = lag ? lagnaRows(d, tz, now) : periodRows(d, min);
+          document.getElementById("mu-day-0").hidden = false; document.getElementById("mu-day-1").hidden = true;
+          document.getElementById("mu-date").textContent = dt(d.date).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+          document.getElementById("mu-sr").textContent = d.sunrise;
+          document.getElementById("mu-ss").textContent = d.sunset;
+          var line = sel ? "" : lag ? (now ? 'Rising now: <b lang="' + LC + '">' + L.rashi[now.n] + "</b> till " + hm(now.e, tz, d.date) + "." : "") : periodNow(data, today, min);
+          nowBox.hidden = !line; nowBox.innerHTML = line;
+          tabs.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === sel)); });
+        }
+        tabs.forEach(function (b, k) { b.onclick = function () { sel = k; show(); if (window.gtag) gtag("event", "muhurta_day", { kind: kind, day: k ? "tomorrow" : "today" }); }; });
+        show();
+        if (week) week.innerHTML = data.slice(today, today + 7).map(function (d) {
+          return "<tr><td>" + pretty(d.date) + "</td><td>" + (d.varjyam.map(solid).join("<br>") || "None") + "</td><td>" + d.durmuhurtam.map(solid).join("<br>") + "</td></tr>";
+        }).join("");
       });
     },
     muhurta: function (base, slug, tz, name) {
