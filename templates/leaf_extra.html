@@ -1,8 +1,8 @@
-{# Under today's times: next festival and Ekadashi, tomorrow, and sharing. static/app.js renders the same markup (extras()). #}
+{# Under today's times: next festival and Ekadashi, tomorrow, and sharing. static/app.js renders the same markup (extras()). The home page shows the festival above the leaf instead. #}
 {% from "_share.html" import wa_icon, share_more %}
 {% macro when(n) %}{% if n == 0 %}<b>Today</b>{% elif n == 1 %}<b>1</b>day{% else %}<b class="num">{{ n }}</b>days{% endif %}{% endmacro %}
 <div class="leaf-ahead">
-  {% for kind, e, label in [('festival', x.fest, 'Next festival'), ('ekadashi', x.ek, 'Next Ekadashi')] if e %}
+  {% for kind, e, label in [('festival', x.fest, 'Next festival'), ('ekadashi', x.ek, 'Next Ekadashi')] if e and not (home and kind == 'festival') %}
   <a class="ahead ahead--{{ kind }}" href="{{ e.href }}" data-ev="countdown_click" data-kind="{{ kind }}">
     <span class="ahead-n">{{ when(e.days) }}</span>
     <span class="ahead-t"><small>{{ label }}</small>{% if kind == 'festival' %}<b lang="{{ L.code }}">{{ e.te }}</b><span>{% if e.en != e.te %}{{ e.en }}, {% endif %}{{ e.date|pretty }}</span>{% else %}<b>{{ e.en }}</b><span>{{ e.date|pretty }}</span>{% endif %}</span>

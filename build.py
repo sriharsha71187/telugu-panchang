@@ -252,6 +252,7 @@ def main() -> None:
     env.filters["masam"] = lambda te, L: masam(L, te)
     # English pages carry the same name in both slots: show the second one only when it says something new
     env.filters["other"] = lambda en, te: "" if en == te else en
+    env.filters["india"] = india_line
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
     import hashlib
@@ -586,7 +587,12 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
         )
         te_facts.update(facts=facts, guides=guides)
     fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
-    page(L, "index.html", "home.html", fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
+    # festival dates in India from a few days back, for the "not India" comparison at the top of the home page
+    india_dates: dict[str, list[str]] = {}
+    for e in ref_events:
+        if e["kind"] == "festival" and e["date"] >= (date.today() - timedelta(days=4)).isoformat():
+            india_dates.setdefault(e["en"], []).append(e["date"])
+    page(L, "index.html", "home.html", home=True, india_dates=india_dates, fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
          week_city=week_city, ugadi=ugadi, guides=guides, f=facts, fest_guides=fest_guides,
          cities_js=json.dumps([[c.slug, c.name, c.tz, c.lat, c.lon] for c in CITIES], ensure_ascii=False))
 
@@ -650,6 +656,15 @@ def fest_answer(L: dict, en: str, native: str, rows: list, india: str | None) ->
         else:
             native_answer = f"{native} {YEAR} ક્યારે છે? અમેરિકામાં {native_date(L, usa)}" + (f"; ભારતમાં {native_date(L, [india])}" if india else "") + "."
     return dict(answer=answer, native_answer=native_answer, page_title=title)
+
+
+def india_line(e: dict, india: dict) -> str:
+    """The same festival's date in India, for the home page. Same rule as indiaLine() in static/app.js."""
+    d = date.fromisoformat(e["date"])
+    near = [x for x in india.get(e["en"], []) if abs((date.fromisoformat(x) - d).days) <= 3]
+    if not near:
+        return ""
+    return "Same date in India" if e["date"] in near else f"{pretty(date.fromisoformat(near[0]))} in India"
 
 
 def linked(C: dict, e: dict, city) -> dict:
