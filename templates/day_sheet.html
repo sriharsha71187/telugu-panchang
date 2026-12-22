@@ -14,5 +14,8 @@
   <dt>Yoga</dt><dd>{{ sample.yoga.en }}, till {{ sample.yoga.end }}</dd>
   <dt>Karana</dt><dd>{{ sample.karana.en }}, till {{ sample.karana.end }}</dd>
   {% if sample.abhijit %}<dt>Abhijit muhurtam</dt><dd class="num">{{ sample.abhijit }}</dd>{% endif %}
-  {% if sample.tithi|length > 1 %}<dt>Next tithi</dt><dd>{{ sample.tithi[1].en }}, till {{ sample.tithi[1].end }}</dd>{% endif %}
-</dl>{% endif %}
+  {% for k in ('amrita', 'durmuhurtam', 'varjyam') %}<dt>{{ L.daily_en[k] }}{% if L.daily[k] != L.daily_en[k] %} <span lang="{{ L.code }}">{{ L.daily[k] }}</span>{% endif %}</dt><dd class="num">{{ sample[k]|join('<br>'|safe) if sample[k] else 'None this day' }}</dd>
+  {% endfor %}{% if sample.tithi|length > 1 %}<dt>Next tithi</dt><dd>{{ sample.tithi[1].en }}, till {{ sample.tithi[1].end }}</dd>{% endif %}
+</dl>
+<details class="leaf-lagna" data-ev="lagnam_open"><summary>{{ L.daily_en.lagnam }}{% if L.daily.lagnam != L.daily_en.lagnam %} <span lang="{{ L.code }}">{{ L.daily.lagnam }}</span>{% endif %} through the day</summary>
+<ul class="mu-list">{% for r in sample|lagnas(city.tz) %}<li><span class="mu-n"><b lang="{{ L.code }}">{{ L.rashi[r.n] }}</b><span>{% if L.rashi[r.n] != L.rashi_en[r.n] %}{{ L.rashi_en[r.n] }} · {% endif %}{{ L.rashi_west[r.n] }}</span></span><span class="mu-t num">{{ r.start.split(' ')[:2]|join(' ') }} to {{ r.end }}</span></li>{% endfor %}</ul></details>{% endif %}

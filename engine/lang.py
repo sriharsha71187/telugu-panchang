@@ -9,6 +9,7 @@ language (it began as the Telugu field), so templates and app.js need no per-lan
 """
 from __future__ import annotations
 
+from .daily import SIGNS, SIGNS_WESTERN
 from .muhurta import config as muhurta_config
 from .panchang import (MONTH_EN, MONTH_TE, NAK_EN, NAK_TE, TITHI_EN, TITHI_TE, VARA_EN, VARA_TE)
 
@@ -184,6 +185,27 @@ EN_FESTIVALS = [(slug, en, en, m, t, k) for slug, en, m, t, k in [
     ("maha-shivaratri", "Maha Shivaratri", 10, 28, "nishita"),
     ("holika-dahan", "Holika Dahan", 11, 14, "pradosha"),
 ]]
+
+# signs of the zodiac for the lagnam table, Mesha first
+RASHI = {
+    "en": SIGNS,
+    "te": ["మేషం", "వృషభం", "మిథునం", "కర్కాటకం", "సింహం", "కన్య", "తుల", "వృశ్చికం", "ధనుస్సు", "మకరం", "కుంభం", "మీనం"],
+    "kn": ["ಮೇಷ", "ವೃಷಭ", "ಮಿಥುನ", "ಕರ್ಕ", "ಸಿಂಹ", "ಕನ್ಯಾ", "ತುಲಾ", "ವೃಶ್ಚಿಕ", "ಧನು", "ಮಕರ", "ಕುಂಭ", "ಮೀನ"],
+    "ta": ["மேஷம்", "ரிஷபம்", "மிதுனம்", "கடகம்", "சிம்மம்", "கன்னி", "துலாம்", "விருச்சிகம்", "தனுசு", "மகரம்", "கும்பம்", "மீனம்"],
+    "ml": ["മേടം", "ഇടവം", "മിഥുനം", "കർക്കടകം", "ചിങ്ങം", "കന്നി", "തുലാം", "വൃശ്ചികം", "ധനു", "മകരം", "കുംഭം", "മീനം"],
+    "hi": ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुम्भ", "मीन"],
+    "gu": ["મેષ", "વૃષભ", "મિથુન", "કર્ક", "સિંહ", "કન્યા", "તુલા", "વૃશ્ચિક", "ધનુ", "મકર", "કુંભ", "મીન"],
+}
+# names of the daily timings in each language, beside their English names on the leaf
+DAILY = {
+    "en": dict(amrita="Amrita Kalam", durmuhurtam="Durmuhurtham", varjyam="Varjyam", lagnam="Lagnam"),
+    "te": dict(amrita="అమృతకాలం", durmuhurtam="దుర్ముహూర్తం", varjyam="వర్జ్యం", lagnam="లగ్నం"),
+    "kn": dict(amrita="ಅಮೃತಕಾಲ", durmuhurtam="ದುರ್ಮುಹೂರ್ತ", varjyam="ವರ್ಜ್ಯಂ", lagnam="ಲಗ್ನ"),
+    "ta": dict(amrita="அமிர்த காலம்", durmuhurtam="துர்முகூர்த்தம்", varjyam="தியாஜ்யம்", lagnam="லக்னம்"),
+    "ml": dict(amrita="അമൃതകാലം", durmuhurtam="ദുർമുഹൂർത്തം", varjyam="വർജ്യം", lagnam="ലഗ്നം"),
+    "hi": dict(amrita="अमृत काल", durmuhurtam="दुर्मुहूर्त", varjyam="वर्ज्य", lagnam="लग्न"),
+    "gu": dict(amrita="અમૃત કાળ", durmuhurtam="દુર્મુહૂર્ત", varjyam="વર્જ્ય", lagnam="લગ્ન"),
+}
 
 LANGS = {
     "en": dict(
@@ -381,6 +403,10 @@ LANGS = {
 }
 
 
+for _code, _lang in LANGS.items():
+    _lang.update(rashi=RASHI[_code], daily=DAILY[_code], daily_en=DAILY["en"], rashi_en=SIGNS, rashi_west=SIGNS_WESTERN)
+
+
 def tithi_native(L: dict, idx: int) -> str:
     if idx == 14:
         return L["purnima"]
@@ -420,4 +446,5 @@ def masam(L: dict, native: str) -> str:
 def client_labels(L: dict) -> dict:
     """What static/app.js needs to draw the leaf in language L."""
     return dict(code=L["code"], en=L["en"], latin=bool(L.get("latin")), font=L["font"], masam=L["masam"], strip=L["strip"],
-                adhika=L["adhika"], pk=L["pk"], labels=L["labels"], mu=muhurta_config(L["code"]))
+                adhika=L["adhika"], pk=L["pk"], labels=L["labels"], daily=L["daily"], daily_en=L["daily_en"],
+                rashi=L["rashi"], rashi_en=L["rashi_en"], rashi_west=L["rashi_west"], mu=muhurta_config(L["code"]))

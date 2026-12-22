@@ -1,7 +1,7 @@
 {% extends "guide.html" %}
 {% from "base.html" import ad with context %}
 {% set d = f.dallas_day[f.fest['ugadi'][0][1].date] %}
-{% block lead %}Panchangam means five limbs: tithi, vaaram, nakshatram, yogam and karanam. Below we read one real day, Ugadi {{ year }} in Dallas, line by line, and then the timings that come with it: Rahu kalam, Yamagandam, Gulika and Abhijit muhurtham.{% endblock %}
+{% block lead %}Panchangam means five limbs: tithi, vaaram, nakshatram, yogam and karanam. Below we read one real day, Ugadi {{ year }} in Dallas, line by line, and then the timings that come with it: Rahu kalam, Yamagandam, Gulika, Abhijit muhurtham, Durmuhurtham, Varjyam, Amrita kalam and lagnam.{% endblock %}
 {% block article %}
 <h2>The day we are reading</h2>
 <div class="sheet sheet--inset">
@@ -18,6 +18,8 @@
 <tr><th>Yamagandam</th><td class="num">{{ d.yamagandam }}</td></tr>
 <tr><th>Gulika kalam</th><td class="num">{{ d.gulika }}</td></tr>
 {% if d.abhijit %}<tr><th>Abhijit muhurtham</th><td class="num">{{ d.abhijit }}</td></tr>{% endif %}
+{% for k in ('amrita', 'durmuhurtam', 'varjyam') %}<tr><th>{{ L.daily_en[k] }} <span class="te" lang="te">{{ L.daily[k] }}</span></th><td>{{ d[k]|join('; ') if d[k] else 'None this day' }}</td></tr>
+{% endfor %}{% set lg = (d|lagnas('America/Chicago'))[0] %}<tr><th>Lagnam at sunrise <span class="te" lang="te">{{ L.daily.lagnam }}</span></th><td>{{ L.rashi_en[lg.n] }} <span class="te" lang="te">{{ L.rashi[lg.n] }}</span> until <span class="num">{{ lg.end }}</span></td></tr>
 </tbody></table>
 </div>
 <h2>The five limbs</h2>
@@ -36,8 +38,12 @@
 <ul>
 <li><strong>Rahu kalam, Yamagandam and Gulika kalam</strong> are each one eighth of the daytime, chosen by weekday. Families avoid starting important work in Rahu kalam and Yamagandam. Because they depend on sunrise and the length of the day, they move through the year; see <a href="{{ root }}/guides/rahu-kalam-daylight-saving.html">Rahu kalam, daylight saving and latitude</a>.</li>
 <li><strong>Abhijit muhurtham</strong> is the eighth of fifteen equal parts of the daytime, centred on local noon. It is considered auspicious on most days, though by convention not on Wednesdays.</li>
+<li><strong>Durmuhurtham</strong> is one or two muhurthams, each a fifteenth of the daytime or of the night, fixed by weekday. Families avoid starting anything important in it. On Tuesdays the second one falls at night.</li>
+<li><strong>Varjyam</strong> is a period of about an hour and a half, set by the nakshatram, that is also avoided. Because nakshatrams do not keep to the clock, Varjyam moves every day; some days have none and some have two.</li>
+<li><strong>Amrita kalam</strong> comes from the nakshatram in the same way and lasts as long, but it is a good time to begin something.</li>
+<li><strong>Lagnam</strong> is the sign rising in the east. All twelve rise in a day, for about two hours each, and the times depend on your city’s latitude as well as the date. Each city page has the full table for the day.</li>
 </ul>
-<h2>What a printed Telugu panchangam adds</h2>
-<p>Traditional Telugu panchangams also list Varjyam, Durmuhurtham and Amrita kalam, and the rising sign (lagnam) through the day. These need more detailed rules and we have not added them yet. For a wedding, gruhapravesam or upanayanam, a priest also checks the couple’s or family’s nakshatrams, which no general calendar can do for you.</p>
+<h2>What a priest adds</h2>
+<p>These timings are the same for everyone in your city. A muhurtham for a wedding, gruhapravesam or upanayanam is personal: a priest also checks the couple’s or family’s nakshatrams, which no general calendar can do for you.</p>
 <p>Open <a href="{{ base }}/#cities">your city’s page</a> to see today’s panchangam calculated for you.</p>
 {% endblock %}

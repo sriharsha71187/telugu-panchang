@@ -24,7 +24,7 @@ GUIDES = [
     {"slug": "how-to-read-a-telugu-panchangam", "tpl": "read_panchangam", "group": "basics",
      "title": "How to read a Telugu panchangam",
      "short": "Reading a panchangam",
-     "desc": "Tithi, vaaram, nakshatram, yogam and karanam, plus rahu kalam, yamagandam and gulika, explained with a real day."},
+     "desc": "Tithi, vaaram, nakshatram, yogam and karanam, plus rahu kalam, durmuhurtham, varjyam and lagnam, explained with a real day."},
     {"slug": "sankranti-{year}", "tpl": "sankranti", "group": "festivals", "festival": "makara-sankranti",
      "also": ("bhogi", "kanuma"),
      "title": "Sankranti {year} in the USA and Canada: Bhogi, Sankranti and Kanuma",
