@@ -65,13 +65,48 @@ var PANCHANG = (function () {
   function tn(label, x) {
     return '<div><span class="k" lang="' + LC + '">' + label + '</span><b lang="' + LC + '">' + x.te + '</b><span class="en">' + oth(x.en, x.te) + '</span><span class="till">till ' + x.end + '</span></div>';
   }
-  function leaf(d, full) {
+  // Amrita Kalam, Durmuhurtham and Varjyam, and the lagnam table (engine/daily.py). data.json saved by a browser
+  // before these existed lacks them, so each part checks first.
+  function named(k) { return L.daily_en[k] + (L.daily[k] === L.daily_en[k] ? "" : ' <span lang="' + LC + '">' + L.daily[k] + "</span>"); }
+  function dailyRows(d) {
+    return ["amrita", "durmuhurtam", "varjyam"].map(function (k) {
+      return d[k] ? "<dt>" + named(k) + '</dt><dd class="num">' + (d[k].join("<br>") || "None this day") + "</dd>" : "";
+    }).join("");
+  }
+  function lagnas(d) {
+    var out = [], t = d.lg[1];
+    for (var k = 2; k < d.lg.length; k++) { out.push({ n: (d.lg[0] + k - 2) % 12, s: t * 60, e: (t + d.lg[k]) * 60 }); t += d.lg[k]; }
+    return out;
+  }
+  // the lagnam rising now, from today's table or, before sunrise, yesterday's
+  function lagnaNow(data, today) {
+    var now = Date.now() / 1000;
+    for (var k = today; k >= 0 && k >= today - 1; k--) {
+      if (!data[k].lg) continue;
+      var hit = lagnas(data[k]).filter(function (r) { return now >= r.s && now < r.e; })[0];
+      if (hit) return hit;
+    }
+    return null;
+  }
+  function lagnaBox(d, tz, now, open) {
+    if (!d.lg) return "";
+    return '<details class="leaf-lagna" data-ev="lagnam_open"' + (open ? " open" : "") + "><summary>" + named("lagnam") + " through the day" +
+      (now ? '<small>Now <b lang="' + LC + '">' + L.rashi[now.n] + "</b> till " + hm(now.e, tz, d.date) + "</small>" : "") + '</summary><ul class="mu-list">' +
+      lagnas(d).map(function (r) {
+        var cur = now && now.s === r.s;
+        return "<li" + (cur ? ' class="mu-current"' : "") + '><span class="mu-n"><b lang="' + LC + '">' + L.rashi[r.n] + "</b><span>" +
+          (oth(L.rashi_en[r.n], L.rashi[r.n]) ? L.rashi_en[r.n] + " · " : "") + L.rashi_west[r.n] + (cur ? " · now" : "") +
+          '</span></span><span class="mu-t num">' + short(hm(r.s, tz, d.date)) + " to " + hm(r.e, tz, d.date) + "</span></li>";
+      }).join("") + "</ul></details>";
+  }
+  function leaf(d, full, lagna) {
     var ev = d.events.length ? '<div class="leaf-events">' + d.events.map(function (e) {
       return '<span class="chip chip--' + e.kind + '">' + e.te + '</span>';
     }).join("") + '</div>' : "";
     var more = full ? '<dl class="leaf-more"><dt>Yoga</dt><dd>' + d.yoga.en + ', till ' + d.yoga.end + '</dd><dt>Karana</dt><dd>' + d.karana.en + ', till ' + d.karana.end + '</dd>' +
       (d.abhijit ? '<dt>Abhijit muhurtam</dt><dd class="num">' + d.abhijit + '</dd>' : '') +
-      (d.tithi.length > 1 ? '<dt>Next tithi</dt><dd>' + d.tithi[1].en + ', till ' + d.tithi[1].end + '</dd>' : '') + '</dl>' : '';
+      dailyRows(d) +
+      (d.tithi.length > 1 ? '<dt>Next tithi</dt><dd>' + d.tithi[1].en + ', till ' + d.tithi[1].end + '</dd>' : '') + '</dl>' + (lagna || '') : '';
     return '<div class="leaf-top"><span>' + dt(d.date).toLocaleDateString("en-US", { month: "long", year: "numeric" }) + '</span><span lang="' + LC + '">' + masam(d.month.te) + (d.month.adhika ? ' (' + L.adhika + ')' : '') + '</span></div>' +
       '<div class="leaf-day num">' + dt(d.date).getDate() + '</div>' +
       '<div class="leaf-vara" lang="' + LC + '">' + d.vara.te + '<small>' + d.vara.en + ', ' + PK[d.paksha] + '</small></div>' + ev +
@@ -341,7 +376,8 @@ var PANCHANG = (function () {
         var box = document.getElementById("today");
         var prev = document.getElementById("prev"), next = document.getElementById("next"), now = document.getElementById("now");
         function show() {
-          box.innerHTML = leaf(data[i], true);
+          var was = box.querySelector(".leaf-lagna");
+          box.innerHTML = leaf(data[i], true, lagnaBox(data[i], tz, i === today ? lagnaNow(data, today) : null, was && was.open));
           renderExtras(c, data, i, today);
           prev.disabled = i === 0; next.disabled = i === data.length - 1; if (now) now.disabled = i === today;
         }

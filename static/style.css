@@ -104,6 +104,13 @@ h2 { font: 800 var(--text-2xl)/1.15 var(--font-num); margin-bottom: var(--space-
 .leaf-band i { display: block; font-style: normal; font-size: var(--text-xs); color: var(--on-ink-muted); }
 .leaf-more { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2xs) var(--space-md); padding: var(--space-md); font-size: var(--text-sm); border-bottom: 2px dashed var(--rule); }
 .leaf-more dt { color: var(--muted); }
+@media (max-width: 30rem) { .leaf-more dt span { display: block; } }
+.leaf-lagna { border-bottom: 2px dashed var(--rule); font-size: var(--text-sm); }
+.leaf-lagna summary { padding: var(--space-sm) var(--space-md); min-height: 44px; font-weight: 700; cursor: pointer; }
+.leaf-lagna summary:hover { color: var(--red-2); }
+.leaf-lagna summary small { display: block; padding-left: var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--muted); }
+.leaf-lagna summary small b { color: var(--ink); }
+.leaf-lagna .mu-list { padding-bottom: var(--space-md); }
 .leaf-nav { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); }
 .leaf-nav button, .leaf-nav a { font: 700 var(--text-sm)/1 var(--font-te); color: var(--ink); background: none; border: 0; padding: var(--space-sm) var(--space-2xs); min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .leaf-nav button:hover, .leaf-nav a:hover { color: var(--red-2); }

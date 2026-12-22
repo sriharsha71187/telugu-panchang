@@ -22,6 +22,7 @@ except ImportError:
     pass
 
 from engine.cities import CITIES, NORTH_AMERICA, grouped, split_zone, zone_of
+from engine.daily import lagna_rows, timings
 from engine.festivals import all_events, solar_months
 from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.muhurta import config as mu_config, periods, sun_epochs
@@ -243,6 +244,7 @@ def main() -> None:
     env.filters["dnum"] = lambda s: date.fromisoformat(s).day
     env.filters["wd3"] = lambda s: date.fromisoformat(s).strftime("%a")
     env.filters["monthyear"] = lambda s: date.fromisoformat(s).strftime("%B %Y")
+    env.filters["lagnas"] = lagna_rows
     env.filters["masam"] = lambda te, L: masam(L, te)
     # English pages carry the same name in both slots: show the second one only when it says something new
     env.filters["other"] = lambda en, te: "" if en == te else en
@@ -276,6 +278,9 @@ def main() -> None:
 
     n_days = (END - START).days + 1
     city_days = {c.slug: [compute_day(c, START + timedelta(n)) for n in range(n_days)] for c in CITIES}
+    for c in CITIES:
+        for d in city_days[c.slug]:
+            d.update(timings(d, c))
     ref_days = {k: [compute_day(c, START + timedelta(n)) for n in range(n_days)] for k, c in REF_CITIES.items()}
     zone_members: dict[str, list] = {}
     for c in CITIES:
