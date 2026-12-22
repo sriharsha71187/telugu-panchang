@@ -306,7 +306,7 @@ var PANCHANG = (function () {
     "Australia/Perth": "perth-au", "Australia/Adelaide": "adelaide-au", "Australia/Hobart": "melbourne-au",
     "Australia/Canberra": "sydney-au", "Australia/Darwin": "adelaide-au", "Asia/Dubai": "dubai-uae", "Asia/Qatar": "doha-qatar",
     "Asia/Muscat": "muscat-oman", "Asia/Kuwait": "kuwait-city", "Asia/Riyadh": "riyadh-saudi", "Asia/Bahrain": "manama-bahrain",
-    "Asia/Singapore": "singapore" };
+    "Asia/Singapore": "singapore", "Asia/Kuala_Lumpur": "kuala-lumpur-my", "Asia/Kuching": "johor-bahru-my" };
   function km(a, b, c, d) {
     var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
     return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));

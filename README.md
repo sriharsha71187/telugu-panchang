@@ -1,4 +1,4 @@
-# NRI Panchang for cities outside India (USA, Canada, UK, Europe, Australia, Gulf, Singapore)
+# NRI Panchang for cities outside India (USA, Canada, UK, Europe, Australia, Gulf, Singapore, Malaysia)
 
 Static site with a daily panchang, festival dates and Ekadashi dates calculated for each city's local sunrise.
 

@@ -124,7 +124,7 @@ def build(d: date, out: Path):
 
     im, dr = page(6, total)
     y = text_block(dr, 300, "Get the panchang for your city", font("num", 88, "Bold"), INK, width=900, gap=4)
-    y = text_block(dr, y + 30, f"{N_CITIES} cities in the USA, Canada, UK, Europe, Australia, the Gulf and Singapore",
+    y = text_block(dr, y + 30, f"{N_CITIES} cities in the USA, Canada, UK, Europe, Australia, the Gulf, Singapore and Malaysia",
                    font("num", 42, "Medium"), INK, width=860)
     y = text_block(dr, y + 20, "English · Telugu · Tamil · Kannada · Malayalam · Hindi · Gujarati",
                    font("num", 36, "SemiBold"), GREEN, width=900)

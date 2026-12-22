@@ -9,6 +9,7 @@ ZONES = [
     ("Australia", ("AU",)),
     ("Gulf", ("AE", "QA", "OM", "KW", "SA", "BH")),
     ("Singapore", ("SG",)),
+    ("Malaysia", ("MY",)),
 ]
 
 CITIES = [
@@ -74,6 +75,10 @@ CITIES = [
     City("jeddah-saudi", "Jeddah", "Saudi Arabia", "SA", 21.4858, 39.1925, "Asia/Riyadh"),
     City("manama-bahrain", "Manama", "Bahrain", "BH", 26.2285, 50.5860, "Asia/Bahrain"),
     City("singapore", "Singapore", "Singapore", "SG", 1.3521, 103.8198, "Asia/Singapore"),
+    City("kuala-lumpur-my", "Kuala Lumpur", "Malaysia", "MY", 3.1412, 101.6865, "Asia/Kuala_Lumpur"),
+    City("penang-my", "Penang", "Malaysia", "MY", 5.4112, 100.3354, "Asia/Kuala_Lumpur"),
+    City("ipoh-my", "Ipoh", "Malaysia", "MY", 4.5841, 101.0829, "Asia/Kuala_Lumpur"),
+    City("johor-bahru-my", "Johor Bahru", "Malaysia", "MY", 1.4655, 103.7578, "Asia/Kuala_Lumpur"),
 ]
 
 

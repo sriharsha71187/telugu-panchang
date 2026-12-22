@@ -990,7 +990,7 @@ def meta(x: dict) -> dict:
              "Rahu Kalam: " + "; ".join(f"{c} {s}" for c, s in x["rahu"]) + "."]
     if e:
         lines.append(f"Next: {e['en']} on {date.fromisoformat(e['date']).strftime('%b ')}{date.fromisoformat(e['date']).day}.")
-    lines += ["", f"Exact sunrise-based times for {N_CITIES} cities in the USA, Canada, UK, Europe, Australia, the Gulf and Singapore,"
+    lines += ["", f"Exact sunrise-based times for {N_CITIES} cities in the USA, Canada, UK, Europe, Australia, the Gulf, Singapore and Malaysia,"
               f" in {N_LANGS} languages: " + site_url("daily"),
               "", f"#{L['en']}Panchangam #Panchangam #RahuKalam #Tithi #{L['en']}USA"]
     return dict(title=f"{L['en']} Panchangam today, {ds} | Tithi, Rahu Kalam for USA #shorts"[:100],

@@ -109,8 +109,8 @@ def find_lunar(days: list[dict], month: int | None, tithi: int, kala: str) -> li
                 pick = i + 1  # Rama Navami: partly at midday on both days, the second (as Drik Panchang does)
             if kala == "daylight" and c1 > 0:
                 pick = i  # Govardhan Puja: Pratipada begins before sunset on the first day (as Drik Panchang does)
-            if kala == "nishita" and month == 6 and c1 == c2 == 0:
-                pick = i + 1  # Kali Chaudas: Chaturdashi misses both midnights, the day it holds at sunrise
+            if kala == "nishita" and month == 6 and c1 < 0.5 and c2 == 0:
+                pick = i + 1  # Kali Chaudas: Chaturdashi begins after the first midnight, the day it holds at sunrise
             if kala == "aparahna" and c1 > 0 and c2 > 0:
                 pick = i  # Vijayadashami: Dashami in the afternoon on both days, the first (as Drik Panchang does)
             if kala == "aparahna" and tithi == 14 and i + 1 < len(days):
