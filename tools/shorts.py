@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -46,6 +47,32 @@ ROTATION = [c for c in ["te", "ta", "kn", "ml", "hi", "gu"] if c in LANGS]
 TODAY_NATIVE = {"te": "నేటి పంచాంగం", "kn": "ಇಂದಿನ ಪಂಚಾಂಗ", "ta": "இன்றைய பஞ்சாங்கம்", "ml": "ഇന്നത്തെ പഞ്ചാംഗം",
                 "hi": "आज का पंचांग", "gu": "આજનું પંચાંગ"}
 CUR = {"L": LANGS["te"]}
+# Label for "today". Slot runs after noon Pacific render tomorrow's date, so they pass SHORTS_DAY_LABEL="Tue Dec 22"
+# and every "today" on cards, titles and captions becomes that date (self-review timing rule, 2026-12-21).
+DAY_WORD = os.environ.get("SHORTS_DAY_LABEL", "Today")
+LANG_NAMES = {"te": "Telugu", "ta": "Tamil", "kn": "Kannada", "ml": "Malayalam", "hi": "Hindi", "gu": "Gujarati", "en": "English"}
+
+
+def dayify(text: str) -> str:
+    """Swap 'today' wording for the date label when a run renders another day."""
+    if DAY_WORD == "Today" or not isinstance(text, str):
+        return text
+    text = re.sub(r"Rahu Kalam today \([^)]*\)", f"Rahu Kalam, {DAY_WORD},", text)
+    for code, native in TODAY_NATIVE.items():
+        text = text.replace(native, native.split()[-1])
+    for a, b in (("Today's Panchangam", f"Panchangam · {DAY_WORD}"), ("Today's panchangam", f"Panchangam · {DAY_WORD}"),
+                 ("Today's Rahu Kalam", f"Rahu Kalam, {DAY_WORD}"), ("Rahu Kalam today", f"Rahu Kalam · {DAY_WORD}"),
+                 ("Panchangam today", f"Panchangam, {DAY_WORD}"), ("panchangam today", f"panchangam, {DAY_WORD}"),
+                 ("start earliest today?", f"start earliest on {DAY_WORD}?"), ("start first today?", f"start first on {DAY_WORD}?"),
+                 ("earliest today,", f"earliest on {DAY_WORD},"), ("puja today", "puja"), ("Today:", f"{DAY_WORD}:")):
+        text = text.replace(a, b)
+    return text
+
+
+def other_langs_line(code: str) -> str:
+    """'Also available in ...' (founder ask 2026-12-22: every post names the other languages)."""
+    names = [LANG_NAMES[c] for c in LANG_NAMES if c != code and c in LANGS]
+    return "Also available in " + ", ".join(names[:-1]) + " and " + names[-1] + ": nripanchang.com"
 
 
 def site_url(campaign: str) -> str:
@@ -102,6 +129,7 @@ def centered(dr: ImageDraw.ImageDraw, y: int, text: str, f, fill, x0: int = 0, x
 
 def leaf(header: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     """Turmeric page with a cream calendar leaf and a red header strip, like the site."""
+    header = dayify(header)
     im = Image.new("RGB", (W, H), TURMERIC)
     dr = ImageDraw.Draw(im)
     dr.rounded_rectangle((70, 230, W - 70, H - 330), 18, fill=LEAF)
@@ -344,6 +372,7 @@ def mix(c1: str, c2: str, a: float) -> tuple:
 
 def pop(dr, y, text, f, fill, t, t0, bg=LEAF, dur=0.35, rise=40, x0=0, x1=W):
     """Text that fades in from the background colour while rising a little."""
+    text = dayify(text)
     if t < t0:
         return
     a = ease((t - t0) / dur)
@@ -901,13 +930,15 @@ def with_cta(fn, secs: float):
         im = (im if isinstance(im, Image.Image) else Image.fromarray(np.asarray(im, dtype=np.uint8))).convert("RGB").copy()
         k = min(1.0, dt / 0.35)
         im.paste(pill, ((W - pw) // 2, int(y0 + (1 - k) * 60)), pill)
+        if k >= 1.0:  # then a small line naming the other languages
+            names = " · ".join(LANG_NAMES[c] for c in LANG_NAMES if c != CUR["L"]["code"] and c in LANGS)
+            sf = font("num", 29, "Medium")
+            d2 = ImageDraw.Draw(im)
+            sw = d2.textlength("Also in " + names, font=sf)
+            d2.rounded_rectangle(((W - sw) / 2 - 28, y0 + ph + 22, (W + sw) / 2 + 28, y0 + ph + 86), 30, fill=INK)
+            d2.text((W / 2, y0 + ph + 54), "Also in " + names, font=sf, fill=LEAF, anchor="mm")
         return im
     return g
-
-
-# Label for "today" in time-of-day examples. Slot runs after noon Pacific render tomorrow's date, so they pass
-# SHORTS_DAY_LABEL="Tue Dec 22" to avoid saying "Today" about tomorrow (self-review timing rule, 2026-12-21).
-DAY_WORD = os.environ.get("SHORTS_DAY_LABEL", "Today")
 
 
 def render(segs, out: Path, d: date) -> str:
@@ -1005,6 +1036,11 @@ def main() -> None:
                     ("caption", "❤️ Like and follow @nripanchang for daily updates.")):
         if line not in m[k]:
             m[k] += "\n\n" + line
+    also = other_langs_line(lang)
+    m["description"] = m["description"].replace("👍 Like and subscribe", f"🌐 {also}\n👍 Like and subscribe", 1)
+    m["caption"] = m["caption"].replace("❤️ Like and follow", f"🌐 {also}\n❤️ Like and follow", 1)
+    for k in ("title", "description", "caption"):
+        m[k] = dayify(m[k])
     if credit:
         m["description"] += "\n\n" + credit
         m["caption"] += "\n\n" + credit
