@@ -1,0 +1,38 @@
+{# Everything the site has for one city, listed like the contents page of a printed panchangam. Links with data-city-page follow the picked city (base.html PANCHANG_LINKS). #}
+{% macro row(page, label, note, shared=False) -%}
+<li><a href="{{ root if shared else base }}/{{ week_city.slug }}/{{ page }}" data-city-page="{{ page }}"{% if shared %} data-shared{% endif %} data-ev="index_click" data-kind="{{ page|replace('.html', '')|replace('#', '') or 'today' }}"><b>{{ label }}</b><span>{{ note }}</span></a></li>
+{%- endmacro %}
+<section class="index" id="all" aria-labelledby="all-h">
+  <h2 id="all-h">Everything for <span data-city-name>{{ week_city.name }}</span></h2>
+  <div class="index-sheet">
+    <div>
+      <h3>Today</h3>
+      <ul>
+        {{ row('', 'Full panchangam', 'Yoga, karana and amrita kalam, day by day') }}
+        {% if mu %}{{ row(mu.page, mu.name, 'Good and bad hours, day and night') }}{% endif %}
+        {{ row('varjyam-durmuhurtham.html', 'Varjyam and Durmuhurtham', 'Hours to avoid, with the week ahead') }}
+        {{ row('lagnam.html', 'Lagnam', 'The rising sign through the day') }}
+      </ul>
+    </div>
+    <div>
+      <h3>The year</h3>
+      <ul>
+        {{ row('calendar-%s-%s.html'|format(year, month_now), 'Month calendar', 'Tithi and nakshatra for every day') }}
+        {{ row('festivals-%s.html'|format(year), 'Festivals, Purnima, Amavasya', 'Pradosham dates too') }}
+        {{ row('ekadashi-%s.html'|format(year), 'Ekadashi dates', 'Every fasting day of ' ~ year) }}
+        {{ row('long-weekends-%s.html'|format(year), 'Long weekends', 'Festivals that fall near days off') }}
+        {{ row(L.file ~ '-calendar-%s-print.html'|format(year), 'Printable calendar', 'The year’s dates on paper') }}
+      </ul>
+    </div>
+    <div>
+      <h3>Near you and on your phone</h3>
+      <ul>
+        <li data-has-temples{% if not tw %} hidden{% endif %}><a href="{{ root }}/{{ week_city.slug }}/temples.html" data-city-page="temples.html" data-shared data-ev="index_click" data-kind="temples"><b>Temples and events</b><span>Addresses, websites and what is on</span></a></li>
+        {% if priests_on %}<li><a href="{{ root }}/priests.html" data-ev="index_click" data-kind="priests"><b>Local priests</b><span>Find or list a priest near you</span></a></li>
+        {% endif %}{{ row('#remind', 'Reminders', 'Ekadashi and festivals in your phone’s calendar') }}
+        <li><a href="{{ root }}/guides/" data-ev="index_click" data-kind="guides"><b>Guides</b><span>Why dates differ, how to read a panchangam</span></a></li>
+        <li><a href="{{ root }}/widget.html" data-ev="index_click" data-kind="widget"><b>Free website widget</b><span>Today’s panchangam on your temple’s site</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>

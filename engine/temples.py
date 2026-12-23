@@ -73,6 +73,15 @@ def _minutes(t: str) -> int:
     return datetime.strptime(t, "%I:%M %p").hour * 60 + datetime.strptime(t, "%I:%M %p").minute
 
 
+def home_data(v: dict) -> dict:
+    """What the home page shows for one city (templates/_temples_home.html; static/app.js drops days gone by):
+    the coming events, or the temples themselves where none publishes a calendar we can read."""
+    return {"n": len(v["temples"]),
+            "ev": [[r["day"], (r["end"] or r["start"])[:10], r["time"], r["title"], r["url"], r["temple"]["name"]]
+                   for r in (v["week"] + v["later"])[:16]],
+            "t": [[t["name"], t["address"], t["website"]] for t in v["temples"][:4]]}
+
+
 def by_day(rows: list) -> list:
     """Group event rows into [(iso_day, [rows])]."""
     groups: list = []

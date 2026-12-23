@@ -260,6 +260,7 @@ def main() -> None:
     # English pages carry the same name in both slots: show the second one only when it says something new
     env.filters["other"] = lambda en, te: "" if en == te else en
     env.filters["india"] = india_line
+    env.filters["india_differs"] = lambda e, india: "" if india_line(e, india).startswith("Same") else india_line(e, india)
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
     v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js"))).hexdigest()[:8]
@@ -335,6 +336,7 @@ def main() -> None:
         t = temples.get(city.slug)
         if not t:
             continue
+        write(f"{city.slug}/temples.json", json.dumps(tp.home_data(t), ensure_ascii=False, separators=(",", ":")))
         obs = [e for e in en_events[city.slug] if today <= e["date"] <= week_end and e["kind"] != "vrat"]
         page(EN, f"{city.slug}/temples.html", "temples.html", city=city, t=t, week=tp.by_day(t["week"]),
              later=tp.by_day(t["later"]), obs=obs,
@@ -475,7 +477,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             start = next((k for k, r in enumerate(public) if r["date"] == t), 0)
             home_sample = public[start]
             home_ahead = ahead(C, public, start, city)
-            home_up = [linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:6]
+            home_up = [linked(C, e, city) for e in events if e["kind"] != "vrat" and e["date"] >= public[start]["date"]][:4]
             ugadi = next((e["date"] for e in events if e["slug"] == L.get("new_year", ("ugadi",))[0]
                           and e["date"].startswith(str(YEAR))), ugadi)
         sample = next((r for r in public if r["date"] == date.today().isoformat()), year_days[0])
@@ -611,7 +613,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
         if e["kind"] == "festival" and e["date"] >= (date.today() - timedelta(days=4)).isoformat():
             india_dates.setdefault(e["en"], []).append(e["date"])
     page(L, "index.html", "home.html", home=True, india_dates=india_dates, fest_pages=fest_pages, sample=home_sample, x=home_ahead, upcoming=home_up,
-         week_city=week_city, ugadi=ugadi, guides=guides, f=facts, fest_guides=fest_guides,
+         week_city=week_city, ugadi=ugadi, tw=tp.home_data(temples[week_city.slug]) if week_city.slug in temples else None, guides=guides, f=facts, fest_guides=fest_guides,
          cities_js=json.dumps([[c.slug, c.name, c.tz, c.lat, c.lon] for c in CITIES], ensure_ascii=False))
 
 
