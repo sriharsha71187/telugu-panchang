@@ -10,7 +10,7 @@
                                 ('festivals', base ~ '/' ~ city.slug ~ '/festivals-' ~ year ~ '.html', 'Festivals ' ~ year),
                                 ('weekends', base ~ '/' ~ city.slug ~ '/long-weekends-' ~ year ~ '.html', 'Long weekends ' ~ year),
                                 ('print', base ~ '/' ~ city.slug ~ '/' ~ L.file ~ '-calendar-' ~ year ~ '-print.html', 'Printable ' ~ year ~ ' calendar'),
-                                ('remind', base ~ '/' ~ city.slug ~ '/#remind', 'Ekadashi reminders')] + ([('temples', root ~ '/' ~ city.slug ~ '/temples.html', 'Temple events')] if city.slug in temple_cities else []) %}
+                                ('remind', base ~ '/' ~ city.slug ~ '/#remind', 'Ekadashi reminders')] + ([('temples', root ~ '/' ~ city.slug ~ '/temples.html', 'Temple events')] if city.slug in temple_cities else []) + ([('priests', root ~ '/' ~ city.slug ~ '/priests.html', 'Priests')] if city.slug in city_priests else []) %}
     <a href="{{ href }}"{% if key == here %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </div>

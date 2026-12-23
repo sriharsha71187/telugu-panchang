@@ -89,7 +89,8 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;bs.fo
       <li><a href="{{ root }}/methodology.html">How we calculate</a></li>
       <li><a href="{{ root }}/guides/">Guides</a></li>
       <li><a href="{{ root }}/contact.html">Contact</a></li>
-      <li><a href="{{ root }}/widget.html">Free widget for temple websites</a></li>
+      {% if priests_on %}<li><a href="{{ root }}/priests.html">Find or list a priest</a></li>
+      {% endif %}<li><a href="{{ root }}/widget.html">Free widget for temple websites</a></li>
       <li><a href="{{ root }}/privacy.html">Privacy</a></li>
       <li><a href="{{ root }}/terms.html">Terms</a></li>
       {% if ga_id %}<li><button type="button" class="linkish" onclick="window.PANCHANG_CONSENT&&PANCHANG_CONSENT()">Cookie settings</button></li>{% endif %}
