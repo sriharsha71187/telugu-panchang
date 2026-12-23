@@ -1,0 +1,33 @@
+name: Refresh priest listing
+
+# Every day: compare the published sheet of approved priests with the one the live site was built from, and rebuild
+# the site when they differ, so a newly approved or removed listing shows within a day.
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write    # start the site build
+
+concurrency:
+  group: priests
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild if the sheet changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 "https://nripanchang.com/priests-source.json?run=$GITHUB_RUN_ID" -o built.json
+          curl -fsSL --retry 3 "$(jq -r .csv built.json)" -o sheet.csv
+          head -n 1 sheet.csv | grep -q '^name,based_at,city,' || { echo "The sheet did not return the listing"; exit 1; }
+          if [ "$(sha1sum < sheet.csv | cut -d' ' -f1)" = "$(jq -r .sha1 built.json)" ]; then
+            echo "No change"
+          else
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi

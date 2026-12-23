@@ -506,3 +506,30 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
   .lw-table td { border: 0; padding: 0; }
   .lw-table td:last-child { grid-column: 2; color: var(--ink-2); }
 }
+
+/* priest listing (/priests.html, /{city}/priests.html and the city page block) */
+.priest-list { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
+@media (min-width: 64rem) { .priest-list { grid-template-columns: 1fr 1fr; } }
+.priest { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); background: var(--leaf); border-radius: var(--radius); overflow-wrap: anywhere; }
+.priest[hidden] { display: none; }
+.priest h2 { font: 700 var(--text-xl)/1.25 var(--font-te); margin: 0; }
+.priest-who p + p { margin-top: var(--space-xs); }
+.priest-facts { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: 2px dashed var(--rule); }
+.priest-facts > div { display: grid; grid-template-columns: 5rem 1fr; gap: var(--space-sm); }
+.priest-facts dt { color: var(--muted); }
+.priest-reach { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: auto; }
+.priest-reach .btn { font: 700 var(--text-sm)/1.2 var(--font-te); padding-inline: var(--space-md); }
+.priest-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm) var(--space-md); margin-top: var(--space-lg); }
+.priest-filter[hidden] { display: none; }
+.priest-filter label { display: grid; gap: var(--space-2xs); font-weight: 600; }
+.priest-filter select { font: 500 var(--text-md) var(--font-te); color: var(--ink); background: var(--leaf); border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--space-xs) var(--space-sm); min-height: 44px; max-width: 100%; }
+.priest-filter .sub { flex-basis: 100%; margin: 0; }
+.priest-join { display: grid; gap: var(--space-xl); align-items: start; }
+@media (min-width: 56rem) { .priest-join:has(.priest-sample) { grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: var(--space-2xl); } }
+.priest-terms { display: grid; gap: var(--space-md); max-width: 60ch; margin-top: var(--space-xl); }
+.priest-terms dt { font-weight: 700; }
+.priest-terms dd { color: var(--ink-2); }
+.priest-sample { margin: 0; }
+.priest-sample .priest { margin-top: var(--space-xs); box-shadow: var(--shadow); }
+.prose-line { max-width: 65ch; }
+.priest-invite { font-size: var(--text-sm); }

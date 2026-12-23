@@ -1,0 +1,22 @@
+{# One listed priest, as on /priests.html and /{city}/priests.html. Contacts are only the ones the priest chose to show. #}
+{% from "_share.html" import wa_icon %}
+{% macro priest(p, here=None) -%}
+<li class="priest" data-cities="{{ p.cities|map(attribute='slug')|join(' ') }}" data-langs="{{ p.languages|join('|')|lower }}">
+  <div class="priest-who">
+    <h2>{{ p.name }}</h2>
+    <p class="sub">{% if p.based_at %}{{ p.based_at }}, {% endif %}{{ p.city.name }}{% if p.cities|length > 1 %} · also travels to {{ p.cities[1:]|map(attribute='name')|join(', ') }}{% endif %}</p>
+    {% if p.about %}<p>{{ p.about }}</p>{% endif %}
+  </div>
+  {% if p.languages or p.services %}<dl class="priest-facts">
+    {% if p.languages %}<div><dt>Speaks</dt><dd>{{ p.languages|join(', ') }}</dd></div>{% endif %}
+    {% if p.services %}<div><dt>Performs</dt><dd>{{ p.services|join(', ') }}</dd></div>{% endif %}
+  </dl>{% endif %}
+  {% set slug = (here or p.city).slug %}
+  <div class="priest-reach">
+    {% if p.whatsapp %}<a class="btn btn--wa" href="https://wa.me/{{ p.whatsapp }}?text={{ 'Namaste, I found your listing on NRI Panchang.'|urlencode }}" target="_blank" rel="nofollow noopener" data-ev="priest_contact" data-kind="whatsapp" data-city="{{ slug }}">{{ wa_icon() }}<span>WhatsApp</span></a>{% endif %}
+    {% if p.phone %}<a class="btn btn--quiet" href="tel:+{{ p.phone }}" data-ev="priest_contact" data-kind="phone" data-city="{{ slug }}">Call {{ p.phone_text }}</a>{% endif %}
+    {% if p.email %}<a class="btn btn--quiet" href="mailto:{{ p.email }}" data-ev="priest_contact" data-kind="email" data-city="{{ slug }}">Email</a>{% endif %}
+    {% if p.website %}<a class="btn btn--quiet" href="{{ p.website }}" target="_blank" rel="nofollow ugc noopener" data-ev="priest_contact" data-kind="website" data-city="{{ slug }}">Website</a>{% endif %}
+  </div>
+</li>
+{%- endmacro %}

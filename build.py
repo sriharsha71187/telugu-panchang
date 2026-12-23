@@ -4,6 +4,7 @@ Usage: python build.py            (BASE_URL and BASE_PATH come from the environm
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -29,6 +30,7 @@ from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.muhurta import config as mu_config, periods, sun_epochs
 from engine.panchang import compute_day, samvatsara_for
 from engine import insights as ins
+from engine import priests as pr
 from engine import temples as tp
 from engine import weekends as wkd
 from engine.insights import REF_CITIES
@@ -50,6 +52,11 @@ INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "b4fb55b594255d4aae65859680e855c2"
 # Public analytics IDs (they appear in every page's HTML). Set GA_ID= or CF_BEACON= empty to build without them.
 GA_ID = "G-BXFX268ZMS"
 CF_BEACON = "acfa6fdef0894ca8a5049323c83ccf9d"
+# Priest listing (engine/priests.py): the sign-up form's address, and the CSV of approved rows published from its sheet.
+# Both are public. While the form is empty the listing and every link to it stay off the site.
+PRIESTS_FORM = os.environ.get("PRIESTS_FORM", "https://docs.google.com/forms/d/e/1FAIpQLSd3-B1v3H2_u5tInnOBoegWkuBkT7lxHnv3-U35sB-mHp5Skg/viewform")
+PRIESTS_CSV = os.environ.get("PRIESTS_CSV", "https://docs.google.com/spreadsheets/d/e/2PACX-1vTWVTEnHTI9psMDAGh4AtTM6dKoptfISzKMAAGNnIBmk1mjr5Kq7KEbgGmuHyfIjKYt_pIPFOINRT56/pub"
+                             "?gid=1824124312&single=true&output=csv")
 START = date(YEAR - 1, 12, 1)
 END = date(YEAR + 1, 1, 31)
 
@@ -255,7 +262,6 @@ def main() -> None:
     env.filters["india"] = india_line
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
-    import hashlib
     v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js"))).hexdigest()[:8]
     shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
                   cities=CITIES, zones=grouped(CITIES), today=date.today().isoformat(),
@@ -293,6 +299,10 @@ def main() -> None:
     te_facts, en_events = {}, {}
     temples = tp.load()
     shared["temple_cities"] = set(temples)
+    priests_csv = pr.read(PRIESTS_CSV) if PRIESTS_FORM else b""
+    priests = pr.load(priests_csv)
+    city_priests = pr.by_city(priests)
+    shared.update(priests_on=bool(PRIESTS_FORM), priests_form=PRIESTS_FORM, city_priests=city_priests)
     for L in LANGS.values():
         build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples)
 
@@ -310,6 +320,14 @@ def main() -> None:
     page(EN, "methodology.html", "methodology.html", f=facts, shared_page=True)
     for name in ("contact", "terms", "privacy", "404"):
         page(EN, f"{name}.html", f"{name}.html", shared_page=True)
+    if PRIESTS_FORM:
+        # .github/workflows/priests.yml compares this with the sheet every day and rebuilds the site when they differ
+        write("priests-source.json", json.dumps({"csv": PRIESTS_CSV, "sha1": hashlib.sha1(priests_csv).hexdigest()}))
+        listed = [c for c in CITIES if c.slug in city_priests]
+        page(EN, "priests.html", "priests.html", priests=priests, shared_page=True, priest_zones=grouped(listed),
+             priest_langs=sorted({x for p in priests for x in p["languages"]}))
+        for city in listed:
+            page(EN, f"{city.slug}/priests.html", "priests.html", city=city, priests=city_priests[city.slug])
     # temple events per city, refreshed weekly by .github/workflows/temple-events.yml (English, written once)
     today = date.today().isoformat()
     week_end = (date.today() + timedelta(days=6)).isoformat()

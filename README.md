@@ -7,6 +7,7 @@ Static site with a daily panchang, festival dates and Ekadashi dates calculated 
 - `engine/festivals.py`: festival and Ekadashi rules (Smarta)
 - `engine/cities.py`: city list
 - `engine/lang.py`: languages. English is the default at `/`; the others live under `/telugu/`, `/hindi/`, `/tamil/` and so on
+- `engine/priests.py`: opt-in priest listing, read at build time from a published CSV (`PRIESTS_FORM`, `PRIESTS_CSV` in `build.py`)
 - `build.py`: generates `site/` (HTML, per-city JSON, .ics feeds, sitemap)
 
 Build locally:

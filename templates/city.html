@@ -22,6 +22,7 @@
       <h2 id="up-h">Coming up</h2>
       <div class="cards">{% for e in upcoming %}{{ datecard(e) }}{% endfor %}</div>
     </section>
+    {% set here = city_priests.get(city.slug, []) %}
     {% if temples %}
     <section class="stack gap-xl" aria-labelledby="tw-h">
       <div class="section-head"><h2 id="tw-h">This week at {{ city.name }} temples</h2><a href="{{ root }}/{{ city.slug }}/temples.html" data-ev="temples_open">{{ 'All temple events' if temples.week else 'Temples near ' ~ city.name }}</a></div>
@@ -29,6 +30,16 @@
         <li class="tev"><span class="tev-time">{{ r.day|short }}{% if r.time %}<small>{{ r.time }}</small>{% endif %}</span><span class="tev-what">{% if r.url %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank" data-ev="temple_event" data-city="{{ city.slug }}">{{ r.title }}</a>{% else %}<b>{{ r.title }}</b>{% endif %}<small>{{ r.temple.name }}</small></span></li>{% endfor %}
       </ul>{% else %}<p class="sub">{{ temples.temples|length }} temples in and around {{ city.name }}, with links to their own event calendars.</p>{% endif %}
     </section>
+    {% endif %}
+    {% if here %}
+    <section class="stack gap-xl" aria-labelledby="pr-h">
+      <div class="section-head"><h2 id="pr-h">Priests in {{ city.name }}</h2><a href="{{ root }}/{{ city.slug }}/priests.html" data-ev="priests_open">Contact {{ 'them' if here|length > 1 else 'this priest' }}</a></div>
+      <ul class="tev-list">{% for p in here[:3] %}
+        <li class="tev"><span class="tev-time">{{ p.languages[:2]|join(', ') or p.city.name }}</span><span class="tev-what"><a href="{{ root }}/{{ city.slug }}/priests.html" data-ev="priests_open">{{ p.name }}</a>{% if p.services %}<small>{{ p.services[:3]|join(', ') }}</small>{% endif %}</span></li>{% endfor %}
+      </ul>
+    </section>
+    {% elif priests_on %}
+    <p class="priest-invite gap-md">Are you a priest in {{ city.name }}? <a href="{{ root }}/priests.html#join" data-ev="priests_open">Add your free listing</a> so families here can reach you.</p>
     {% endif %}
     <section class="stack gap-xl">
       <h2>{{ city.name }} in {{ year }}</h2>
