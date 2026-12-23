@@ -4,6 +4,8 @@
 {% from "_diff.html" import differentiators with context %}
 {% block title %}{% if L.code == "en" %}{{ site }}: {{ L.en }} Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf{% else %}{{ L.en }} Calendar {{ year }} for USA, Canada, UK, Australia and the Gulf: daily panchangam, festivals, Ekadashi | {{ site }}{% endif %}{% endblock %}
 {% block body %}
+{# the page is built for one city on one day: hide its dates until app.js has the visitor's own (or 4 seconds, if it cannot) #}
+<script>document.documentElement.classList.add("city-loading","city-unset");setTimeout(function(){document.documentElement.classList.remove("city-loading","city-unset");},4000);</script>
 <div class="hero">
   <div>
     <div class="hero-title">
@@ -15,44 +17,50 @@
     <p class="locate"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg><button type="button" class="linkish" id="locate-btn" data-ev="locate_click">Use my location</button></p>
   </div>
   {# the next festival here and in India; static/app.js renders the same card (nextFestival()) #}
-  <div id="next-fest">{% if x.fest %}{% set e = x.fest %}<a class="next-fest" href="{{ e.href }}" data-ev="countdown_click" data-kind="festival_top"><span class="d">{{ e.date|mon }}<b class="num">{{ e.date|dnum }}</b></span><span class="t"><small>{% if e.days == 0 %}Festival today{% elif e.days == 1 %}Next festival, tomorrow{% else %}Next festival, in {{ e.days }} days{% endif %}</small><b lang="{{ L.code }}">{{ e.te }}</b>{% if e.en != e.te %}<span>{{ e.en }}</span>{% endif %}<span><strong>{{ e.date|pretty }}</strong> in {{ week_city.name }}.{% set s = e|india(india_dates) %}{% if s %} {{ s }}.{% endif %}</span></span></a>{% endif %}</div>
+  <div id="next-fest" data-dated>{% if x.fest %}{% set e = x.fest %}<a class="next-fest" href="{{ e.href }}" data-ev="countdown_click" data-kind="festival_top"><span class="d">{{ e.date|mon }}<b class="num">{{ e.date|dnum }}</b></span><span class="t"><small>{% if e.days == 0 %}Festival today{% elif e.days == 1 %}Next festival, tomorrow{% else %}Next festival, in {{ e.days }} days{% endif %}</small><b lang="{{ L.code }}">{{ e.te }}</b>{% if e.en != e.te %}<span>{{ e.en }}</span>{% endif %}<span><strong>{{ e.date|pretty }}</strong> in {{ week_city.name }}.{% set s = e|india(india_dates) %}{% if s %} {{ s }}.{% endif %}</span></span></a>{% endif %}</div>
 </div>
 <div class="layout layout--home">
   <article class="leaf leaf--home" aria-label="Today's panchangam">
-    <div id="today">{% include "day_sheet.html" %}</div>
-    <div id="extra">{% include "leaf_extra.html" %}</div>
+    <div id="today" data-dated>{% include "day_sheet.html" %}</div>
+    <div id="extra" data-dated>{% include "leaf_extra.html" %}</div>
     {% include "keep.html" %}
-    <div class="leaf-nav"><span id="leaf-city">{{ week_city.name }}</span><a id="leaf-link" href="{{ base }}/{{ week_city.slug }}/">Open the full panchangam</a></div>
+    <div class="leaf-nav"><span data-city-name>{{ week_city.name }}</span><a id="leaf-link" href="{{ base }}/{{ week_city.slug }}/" data-city-page="">Open the full panchangam</a></div>
   </article>
-  <section aria-labelledby="up-h">
-    <h2 id="up-h">Coming up in {{ week_city.name }}</h2>
-    <div class="cards">{% for e in upcoming %}{{ datecard(e, e|india(india_dates) if e.kind == "festival" else None) }}{% endfor %}</div>
-    <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on {{ ugadi|pretty }}.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.{% endif %}</p>
-  </section>
+  {% include "_index.html" %}
+  <div class="home-side">
+    <section aria-labelledby="up-h">
+      <h2 id="up-h">Coming up in <span data-city-name>{{ week_city.name }}</span></h2>
+      <div class="cards" id="up" data-dated>{% for e in upcoming %}{{ datecard(e, e|india(india_dates) if e.kind == "festival" else None) }}{% endfor %}</div>
+    </section>
+    {% include "_temples_home.html" %}
+  </div>
 </div>
-{% if f %}<section class="section" id="different">
-  <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ root }}/about.html">About the site</a></div>
-  {{ differentiators(f, base, year, cities) }}
-</section>{% else %}<section class="section" id="different">
-  <div class="section-head"><h2>How these dates are worked out</h2><a href="{{ root }}/methodology.html">Our method</a></div>
-  <p class="prose">{{ L.about }}</p>
-</section>{% endif %}
-<section id="cities" class="stack gap-xl">
-  <h2>Choose your city</h2>
-  <div class="zones">{% for label, cs in zones %}<div class="zone"><h3 class="zone-h">{{ label }}</h3><div class="chips">{% for c in cs %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div></div>{% endfor %}</div>
-</section>
 {{ ad('leader', 'home-mid') }}
 <section id="festivals" class="stack gap-xl">
   <h2>{{ L.en }} festivals {{ year }}{% if L.labels.festivals %} <span class="te" lang="{{ L.code }}">{{ L.labels.festivals }}</span>{% endif %}</h2>
-  <p class="sub">Dates for Dallas. Open a festival to see the date in every city.</p>
-  <div class="cards cards--2">{% for fp in fest_pages %}{{ datecard({'date': fp.date, 'te': fp.te, 'en': fp.en, 'kind': 'festival'}, 'Differs by city' if fp.differs else None, base ~ '/festivals/' ~ fp.slug ~ '-' ~ year ~ '.html') }}{% endfor %}</div>
+  <p class="sub">Dates for <span data-city-name>{{ week_city.name }}</span>. Open a festival to see the date in every city.</p>
+  <div class="cards cards--2 cards--year" id="year" data-dated>{% for fp in fest_pages %}{% set e = {'date': fp.date, 'te': fp.te, 'en': fp.en, 'kind': 'festival'} %}{{ datecard(e, e|india_differs(india_dates), base ~ '/festivals/' ~ fp.slug ~ '-' ~ year ~ '.html') }}{% endfor %}</div>
 </section>
+{% if f %}<section class="section" id="different">
+  <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ root }}/about.html">About the site</a></div>
+  {{ differentiators(f, base, year, cities) }}
+  <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on {{ ugadi|pretty }}.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.{% endif %}</p>
+</section>{% else %}<section class="section" id="different">
+  <div class="section-head"><h2>How these dates are worked out</h2><a href="{{ root }}/methodology.html">Our method</a></div>
+  <p class="prose">{{ L.about }}</p>
+  <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on {{ ugadi|pretty }}.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.{% endif %}</p>
+</section>{% endif %}
 {% if guides %}<section class="section" id="guides">
   <div class="section-head"><h2>Guides</h2><a href="{{ root }}/guides/">All guides</a></div>
   <ul class="guide-list guide-list--cols">
   {% for g in guides if g.group != 'festivals' %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
   </ul>
 </section>{% endif %}
+{# plain links to every city's page, for search engines and browsing; the picker in the headline is how a visitor sets their city #}
+<details class="section all-cities" id="cities">
+  <summary>Panchangam pages for all {{ cities|length }} cities</summary>
+  <div class="zones">{% for label, cs in zones %}<div class="zone"><h3 class="zone-h">{{ label }}</h3><div class="chips">{% for c in cs %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div></div>{% endfor %}</div>
+</details>
 <script src="{{ root }}/app.js?v={{ v }}"></script>
-<script>PANCHANG.home("{{ base }}", {{ year }}, {{ cities_js|safe }}, {{ india_dates|tojson }});</script>
+<script>PANCHANG.home("{{ base }}", {{ year }}, {{ cities_js|safe }}, {{ india_dates|tojson }}, {{ temple_cities|list|sort|tojson }});</script>
 {% endblock %}

@@ -297,18 +297,46 @@ var PANCHANG = (function () {
       "<span><strong>" + pretty(x.date) + "</strong> in " + shortCity(c.name) + "." + (abroad ? " " + abroad + "." : "") + "</span></span></a>";
   }
   function shortCity(name) { return name.split(" (")[0]; }
+  function card(e, iso, sub, href) {
+    var d = dt(iso), inner = '<span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b><small>' +
+      d.toLocaleDateString("en-US", { weekday: "short" }) + "</small></span>" +
+      (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</p>");
+    return href ? '<a href="' + href + '" class="card card--' + e.kind + '">' + inner + "</a>" : '<div class="card card--' + e.kind + '">' + inner + "</div>";
+  }
   function cards(c, data, today) {
     var out = [];
-    for (var k = today; k < data.length && out.length < 6; k++) data[k].events.forEach(function (e) {
-      if (e.kind === "vrat" || out.length >= 6) return;
+    for (var k = today; k < data.length && out.length < 4; k++) data[k].events.forEach(function (e) {
+      if (e.kind === "vrat" || out.length >= 4) return;
       var href = e.page ? c.base + "/festivals/" + e.page + ".html" : e.kind === "ekadashi" && data[k].date.slice(0, 4) == c.year ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html" : "";
-      var sub = [oth(e.en, e.te), e.kind === "festival" ? indiaLine(e, data[k].date, c.india) : ""].filter(Boolean).join(". ");
-      var d = dt(data[k].date), inner = '<span class="d">' + d.toLocaleDateString("en-US", { month: "short" }) + '<b class="num">' + d.getDate() + '</b><small>' +
-        d.toLocaleDateString("en-US", { weekday: "short" }) + "</small></span>" +
-        (e.kind === "ekadashi" ? "<p><b>" + e.en + '</b><span><span lang="' + LC + '">' + e.te + "</span></span></p>" : '<p><b lang="' + LC + '">' + e.te + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</p>");
-      out.push(href ? '<a href="' + href + '" class="card card--' + e.kind + '">' + inner + "</a>" : '<div class="card card--' + e.kind + '">' + inner + "</div>");
+      out.push(card(e, data[k].date, [oth(e.en, e.te), e.kind === "festival" ? indiaLine(e, data[k].date, c.india) : ""].filter(Boolean).join(". "), href));
     });
     return out.join("");
+  }
+  // the year's festivals that have a page, on this city's dates
+  function yearCards(c, data) {
+    var seen = {}, out = "";
+    data.forEach(function (d) {
+      d.events.forEach(function (e) {
+        if (!e.page || seen[e.page]) return;
+        seen[e.page] = true;
+        var abroad = indiaLine(e, d.date, c.india);
+        out += card(e, d.date, [oth(e.en, e.te), /^Same/.test(abroad) ? "" : abroad].filter(Boolean).join(". "), c.base + "/festivals/" + e.page + ".html");
+      });
+    });
+    return out;
+  }
+  // coming events at the city's temples, or the temples themselves (engine/temples.py home_data)
+  function temples(t, today) {
+    function link(url, text, ev) {
+      return /^https?:/.test(url) ? '<a href="' + esc(url) + '" rel="nofollow noopener" target="_blank" data-ev="' + ev + '">' + esc(text) + "</a>" : "<b>" + esc(text) + "</b>";
+    }
+    var ev = t.ev.filter(function (e) { return e[1] >= today; }).slice(0, 4);
+    return '<ul class="tev-list">' + (ev.length ? ev.map(function (e) {
+      return '<li class="tev"><span class="tev-time">' + pretty(e[0] > today ? e[0] : today) + (e[2] ? "<small>" + e[2] + "</small>" : "") + '</span><span class="tev-what">' +
+        link(e[4], e[3], "temple_event") + "<small>" + esc(e[5]) + "</small></span></li>";
+    }) : t.t.map(function (p) {
+      return '<li class="tev tev--place"><span class="tev-what">' + link(p[2], p[0], "temple_site") + "<small>" + esc(p[1]) + "</small></span></li>";
+    })).join("") + "</ul>";
   }
   // Without a saved city: the time zone's main Telugu city, then the nearest one if the visitor shares their location.
   var TZ_CITY = { "America/Chicago": "dallas-tx", "America/Los_Angeles": "san-jose-ca", "America/New_York": "edison-nj",
@@ -329,8 +357,8 @@ var PANCHANG = (function () {
     var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
     return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));
   }
-  function load(base, slug, cb) {
-    fetch(base + "/" + slug + "/data.json").then(function (r) { return r.json(); }).then(cb);
+  function load(base, slug, cb, failed) {
+    fetch(base + "/" + slug + "/data.json").then(function (r) { return r.json(); }).then(cb).catch(failed || function () {});
   }
   function indexOf(data, iso) {
     for (var k = 0; k < data.length; k++) if (data[k].date === iso) return k;
@@ -493,7 +521,7 @@ var PANCHANG = (function () {
         show();
       });
     },
-    home: function (base, year, cities, india) {
+    home: function (base, year, cities, india, withTemples) {
       keep(); sw(base);
       var bySlug = {};
       cities.forEach(function (r) { bySlug[r[0]] = r; });
@@ -506,6 +534,7 @@ var PANCHANG = (function () {
         how = TZ_CITY[zone] ? "timezone" : "default";
       }
       var locate = document.getElementById("locate-btn"), pick = document.getElementById("citypick"), request = 0;
+      var shown = { slug: cities[0][0], name: cities[0][1], tz: cities[0][2] }; // the city whose dates are on the page
       // keep the (invisible) city list exactly over the city name in the headline
       function place() {
         var a = document.getElementById("pick").getBoundingClientRect(), b = pick.parentNode.getBoundingClientRect();
@@ -523,23 +552,49 @@ var PANCHANG = (function () {
       };
       function show(city, how) {
         var c = { base: base, year: year, slug: city.slug, name: city.name, tz: city.tz, url: location.origin + base + "/" + city.slug + "/", home: true, india: india };
-        pick.value = city.slug;
-        var latest = ++request;
+        var latest = ++request, root = document.documentElement, had = shown;
+        name(city);
+        root.classList.remove("city-unset");
+        root.classList.add("city-loading"); // hides the last city's dates (style.css) until this city's are in
         load(base, city.slug, function (data) {
           if (latest !== request) return; // another city was picked meanwhile
           var today = indexOf(data, todayIn(city.tz));
           document.getElementById("next-fest").innerHTML = nextFestival(c, data, today);
           document.getElementById("today").innerHTML = leaf(data[today], false);
           renderExtras(c, data, today, today);
-          document.getElementById("leaf-city").textContent = city.name;
-          document.getElementById("leaf-city-2").textContent = shortCity(city.name);
-          document.getElementById("leaf-link").href = base + "/" + city.slug + "/";
-          var h = document.getElementById("up-h"), up = h && h.nextElementSibling;
-          if (h) h.textContent = "Coming up in " + city.name;
-          if (up) up.innerHTML = cards(c, data, today);
+          document.getElementById("up").innerHTML = cards(c, data, today);
+          document.getElementById("year").innerHTML = yearCards(c, data);
+          root.classList.remove("city-loading");
+          shown = city;
           if (window.gtag) gtag("event", "home_city", { city: city.slug, how: how });
           swSend({ type: "city", base: base, slug: city.slug, tz: city.tz, name: city.name });
+        }, function () { // offline: go back to the city whose dates are on the page
+          if (latest !== request) return;
+          name(had);
+          templesNear(had, latest);
+          root.classList.remove("city-loading");
         });
+        templesNear(city, latest);
+      }
+      // the city's name and links, everywhere on the page
+      function name(city) {
+        pick.value = city.slug;
+        document.getElementById("leaf-city-2").textContent = shortCity(city.name);
+        [].forEach.call(document.querySelectorAll("[data-city-name]"), function (el) { el.textContent = shortCity(city.name); });
+        window.PANCHANG_LINKS(city.slug);
+      }
+      function templesNear(city, latest) {
+        var box = document.getElementById("temples-box"), has = withTemples.indexOf(city.slug) >= 0;
+        [].forEach.call(document.querySelectorAll("[data-has-temples]"), function (el) { el.hidden = !has; });
+        function none() {
+          box.innerHTML = '<p class="sub">' + (has ? "The temple list did not load. Open all temples and events above." :
+            "We have no temples listed near " + shortCity(city.name) + ' yet. <a href="' + ROOT + '/contact.html">Tell us about one</a>.') + "</p>";
+        }
+        if (!has) return none();
+        box.innerHTML = "";
+        fetch(ROOT + "/" + city.slug + "/temples.json").then(function (r) { return r.json(); }).then(function (t) {
+          if (latest === request) box.innerHTML = temples(t, todayIn(city.tz));
+        }).catch(function () { if (latest === request) none(); });
       }
       show(saved, how);
       if (locate) {

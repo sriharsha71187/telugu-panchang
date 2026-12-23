@@ -1,0 +1,7 @@
+{# Temples near the home page's city: coming events, or the temples themselves. static/app.js renders the same markup (temples()). #}
+<section id="temples" aria-labelledby="tw-h">
+  <div class="section-head"><h2 id="tw-h">Temples near <span data-city-name>{{ week_city.name }}</span></h2><a href="{{ root }}/{{ week_city.slug }}/temples.html" data-city-page="temples.html" data-shared data-has-temples data-ev="temples_open"{% if not tw %} hidden{% endif %}>All temples and events</a></div>
+  <div id="temples-box" data-dated>{% if tw %}{% set ev = tw.ev|selectattr(1, 'ge', today)|list %}<ul class="tev-list">{% if ev %}{% for day, end, time, title, url, temple in ev[:4] %}
+    <li class="tev"><span class="tev-time">{{ [day, today]|max|short }}{% if time %}<small>{{ time }}</small>{% endif %}</span><span class="tev-what">{% if url %}<a href="{{ url }}" rel="nofollow noopener" target="_blank" data-ev="temple_event">{{ title }}</a>{% else %}<b>{{ title }}</b>{% endif %}<small>{{ temple }}</small></span></li>{% endfor %}{% else %}{% for name, address, site in tw.t %}
+    <li class="tev tev--place"><span class="tev-what"><a href="{{ site }}" rel="nofollow noopener" target="_blank" data-ev="temple_site">{{ name }}</a><small>{{ address }}</small></span></li>{% endfor %}{% endif %}</ul>{% endif %}</div>
+</section>

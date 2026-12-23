@@ -61,7 +61,7 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
     <div class="menu menu--lang"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-lang" aria-label="Language: {{ L.native }}"><span lang="{{ L.code }}">{{ L.native }}</span><svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></button>
     <nav class="menu-box langs" id="menu-lang" aria-label="Language">{% for o in langs %}<a href="{{ alt[o.code] }}" lang="{{ o.code }}" hreflang="{{ o.code }}"{% if o.code == L.code %} aria-current="true"{% endif %} data-ev="lang_switch" data-kind="{{ o.code }}" style="font-family:'{{ o.font }}',sans-serif">{{ o.native }}</a>{% endfor %}</nav></div>
     <div class="menu menu--main"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-main">Menu<svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></button>
-    <nav class="menu-box" id="menu-main" aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav></div>
+    <nav class="menu-box" id="menu-main" aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html" data-city-page="ekadashi-{{ year }}.html">Ekadashi</a><a href="{% if city and city.slug in temple_cities %}{{ root }}/{{ city.slug }}/temples.html{% else %}{{ base }}/#temples{% endif %}">Temples</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav></div>
     {% if not home %}<label class="sr-only" for="citypick">Your city</label>
     <select class="citypick" id="citypick" onchange="location.href='{{ base }}/'+this.value+'/'">
       {% if not city %}<option value="" selected disabled>Choose your city</option>{% endif %}
@@ -70,7 +70,10 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
   </div>
 </header>
 <script>
-/* header menus: one open at a time, closed by a tap elsewhere, a link or Escape */
+/* links to a city's pages follow the visitor's city: the saved one here, the picked one on the home page (app.js) */
+window.PANCHANG_LINKS=function(slug){[].forEach.call(document.querySelectorAll("[data-city-page]"),function(a){a.href=(a.hasAttribute("data-shared")?"{{ root }}":"{{ base }}")+"/"+slug+"/"+a.getAttribute("data-city-page");});};
+{% if not city %}(function(){try{var c=JSON.parse(localStorage.getItem("panchang-city"));if(c&&{{ cities|map(attribute="slug")|list|tojson }}.indexOf(c.slug)>=0)PANCHANG_LINKS(c.slug);}catch(e){}})();
+{% endif %}/* header menus: one open at a time, closed by a tap elsewhere, a link or Escape */
 (function(){var bs=[].slice.call(document.querySelectorAll(".menu-btn"));
 function set(b,on){b.setAttribute("aria-expanded",on);}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest(".menu-btn"):null;bs.forEach(function(b){set(b,b===t&&b.getAttribute("aria-expanded")!=="true");});});
