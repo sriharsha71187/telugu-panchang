@@ -365,24 +365,42 @@ var PANCHANG = (function () {
     return 0;
   }
   // Add to home screen (Chrome's install prompt, iPhone steps) or bookmark (computers). Hidden once installed or dismissed.
+  // Browsers inside other apps (Instagram, Facebook) can't add to the home screen: there the card leads to a real browser,
+  // whose address has open=keep so the card is the first thing seen on arrival.
+  var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|; wv\)|Snapchat|Pinterest|LinkedInApp|musical_ly|BytedanceWebview|Line\//;
   var installEvt = null;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; keep(); });
   function keep() {
     var box = document.getElementById("keep");
     if (!box) return;
     var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
-    var until = 0;
+    var until = 0, arrived = /[?&]open=keep(&|$)/.test(location.search);
     try { until = +localStorage.getItem("panchang-keep") || 0; } catch (e) {}
-    if (standalone || until > Date.now()) { box.hidden = true; return; }
-    var ua = navigator.userAgent, how = document.getElementById("keep-how"), btn = document.getElementById("keep-install");
+    if (standalone || (until > Date.now() && !arrived)) { box.hidden = true; return; }
+    var ua = navigator.userAgent, how = document.getElementById("keep-how"), btn = document.getElementById("keep-install"), open = document.getElementById("keep-open");
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var mac = /Mac/.test(navigator.platform || ua) && !ios, phone = /Android|Mobi/.test(ua) || ios, kind;
     if (installEvt) { kind = "install"; btn.hidden = false; how.textContent = "It opens straight to today’s times for your city, like an app."; }
+    else if (phone && IN_APP.test(ua)) {
+      kind = ios ? "inapp_ios" : "inapp_android";
+      if (ios) how.innerHTML = "Tap the menu <b>⋯</b> at the top and choose to open this page in your browser. There, tap <b>Share</b>, then <b>Add to Home Screen</b>.";
+      else {
+        how.textContent = "This app’s browser can’t add it to your home screen. Chrome can.";
+        open.hidden = false;
+        open.onclick = function () {
+          open.href = chromeLink(); // at the tap, so it carries the city picked by then
+          setTimeout(function () {
+            if (document.visibilityState === "visible") how.innerHTML = "If Chrome did not open, tap the menu <b>⋮</b> at the top and choose to open this page in your browser.";
+          }, 2000);
+        };
+      }
+    }
     else if (ios) { kind = "ios"; how.innerHTML = "In Safari, tap <b>Share</b> <svg class=\"ios-share\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> at the bottom, then <b>Add to Home Screen</b>."; }
     else if (phone) { kind = "android"; how.innerHTML = "Open your browser menu <b>⋮</b> and tap <b>Add to Home screen</b>."; }
     else { kind = "bookmark"; how.innerHTML = "Press <kbd>" + (mac ? "⌘" : "Ctrl") + "</kbd> + <kbd>D</kbd> to bookmark this page."; }
     if (box.hidden && window.gtag) gtag("event", "keep_shown", { kind: kind });
     box.hidden = false;
+    if (arrived) box.scrollIntoView({ block: "center" });
     btn.onclick = function () {
       if (!installEvt) return;
       installEvt.prompt();
@@ -396,6 +414,13 @@ var PANCHANG = (function () {
       try { localStorage.setItem("panchang-keep", String(Date.now() + 14 * 864e5)); } catch (e) {}
       box.hidden = true;
     };
+  }
+  // Android: this page in Chrome. The other browser does not share this one's saved city, so the home page is told it.
+  function chromeLink() {
+    var q = "?utm_source=in_app_browser&utm_medium=open_in_chrome&open=keep", saved = null;
+    try { saved = JSON.parse(localStorage.getItem("panchang-city")); } catch (e) {}
+    if (document.getElementById("leaf-city-2") && saved && saved.slug) q += "&city=" + encodeURIComponent(saved.slug);
+    return "intent://" + location.host + location.pathname + q + "#Intent;scheme=" + location.protocol.slice(0, -1) + ";package=com.android.chrome;end";
   }
   window.addEventListener("appinstalled", function () {
     if (window.gtag) gtag("event", "keep_installed");
@@ -528,6 +553,8 @@ var PANCHANG = (function () {
       var saved = null, how = "saved", zone = "";
       try { saved = JSON.parse(localStorage.getItem("panchang-city")); } catch (e) {}
       try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      var sent = bySlug[new URLSearchParams(location.search).get("city")]; // from chromeLink()
+      if (sent) { saved = { slug: sent[0], name: sent[1], tz: sent[2] }; remember(saved.slug, saved.tz, saved.name); }
       if (!saved || !bySlug[saved.slug]) {
         var r = bySlug[TZ_CITY[zone]] || cities[0];
         saved = { slug: r[0], name: r[1], tz: r[2] };

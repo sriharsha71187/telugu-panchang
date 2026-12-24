@@ -3,11 +3,12 @@
   <img src="{{ root }}/icons/nri-192.png" alt="" width="56" height="56">
   <div class="keep-t">
     <b>Keep today’s panchangam one tap away</b>
-    <span lang="{{ L.code }}">{{ L.labels.keep }}</span>
+    {% if L.code != "en" %}<span lang="{{ L.code }}">{{ L.labels.keep }}</span>{% endif %}
     <p id="keep-how"></p>
   </div>
   <div class="keep-a">
     <button type="button" class="btn btn--primary" id="keep-install" hidden data-ev="keep_install">Add to home screen</button>
+    <a class="btn btn--primary" id="keep-open" href="#keep" hidden data-ev="keep_open_browser">Open in Chrome to add</a>
     <button type="button" class="linkish" id="keep-no" data-ev="keep_dismiss">Not now</button>
   </div>
 </aside>
