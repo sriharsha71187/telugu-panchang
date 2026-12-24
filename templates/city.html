@@ -35,11 +35,11 @@
     <section class="stack gap-xl" aria-labelledby="pr-h">
       <div class="section-head"><h2 id="pr-h">Priests in {{ city.name }}</h2><a href="{{ root }}/{{ city.slug }}/priests.html" data-ev="priests_open">Contact {{ 'them' if here|length > 1 else 'this priest' }}</a></div>
       <ul class="tev-list">{% for p in here[:3] %}
-        <li class="tev"><span class="tev-time">{{ p.languages[:2]|join(', ') or p.city.name }}</span><span class="tev-what"><a href="{{ root }}/{{ city.slug }}/priests.html" data-ev="priests_open">{{ p.name }}</a>{% if p.services %}<small>{{ p.services[:3]|join(', ') }}</small>{% endif %}</span></li>{% endfor %}
+        <li class="tev"><span class="tev-time">{{ p.languages[:2]|join(', ') or p.place }}</span><span class="tev-what"><a href="{{ root }}/{{ city.slug }}/priests.html" data-ev="priests_open">{{ p.name }}</a>{% if p.services %}<small>{{ p.services[:3]|join(', ') }}</small>{% endif %}</span></li>{% endfor %}
       </ul>
     </section>
     {% elif priests_on %}
-    <p class="priest-invite gap-md">Are you a priest in {{ city.name }}? <a href="{{ root }}/priests.html#join" data-ev="priests_open">Add your free listing</a> so families here can reach you.</p>
+    <p class="priest-invite gap-md">{% if online_priests %}<a href="{{ root }}/priests.html?city={{ city.slug }}" data-ev="priests_open">Find a priest for an online puja</a> by video call. {% endif %}Are you a priest in {{ city.name }}? <a href="{{ root }}/priests.html#join" data-ev="priests_open">Add your free listing</a> so families here can reach you.</p>
     {% endif %}
     <section class="stack gap-xl">
       <h2>{{ city.name }} in {{ year }}</h2>

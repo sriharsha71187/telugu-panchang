@@ -3,30 +3,34 @@
 {% from "_share.html" import share, wa_icon %}
 {% from "_citylinks.html" import citylinks with context %}
 {% macro join_btn(kind) %}<a class="btn btn--primary" href="{{ priests_form }}" target="_blank" rel="noopener" data-ev="priest_join" data-kind="{{ kind }}"{% if city %} data-city="{{ city.slug }}"{% endif %}>Add your free listing</a>{% endmacro %}
-{% block title %}{% if city %}Hindu priests in {{ city.name }}{% elif priests %}Find a Hindu priest near you{% else %}Hindu priests: list yourself for families near you{% endif %} | {{ site }}{% endblock %}
-{% block desc %}{% if city %}Hindu priests in and around {{ city.name }} who asked to be listed: the pujas they perform, the languages they speak and how to reach them.{% elif priests %}Hindu priests outside India who asked to be listed, by city and language, with the pujas they perform and how to reach them.{% else %}Are you a Hindu priest outside India? Add a free listing so families in your city can find you for pujas at home, weddings and other ceremonies.{% endif %}{% endblock %}
+{% block title %}{% if city %}Hindu priests in {{ city.name }}{% elif priests %}Find a Hindu priest near you or online{% else %}Hindu priests: list yourself for families abroad{% endif %} | {{ site }}{% endblock %}
+{% block desc %}{% if city %}Hindu priests in and around {{ city.name }} who asked to be listed: the pujas they perform, the languages they speak and how to reach them.{% elif priests %}Hindu priests for families living outside India, near you or online by video call, with the pujas they perform, the languages they speak and how to reach them.{% else %}Are you a Hindu priest, in India or abroad? Add a free listing so Indian families living outside India can find you for pujas at home or by video call.{% endif %}{% endblock %}
 {% block body %}
 {% if priests %}
-<h1>{% if city %}Hindu priests in {{ city.name }}{% else %}Find a priest near you{% endif %}</h1>
-<p class="lead">These priests asked to be listed. Contact them directly to agree on the date, the items to bring and the dakshina.</p>
+<h1>{% if city %}Hindu priests in {{ city.name }}{% else %}Find a priest near you or online{% endif %}</h1>
+<p class="lead">These priests asked to be listed. Contact them directly to agree on the date, the items needed and the dakshina. For an online puja, agree the time in both time zones.</p>
 <p class="sub">Are you a priest? <a href="#join">Add your free listing</a>.</p>
 {% if not city %}
 <form class="priest-filter" id="pf" hidden>
-  <label>City <select id="pf-city"><option value="">All cities</option>{% for label, cs in priest_zones %}<optgroup label="{{ label }}">{% for c in cs %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+  <label>City <select id="pf-city"><option value="">Anywhere</option>{% if online_priests %}<option value="online">Online pujas</option>{% endif %}{% for label, cs in priest_zones %}<optgroup label="{{ label }}">{% for c in cs %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
   <label>Language <select id="pf-lang"><option value="">Any language</option>{% for l in priest_langs %}<option value="{{ l|lower }}">{{ l }}</option>{% endfor %}</select></label>
   <p class="sub" id="pf-msg" role="status"></p>
 </form>
 {% endif %}
 <ul class="priest-list" id="priests">{% for p in priests %}{{ priest(p, city) }}{% endfor %}</ul>
+{% if city %}{% set far = online_priests|rejectattr('name', 'in', priests|map(attribute='name')|list)|list %}{% if far %}
+<h2 class="gap-xl">Online, for families in {{ city.name }}</h2>
+<ul class="priest-list">{% for p in far %}{{ priest(p, city) }}{% endfor %}</ul>
+{% endif %}{% endif %}
 <p class="sub gap-md">We read each sign-up before it appears, but we do not check training or references, so ask as you would for anyone new. Is something wrong with a listing? <a href="{{ root }}/contact.html">Tell us</a>.</p>
 {% if city %}<p class="gap-md"><a class="more" href="{{ root }}/priests.html">Priests in all cities</a></p>{% endif %}
-{{ share('Hindu priests ' ~ ('in ' ~ city.name if city else 'by city, outside India'), canonical, 'priests') }}
+{{ share('Hindu priests ' ~ ('in ' ~ city.name if city else 'for families outside India, near you or online'), canonical, 'priests') }}
 {% endif %}
 
 <section class="priest-join{{ ' section' if priests }}" id="join" aria-labelledby="join-h">
   <div>
-    {% if priests %}<h2 id="join-h">Are you a priest?</h2>{% else %}<h1 id="join-h">Are you a priest? Let families near you find you</h1>{% endif %}
-    <p class="lead">Add a listing with the pujas you perform and the languages you speak. Families in your city contact you directly.</p>
+    {% if priests %}<h2 id="join-h">Are you a priest?</h2>{% else %}<h1 id="join-h">Are you a priest? Let families abroad find you</h1>{% endif %}
+    <p class="lead">For priests anywhere, in India or abroad. List the pujas you perform, in person or online by video call, and the languages you speak. Families contact you directly.</p>
     <p class="gap-lg">{{ join_btn('join') }}</p>
     <p class="sub gap-sm">Free. The form takes about three minutes, with no account needed.</p>
     <dl class="priest-terms">
@@ -39,7 +43,7 @@
   <figure class="priest-sample">
     <figcaption class="sub">What families will see</figcaption>
     <div class="priest">
-      <div class="priest-who"><h2>Your name</h2><p class="sub">Your temple, your city · also travels to nearby cities</p></div>
+      <div class="priest-who"><h2>Your name</h2><p class="sub">Your temple, your city</p><p class="priest-online">Online pujas by video call</p></div>
       <dl class="priest-facts">
         <div><dt>Speaks</dt><dd>Telugu, Tamil, English</dd></div>
         <div><dt>Performs</dt><dd>Gruhapravesam, Satyanarayana puja, weddings</dd></div>
@@ -53,7 +57,7 @@
 <section class="section">
   <h2>Looking for a priest?</h2>
   <p class="prose-line">No priest is listed yet. Until then, the temples near you are the best place to ask: open <a href="{{ base }}/#cities">your city</a> for its temples and their websites. If you know a priest who would like to be found, send them this page.</p>
-  {{ share('For Hindu priests outside India: add a free listing so families near you can find you', canonical, 'priests') }}
+  {{ share('For Hindu priests in India or abroad: add a free listing so families living outside India can find you, in person or online', canonical, 'priests') }}
 </section>
 {% endif %}
 {% if city %}{{ citylinks(city, 'priests') }}{% endif %}
@@ -65,12 +69,14 @@
   function apply() {
     var n = 0;
     items.forEach(function (el) {
-      var ok = (!city.value || el.dataset.cities.split(" ").indexOf(city.value) >= 0) &&
+      var online = el.hasAttribute("data-online"), near = el.dataset.cities.split(" ").indexOf(city.value) >= 0;
+      el.style.order = city.value && !near ? 1 : 0; // priests in the city first, then the online ones
+      var ok = (!city.value || near || online) &&
                (!lang.value || el.dataset.langs.split("|").indexOf(lang.value) >= 0);
       el.hidden = !ok;
       if (ok) n++;
     });
-    msg.textContent = n ? n + (n === 1 ? " priest" : " priests") : "No listed priest matches both. Try another language or all cities.";
+    msg.textContent = n ? n + (n === 1 ? " priest" : " priests") : "No listed priest matches both. Try another language or Anywhere.";
   }
   var asked = new URLSearchParams(location.search).get("city");
   if (asked) city.value = asked;

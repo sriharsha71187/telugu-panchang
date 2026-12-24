@@ -558,6 +558,7 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .priest[hidden] { display: none; }
 .priest h2 { font: 700 var(--text-xl)/1.25 var(--font-te); margin: 0; }
 .priest-who p + p { margin-top: var(--space-xs); }
+.priest-online { font-weight: 600; color: var(--green); }
 .priest-facts { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: 2px dashed var(--rule); }
 .priest-facts > div { display: grid; grid-template-columns: 5rem 1fr; gap: var(--space-sm); }
 .priest-facts dt { color: var(--muted); }

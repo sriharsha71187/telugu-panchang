@@ -303,7 +303,8 @@ def main() -> None:
     priests_csv = pr.read(PRIESTS_CSV) if PRIESTS_FORM else b""
     priests = pr.load(priests_csv)
     city_priests = pr.by_city(priests)
-    shared.update(priests_on=bool(PRIESTS_FORM), priests_form=PRIESTS_FORM, city_priests=city_priests)
+    shared.update(priests_on=bool(PRIESTS_FORM), priests_form=PRIESTS_FORM, city_priests=city_priests,
+                  online_priests=[p for p in priests if p["online"]])
     for L in LANGS.values():
         build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples)
 
@@ -325,8 +326,8 @@ def main() -> None:
         # .github/workflows/priests.yml compares this with the sheet every day and rebuilds the site when they differ
         write("priests-source.json", json.dumps({"csv": PRIESTS_CSV, "sha1": hashlib.sha1(priests_csv).hexdigest()}))
         listed = [c for c in CITIES if c.slug in city_priests]
-        page(EN, "priests.html", "priests.html", priests=priests, shared_page=True, priest_zones=grouped(listed),
-             priest_langs=sorted({x for p in priests for x in p["languages"]}))
+        page(EN, "priests.html", "priests.html", priests=priests, shared_page=True,
+             priest_zones=grouped(CITIES if shared["online_priests"] else listed), priest_langs=sorted({x for p in priests for x in p["languages"]}))
         for city in listed:
             page(EN, f"{city.slug}/priests.html", "priests.html", city=city, priests=city_priests[city.slug])
     # temple events per city, refreshed weekly by .github/workflows/temple-events.yml (English, written once)
