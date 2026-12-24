@@ -368,7 +368,7 @@ var PANCHANG = (function () {
   // Browsers inside other apps (Instagram, Facebook) can't add to the home screen: there the card leads to a real browser,
   // whose address has open=keep so the card is the first thing seen on arrival.
   var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|; wv\)|Snapchat|Pinterest|LinkedInApp|musical_ly|BytedanceWebview|Line\//;
-  var installEvt = null;
+  var installEvt = null, installed = false, waiting = false, scrolled = false; // waiting: Add was tapped before Chrome allowed it
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; keep(); });
   function keep() {
     var box = document.getElementById("keep");
@@ -380,7 +380,8 @@ var PANCHANG = (function () {
     var ua = navigator.userAgent, how = document.getElementById("keep-how"), btn = document.getElementById("keep-install"), open = document.getElementById("keep-open");
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var mac = /Mac/.test(navigator.platform || ua) && !ios, phone = /Android|Mobi/.test(ua) || ios, kind;
-    if (installEvt) { kind = "install"; btn.hidden = false; how.textContent = "It opens straight to today’s times for your city, like an app."; }
+    if (installEvt) { kind = "install"; btn.hidden = false; how.textContent = waiting ? "Chrome is ready now. Tap the button to add it." : "It opens straight to today’s times for your city, like an app."; }
+    else if (installed) { kind = "installed"; btn.hidden = true; how.textContent = "It is already on this phone. Look for the NRI Panchang icon on your home screen or in your apps."; }
     else if (phone && IN_APP.test(ua)) {
       kind = ios ? "inapp_ios" : "inapp_android";
       if (ios) how.innerHTML = "Tap the menu <b>⋯</b> at the top and choose to open this page in your browser. There, tap <b>Share</b>, then <b>Add to Home Screen</b>.";
@@ -396,13 +397,19 @@ var PANCHANG = (function () {
       }
     }
     else if (ios) { kind = "ios"; how.innerHTML = "In Safari, tap <b>Share</b> <svg class=\"ios-share\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> at the bottom, then <b>Add to Home Screen</b>."; }
-    else if (phone) { kind = "android"; how.innerHTML = "Open your browser menu <b>⋮</b> and tap <b>Add to Home screen</b>."; }
+    else if (phone) { kind = "android"; btn.hidden = waiting; if (!waiting) how.textContent = "It opens straight to today’s times for your city, like an app."; }
     else { kind = "bookmark"; how.innerHTML = "Press <kbd>" + (mac ? "⌘" : "Ctrl") + "</kbd> + <kbd>D</kbd> to bookmark this page."; }
     if (box.hidden && window.gtag) gtag("event", "keep_shown", { kind: kind });
     box.hidden = false;
-    if (arrived) box.scrollIntoView({ block: "center" });
+    if (arrived && !scrolled) { scrolled = true; box.scrollIntoView({ block: "center" }); }
     btn.onclick = function () {
-      if (!installEvt) return;
+      if (!installEvt) { // Chrome allows its install window only after a tap and about 30 seconds on the site
+        waiting = true;
+        btn.hidden = true;
+        how.innerHTML = "One more step: tap the menu <b>⋮</b> at the top of your browser, then <b>Add to Home screen</b>.";
+        if (window.gtag) gtag("event", "keep_menu_steps");
+        return;
+      }
       installEvt.prompt();
       installEvt.userChoice.then(function (r) {
         if (window.gtag) gtag("event", "keep_install_result", { outcome: r.outcome });
@@ -422,6 +429,10 @@ var PANCHANG = (function () {
     if (document.getElementById("leaf-city-2") && saved && saved.slug) q += "&city=" + encodeURIComponent(saved.slug);
     return "intent://" + location.host + location.pathname + q + "#Intent;scheme=" + location.protocol.slice(0, -1) + ";package=com.android.chrome;end";
   }
+  // Chrome on Android can say whether this site is installed already (related_applications in the manifest)
+  if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (apps) {
+    if (apps.length) { installed = true; keep(); }
+  }).catch(function () {});
   window.addEventListener("appinstalled", function () {
     if (window.gtag) gtag("event", "keep_installed");
     var box = document.getElementById("keep");
