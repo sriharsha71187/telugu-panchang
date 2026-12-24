@@ -375,6 +375,7 @@ def main() -> None:
         "name": SITE, "short_name": SITE, "lang": "en",
         "description": "Today's tithi, nakshatra and rahu kalam for your city outside India.",
         "start_url": f"{BASE_PATH}/?utm_source=homescreen", "scope": f"{BASE_PATH}/", "display": "standalone",
+        "related_applications": [{"platform": "webapp", "url": f"{BASE_URL}{BASE_PATH}/manifest.webmanifest"}],
         "background_color": "#f4c247", "theme_color": "#f4c247",
         "icons": [{"src": f"{BASE_PATH}/icons/nri-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": f"{BASE_PATH}/icons/nri-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]},
