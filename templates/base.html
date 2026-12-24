@@ -72,7 +72,7 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
 <script>
 /* links to a city's pages follow the visitor's city: the saved one here, the picked one on the home page (app.js) */
 window.PANCHANG_LINKS=function(slug){[].forEach.call(document.querySelectorAll("[data-city-page]"),function(a){a.href=(a.hasAttribute("data-shared")?"{{ root }}":"{{ base }}")+"/"+slug+"/"+a.getAttribute("data-city-page");});};
-{% if not city %}(function(){try{var c=JSON.parse(localStorage.getItem("panchang-city"));if(c&&{{ cities|map(attribute="slug")|list|tojson }}.indexOf(c.slug)>=0)PANCHANG_LINKS(c.slug);}catch(e){}})();
+{% if not city %}(function(){try{var c=JSON.parse(localStorage.getItem("panchang-city"));if(c&&{{ cities|map(attribute="slug")|list|tojson }}.indexOf(c.slug)>=0){PANCHANG_LINKS(c.slug);{% if not home %}document.addEventListener("DOMContentLoaded",function(){PANCHANG_LINKS(c.slug);});{% endif %}}}catch(e){}})();
 {% endif %}/* header menus: one open at a time, closed by a tap elsewhere, a link or Escape */
 (function(){var bs=[].slice.call(document.querySelectorAll(".menu-btn"));
 function set(b,on){b.setAttribute("aria-expanded",on);}

@@ -9,7 +9,7 @@
     <p class="crumb"><a href="{{ root }}/guides/">Guides</a></p>
     <h1 class="page-title page-title--s">{{ guide.title }}</h1>
     <p class="lead gap-md">{% block lead %}{% endblock %}</p>
-    <p class="byline">Dates and times in this guide are calculated by this site’s own engine for each city. <a href="{{ root }}/methodology.html">How we calculate</a>.</p>
+    <p class="byline">{% block byline %}Dates and times in this guide are calculated by this site’s own engine for each city. <a href="{{ root }}/methodology.html">How we calculate</a>.{% endblock %}</p>
     {{ share(guide.title ~ '\n' ~ guide.desc, canonical, 'guide') }}
     <div class="prose">
 {% block article %}{% endblock %}
@@ -22,7 +22,7 @@
     <section class="section">
       <div class="section-head"><h2>More guides</h2><a href="{{ root }}/guides/">All guides</a></div>
       <ul class="directory directory--two">
-      {% for g in guides if g.slug != guide.slug and g.group == guide.group %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.short }}</a></li>{% endfor %}
+      {% for g in guides if g.slug != guide.slug and g.group in (('dates', 'basics') if guide.group == 'life' else (guide.group,)) %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.short }}</a></li>{% endfor %}
       </ul>
     </section>
   </article>

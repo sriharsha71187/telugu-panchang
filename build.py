@@ -308,12 +308,12 @@ def main() -> None:
     for L in LANGS.values():
         build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples)
 
-    # shared pages, written once at the root. The guides are about the Telugu calendar, so they link to its city pages.
-    TE, EN = LANGS["te"], LANGS["en"]
+    # shared pages, written once at the root. A guide opens in the calendar it is about: Telugu unless guides.py says otherwise.
+    EN = LANGS["en"]
     facts, guides = te_facts["facts"], te_facts["guides"]
     for gd in guides:
-        page(TE, f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
-    page(TE, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
+        page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
+    page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
     page(EN, "about.html", "about.html", f=facts, shared_page=True)
     page(EN, "widget.html", "widget.html", shared_page=True,
          city_opts=json.dumps([[c.slug, c.name] for c in CITIES], ensure_ascii=False),
