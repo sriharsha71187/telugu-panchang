@@ -1,6 +1,13 @@
-"""The guides (articles). Text lives in templates/guides/<tpl>.html; dates and tables come from the engine."""
+"""The guides (articles). Text lives in templates/guides/<tpl>.html; dates and tables come from the engine.
+
+"lang" is the calendar a guide's header and city links open. Guides for every community say "en";
+the ones about the Telugu calendar leave it out and stay with the Telugu pages."""
 
 GUIDES = [
+    {"slug": "housewarming-puja-griha-pravesh-abroad", "tpl": "housewarming", "group": "life", "lang": "en",
+     "title": "Housewarming puja abroad: how to hold a griha pravesh",
+     "short": "Housewarming puja (griha pravesh)",
+     "desc": "What happens in a griha pravesh or gruhapravesam, how to pick the day outside India, what to ask the priest, what to buy, and how to handle the fire in a modern home."},
     {"slug": "festival-dates-by-city-{year}", "tpl": "city_splits", "group": "dates",
      "title": "{year} Telugu festivals that fall on different days in different North American cities",
      "short": "Where your city's date differs",
@@ -9,11 +16,11 @@ GUIDES = [
      "title": "India or America: why your festival is often a day earlier here ({year})",
      "short": "India vs North America dates",
      "desc": "Each {year} Telugu festival and Ekadashi in Hyderabad compared with New Jersey, Dallas and the Bay Area, with the reason dates shift."},
-    {"slug": "rahu-kalam-daylight-saving", "tpl": "rahu_dst", "group": "dates",
+    {"slug": "rahu-kalam-daylight-saving", "tpl": "rahu_dst", "group": "dates", "lang": "en",
      "title": "Rahu kalam is not 90 minutes: how daylight saving and latitude move it",
      "short": "Rahu kalam, DST and latitude",
      "desc": "Why Rahu kalam lasts about an hour in a Seattle winter and two hours in June, and how it jumps when clocks change."},
-    {"slug": "ekadashi-date-rules", "tpl": "ekadashi_rules", "group": "basics",
+    {"slug": "ekadashi-date-rules", "tpl": "ekadashi_rules", "group": "basics", "lang": "en",
      "title": "How the Ekadashi date is decided: sunrise, Unmilini and Trisparsha",
      "short": "How Ekadashi dates are decided",
      "desc": "The Smarta rules that choose an Ekadashi fasting day, with {year} examples where the rule changed the date."},
