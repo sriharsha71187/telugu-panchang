@@ -576,10 +576,14 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
                               **fest_answer(L, en, te, rows, next((e["date"] for e in ref_events if e["slug"] == slug and e["kind"] == "festival"
                                                                    and e["date"].startswith(str(YEAR))), None)))
     fest_pages.sort(key=lambda f: f["date"])
+    # each festival's first date of the year in every city, for the visitor's own city on the festival page
+    first = [{c.slug: e["date"] for c, e in reversed(fp["rows"])} for fp in fest_pages]
     for k, fp in enumerate(fest_pages):
         page(L, f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
              guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
              answer=fp["answer"], native_answer=fp["native_answer"], page_title=fp["page_title"],
+             fest_cities={c.slug: [c.name, first[k][c.slug], first[k - 1].get(c.slug) if k else None,
+                                   first[k + 1].get(c.slug) if k + 1 < len(first) else None, c.tz] for c in CITIES if c.slug in first[k]},
              prev_f=fest_pages[k - 1] if k else None, next_f=fest_pages[k + 1] if k + 1 < len(fest_pages) else None)
 
     facts = None
