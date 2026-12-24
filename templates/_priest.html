@@ -1,17 +1,18 @@
 {# One listed priest, as on /priests.html and /{city}/priests.html. Contacts are only the ones the priest chose to show. #}
 {% from "_share.html" import wa_icon %}
 {% macro priest(p, here=None) -%}
-<li class="priest" data-cities="{{ p.cities|map(attribute='slug')|join(' ') }}" data-langs="{{ p.languages|join('|')|lower }}">
+<li class="priest" data-cities="{{ p.cities|map(attribute='slug')|join(' ') }}" data-langs="{{ p.languages|join('|')|lower }}"{% if p.online %} data-online{% endif %}>
   <div class="priest-who">
     <h2>{{ p.name }}</h2>
-    <p class="sub">{% if p.based_at %}{{ p.based_at }}, {% endif %}{{ p.city.name }}{% if p.cities|length > 1 %} · also travels to {{ p.cities[1:]|map(attribute='name')|join(', ') }}{% endif %}</p>
+    <p class="sub">{{ [p.based_at, p.place]|select|join(', ') }}{% set others = p.cities|rejectattr('name', 'equalto', p.place)|map(attribute='name')|list %}{% if others %} · also travels to {{ others|join(', ') }}{% endif %}</p>
+    {% if p.online %}<p class="priest-online">{{ 'Online pujas only, by video call' if p.online_only else 'Online pujas by video call' }}</p>{% endif %}
     {% if p.about %}<p>{{ p.about }}</p>{% endif %}
   </div>
   {% if p.languages or p.services %}<dl class="priest-facts">
     {% if p.languages %}<div><dt>Speaks</dt><dd>{{ p.languages|join(', ') }}</dd></div>{% endif %}
     {% if p.services %}<div><dt>Performs</dt><dd>{{ p.services|join(', ') }}</dd></div>{% endif %}
   </dl>{% endif %}
-  {% set slug = (here or p.city).slug %}
+  {% set slug = (here or p.city or {}).slug or 'online' %}
   <div class="priest-reach">
     {% if p.whatsapp %}<a class="btn btn--wa" href="https://wa.me/{{ p.whatsapp }}?text={{ 'Namaste, I found your listing on NRI Panchang.'|urlencode }}" target="_blank" rel="nofollow noopener" data-ev="priest_contact" data-kind="whatsapp" data-city="{{ slug }}">{{ wa_icon() }}<span>WhatsApp</span></a>{% endif %}
     {% if p.phone %}<a class="btn btn--quiet" href="tel:+{{ p.phone }}" data-ev="priest_contact" data-kind="phone" data-city="{{ slug }}">Call {{ p.phone_text }}</a>{% endif %}

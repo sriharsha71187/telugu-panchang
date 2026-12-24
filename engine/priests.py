@@ -1,4 +1,4 @@
-"""Priests who asked to be listed, per city.
+"""Priests who asked to be listed: in the site's cities, and anywhere in the world for online pujas.
 
 Priests add themselves through a sign-up form. The answers stay in the site
 owner's private spreadsheet; only approved rows, and only the columns below, are
@@ -16,11 +16,13 @@ from pathlib import Path
 
 from .cities import CITIES
 
-# The published columns. "city" is the priest's main city, "also" the other cities they travel to.
-COLUMNS = ("name", "based_at", "city", "also", "languages", "services", "about", "phone", "whatsapp", "email", "website")
+# The published columns. "city" is the nearest of the site's cities, or the form's "not near these" answer, and "location"
+# is then where the priest lives. "also" lists other cities they travel to, "online" whether they do pujas by video call.
+COLUMNS = ("name", "based_at", "city", "also", "languages", "services", "about", "phone", "whatsapp", "email", "website",
+           "location", "online")
 DIAL = {"US": "1", "CA": "1", "GB": "44", "DE": "49", "NL": "31", "IE": "353", "FR": "33", "BE": "32", "SE": "46",
         "DK": "45", "FI": "358", "IT": "39", "ES": "34", "PT": "351", "PL": "48", "CH": "41", "AU": "61", "AE": "971",
-        "QA": "974", "OM": "968", "KW": "965", "SA": "966", "BH": "973", "SG": "65", "MY": "60"}
+        "QA": "974", "OM": "968", "KW": "965", "SA": "966", "BH": "973", "SG": "65", "MY": "60", "IN": "91"}
 BY_NAME = {c.name.lower(): c for c in CITIES}
 
 
@@ -43,21 +45,24 @@ def _list(s: str) -> list[str]:
     return [x.strip() for x in re.split(r"[,;\n]", s) if x.strip()]
 
 
-def _phone(raw: str, country: str) -> str:
-    """Digits with the country code, or "" when the number cannot be one."""
+def _phone(raw: str, code: str) -> str:
+    """Digits with the country code, or "" when the number cannot be one.
+
+    code is the dialling code of the priest's country, or "" when it is not known: then the number must carry its own."""
     # "+44 (0)20 ..." writes the trunk zero that is dropped when dialling from abroad
     s = re.sub(r"[^\d+]", "", raw.replace("(0)", ""))
-    code = DIAL[country]
     if s.startswith("+"):
         n = s[1:]
     elif s.startswith("00"):
         n = s[2:]
+    elif not code:
+        n = s if len(s) >= 11 and not s.startswith("0") else ""
     elif code == "1":
         n = s if len(s) == 11 and s.startswith("1") else "1" + s
     elif s.startswith(code) and len(s) - len(code) >= 8:  # spreadsheets drop the "+" of a number typed without spaces
         n = s
     else:  # Italian numbers keep their leading zero
-        n = code + (s if country == "IT" else s.lstrip("0"))
+        n = code + (s if code == "39" else s.lstrip("0"))
     ok = len(n) == 11 if n.startswith("1") else 8 <= len(n) <= 15
     return n if n.isdigit() and ok else ""
 
@@ -77,7 +82,7 @@ def _website(raw: str) -> str:
 
 
 def load(raw: bytes) -> list[dict]:
-    """Every priest that can be listed: a name, a city we cover and at least one public way to reach them.
+    """Every priest that can be listed: a name, a place and at least one public way to reach them.
 
     An unreadable sheet raises, so the build stops and the live site keeps its current listings."""
     if not raw:
@@ -92,14 +97,20 @@ def load(raw: bytes) -> list[dict]:
         if not any(r.values()):
             continue
         main = BY_NAME.get(r["city"].lower())
-        if not r["name"] or not main:
-            print(f"Priest sheet row {i} skipped: no name or unknown city")
+        answer = r["online"].lower()  # "Yes, online and in person", "Online only" or "No, in person only"
+        online_only = answer.startswith("online only")
+        online = online_only or answer.startswith("yes")
+        if not r["name"] or not (main or r["location"] or online):
+            print(f"Priest sheet row {i} skipped: no name or no place")
             continue
         also = {n.lower() for n in _list(r["also"])}
-        cities = [main] + [c for c in CITIES if c.name.lower() in also and c is not main]
-        phone, wa = _phone(r["phone"], main.country), _phone(r["whatsapp"], main.country)
+        cities = [] if online_only else [c for c in CITIES if c is main or c.name.lower() in also]
+        cities.sort(key=lambda c: c is not main)
+        code = DIAL[main.country] if main else DIAL["IN"] if re.search(r"\b(india|bharat)\b", r["location"], re.I) else ""
+        phone, wa = _phone(r["phone"], code), _phone(r["whatsapp"], code)
         email = r["email"] if re.fullmatch(r"[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+", r["email"]) else ""
-        p = dict(name=r["name"], based_at=r["based_at"], about=r["about"][:300], city=main,
+        p = dict(name=r["name"], based_at=r["based_at"], about=r["about"][:300], city=main, place=main.name if main else r["location"],
+                 online=online, online_only=online_only,
                  cities=cities, languages=_list(r["languages"]), services=_list(r["services"]),
                  phone=phone, phone_text=_show(phone) if phone else "", whatsapp=wa, email=email, website=_website(r["website"]))
         if not (phone or wa or email or p["website"]):
@@ -107,7 +118,7 @@ def load(raw: bytes) -> list[dict]:
             continue
         out.append(p)
     order = {c.slug: k for k, c in enumerate(CITIES)}
-    return sorted(out, key=lambda p: (order[p["city"].slug], p["name"].lower()))
+    return sorted(out, key=lambda p: (order[p["city"].slug] if p["city"] else len(order), p["name"].lower()))
 
 
 def by_city(priests: list[dict]) -> dict[str, list[dict]]:
@@ -116,4 +127,4 @@ def by_city(priests: list[dict]) -> dict[str, list[dict]]:
     for p in priests:
         for c in p["cities"]:
             out.setdefault(c.slug, []).append(p)
-    return {s: sorted(ps, key=lambda p: p["city"].slug != s) for s, ps in out.items()}
+    return {s: sorted(ps, key=lambda p: not p["city"] or p["city"].slug != s) for s, ps in out.items()}
