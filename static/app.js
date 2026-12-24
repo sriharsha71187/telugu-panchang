@@ -535,6 +535,27 @@ var PANCHANG = (function () {
         }).join("");
       });
     },
+    // templates/festival.html: the date on the leaf and in the links to the festivals before and after, for the
+    // saved city, else the time zone's. cities: { slug: [name, date, previous festival's date, next festival's date, time zone] }
+    festival: function (cities) {
+      var saved = null, zone = "", pick = document.getElementById("citypick");
+      try { saved = JSON.parse(localStorage.getItem("panchang-city")); } catch (e) {}
+      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      function set(id, text) { var el = document.getElementById(id); if (el && text) el.textContent = text; }
+      function show(slug) {
+        var r = cities[slug], split = Object.keys(cities).some(function (s) { return cities[s][1] !== r[1]; });
+        set("fest-month", dt(r[1]).toLocaleDateString("en-US", { month: "long", year: "numeric" }));
+        set("fest-day", String(dt(r[1]).getDate()));
+        set("fest-date", pretty(r[1]) + (split ? " in " + r[0] : ""));
+        set("fest-prev", r[2] && pretty(r[2]));
+        set("fest-next", r[3] && pretty(r[3]));
+        pick.value = slug;
+      }
+      var slug = saved && cities[saved.slug] ? saved.slug : TZ_CITY[zone];
+      if (cities[slug]) show(slug);
+      // picking a city answers here, instead of leaving for that city's daily page
+      pick.onchange = function () { var r = cities[pick.value]; remember(pick.value, r[4], r[0]); show(pick.value); };
+    },
     muhurta: function (base, slug, tz, name) {
       remember(slug, tz, name);
       keep(); sw(base);
