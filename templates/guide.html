@@ -22,7 +22,7 @@
     <section class="section">
       <div class="section-head"><h2>More guides</h2><a href="{{ root }}/guides/">All guides</a></div>
       <ul class="directory directory--two">
-      {% for g in guides if g.slug != guide.slug and g.group in (('dates', 'basics') if guide.group == 'life' else (guide.group,)) %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.short }}</a></li>{% endfor %}
+      {% for g in guides if g.slug != guide.slug and g.group in (('celebrate', 'life', 'dates', 'basics') if guide.group in ('celebrate', 'life') else (guide.group,)) %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.short }}</a></li>{% endfor %}
       </ul>
     </section>
   </article>

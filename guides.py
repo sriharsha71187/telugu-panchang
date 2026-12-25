@@ -1,13 +1,19 @@
 """The guides (articles). Text lives in templates/guides/<tpl>.html; dates and tables come from the engine.
 
 "lang" is the calendar a guide's header and city links open. Guides for every community say "en";
-the ones about the Telugu calendar leave it out and stay with the Telugu pages."""
+the ones about the Telugu calendar leave it out and stay with the Telugu pages.
+"pages" lists the festival pages, by language, that link to a guide."""
 
 GUIDES = [
     {"slug": "housewarming-puja-griha-pravesh-abroad", "tpl": "housewarming", "group": "life", "lang": "en",
      "title": "Housewarming puja abroad: how to hold a griha pravesh",
      "short": "Housewarming puja (griha pravesh)",
      "desc": "What happens in a griha pravesh or gruhapravesam, how to pick the day outside India, what to ask the priest, what to buy, and how to handle the fire in a modern home."},
+    {"slug": "pongal-{year}-abroad", "tpl": "pongal", "group": "celebrate", "lang": "ta",
+     "pages": {"ta": ("thai-pongal", "bhogi", "mattu-pongal", "kaanum-pongal"), "en": ("makar-sankranti",)},
+     "title": "Pongal {year} abroad: when, why and how to celebrate at home",
+     "short": "Pongal at home",
+     "desc": "Pongal {year} dates and sunrise for your city, what the four days mean, and how to cook Pongal in a flat or a cold January, with a recipe."},
     {"slug": "festival-dates-by-city-{year}", "tpl": "city_splits", "group": "dates",
      "title": "{year} Telugu festivals that fall on different days in different North American cities",
      "short": "Where your city's date differs",

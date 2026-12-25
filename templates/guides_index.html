@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "base.html" import ad with context %}
 {% block title %}Guides to Hindu life abroad: pujas, festivals, Ekadashi and the panchang | {{ site }}{% endblock %}
-{% block desc %}Plain-English guides for Hindu families outside India: holding a housewarming puja, why festival dates differ from India, Ekadashi rules, Rahu kalam and reading a panchang.{% endblock %}
+{% block desc %}Plain-English guides for Hindu families outside India: cooking Pongal at home, holding a housewarming puja, why festival dates differ from India, Ekadashi rules, Rahu kalam and reading a panchang.{% endblock %}
 {% block body %}
 <h1 class="page-title page-title--s">Guides</h1>
 <p class="lead gap-md">For Hindu families living outside India: what a custom means, and what changes when you keep it abroad. Dates in the guides come from our own calculations for each city.</p>
-{% for grp, label in [('life', 'Pujas at home'), ('dates', 'Why dates differ'), ('basics', 'Panchang basics'), ('festivals', 'Telugu festivals ' ~ year ~ ' in the USA and Canada')] %}
+{% for grp, label in [('celebrate', 'Celebrating festivals at home'), ('life', 'Pujas at home'), ('dates', 'Why dates differ'), ('basics', 'Panchang basics'), ('festivals', 'Telugu festivals ' ~ year ~ ' in the USA and Canada')] %}
 <section class="section">
   <div class="section-head"><h2>{{ label }}</h2></div>
   <ul class="guide-list">

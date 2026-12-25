@@ -327,7 +327,8 @@ def makara_sankranti(days: list[dict], tz: str) -> list[dict]:
                 return (sun_lon(jd, True) - 240) / 30  # crosses 1.0 at 270
             t = find_end(f, sr, 12, step=0.25)
             idx = i if t < ss else i + 1
-            out.append({"i": idx, "time": fmt(dt_from_jd(t, ZoneInfo(tz)), date.fromisoformat(d["date"]))})
+            fest = date.fromisoformat(d["date"]) + timedelta(idx - i)  # the time carries its date when that is not the festival's day
+            out.append({"i": idx, "time": fmt(dt_from_jd(t, ZoneInfo(tz)), fest)})
     return out
 
 
