@@ -31,6 +31,7 @@ from engine.muhurta import config as mu_config, periods, sun_epochs
 from engine.panchang import NAK_EN, compute_day, samvatsara_for, tithi_label
 from engine import ceremonies as cer
 from engine import insights as ins
+from engine import kundli
 from engine import priests as pr
 from engine import temples as tp
 from engine import weekends as wkd
@@ -265,6 +266,8 @@ def main() -> None:
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
     v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js", "muhurat.js"))).hexdigest()[:8]
+    kundli_files = sorted((ROOT / "static" / "kundli").iterdir())
+    kundli_v = hashlib.sha1(b"".join(p.read_bytes() for p in kundli_files)).hexdigest()[:8]
     shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
                   cities=CITIES, zones=grouped(CITIES), today=date.today().isoformat(),
                   month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
@@ -309,6 +312,8 @@ def main() -> None:
                   online_priests=[p for p in priests if p["online"]])
     for L in LANGS.values():
         build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples, muhurats)
+        page(L, "birth-chart.html", "birth_chart.html", **kundli.context(
+            L, CITIES, f"{BASE_PATH}/kundli/", f"{BASE_URL}{BASE_PATH}{L['prefix']}/birth-chart.html", kundli_v))
 
     # shared pages, written once at the root. A guide opens in the calendar it is about: Telugu unless guides.py says otherwise.
     EN = LANGS["en"]
@@ -371,6 +376,7 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "share.js", OUT / "share.js")
     shutil.copy(ROOT / "static" / "muhurat.js", OUT / "muhurat.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
+    shutil.copytree(ROOT / "static" / "kundli", OUT / "kundli")
     shutil.copy(ROOT / "static" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
     shutil.copy(ROOT / "static" / "widget.js", OUT / "widget.js")

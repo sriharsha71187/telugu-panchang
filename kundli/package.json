@@ -1,0 +1,17 @@
+{
+  "name": "nripanchang-birth-chart",
+  "private": true,
+  "type": "module",
+  "description": "Source of static/kundli/*.js, the birth chart page. Run `npm install && npm run build` after a change and commit the result; the site build itself needs no Node.",
+  "scripts": {
+    "build": "rm -f ../static/kundli/*.js && esbuild src/main.js --bundle --splitting --minify --format=esm --target=es2020 --legal-comments=eof --outdir=../static/kundli --chunk-names=[name]-[hash]",
+    "test": "node test/check.mjs"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

@@ -72,7 +72,7 @@ a:hover { color: var(--red-2); }
 @media (min-width: 48rem) {
   .menu--lang { order: 2; }
   .citypick { order: 3; }
-  .menu--main .menu-btn { display: none; }
+  .menu--main .menu-btn, .menu-box a.menu-extra { display: none; } /* the wide header has no room left for it */
   .menu--main .menu-box { display: flex; gap: var(--space-lg); position: static; width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
   .menu--main .menu-box a { padding: 0; text-decoration: underline; }
   .menu--main .menu-box a:hover { background: none; }
