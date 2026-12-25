@@ -72,7 +72,7 @@ a:hover { color: var(--red-2); }
 @media (min-width: 48rem) {
   .menu--lang { order: 2; }
   .citypick { order: 3; }
-  .menu--main .menu-btn, .menu-box a.menu-extra { display: none; } /* the wide header has room for five links */
+  .menu--main .menu-btn, .menu-box a.menu-extra { display: none; } /* the wide header has no room left for it */
   .menu--main .menu-box { display: flex; gap: var(--space-lg); position: static; width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
   .menu--main .menu-box a { padding: 0; text-decoration: underline; }
   .menu--main .menu-box a:hover { background: none; }
@@ -578,3 +578,24 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .priest-sample .priest { margin-top: var(--space-xs); box-shadow: var(--shadow); }
 .prose-line { max-width: 65ch; }
 .priest-invite { font-size: var(--text-sm); }
+
+/* muhurat page (templates/ceremonies.html) */
+.cer-tabs { margin-top: var(--space-lg); }
+@media (min-width: 56rem) { .layout--cer { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (min-width: 80rem) { .layout--cer { grid-template-columns: minmax(0, 1fr) 340px var(--ad-rail-w); } }
+.cer-tabs b { font-weight: 600; }
+.cer { margin-top: var(--space-xl); }
+.cer-js .cer:not(.is-on), .cer [hidden] { display: none; }
+.cer h2 small { display: block; font: 400 var(--text-sm)/1.4 var(--font-te); color: var(--ink-2); }
+.cer > .sub { max-width: 65ch; }
+.cer-check { min-height: 44px; grid-auto-flow: column; align-items: center; justify-content: start; }
+.cer-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--red); }
+.cer-month { background: var(--leaf); border-radius: var(--radius); padding: var(--space-md); margin-top: var(--space-md); }
+.cer-month h3 { font: 700 var(--text-md)/1.3 var(--font-te); color: var(--red); }
+.cer-month li { display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); }
+.cer-month li:not([hidden]) ~ li { border-top: 1px solid var(--rule); }
+.cer-month p + p { margin-top: var(--space-xs); }
+.cer-month p small { display: block; font-size: var(--text-xs); color: var(--muted); }
+.cer-more { margin-top: var(--space-md); cursor: pointer; font: 700 var(--text-sm)/1.2 var(--font-te); }
+.cer-ask { padding: var(--space-md); }
+.cer-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }

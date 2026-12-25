@@ -4,6 +4,7 @@ Static site with a daily panchang, festival dates and Ekadashi dates calculated 
 
 - `engine/panchang.py`: tithi, nakshatra, yoga, karana, sunrise/sunset, rahu kalam (Swiss Ephemeris, Lahiri ayanamsa, amanta months)
 - `engine/daily.py`: Durmuhurtham, Varjyam, Amrita Kalam and Lagnam (`tools/check_daily.py` compares them with Drik Panchang)
+- `engine/ceremonies.py`: muhurat dates for weddings, housewarmings and six other ceremonies (`tools/check_ceremonies.py` compares them with published lists)
 - `engine/festivals.py`: festival and Ekadashi rules (Smarta)
 - `engine/cities.py`: city list
 - `engine/lang.py`: languages. English is the default at `/`; the others live under `/telugu/`, `/hindi/`, `/tamil/` and so on

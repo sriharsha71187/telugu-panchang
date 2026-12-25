@@ -8,6 +8,7 @@
                                 ('month', base ~ '/' ~ city.slug ~ '/calendar-' ~ year ~ '-' ~ month_now ~ '.html', 'This month’s calendar'),
                                 ('ekadashi', base ~ '/' ~ city.slug ~ '/ekadashi-' ~ year ~ '.html', 'Ekadashi ' ~ year),
                                 ('festivals', base ~ '/' ~ city.slug ~ '/festivals-' ~ year ~ '.html', 'Festivals ' ~ year),
+                                ('muhurat', base ~ '/' ~ city.slug ~ '/muhurat-' ~ year ~ '.html', 'Muhurat dates ' ~ year),
                                 ('weekends', base ~ '/' ~ city.slug ~ '/long-weekends-' ~ year ~ '.html', 'Long weekends ' ~ year),
                                 ('print', base ~ '/' ~ city.slug ~ '/' ~ L.file ~ '-calendar-' ~ year ~ '-print.html', 'Printable ' ~ year ~ ' calendar'),
                                 ('remind', base ~ '/' ~ city.slug ~ '/#remind', 'Ekadashi reminders')] + ([('temples', root ~ '/' ~ city.slug ~ '/temples.html', 'Temple events')] if city.slug in temple_cities else []) + ([('priests', root ~ '/' ~ city.slug ~ '/priests.html', 'Priests')] if city.slug in city_priests else []) %}
