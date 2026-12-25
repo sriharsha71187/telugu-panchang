@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_citylinks.html" import citylinks with context %}
+{% from "_share.html" import share %}
+{# Good dates and hours for family ceremonies (engine/ceremonies.py). Without scripts every ceremony is listed in turn;
+   static/muhurat.js shows one at a time, hides past days and filters by birth star and weekend. #}
+{% set word = 'Muhurat' if L.code in ('en', 'hi', 'gu') else 'Muhurtham' %}
+{% set also = {'wedding': 'vivah, kalyanam', 'home': 'griha pravesh, gruhapravesam', 'naming': 'namakaranam, naamkaran', 'rice': 'annaprasana, annaprashan', 'haircut': 'mundan, chudakarma', 'letters': 'Aksharabhyasam, Vidyarambham', 'upanayanam': 'thread ceremony, janeu', 'vehicle': 'vahana puja, car delivery'} %}
+{% set star = {
+  'wedding': 'Hours run into the evening, and from 4 AM, as many weddings do.' ~ (' The months are the lunar ones the Dharmasindhu names, so Pushyam and Chaitram are left out.' if L.code in ('te', 'kn') else ' The months go by the Sun’s sign. Families who go by the lunar month also leave out Pausha, in January.'),
+  'home': 'For the first entry into a new home. The early hours before sunrise, which many southern families prefer, are included.',
+  'naming': 'By tradition the naming is on the 11th or 12th day after birth, and then no muhurat is needed. Use these dates if yours is later.',
+  'rice': 'Usually in the 6th or 8th month for a boy and the 5th or 7th for a girl. Only days of the waxing moon are listed.',
+  'haircut': 'Usually in the first or third year, before midday. Months from Magha to Jyeshtha only.',
+  'letters': 'For a child starting to write. Vasant Panchami and Vijayadashami are also kept for this, whatever the list says.',
+  'upanayanam': 'Before midday only, from Magha to Jyeshtha. The birth stars used are the Yajurveda list. Rigveda and Samaveda families use others, so ask your priest.',
+  'vehicle': 'For taking delivery or for the puja. Daytime hours only, and not in Pitru Paksha.'} %}
+{% block title %}{{ word }} {{ year }} in {{ city.name }}: wedding, {{ 'griha pravesh' if word == 'Muhurat' else 'gruhapravesam' }}, naming dates | {{ site }}{% endblock %}
+{% block desc %}Good dates and times in {{ year }} for weddings, housewarmings, naming, first rice, first haircut, Aksharabhyasam, upanayanam and new vehicles, calculated for {{ city.place }} and checked against your birth star.{% endblock %}
+{% block body %}
+<div class="layout layout--rail layout--cer">
+  <div>
+    <h1>{{ word }} {{ year }} in {{ city.name }}</h1>
+    <p class="lead">Good dates and hours for family ceremonies, worked out for {{ city.name }}’s own sunrise and clock. Take two or three to your priest, who makes the final choice.</p>
+
+    <nav class="chips cer-tabs" id="cer-tabs" aria-label="Ceremony">{% for key, n in names.items() %}<a href="#{{ key }}" data-ev="muhurat_ceremony" data-kind="{{ key }}"{% if loop.first %} aria-current="true"{% endif %}><span>{{ n.en }}{% if L.code != 'en' %} <b lang="{{ L.code }}">{{ n[L.code] }}</b>{% endif %}</span></a>{% endfor %}</nav>
+
+    <form class="priest-filter" id="cer-form" hidden>
+      {% for id, label in (('cer-star', 'Birth star'), ('cer-star2', 'Second person’s star')) %}
+      <label>{{ label }} <select id="{{ id }}"><option value="">Any</option>{% for n in L.nakshatra %}<option value="{{ loop.index0 }}">{{ nak_en[loop.index0] }}{% if n != nak_en[loop.index0] %} · {{ n }}{% endif %}</option>{% endfor %}</select></label>
+      {% endfor %}
+      <label class="cer-check"><input type="checkbox" id="cer-wk"> <span>{{ 'Friday and Saturday' if fri_sat else 'Weekends' }} only</span></label>
+      <p class="sub" id="cer-msg" role="status"></p>
+    </form>
+
+    {% for key, n in names.items() %}
+    <section class="cer{% if loop.first %} is-on{% endif %}" id="{{ key }}" aria-labelledby="h-{{ key }}">
+      <h2 id="h-{{ key }}">{{ n.en }}{% if L.code != 'en' %} <span class="te" lang="{{ L.code }}">{{ n[L.code] }}</span>{% endif %} <small>{{ also[key] }}</small></h2>
+      <p class="sub">{{ star[key] }}</p>
+      {% for month, rows in good[key]|groupby('month') %}
+      <div class="cer-month">
+        <h3>{{ rows[0].date|monthyear }}</h3>
+        <ul>{% for r in rows %}
+          <li data-d="{{ r.date }}"><b class="cer-date num">{{ r.date|pretty }}</b><div>{% for g in r.groups %}<p data-n="{{ g.nak }}"><span class="num">{{ g.times|map('solid')|join('<br>'|safe) }}</span><small>{% if L.nakshatra[g.nak] != nak_en[g.nak] %}<span lang="{{ L.code }}">{{ L.nakshatra[g.nak] }}</span> {% endif %}{{ nak_en[g.nak] }}, {% set t = tithi_name(g.tithi) %}{{ t.en if t.en == 'Purnima' else t.paksha ~ ' ' ~ t.en }}</small></p>{% endfor %}</div></li>{% endfor %}
+        </ul>
+      </div>
+      {% else %}
+      <p class="sheet">No date before February {{ year + 1 }} passes every rule for this ceremony in {{ city.name }}.</p>
+      {% endfor %}
+      <button type="button" class="btn btn--quiet cer-more" hidden></button>
+    </section>
+    {% endfor %}
+    {{ ad('rect', 'muhurat-after-list', 'ad--phone-only') }}
+  </div>
+  <div>
+    <section class="sheet cer-ask">
+      <h2>Ask a priest before you book</h2>
+      <p>Send the dates you like, your city and the birth stars. The priest will choose the lagnam and read the charts, which this page does not do.</p>
+      <p class="cer-actions">{% if priests_on %}<a class="btn btn--primary" href="{{ root }}/{% if city.slug in city_priests %}{{ city.slug }}/{% endif %}priests.html" data-ev="muhurat_priest">Find a priest</a> {% endif %}{% if city.slug in temple_cities %}<a class="btn btn--quiet" href="{{ root }}/{{ city.slug }}/temples.html">Temples in {{ city.name }}</a>{% endif %}</p>
+    </section>
+    {{ share('Good dates in ' ~ year ~ ' for weddings, housewarmings, naming and other ceremonies in ' ~ city.name ~ ', worked out for local sunrise', canonical, 'muhurat') }}
+
+    <section class="section prose-line">
+      <h2>How a date gets on the list</h2>
+      <p>Each ceremony has its own good nakshatras, tithis, weekdays and months. We keep the hours when all of them agree, then take out Rahu Kalam, Yamagandam, Durmuhurtham, Varjyam, Bhadra, the Vyatipata, Vaidhriti and Parigha yogas, and the day the Sun changes sign. What is left has to last at least half an hour. A time is when to begin, and the weekday counts from sunrise.</p>
+      {% if moudhyam %}<p class="gap-md"><strong>Why there are gaps.</strong> Venus or Jupiter is too close to the Sun {% for a, b in moudhyam %}{{ 'and ' if loop.last and not loop.first }}from {{ a|long }} to {{ b|long }}{{ ' ' if not loop.last }}{% endfor %}. This is Moudhyam, also called Tara Asta, and weddings, housewarmings, first haircuts, Aksharabhyasam and upanayanam wait until it ends. Weddings also pause in the four months of Chaturmas.</p>{% endif %}
+      <p class="gap-md"><strong>Birth star.</strong> With a star chosen, we drop days whose nakshatra is the 3rd, 5th or 7th from it in the count of nine (Tara Bala). For a first haircut the birth star itself is dropped too. Your choice stays on this page and is not sent to us.</p>
+      <p class="gap-md"><strong>Why another list may differ.</strong> Regions and families follow different books, and a list made for India does not fit {{ city.name }}, where sunrise and the clock are different. If your priest gives another date, go with your priest. <a href="{{ root }}/methodology.html#muhurat">Rules and sources</a>.</p>
+    </section>
+    {{ citylinks(city, 'muhurat') }}
+  </div>
+  <div class="rail">{{ ad('rail', 'muhurat-rail') }}</div>
+</div>
+<script src="{{ root }}/muhurat.js?v={{ v }}"></script>
+<script>MUHURAT("{{ city.tz }}", {{ '[5, 6]' if fri_sat else '[6, 0]' }});</script>
+{% endblock %}
