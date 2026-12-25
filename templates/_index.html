@@ -20,6 +20,7 @@
         {{ row('calendar-%s-%s.html'|format(year, month_now), 'Month calendar', 'Tithi and nakshatra for every day') }}
         {{ row('festivals-%s.html'|format(year), 'Festivals, Purnima, Amavasya', 'Pradosham dates too') }}
         {{ row('ekadashi-%s.html'|format(year), 'Ekadashi dates', 'Every fasting day of ' ~ year) }}
+        {{ row('muhurat-%s.html'|format(year), 'Muhurat dates', 'Weddings, housewarming, naming and more') }}
         {{ row('long-weekends-%s.html'|format(year), 'Long weekends', 'Festivals that fall near days off') }}
         {{ row(L.file ~ '-calendar-%s-print.html'|format(year), 'Printable calendar', 'The year’s dates on paper') }}
       </ul>

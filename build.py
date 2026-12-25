@@ -28,7 +28,8 @@ from engine.daily import day_periods, lagna_rows, timings
 from engine.festivals import all_events, solar_months
 from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.muhurta import config as mu_config, periods, sun_epochs
-from engine.panchang import compute_day, samvatsara_for
+from engine.panchang import NAK_EN, compute_day, samvatsara_for, tithi_label
+from engine import ceremonies as cer
 from engine import insights as ins
 from engine import priests as pr
 from engine import temples as tp
@@ -263,7 +264,7 @@ def main() -> None:
     env.filters["india_differs"] = lambda e, india: "" if india_line(e, india).startswith("Same") else india_line(e, india)
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
-    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js"))).hexdigest()[:8]
+    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js", "muhurat.js"))).hexdigest()[:8]
     shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
                   cities=CITIES, zones=grouped(CITIES), today=date.today().isoformat(),
                   month_now=f"{date.today().month:02d}" if date.today().year == YEAR else "01",
@@ -297,6 +298,7 @@ def main() -> None:
     zone_members: dict[str, list] = {}
     for c in CITIES:
         zone_members.setdefault(split_zone(c), []).append(c)
+    muhurats = city_muhurats(city_days)
     te_facts, en_events = {}, {}
     temples = tp.load()
     shared["temple_cities"] = set(temples)
@@ -306,7 +308,7 @@ def main() -> None:
     shared.update(priests_on=bool(PRIESTS_FORM), priests_form=PRIESTS_FORM, city_priests=city_priests,
                   online_priests=[p for p in priests if p["online"]])
     for L in LANGS.values():
-        build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples)
+        build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples, muhurats)
 
     # shared pages, written once at the root. A guide opens in the calendar it is about: Telugu unless guides.py says otherwise.
     EN = LANGS["en"]
@@ -367,6 +369,7 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
     shutil.copy(ROOT / "static" / "track.js", OUT / "track.js")
     shutil.copy(ROOT / "static" / "share.js", OUT / "share.js")
+    shutil.copy(ROOT / "static" / "muhurat.js", OUT / "muhurat.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
     shutil.copy(ROOT / "static" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
@@ -390,6 +393,18 @@ def main() -> None:
           + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write(".nojekyll", "")
     print(f"Built {len(urls)} pages into {OUT}")
+
+
+def city_muhurats(city_days: dict) -> dict:
+    """Muhurat dates per city from today on, with weddings by solar month and by lunar month (engine/ceremonies.py)."""
+    sk, today = cer.sky(START, END), date.today().isoformat()
+    out = {}
+    for c in CITIES:
+        every = {k: cer.by_calendar(rows, c.tz, today) for k, rows in cer.dates(c, city_days[c.slug], sk).items()}
+        lunar = cer.dates(c, city_days[c.slug], sk, cer.LUNAR_WEDDING_LANGS[0])["wedding"]
+        out[c.slug] = {"all": every, "lunar": dict(every, wedding=cer.by_calendar(lunar, c.tz, today)),
+                       "moudhyam": cer.moudhyam(sk, c.tz, date.today(), END)}
+    return out
 
 
 def write_redirects(write, made: dict, live: set) -> None:
@@ -432,7 +447,7 @@ def write_widget_data(write, L, city, public, events) -> None:
             ensure_ascii=False, separators=(",", ":")))
 
 
-def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples) -> None:
+def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples, muhurats) -> None:
     """Every city, festival and calendar page of one language."""
     base = BASE_PATH + L["prefix"]
     pre = L["prefix"].strip("/")
@@ -519,6 +534,10 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             for kind, name in (("periods", "varjyam-durmuhurtham"), ("lagnam", "lagnam")):
                 page(L, f"{city.slug}/{name}.html", "timings.html", city=city, kind=kind, days_t=public[i:i + 2],
                      week=public[i:i + 7])
+        mt = muhurats[city.slug]
+        page(L, f"{city.slug}/muhurat-{YEAR}.html", "ceremonies.html", city=city, moudhyam=mt["moudhyam"], names=cer.NAMES,
+             good=mt["lunar" if L["code"] in cer.LUNAR_WEDDING_LANGS else "all"], tithi_name=tithi_label, nak_en=NAK_EN,
+             fri_sat=city.country in wkd.FRI_SAT)
         for mo in months:
             page(L, f"{city.slug}/calendar-{YEAR}-{mo['m']:02d}.html", "month.html", city=city, month=mo,
                  months=months)
