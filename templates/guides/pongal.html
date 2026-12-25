@@ -1,0 +1,90 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% block byline %}Dates and times are calculated by this site’s own engine for each city. <a href="{{ root }}/methodology.html">How we calculate</a>. Customs vary by region and family, so your elders’ way comes first. Sources are at the end.{% endblock %}
+{% block lead %}Pongal thanks the Sun, the earth and cattle for the harvest. The heart of it is simple: milk and rice cooked in one pot until it boils over. You can do that in a flat in Toronto on a January morning before school. {{ f.pongal.answer }}{% endblock %}
+{% block article %}
+{% set first = f.pongal.cities[cities[0].slug] %}
+<h2>Your city’s dates and times</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th data-cell="0">{{ first[0] }}</th><th class="num">{{ year }}</th></tr></thead><tbody>
+<tr><td>Bhogi</td><td class="num" data-cell="2">{{ first[2] }}</td></tr>
+<tr><td><strong>Thai Pongal</strong></td><td class="num"><strong data-cell="3">{{ first[3] }}</strong></td></tr>
+<tr><td>Mattu Pongal</td><td class="num" data-cell="4">{{ first[4] }}</td></tr>
+<tr><td>Kaanum Pongal</td><td class="num" data-cell="5">{{ first[5] }}</td></tr>
+<tr><td>Sunrise on Thai Pongal</td><td class="num" data-cell="6">{{ first[6] }}</td></tr>
+<tr><td>The Sun enters Makara</td><td class="num" data-cell="7">{{ first[7] }}</td></tr>
+<tr><td>Rahu Kalam that day</td><td class="num" data-cell="8">{{ first[8] }}</td></tr>
+<tr><td>Yamagandam that day</td><td class="num" data-cell="9">{{ first[9] }}</td></tr>
+</tbody></table>
+</div>
+<p>Wrong city? Change it at the top of the page. <a href="{{ base }}/festivals/thai-pongal-{{ year }}.html">See the date in all {{ cities|length }} cities</a>.</p>
+<p>Thai Pongal is the first day of the Tamil month of Thai, when the Sun enters Makara (Capricorn). We count that day as Pongal if the Sun enters before sunset where you live, and the next day if it enters after sunset. In Chennai it enters at {{ f.pongal.chennai_time }}, so Chennai’s date is {{ f.pongal.chennai|long }}. Some families and temples abroad keep India’s date instead. If yours does, go with them.</p>
+
+<h2>What the four days mean</h2>
+<ul>
+<li><strong>Bhogi <span lang="ta">போகி</span>: letting go.</strong> The house is cleaned and what is no longer needed goes. In India old things are often burned. One Tamil family in Houston gives them to charity instead.</li>
+<li><strong>Thai Pongal <span lang="ta">தைப் பொங்கல்</span>: thanking the Sun.</strong> Pongal means “boiling over”. When the pot spills, everyone calls out “Pongalo Pongal!”, a wish that the year will overflow too.</li>
+<li><strong>Mattu Pongal <span lang="ta">மாட்டுப் பொங்கல்</span>: thanking the cattle</strong> that plough and give milk. In Tamil Nadu cows are washed, painted and garlanded. Abroad, some families visit a temple.</li>
+<li><strong>Kaanum Pongal <span lang="ta">காணும் பொங்கல்</span>: seeing each other.</strong> People visit family and friends, and the young ask their elders for a blessing.</li>
+</ul>
+
+<h2>Cooking Pongal, step by step</h2>
+<ol>
+<li><strong>The day before,</strong> clean the kitchen and the stove, and buy the rice, jaggery and sugarcane. Fresh turmeric plants and sugarcane can be hard to find in January, so ask your Indian or Sri Lankan grocery early.</li>
+<li><strong>In the morning,</strong> bathe and put on fresh clothes. Draw a kolam with rice flour at the door, or on a tray or board indoors if there is snow.</li>
+<li><strong>Dress the pot.</strong> Tie a turmeric plant around its neck, or a thread with a piece of turmeric. Many families add lines of vibhuti (sacred ash) and a dot of kumkum.</li>
+<li><strong>Boil the milk around sunrise,</strong> facing east if you can. When it rises and spills, call out “Pongalo Pongal!” and add the washed rice. Let each child drop in a handful, with an adult holding them clear of the steam.</li>
+<li><strong>Offer it to the Sun</strong> on a banana leaf or a clean plate, with sugarcane, fruit and a lamp, at a window or a door where the light comes in. A short prayer in your own words is enough.</li>
+<li><strong>Share it.</strong> Elders are served first in many homes. Take some to a neighbour and tell them what it is for.</li>
+</ol>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>What time to cook</h2>
+<p>Many families cook at sunrise. Others wait for an auspicious time from their panchangam. When Pongal falls on a Thursday, Yamagandam starts at sunrise, so families who avoid it start earlier or later. Your city’s <a href="{{ base }}/{{ cities[0].slug }}/nalla-neram.html" data-city-page="nalla-neram.html">Nalla Neram page</a> shows the good times for today and tomorrow, so open it the evening before.</p>
+<p>If you have work or school, cook a small pot before you leave, and hold the big meal with friends at the weekend.</p>
+
+<h2>Sweet pongal (sakkarai pongal) for six</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>What</th><th>How much</th></tr></thead><tbody>
+<tr><td>Rice</td><td>1 cup (200 g)</td></tr>
+<tr><td>Moong dal, the split yellow kind</td><td>⅓ cup (80 g)</td></tr>
+<tr><td>Milk</td><td>1 cup (250 ml)</td></tr>
+<tr><td>Water</td><td>4 cups (1 litre)</td></tr>
+<tr><td>Jaggery, grated</td><td>1 cup (180 g)</td></tr>
+<tr><td>Ghee</td><td>¼ cup (60 ml)</td></tr>
+<tr><td>Cashews and raisins</td><td>⅓ cup of each</td></tr>
+<tr><td>Cardamom</td><td>A large pinch</td></tr>
+</tbody></table>
+</div>
+<ol>
+<li>Bring the milk to the boil and let it rise and spill a little.</li>
+<li>Add most of the water, the washed rice and the dal. Cover and simmer until very soft, about 30 minutes. Stir often and add water if it dries.</li>
+<li>Melt the jaggery in the rest of the water in another pan, and strain it if it is gritty.</li>
+<li>Stir the jaggery and cardamom into the rice. Cook 8 to 10 minutes until thick.</li>
+<li>Fry the cashews and then the raisins in the ghee, and pour it all over the top.</li>
+</ol>
+<p>Leave out the jaggery, nuts and raisins for plain white pongal, which many families cook alongside.</p>
+
+<h2>In a flat, or in the snow</h2>
+<ul>
+<li><strong>The kitchen stove is fine.</strong> A Tamil cook in Australia told SBS that she boils hers indoors at sunrise, so the council won’t fine her. A Tamil history site says families in cold countries cook in the kitchen and carry the pot to the kolam.</li>
+<li><strong>Pick the pot for the stove.</strong> A clay pot can crack on high heat and won’t work on an induction hob. A steel or brass pot dressed with turmeric is common too, but only steel that a magnet sticks to works on induction.</li>
+<li><strong>Plan the spill.</strong> Turn the heat down as the milk reaches the rim, so only a little goes over. If it puts out a gas flame, turn the knob off and wipe the burner before you light it again.</li>
+<li><strong>Never bring the fire indoors.</strong> Charcoal, barbecues and camp stoves give off carbon monoxide, which can kill. Don’t use them in the house or in a garage, even with the door open.</li>
+<li><strong>Outside,</strong> check your local fire rules, and your lease if you rent.</li>
+</ul>
+
+<h2>Sharing it at school or work</h2>
+<p>In Canada, January is Tamil Heritage Month, so a class or office may be glad to hear about Pongal. One sentence does it: “It’s a Tamil harvest festival, and we let the pot boil over to say thank you to the Sun.” Sweet pongal has milk, ghee and usually cashews, so ask about allergies first.</p>
+<p>The same turn of the Sun is Makar Sankranti, Uttarayan, Lohri and Bihu in other parts of India. Telugu families can read our <a href="{{ root }}/guides/sankranti-{{ year }}.html">Sankranti guide</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>The four days and their meaning: <a href="https://www.roots.gov.sg/en/ich-landing/ich/pongal" rel="noopener">National Heritage Board, Singapore</a>; <a href="https://www.hinduismtoday.com/pongalo-pongal/" rel="noopener">Hinduism Today, a family in Houston</a></li>
+<li>How it is done at home: <a href="https://www.chitrasfoodbook.com/?p=3862" rel="noopener">Chitra’s Food Book</a>; <a href="https://sangam.org/CULTURE/pongal.htm" rel="noopener">Sangam, on Sri Lankan Tamil custom and cold climates</a>; <a href="https://www.sbs.com.au/food/article/sweet-rice-and-bubbling-milk-for-a-rich-harvest-during-the-tamil-pongal-festival/6xhslbq77" rel="noopener">SBS Food, Australia</a></li>
+<li>Recipe amounts: <a href="https://www.sbs.com.au/food/recipes/rice-and-lentil-pudding-sakkarai-pongal" rel="noopener">SBS Food</a>. We changed the order so that the milk boils over first.</li>
+<li>Carbon monoxide: <a href="https://www.cdc.gov/carbon-monoxide/" rel="noopener">US CDC</a>; <a href="https://www2.gov.bc.ca/gov/content/safety/public-safety/fire-safety/fire-safety-education/carbon-monoxide-safety" rel="noopener">Government of British Columbia</a></li>
+<li>Tamil Heritage Month: <a href="https://www.canada.ca/en/canadian-heritage/news/2025/12/statement-by-minister-miller-on-tamil-heritage-month.html" rel="noopener">Government of Canada</a></li>
+</ul>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script>PANCHANG.cityCells({{ f.pongal.cities|tojson }});</script>
+{% endblock %}

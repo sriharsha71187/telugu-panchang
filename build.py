@@ -310,7 +310,7 @@ def main() -> None:
 
     # shared pages, written once at the root. A guide opens in the calendar it is about: Telugu unless guides.py says otherwise.
     EN = LANGS["en"]
-    facts, guides = te_facts["facts"], te_facts["guides"]
+    facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"]), te_facts["guides"]
     for gd in guides:
         page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
     page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
@@ -570,6 +570,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
         guide = None
         if L["code"] == "te":
             guide = next((gd for gd in GUIDES if gd.get("festival") == slug or slug in gd.get("also", ())), None)
+        guide = guide or next((gd for gd in GUIDES if slug in gd.get("pages", {}).get(L["code"], ())), None)
         if guide:
             guide = dict(guide, slug=guide["slug"].format(year=YEAR), title=guide["title"].format(year=YEAR))
         fest_pages[-1].update(guide=guide, rows=rows, groups=groups,
@@ -612,6 +613,18 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
         )
         te_facts.update(facts=facts, guides=guides)
+    if L["code"] == "ta":  # for templates/guides/pongal.html: each city's four days and the times on Thai Pongal
+        on = {slug: {c.slug: e for c, e in by_festival[slug]} for slug, *_ in L["sankranti"]}
+        ref_pongal = next(e for e in ref_events if e["slug"] == "thai-pongal" and e["date"].startswith(str(YEAR)))
+        clock = lambda e: e["note"].replace("Sun enters Makara at ", "")
+        cells = {}
+        for c in CITIES:
+            pongal = on["thai-pongal"][c.slug]
+            day = next(d for d in city_days[c.slug] if d["date"] == pongal["date"])
+            cells[c.slug] = [c.name, c.tz, *(pretty(date.fromisoformat(on[s][c.slug]["date"])) for s in ("bhogi", "thai-pongal", "mattu-pongal", "kaanum-pongal")),
+                             day["sunrise"], clock(pongal), day["rahu"], day["yamagandam"]]
+        te_facts["pongal"] = dict(cities=cells, chennai=ref_pongal["date"], chennai_time=clock(ref_pongal),
+                                  answer=next(fp["answer"] for fp in fest_pages if fp["slug"] == "thai-pongal"))
     fest_guides = {gd["festival"]: gd for gd in guides if gd.get("festival")}
     # festival dates in India from a few days back, for the "not India" comparison at the top of the home page
     india_dates: dict[str, list[str]] = {}
