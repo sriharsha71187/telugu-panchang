@@ -8,6 +8,7 @@ Static site with a daily panchang, festival dates and Ekadashi dates calculated 
 - `engine/cities.py`: city list
 - `engine/lang.py`: languages. English is the default at `/`; the others live under `/telugu/`, `/hindi/`, `/tamil/` and so on
 - `engine/priests.py`: opt-in priest listing, read at build time from a published CSV (`PRIESTS_FORM`, `PRIESTS_CSV` in `build.py`)
+- `kundli/`: the 3D birth chart page, worked out in the browser (`npm install && npm run build` there writes `static/kundli/*.js`; `npm test` compares it with the Swiss Ephemeris). `engine/kundli.py` holds its names in each language
 - `build.py`: generates `site/` (HTML, per-city JSON, .ics feeds, sitemap)
 
 Build locally:

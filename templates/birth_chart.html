@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_share.html" import share, wa_icon %}
+{# The birth chart page, one per language. Data and names: engine/kundli.py. Behaviour: kundli/src/main.js (bundled into static/kundli). #}
+{% block title %}{% if L.code == 'en' %}Free birth chart (kundli) in 3D: nakshatra, rasi and lagna{% else %}{{ kc_native }}: free {{ L.en }} {{ kc_name }} (birth chart) by date, time and place{% endif %} | {{ site }}{% endblock %}
+{% block desc %}Make a free {{ L.en }} {{ kc_name|lower if L.code == 'en' else kc_name }} birth chart from the date, time and place of birth. See the real sky of that moment in 3D, then nakshatra, rasi, lagna and dasha periods. No sign-up, and birth details stay on your device.{% endblock %}
+{% block og_image %}<meta property="og:image" content="{{ base_url }}{{ root }}/kundli/share.jpg?v={{ kc_v }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}/kundli/kundli.css?v={{ kc_v }}">
+<link rel="modulepreload" href="{{ root }}/kundli/main.js?v={{ kc_v }}">{% endblock %}
+{% block body %}
+<div id="kc-top">
+  <h1>{% if L.code == 'en' %}Birth chart (kundli){% else %}{{ kc_name }}, your birth chart <span class="te" lang="{{ L.code }}">{{ kc_native }}</span>{% endif %}</h1>
+  <p class="lead">See the sky as it stood when you were born, then watch it become your chart.</p>
+</div>
+<div class="kc">
+  <section class="kc-view" aria-label="The chart in 3D">
+    <p class="kc-title" id="kc-title" aria-live="polite">The sky over your city now</p>
+    <div class="kc-stage" id="kc-stage" tabindex="0" role="group" aria-label="3D view of the chart. Use the arrow keys to turn it."></div>
+    <div class="kc-flat" id="kc-flat"></div>
+    <div class="kc-views" id="kc-views" role="group" aria-label="View">
+      <button type="button" data-view="sky" aria-pressed="true">Sky</button>
+      <button type="button" data-view="south" aria-pressed="false">South Indian</button>
+      <button type="button" data-view="north" aria-pressed="false">North Indian</button>
+    </div>
+    <p class="kc-hint" id="kc-hint"></p>
+    <p class="kc-pick" id="kc-pick" aria-live="polite"></p>
+  </section>
+  <form class="kc-form" id="kc-form" novalidate autocomplete="off">
+    <h2>Make your chart</h2>
+    <fieldset>
+      <legend>Date of birth</legend>
+      <div class="kc-date">
+        <label><span>Day</span><input id="kc-d" type="text" inputmode="numeric" maxlength="2" placeholder="14"></label>
+        <label><span>Month</span><select id="kc-m"><option value="">Month</option>{% for m in ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}<option value="{{ loop.index }}">{{ m }}</option>{% endfor %}</select></label>
+        <label><span>Year</span><input id="kc-y" type="text" inputmode="numeric" maxlength="4" placeholder="1988" aria-describedby="kc-e-date"></label>
+      </div>
+      <p class="kc-err" id="kc-e-date" role="alert"></p>
+    </fieldset>
+    <div>
+      <label for="kc-t">Time of birth, on the clock at the birthplace</label>
+      <input id="kc-t" type="time" aria-describedby="kc-e-time">
+      <p class="kc-err" id="kc-e-time" role="alert"></p>
+      <label class="kc-tick"><input id="kc-unknown" type="checkbox"> I don’t know the time</label>
+    </div>
+    <div class="kc-where">
+      <label for="kc-place">Place of birth</label>
+      <input id="kc-place" type="text" role="combobox" aria-expanded="false" aria-controls="kc-options" aria-autocomplete="list" aria-describedby="kc-e-place" placeholder="City or town" autocapitalize="words" spellcheck="false">
+      <ul id="kc-options" role="listbox" aria-label="Places" hidden></ul>
+      <p class="kc-err" id="kc-e-place" role="alert"></p>
+    </div>
+    <button class="btn btn--primary" type="submit">Show my chart</button>
+    <p class="sub">Your birth details stay on this device. The chart is worked out here in the page; nothing is sent or saved.</p>
+  </form>
+</div>
+<noscript><p class="kc-hint">The chart is worked out in your browser, so this page needs JavaScript.</p></noscript>
+
+<div id="kc-results" hidden>
+  <section class="section kc-two" aria-labelledby="kc-h1">
+    <div class="kc-sheet">
+      <h2 id="kc-h1">What a priest will ask for</h2>
+      <dl class="kc-facts" id="kc-facts"></dl>
+      <ul class="kc-warn" id="kc-warn" hidden></ul>
+      <p class="sub">They will also ask for your gotra, which comes from your family. <span id="kc-used"></span></p>
+      <div class="share no-print">
+        <a class="btn btn--wa" id="kc-wa" href="https://wa.me/" target="_blank" rel="noopener" data-ev="share_whatsapp" data-kind="birth-chart">{{ wa_icon() }}<span>Send on WhatsApp</span></a>
+        <button type="button" class="btn btn--quiet" id="kc-copy">Copy details</button>
+        <button type="button" class="btn btn--quiet" id="kc-picture">Picture of the chart</button>
+        <button type="button" class="btn btn--quiet" id="kc-print">Print</button>
+      </div>
+      {% if priests_on %}<p class="no-print"><a class="more" href="{{ root }}/priests.html" data-ev="index_click" data-kind="priests-from-chart">Find a priest near you or online</a></p>{% endif %}
+    </div>
+    <div class="kc-sheet">
+      <h2>Where the planets stand</h2>
+      <table class="kc-table"><thead><tr><th scope="col">Planet</th><th scope="col">Rasi</th><th scope="col">Nakshatra</th><th scope="col" id="kc-house">House</th></tr></thead><tbody id="kc-rows"></tbody></table>
+    </div>
+  </section>
+  <section class="section" id="kc-dasha" aria-labelledby="kc-h2">
+    <h2 id="kc-h2">Vimshottari dasha periods</h2>
+    <p class="lead" id="kc-now"></p>
+    <div class="kc-ribbon" id="kc-ribbon" aria-hidden="true"></div>
+    <div class="kc-periods" id="kc-periods"></div>
+  </section>
+</div>
+
+<dialog class="kc-dialog" id="kc-dialog" aria-label="Picture of the chart">
+  <img id="kc-img" alt="Your birth chart">
+  <p class="sub">If the button does nothing, press and hold the picture to save it.</p>
+  <div class="share"><a class="btn btn--primary" id="kc-save" download="birth-chart.jpg">Save picture</a><button type="button" class="btn btn--quiet" id="kc-close">Close</button></div>
+</dialog>
+
+<section class="section kc-two">
+  <div class="prose">
+    <h2>How to read it</h2>
+    <p><strong>Sky.</strong> The brown ground is the birthplace, with the horizon all round. The paper belt is the zodiac, tilted as it was at that moment. The sign crossing the eastern horizon is the lagna.</p>
+    <p><strong>South Indian chart.</strong> Used by most Telugu, Tamil, Kannada and Malayalam families. The signs never move: Mesha is always the second square of the top row, and they run clockwise. The shaded square is the lagna.</p>
+    <p><strong>North Indian chart.</strong> Used by most Hindi, Punjabi and Gujarati families. The houses never move: the first house is always the top diamond, and they run anticlockwise. The number in each house is its sign.</p>
+    <p>Both show the same positions. Switch between them and watch the pieces move.</p>
+  </div>
+  <div class="prose">
+    <h2>How it is calculated</h2>
+    <ul>
+      <li>Sidereal zodiac with Lahiri ayanamsa, as on the rest of this site.</li>
+      <li>Houses are whole signs counted from the lagna. Rahu and Ketu are the mean nodes.</li>
+      <li>Dasha periods are Vimshottari, with years of 365.25 days. Other software may use another year length, which moves dates by weeks.</li>
+      <li>Clock changes are taken from the birthplace’s own history, such as summer time in Toronto or wartime clocks in India from 1941 to 1945.</li>
+      <li>Planets agree with the Swiss Ephemeris to within one arcminute, checked on 400 dates from 1900 to 2030.</li>
+    </ul>
+    <p>We show the chart, not predictions. For matching, a muhurtham or what a period means for you, ask your family’s priest or astrologer.</p>
+    <p class="sub">Places from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Star positions from <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>.</p>
+  </div>
+</section>
+<div class="no-print">{{ share('Free ' ~ L.en ~ ' birth chart in 3D: see the sky of the moment you were born', canonical, 'birth-chart-page') }}</div>
+<script type="application/json" id="kc-data">{{ kc|safe }}</script>
+<script type="module" src="{{ root }}/kundli/main.js?v={{ kc_v }}"></script>
+{% endblock %}

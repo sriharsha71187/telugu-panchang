@@ -1,0 +1,296 @@
+/* The birth chart page: the form, the results, and the 3D stage (scene.js, loaded after the page is readable).
+ * Birth details stay in this page: nothing here sends or stores them. */
+import { chart, dashas, fromWall, lagnaAt, moonAt, offsetAt, signOf, star, vara, wallAt } from "./astro.js";
+import { flat } from "./flat.js";
+
+const $ = (id) => document.getElementById(id);
+const K = JSON.parse($("kc-data").textContent);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const STYLE_KEY = "panchang-chart-style";
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const native = K.code !== "en";
+const ORD = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
+
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null)); return e; };
+const own = (s) => { const e = el("span", "", s); e.lang = K.code; return e; };
+const ev = (name, data) => { if (window.gtag) window.gtag("event", name, data || {}); }; // never birth details
+const dm = (deg) => { const m = Math.floor(deg * 60 + 1e-6); return Math.floor(m / 60) + "°" + String(m % 60).padStart(2, "0") + "′"; };
+const planetName = (id) => { const p = K.planets[id]; return native ? `${p.name} (${p.en})` : `${p.en} (${p.sa})`; };
+const signName = (i) => (native ? `${K.signs[i]} (${K.signsEn[i]})` : `${K.signsEn[i]} (${K.signsWest[i]})`);
+const starName = (i) => (native ? `${K.naks[i]} (${K.naksEn[i]})` : K.naksEn[i]);
+const clock = (w) => `${w.h % 12 || 12}:${String(w.mi).padStart(2, "0")} ${w.h < 12 ? "AM" : "PM"}`;
+const day = (w) => `${w.d} ${MONTHS[w.mo - 1]} ${w.y}`;
+
+let style = K.style, view = "sky", scene = null, now = null, picked = null;
+try { const s = localStorage.getItem(STYLE_KEY); if (s === "south" || s === "north") style = s; } catch (e) { /* private browsing */ }
+
+/* ---------------------------------------------------------------- the stage */
+function words(c) {
+  const planets = {};
+  c.grahas.forEach((g) => { planets[g.id] = { name: native ? K.planets[g.id].name : K.planets[g.id].en, short: K.planets[g.id].short, full: `${planetName(g.id)}, ${signName(g.sign)}` }; });
+  return { planets, signs: K.signs, lagna: K.lagna, middle: now.middle };
+}
+function caption() {
+  $("kc-title").textContent = view === "sky" ? now.title : now.chartTitle;
+  $("kc-hint").textContent = { sky: now.c.timeKnown ? "The belt is the zodiac. Planets below the brown ground had set or not yet risen. Drag to look around." : "Drawn for noon, because no birth time was given. Drag to look around.",
+    south: "South Indian style: each sign keeps its square, and the lagna square is shaded.", north: "North Indian style: the first house is the top diamond, and the numbers are the signs (1 is Mesha)." }[view];
+  if (view !== "sky" && !now.c.timeKnown) $("kc-hint").textContent += " Houses are counted from the Moon, because no birth time was given.";
+}
+function setView(v, from) {
+  view = v;
+  document.querySelectorAll("#kc-views button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === v));
+  if (v !== "sky") {
+    style = v;
+    if (from === "tap") try { localStorage.setItem(STYLE_KEY, v); } catch (e) { /* fine */ }
+    drawFlat();
+  }
+  caption();
+}
+function drawFlat() { $("kc-flat").replaceChildren(flat(now.c, words(now.c), style)); }
+
+function pick(id) {
+  picked = id && id !== picked ? id : null;
+  scene?.pick(picked ? [picked] : []);
+  document.querySelectorAll("[data-graha]").forEach((r) => r.classList.toggle("is-on", r.dataset.graha === picked));
+  const box = $("kc-pick");
+  if (!picked) { box.textContent = "Tap a planet to read where it stands."; return; }
+  const g = now.c.by[picked];
+  box.replaceChildren(el("b", "", planetName(picked)), ` ${dm(g.deg)} in ${signName(g.sign)}. ${starName(g.nak)}, pada ${g.pada}. `
+    + (now.c.timeKnown ? `${ORD[g.house]} house from the lagna.` : `${ORD[g.house]} from the Moon.`) + (g.retro ? " Retrograde (R): seen from Earth it was moving backwards." : "")
+    + (picked === "rahu" || picked === "ketu" ? " Not a body in the sky, but one of the two points where the Moon’s path crosses the Sun’s." : ""));
+}
+
+async function stage() {
+  try {
+    const { create } = await import("./scene.js");
+    if (document.fonts) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+    scene = create($("kc-stage"), { base: K.base, still, onPick: pick, onView: (v) => setView(v) });
+    $("kc-stage").classList.add("is-ready");
+    scene.show(now.c, words(now.c), view, true);
+  } catch (e) { // no WebGL: the flat chart takes the stage's place
+    document.body.classList.add("kc-no3d");
+    if (view === "sky") setView(style);
+    console.warn("3D view unavailable:", e);
+  }
+}
+
+/* ---------------------------------------------------------------- places */
+let places = null, chosen = null, options = [], active = -1;
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const country = (() => { let d; try { d = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { /* old browser */ } return (c) => (d ? d.of(c) : c); })();
+let fetching = null;
+function loadPlaces() {
+  return (fetching ||= fetch(K.base + "places.json?v=" + K.v).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    places = d.places.map(([name, st, cc, lat, lon, tz, also]) => ({ name, lat, lon, tz: d.zones[tz], where: [d.states[st], country(cc)].filter((x) => x && x !== name).join(", "),
+      keys: [plain(name), ...(also ? plain(also).split(", ") : [])] }));
+  }).catch((e) => { fetching = null; throw e; }));
+}
+function search(q) {
+  const [head, ...rest] = plain(q).split(",").map((s) => s.trim());
+  if (head.length < 2) return [];
+  const tail = rest.join(" "), a = [], b = [], c = [];
+  for (const p of places) {
+    if (tail && !plain(p.where).includes(tail)) continue;
+    if (p.keys.some((k) => k === head)) a.push(p);
+    else if (p.keys.some((k) => k.startsWith(head))) b.push(p);
+    else if (p.keys.some((k) => k.includes(" " + head))) c.push(p);
+  }
+  return [...a, ...b, ...c].slice(0, 7);
+}
+const box = $("kc-place"), list = $("kc-options");
+function mark(i) {
+  active = i;
+  [...list.children].forEach((li, j) => li.setAttribute("aria-selected", j === i));
+  if (i >= 0) box.setAttribute("aria-activedescendant", "kc-o" + i); else box.removeAttribute("aria-activedescendant");
+}
+function close() { list.hidden = true; box.setAttribute("aria-expanded", "false"); mark(-1); }
+function choose(p) { chosen = p; box.value = `${p.name}, ${p.where}`; fail("place", ""); close(); }
+async function suggest() {
+  chosen = null;
+  try { await loadPlaces(); } catch (e) { fail("place", "The list of places did not load. Check your connection and type again."); return; }
+  options = search(box.value);
+  list.replaceChildren(...options.map((p, i) => {
+    const li = el("li", "", el("b", "", p.name), el("span", "", p.where));
+    li.id = "kc-o" + i;
+    li.setAttribute("role", "option");
+    li.addEventListener("pointerdown", (e) => { e.preventDefault(); choose(p); });
+    return li;
+  }));
+  const none = !options.length && box.value.trim().length > 2;
+  fail("place", none ? "No match. Try the nearest larger town: 25 km away makes almost no difference to the chart." : "");
+  list.hidden = !options.length;
+  box.setAttribute("aria-expanded", String(!!options.length));
+  mark(options.length ? 0 : -1);
+}
+box.addEventListener("focus", () => { loadPlaces().catch(() => {}); });
+box.addEventListener("input", suggest);
+box.addEventListener("blur", () => { if (!chosen && options.length && options[0].keys.includes(plain(box.value))) choose(options[0]); close(); });
+box.addEventListener("keydown", (e) => {
+  if (list.hidden) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); mark((active + (e.key === "ArrowDown" ? 1 : options.length - 1)) % options.length); }
+  if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(options[active]); }
+  if (e.key === "Escape") close();
+});
+
+/* ---------------------------------------------------------------- the form */
+function fail(field, msg) {
+  $("kc-e-" + field).textContent = msg;
+  const input = { place: box, date: $("kc-y"), time: $("kc-t") }[field];
+  if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+}
+$("kc-unknown").addEventListener("change", (e) => { $("kc-t").disabled = e.target.checked; fail("time", ""); });
+
+$("kc-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = +$("kc-d").value, mo = +$("kc-m").value, y = +$("kc-y").value, known = !$("kc-unknown").checked, time = $("kc-t").value;
+  const real = new Date(Date.UTC(y, mo - 1, d)), today = new Date();
+  let bad = null;
+  const check = (field, wrong, msg, focus) => { fail(field, wrong ? msg : ""); if (wrong && !bad) bad = focus; };
+  check("date", !d || !mo || !y, "Enter the day, month and year of birth.", !d ? $("kc-d") : !mo ? $("kc-m") : $("kc-y"));
+  if (!$("kc-e-date").textContent) check("date", y < 1900 || real > today || real.getUTCDate() !== d, y < 1900 ? "The chart covers births from 1900 on." : real > today ? "This date is in the future." : `${MONTHS[mo - 1]} ${y} has no day ${d}.`, $("kc-y"));
+  check("time", known && !time, "Enter the birth time, or tick the box below if you don’t know it.", $("kc-t"));
+  if (!chosen && box.value.trim() && places) { const hit = search(box.value)[0]; if (hit && hit.keys.includes(plain(box.value.split(",")[0]))) choose(hit); }
+  check("place", !chosen, box.value.trim() ? "Pick the birthplace from the list." : "Enter the city or town of birth.", box);
+  if (bad) { bad.focus(); return; }
+  const [h, mi] = known ? time.split(":").map(Number) : [12, 0];
+  make({ y, mo, d, h, mi, known, place: chosen });
+});
+
+function make(b) {
+  const p = b.place, at = fromWall(b.y, b.mo, b.d, b.h, b.mi, p.tz), c = chart(new Date(at.ms), p.lat, p.lon, b.known);
+  const moon = c.by.moon, when = day(b) + (b.known ? ", " + clock(b) : "");
+  now = { c, birth: b, at, title: `The sky over ${p.name}, ${when}`, chartTitle: `${K.pageName}: ${p.name}, ${when}`, middle: [K.pageName, when, p.name, `${K.naks[moon.nak]}, pada ${moon.pada}`] };
+  if (!b.known) now.middle[3] = K.signs[moon.sign];
+  picked = null;
+  results();
+  pick(null);
+  drawFlat();
+  if (scene) { scene.pick([]); scene.show(c, words(c), style); caption(); } else setView(style);
+  $("kc-results").hidden = false;
+  $("kc-top").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  ev("birth_chart_made", { style, time_known: b.known ? "yes" : "no", kind: K.code });
+}
+
+/* ---------------------------------------------------------------- the results */
+function results() {
+  const { c, birth: b, at } = now, moon = c.by.moon, p = b.place;
+  const tithi = c.tithi % 15 === 14 ? (c.tithi === 14 ? K.purnima : K.amavasya) : `${K.tithi[c.tithi % 15]}, ${c.tithi < 15 ? K.pk.Shukla : K.pk.Krishna}`;
+  const weekday = K.vara[vara(at.ms, p.tz, p.lat, p.lon)];
+  const warn = [];
+
+  /* Everything a sankalpam or a puja needs, in the words a priest uses */
+  const rows = [];
+  if (b.known) {
+    rows.push(["Janma nakshatra", `${starName(moon.nak)}, pada ${moon.pada}`], ["Janma rasi (Moon sign)", signName(moon.sign)], ["Lagna (rising sign)", `${signName(c.lagna.sign)}, ${dm(c.lagna.deg)}`], ["Tithi", tithi], ["Weekday", weekday]);
+    const near = [-5, 5].map((m) => lagnaAt(new Date(at.ms + m * 6e4), p.lat, p.lon)).map(signOf).find((s) => s !== c.lagna.sign);
+    if (near != null) warn.push(`The lagna changes between ${signName(c.lagna.sign)} and ${signName(near)} within 5 minutes of this time, so check the birth time before relying on it.`);
+    const other = [-5, 5].map((m) => star(moonAt(new Date(at.ms + m * 6e4))).nak).find((n) => n !== moon.nak);
+    if (other != null) warn.push(`The nakshatra changes between ${starName(moon.nak)} and ${starName(other)} within 5 minutes of this time.`);
+  } else {
+    const a = fromWall(b.y, b.mo, b.d, 0, 0, p.tz).ms, m0 = moonAt(new Date(a)), m1 = moonAt(new Date(a + 864e5 - 6e4)), s0 = star(m0).nak, s1 = star(m1).nak, r0 = signOf(m0), r1 = signOf(m1);
+    const span = (x, y, f) => { const out = [f(x)]; for (let i = x; i !== y;) { i = (i + 1) % (f === starName ? 27 : 12); out.push(f(i)); } return out.join(" or "); };
+    rows.push(["Janma nakshatra", span(s0, s1, starName)], ["Janma rasi (Moon sign)", span(r0, r1, signName)], ["Lagna (rising sign)", "Needs the birth time"]);
+    if (s0 !== s1) warn.push("The Moon changed nakshatra that day, so the birth time decides which one is yours. Even “morning” or “evening” can settle it.");
+  }
+  if (at.note === "skipped") warn.push("The clocks went forward that night and skipped this time, so check the birth time.");
+  if (at.note === "twice") warn.push("The clocks went back that night, so this time came twice. The chart uses the first.");
+  $("kc-facts").replaceChildren(...rows.map(([k, v]) => el("div", "", el("dt", "", k), el("dd", "", v))));
+  $("kc-warn").replaceChildren(...warn.map((w) => el("li", "", w)));
+  $("kc-warn").hidden = !warn.length;
+  const o = Math.abs(at.offset), zone = `UTC${at.offset < 0 ? "−" : "+"}${Math.floor(o / 60)}:${String(Math.floor(o % 60)).padStart(2, "0")}`;
+  $("kc-used").textContent = `Worked out for ${p.name}, ${p.where}. Clocks there were at ${zone}${b.known ? "" : "; planets are shown for noon"}.`;
+  now.text = [`Birth details${b.known ? "" : " (birth time not known)"}: ${day(b)}${b.known ? ", " + clock(b) : ""}, ${p.name}, ${p.where}`, ...rows.filter(([, v]) => v !== "Needs the birth time").map(([k, v]) => `${k}: ${v}`)].join("\n");
+  $("kc-wa").href = "https://wa.me/?text=" + encodeURIComponent(`${now.text}\n\nMade at ${K.url}?utm_source=whatsapp&utm_medium=share`);
+
+  $("kc-rows").replaceChildren(...[...(c.lagna ? [{ id: "lagna", ...c.lagna, house: 1 }] : []), ...c.grahas].map((g) => {
+    const tr = el("tr");
+    const who = el("th", "", g.id === "lagna" ? own(K.lagna) : native ? own(K.planets[g.id].name) : K.planets[g.id].en, el("small", "", g.id === "lagna" ? "Rising sign" : native ? K.planets[g.id].en : K.planets[g.id].sa));
+    who.scope = "row";
+    if (g.id !== "lagna") { tr.dataset.graha = g.id; tr.addEventListener("click", () => pick(g.id)); }
+    tr.append(who, el("td", "", native ? own(K.signs[g.sign]) : K.signsEn[g.sign], el("small", "num", dm(g.deg) + (g.retro ? " R" : ""))), el("td", "", native ? own(K.naks[g.nak]) : K.naksEn[g.nak], el("small", "", "pada " + g.pada)), el("td", "num", String(g.house)));
+    return tr;
+  }));
+  $("kc-house").textContent = c.timeKnown ? "House" : "From Moon";
+  dashaView(c, b, at);
+}
+
+function dashaView(c, b, at) {
+  $("kc-dasha").hidden = !b.known;
+  if (!b.known) return;
+  const all = dashas(c.by.moon.lon, new Date(at.ms)), end = all[8].to, today = Date.now(), tz = b.place.tz;
+  const my = (ms) => { const w = wallAt(ms, tz); return `${MONTHS[w.mo - 1]} ${w.y}`; };
+  const age = (ms) => Math.floor((ms - at.ms) / (365.25 * 864e5) + 1e-6);
+  const current = all.find((m) => today >= m.from && today < m.to), sub = current?.subs.find((s) => today >= s.from && today < s.to);
+  $("kc-now").textContent = current ? `Now: ${planetName(current.lord)} mahadasha until ${my(current.to)}` + (sub ? `, with ${planetName(sub.lord)} antardasha until ${my(sub.to)}.` : ".") : "";
+  const total = end - at.ms;
+  $("kc-ribbon").replaceChildren(...all.map((m) => {
+    const s = el("span", "g-" + m.lord + (m === current ? " is-now" : ""), (m.to - m.from) / total > 0.05 ? K.planets[m.lord].short : "");
+    s.style.flexGrow = (m.to - m.from) / total * 1000;
+    return s;
+  }), ...(current ? [(() => { const i = el("i", ""); i.style.left = ((today - at.ms) / total) * 100 + "%"; return i; })()] : []));
+  $("kc-periods").replaceChildren(...all.map((m) => {
+    const d = el("details", m === current ? "is-now" : ""), a0 = age(m.from), a1 = age(m.to);
+    d.append(el("summary", "", el("i", "g-" + m.lord), el("b", "", native ? own(K.planets[m.lord].name) : K.planets[m.lord].en), el("span", "num", `${my(m.from)} to ${my(m.to)}`), el("small", "", `age ${a0} to ${a1}`)),
+      el("ul", "", ...m.subs.map((s) => el("li", s === sub ? "is-now" : "", el("span", "", native ? own(K.planets[s.lord].name) : K.planets[s.lord].en), el("span", "num", `until ${my(s.to)}`)))));
+    d.addEventListener("toggle", () => { if (d.open && picked !== m.lord) pick(m.lord); });
+    return d;
+  }));
+}
+
+/* ---------------------------------------------------------------- buttons */
+$("kc-views").addEventListener("click", (e) => {
+  const v = e.target.closest("button")?.dataset.view;
+  if (!v) return;
+  setView(v, "tap");
+  scene?.view(v);
+  ev("birth_chart_view", { kind: v });
+});
+$("kc-copy").addEventListener("click", async (e) => {
+  const b = e.currentTarget, old = b.textContent;
+  try { await navigator.clipboard.writeText(now.text); b.textContent = "Copied"; } catch (err) { b.textContent = "Could not copy"; }
+  setTimeout(() => { b.textContent = old; }, 2000);
+});
+$("kc-print").addEventListener("click", () => window.print());
+
+/* A picture of the chart to keep or send. Shown in the page first, because some apps' browsers block downloads:
+ * there, pressing on the picture offers to save it. */
+const dialog = $("kc-dialog");
+$("kc-picture").addEventListener("click", () => {
+  if (view === "sky") { setView(style); scene.view(style); scene.step(99); scene.step(0); }
+  const S = 1080, top = 150, foot = 90, c = document.createElement("canvas"), g = c.getContext("2d"), css = getComputedStyle(document.body);
+  c.width = S;
+  c.height = S + top + foot;
+  g.fillStyle = "#f4c247";
+  g.fillRect(0, 0, S, c.height);
+  g.drawImage(scene.picture(S), 0, top);
+  g.fillStyle = "#2a1608";
+  g.textAlign = "center";
+  g.font = `800 52px Fraunces, ${css.fontFamily}`;
+  g.fillText(K.pictureTitle, S / 2, 74);
+  g.font = `600 30px ${css.fontFamily}`;
+  g.fillText(`${day(now.birth)}${now.birth.known ? ", " + clock(now.birth) : ""}, ${now.birth.place.name}`, S / 2, 120);
+  g.fillText("Free birth charts at nripanchang.com", S / 2, S + top + 56);
+  $("kc-img").src = c.toDataURL("image/jpeg", 0.92);
+  $("kc-save").href = $("kc-img").src;
+  dialog.showModal();
+  ev("birth_chart_picture", { kind: style });
+});
+$("kc-close").addEventListener("click", () => dialog.close());
+
+/* ---------------------------------------------------------------- start: the sky over the visitor's city, now */
+(function start() {
+  let slug = null;
+  try { slug = JSON.parse(localStorage.getItem("panchang-city") || "{}").slug; } catch (e) { /* fine */ }
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone, off = (z) => offsetAt(Date.now(), z);
+  const city = K.cities.find((c) => c[0] === slug) || K.cities.find((c) => c[4] === tz) || K.cities.find((c) => { try { return off(c[4]) === off(tz); } catch (e) { return false; } }) || K.cities[0];
+  const date = new Date(), w = wallAt(+date, city[4]), c = chart(date, city[2], city[3]);
+  now = { c, title: `The sky over ${city[1]} now, ${clock(w)}`, chartTitle: `The sky over ${city[1]} now, ${clock(w)}, as a chart`, middle: ["Now", `${day(w)}, ${clock(w)}`, city[1], K.naks[c.by.moon.nak]] };
+  pick(null);
+  setView("sky");
+  drawFlat();
+  document.body.classList.add("kc-on");
+  stage();
+})();
+
+/* for filming Reels: kundli.scene.pause(), then kundli.scene.step(seconds) per frame */
+window.kundli = { get scene() { return scene; }, make, places: () => loadPlaces().then(() => search) };
