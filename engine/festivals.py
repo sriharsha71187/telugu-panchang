@@ -186,6 +186,43 @@ def ekadashis(days: list[dict]) -> list[dict]:
     return out
 
 
+def parana(days: list[dict], i: int, tz: str) -> dict | None:
+    """When to break an Ekadashi fast kept on days[i]: on the next day, in Dwadashi.
+
+    - Not in Hari Vasara, the first quarter of Dwadashi.
+    - The preferred time is the first of the five parts of the daytime. If Hari Vasara outlasts it, the fourth part,
+      after midday is over; "early" is then the end of Hari Vasara, for those who cannot wait.
+    - Before Dwadashi ends, unless it is over by sunrise.
+    A morning cut short by Hari Vasara also gets "later", when the afternoon time begins; one with under 3 minutes left
+    counts as gone. "soon" marks a Dwadashi that ends within half an hour of sunrise.
+    Checked against published windows in tools/check_parana.py.
+    """
+    if i + 1 >= len(days):
+        return None
+    nxt = days[i + 1]
+    sr, ss = nxt["_jd"]["sr"], nxt["_jd"]["ss"]
+    part = (ss - sr) / 5
+    start = kala_point(days[i], "sunrise")
+    while tithi_at(start) not in (11, 26):
+        start = find_end(tithi_value, start, 30) + 1e-5
+    end = find_end(tithi_value, start, 30)
+    hari = start + (end - start) / 4
+    early, later, soon = None, None, False
+    if hari <= sr + part - 3 / 1440:
+        a, b = max(sr, hari), sr + part
+        if hari > sr and b - a < 1 / 24:
+            later = sr + 3 * part
+    else:
+        a, b = max(sr + 3 * part, hari), min(max(sr + 4 * part, hari + part), ss)
+        early = hari if hari < a else None
+    if a < end < b:
+        b, soon = end, end - a < 1 / 48
+    day, zone = date.fromisoformat(nxt["date"]), ZoneInfo(tz)
+    clock = lambda jd: fmt(dt_from_jd(jd, zone), day)
+    return {"date": nxt["date"], "from": clock(a), "to": clock(b), "early": clock(early) if early else None,
+            "later": clock(later) if later else None, "soon": soon}
+
+
 def simple_tithi_days(days: list[dict], targets: tuple[int, ...], kala: str = "sunrise") -> list[int]:
     out, i = [], 0
     while i < len(days):
@@ -394,7 +431,8 @@ def all_events(days: list[dict], tz: str, L: dict | None = None) -> list[dict]:
         if L.get("purnimanta") and e["paksha"] == "Krishna":
             mon = MONTH_EN[(MONTH_EN.index(mon) + 1) % 12]
         ev.append({"slug": "ekadashi", "en": e["name"], "te": lab["ekadashi"], "i": e["i"], "kind": "ekadashi",
-                   "note": f"{mon} {e['paksha']}" + (" (Adhika)" if e["adhika"] else ""), "rule": e["rule"]})
+                   "note": f"{mon} {e['paksha']}" + (" (Adhika)" if e["adhika"] else ""), "rule": e["rule"],
+                   "parana": parana(days, e["i"], tz)})
     for i in simple_tithi_days(days, (14,)):
         ev.append({"slug": "purnima", "en": "Purnima", "te": L["purnima"], "i": i, "kind": "vrat"})
     for i in simple_tithi_days(days, (29,)):

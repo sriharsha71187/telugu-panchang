@@ -3,15 +3,20 @@
 {% from "cards.html" import datecard with context %}
 {% from "_citylinks.html" import citylinks, remind with context %}
 {% from "_share.html" import share %}
-{% block title %}Ekadashi Dates {{ year }} in {{ city.place }} | {{ site }}{% endblock %}
-{% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, calculated for sunrise in {{ city.place }}. Dates abroad can differ from India.{% endblock %}
+{% block title %}Ekadashi Dates {{ year }} in {{ city.place }}, with Parana Times | {{ site }}{% endblock %}
+{% block desc %}All {{ items|length }} Ekadashi fasting dates for {{ year }}, with the time to break each fast (parana), calculated for sunrise in {{ city.place }}. Dates abroad can differ from India.{% endblock %}
 {% block body %}
 <div class="page-head">
   <h1>Ekadashi {{ year }} in {{ city.name }}{% if L.labels.ekadashi_dates %} <span class="te" lang="{{ L.code }}">{{ L.labels.ekadashi_dates }}</span>{% endif %}</h1>
   <p class="lead">Smarta Ekadashi dates for sunrise in {{ city.name }}. Some Vaishnava and ISKCON communities fast a day later in a few months.</p>
-  {{ share('Ekadashi ' ~ year ~ ' dates in ' ~ city.name ~ ', calculated for local sunrise', canonical, 'ekadashi') }}
+  <p class="gap-sm">Under each date is the time to break the fast (parana) the next day. First time? <a href="{{ root }}/guides/how-to-keep-an-ekadashi-fast.html">How to keep an Ekadashi fast</a>.</p>
+  {{ share('Ekadashi ' ~ year ~ ' dates in ' ~ city.name ~ ', with the time to break each fast', canonical, 'ekadashi') }}
 </div>
-<div class="cards cards--2">{% for e in items %}{{ datecard(e, e.note) }}{% endfor %}</div>
+<div class="cards cards--2">{% for e in items %}{{ datecard(e, e.note, parana=e.parana) }}{% endfor %}</div>
+<section class="section">
+  <h2>How we work out when to break the fast</h2>
+  <p class="prose-line gap-sm">The fast is broken in Dwadashi, the tithi after Ekadashi, but not in its first quarter, called Hari Vasara. Morning is preferred, so we show the first fifth of the day in {{ city.name }}. If Hari Vasara outlasts that, we show the part after midday, and the earliest time for anyone who can’t wait. If your priest or temple gives another time, follow theirs.</p>
+</section>
 {{ ad('leader', 'ekadashi-end') }}
 {{ remind(city) }}
 {{ citylinks(city, 'ekadashi') }}

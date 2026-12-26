@@ -1,0 +1,65 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% block byline %}Customs vary by family and tradition. This guide describes what is common, with its sources at the end. Your elders’ or priest’s way comes first.{% endblock %}
+{% block lead %}Ekadashi is the eleventh day of the waxing and the waning moon, so it comes about twice a month. Many Hindus fast that day for Vishnu. You don’t have to go without food and water to keep it: most people start by skipping grains and beans.{% endblock %}
+{% block article %}
+<h2>The short version</h2>
+<ol>
+<li><strong>Find the day for your city.</strong> It can differ from India’s. See <a href="{{ base }}/{{ cities[0].slug }}/ekadashi-{{ year }}.html" data-city-page="ekadashi-{{ year }}.html">your city’s Ekadashi dates</a>.</li>
+<li><strong>Choose how to fast,</strong> from the list below. Easier is fine for a first time.</li>
+<li><strong>From sunrise, keep to it.</strong> Leave out rice, wheat, other grains, lentils and beans.</li>
+<li><strong>Give the day to Vishnu.</strong> Light a lamp, say his names, read a little, or visit a temple after work.</li>
+<li><strong>Break the fast the next day,</strong> at the time shown on your city’s page. Start with something light.</li>
+</ol>
+
+<h2>Five ways to keep it</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>Way</th><th>What you take</th></tr></thead><tbody>
+<tr><td>One meal (naktabhoji)</td><td>One meal without grains or beans, in the evening</td></tr>
+<tr><td>Fruit (phalahari)</td><td>Fruit. Some families add nuts and potatoes.</td></tr>
+<tr><td>Milk (ksheerbhoji)</td><td>Milk and foods made from it</td></tr>
+<tr><td>Water (jalahar)</td><td>Water only</td></tr>
+<tr><td>Nothing (nirjala)</td><td>No food or water. The strictest, and not for a first fast.</td></tr>
+</tbody></table>
+</div>
+<p>ISKCON Bangalore also allows eating at normal times, as long as the food has no grains or beans. It says to choose by your age and health.</p>
+
+<h2>What to eat, from an ordinary supermarket</h2>
+<ul>
+<li><strong>Usually fine:</strong> fruit, milk, yoghurt, potatoes, sweet potatoes, peanuts and other nuts. Sabudana (tapioca pearls) comes from an Indian grocery.</li>
+<li><strong>Left out by nearly everyone:</strong> rice, wheat, bread, pasta, oats, corn, lentils, chickpeas, beans and soy.</li>
+<li><strong>Families differ on:</strong> tea and coffee, paneer, onion and garlic, sesame, and buckwheat (kuttu). Ask at home.</li>
+<li><strong>Read the label.</strong> Wheat and soy hide in sauces, crisps and snack bars, and powdered hing (asafoetida) often has flour in it.</li>
+</ul>
+
+<h2>Breaking the fast</h2>
+<p>This is called parana, and it has a time of its own. It falls on the next day, after sunrise, while the twelfth tithi, Dwadashi, is running. Three things shape it:</p>
+<ul>
+<li><strong>Not in the first quarter of Dwadashi,</strong> called Hari Vasara.</li>
+<li><strong>Morning is best.</strong> If Hari Vasara lasts too long for that, wait until midday is over.</li>
+<li><strong>Before Dwadashi ends,</strong> unless it ended before sunrise.</li>
+</ul>
+<p>These depend on your sunrise, so a time from India won’t work abroad. Each date on <a href="{{ base }}/{{ cities[0].slug }}/ekadashi-{{ year }}.html" data-city-page="ekadashi-{{ year }}.html">your city’s page</a> has its own time.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>With classes or work</h2>
+<ul>
+<li>Pack fruit and nuts, so that a long day doesn’t end at a pizza counter.</li>
+<li>If you have an exam, a long drive or a night shift, choose the one-meal or fruit way.</li>
+<li>If the time to break the fast falls during work, take a piece of fruit then and have your meal later.</li>
+</ul>
+
+<h2>When not to fast</h2>
+<p>People who are pregnant, ill or elderly are traditionally excused, and prayer counts in place of the fast. If you have diabetes or take regular medicine, talk to your doctor first. If your blood sugar goes too low, Diabetes UK says to break the fast at once.</p>
+
+<h2>Why people keep it</h2>
+<p>The Ekadashi stories come mainly from the Padma Purana, where Krishna explains the fast to Yudhishthira. The aim is to turn the mind from food to God for a day. Each Ekadashi has its own name and story: Nirjala in summer is kept without water, and Vaikuntha Ekadashi in winter fills the Vishnu temples.</p>
+<p>ISKCON and some other Vaishnava families fast a day later in some months. If that is your tradition, use their calendar for both days. <a href="{{ root }}/guides/ekadashi-date-rules.html">How the date is decided</a> explains the difference.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Ways to fast and foods: <a href="https://www.drikpanchang.com/ekadashi/ekadashi-food/ekadashi-fasting-food.html" rel="noopener">Drik Panchang</a>; <a href="https://www.iskconbangalore.org/blog/?p=2591" rel="noopener">ISKCON Bangalore</a>; <a href="https://guptvrindavandham.org/blogs/complete-guide-to-observing-ekadashi/" rel="noopener">Gupt Vrindavan Dham</a>, also on who is excused</li>
+<li>Breaking the fast: <a href="https://www.drikpanchang.com/iskcon/ekadashi/saphala/saphala-ekadashi-date-parana-time.html?year=2027" rel="noopener">Drik Panchang</a></li>
+<li>Where the stories come from: <a href="https://www.prokerala.com/festivals/ekadashi.html" rel="noopener">Prokerala</a></li>
+<li>Fasting and health: <a href="https://www.diabetes.org.uk/living-with-diabetes/eating/fasting" rel="noopener">Diabetes UK</a></li>
+</ul>
+{% endblock %}

@@ -146,6 +146,8 @@ a.card:hover { box-shadow: 0 0 0 2px var(--ink); color: inherit; }
 .card p { padding: var(--space-sm) var(--space-md); align-self: center; }
 .card p b { display: block; font: 700 var(--text-lg)/1.3 var(--font-te); }
 .card p > span { display: block; font-size: var(--text-sm); color: var(--muted); }
+.card p > .parana { margin-top: var(--space-2xs); color: var(--ink-2); }
+.card .parana strong { font-weight: 700; }
 .more { display: inline-block; margin-top: var(--space-sm); font-weight: 600; }
 
 /* city chips */

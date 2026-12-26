@@ -794,10 +794,13 @@ def ics(city, events, name="Telugu festivals and Ekadashi", L=None) -> str:
              "REFRESH-INTERVAL;VALUE=DURATION:P7D", "X-PUBLISHED-TTL:P7D"]
     for e in events:
         d = date.fromisoformat(e["date"])
+        note, pa = e.get("note", ""), e.get("parana")
+        if pa:
+            note += f". Break the fast {pretty(date.fromisoformat(pa['date']))}, {pa['from']} to {pa['to']}".replace(",", "\\,")
         lines += ["BEGIN:VEVENT", f"UID:{e['slug']}-{e['date']}-{city.slug}{'' if L['code'] == 'te' else '-' + L['code']}@telugu-panchang",
                   f"DTSTAMP:{date.today():%Y%m%d}T000000Z", f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                   f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}", f"SUMMARY:{e['en']}",
-                  f"DESCRIPTION:{e.get('note', '')} ({city.name})", "TRANSP:TRANSPARENT",
+                  f"DESCRIPTION:{note} ({city.name})", "TRANSP:TRANSPARENT",
                   # reminder at 6 PM the evening before
                   "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:Tomorrow: {e['en']}", "TRIGGER:-PT6H", "END:VALARM",
                   "END:VEVENT"]
