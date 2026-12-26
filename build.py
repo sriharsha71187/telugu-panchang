@@ -44,6 +44,9 @@ BASE_URL = os.environ.get("BASE_URL", "https://nripanchang.com").rstrip("/")
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 SITE = "NRI Panchang"  # the site's name in every language
 YEAR = int(os.environ.get("YEAR", "2027"))
+# Festival pages that keep their old root address through Sankranti 2027, because Google ranks them there (see kept_addresses)
+KEEP_OLD = ("bhogi", "makara-sankranti", "kanuma")
+KEEP_OLD_UNTIL = date(2027, 1, 20)
 # AdSense publisher id ("ca-pub-..."): loads the AdSense script in <head> (site verification, review) and writes ads.txt.
 ADS_CLIENT = "ca-pub-3038855108658252"
 # AdSense ad unit ids per slot kind, e.g. "leader=1234567890,rect=...,rail=...". A slot kind shows only once it has a unit id,
@@ -351,6 +354,8 @@ def main() -> None:
              ld=json.dumps(tp.event_ld(city, t["week"] + t["later"]), ensure_ascii=False).replace("</", "<\\/"))
 
     urls: list[str] = []
+    live = {full for _, _, full, *_ in jobs}
+    kept = kept_addresses(made["te"], live)
     for L, rel, full, tpl, ctx in jobs:
         base = BASE_PATH + L["prefix"]
         if ctx.get("shared_page"):
@@ -360,15 +365,21 @@ def main() -> None:
         alt = {code: BASE_PATH + a.replace("index.html", "") for code, a in alt.items()}
         # search engines: which address holds this page in each language, English when none fits
         hreflang = {} if ctx.get("shared_page") else {code: alt[code] for code in LANGS if rel in made[code]}
-        canonical = f"{BASE_URL}{BASE_PATH}/{full}".replace("index.html", "")
+        if "te" in hreflang and rel in kept:
+            hreflang["te"] = f"{BASE_PATH}/{rel}"
+        keep = L["code"] == "te" and rel in kept and not ctx.get("shared_page")
+        canonical = f"{BASE_URL}{BASE_PATH}/{rel if keep else full}".replace("index.html", "")
         g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base,
                  site=SITE,
                  pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, hreflang=hreflang, mu=mu_config(L["code"]))
-        write(full, env.get_template(tpl).render(**g, canonical=canonical, **ctx))
+        html = env.get_template(tpl).render(**g, canonical=canonical, **ctx)
+        write(full, html)
+        if keep:
+            write(rel, html)
         if not full.startswith("404"):
             urls.append(canonical)
 
-    write_redirects(write, made, {full for _, _, full, *_ in jobs})
+    write_redirects(write, made, live | kept)
 
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "app.js", OUT / "app.js")
@@ -411,6 +422,15 @@ def city_muhurats(city_days: dict) -> dict:
         out[c.slug] = {"all": every, "lunar": dict(every, wedding=cer.by_calendar(lunar, c.tz, today)),
                        "moudhyam": cer.moudhyam(sk, c.tz, date.today(), END)}
     return out
+
+
+def kept_addresses(telugu: set, live: set) -> set:
+    """Telugu festival pages that Google already shows at their old root address. Until KEEP_OLD_UNTIL the full page stays
+    there and is the canonical one (sitemap, hreflang), with the same page under /telugu/. The first build after that date
+    turns the old address into a forwarding page like the others."""
+    if date.today() > KEEP_OLD_UNTIL:
+        return set()
+    return {rel for rel in (f"festivals/{slug}-{YEAR}.html" for slug in KEEP_OLD) if rel in telugu and rel not in live}
 
 
 def write_redirects(write, made: dict, live: set) -> None:
