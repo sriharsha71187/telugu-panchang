@@ -197,6 +197,7 @@ function results() {
   $("kc-facts").replaceChildren(...rows.map(([k, v]) => el("div", "", el("dt", "", k), el("dd", "", v))));
   $("kc-warn").replaceChildren(...warn.map((w) => el("li", "", w)));
   $("kc-warn").hidden = !warn.length;
+  starBirthday(rows[0][1].includes(" or ") ? null : moon.nak);
   const o = Math.abs(at.offset), zone = `UTC${at.offset < 0 ? "−" : "+"}${Math.floor(o / 60)}:${String(Math.floor(o % 60)).padStart(2, "0")}`;
   $("kc-used").textContent = `Worked out for ${p.name}, ${p.where}. Clocks there were at ${zone}${b.known ? "" : "; planets are shown for noon"}.`;
   now.text = [`Birth details${b.known ? "" : " (birth time not known)"}: ${day(b)}${b.known ? ", " + clock(b) : ""}, ${p.name}, ${p.where}`, ...rows.filter(([, v]) => v !== "Needs the birth time").map(([k, v]) => `${k}: ${v}`)].join("\n");
@@ -212,6 +213,16 @@ function results() {
   }));
   $("kc-house").textContent = c.timeKnown ? "House" : "From Moon";
   dashaView(c, b, at);
+}
+
+/* The link to the star birthday page takes the star and the solar month along in this tab only (static/star-birthday.js) */
+function starBirthday(nak) {
+  const box = $("kc-star");
+  if (!box) return;
+  box.hidden = nak == null;
+  if (nak == null) return;
+  const b = now.birth, p = b.place, noon = new Date(fromWall(b.y, b.mo, b.d, 13, 0, p.tz).ms), month = chart(noon, p.lat, p.lon, false).by.sun.sign;
+  box.firstElementChild.onclick = () => { try { sessionStorage.setItem("panchang-star", JSON.stringify({ star: nak, month })); } catch (e) { /* the page still asks */ } };
 }
 
 function dashaView(c, b, at) {

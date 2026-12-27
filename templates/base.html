@@ -92,6 +92,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;bs.fo
       <li><a href="{{ root }}/methodology.html">How we calculate</a></li>
       <li><a href="{{ root }}/guides/">Guides</a></li>
       <li><a href="{{ base }}/birth-chart.html">Birth chart</a></li>
+      <li><a href="{{ base if L.code in ('ml', 'ta') else root }}/star-birthday.html">Star birthday</a></li>
       <li><a href="{{ root }}/contact.html">Contact</a></li>
       {% if priests_on %}<li><a href="{{ root }}/priests.html">Find or list a priest</a></li>
       {% endif %}<li><a href="{{ root }}/widget.html">Free widget for temple websites</a></li>

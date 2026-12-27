@@ -69,7 +69,8 @@
         <button type="button" class="btn btn--quiet" id="kc-picture">Picture of the chart</button>
         <button type="button" class="btn btn--quiet" id="kc-print">Print</button>
       </div>
-      {% if priests_on %}<p class="no-print"><a class="more" href="{{ root }}/priests.html" data-ev="index_click" data-kind="priests-from-chart">Find a priest near you or online</a></p>{% endif %}
+      {% if L.code in ('en', 'ml', 'ta') %}<p class="no-print" id="kc-star" hidden><a class="more" href="{{ base }}/star-birthday.html" data-ev="index_click" data-kind="star-from-chart">See your next star birthday</a></p>
+      {% endif %}{% if priests_on %}<p class="no-print"><a class="more" href="{{ root }}/priests.html" data-ev="index_click" data-kind="priests-from-chart">Find a priest near you or online</a></p>{% endif %}
     </div>
     <div class="kc-sheet">
       <h2>Where the planets stand</h2>

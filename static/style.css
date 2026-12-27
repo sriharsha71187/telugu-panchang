@@ -601,3 +601,11 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .cer-more { margin-top: var(--space-md); cursor: pointer; font: 700 var(--text-sm)/1.2 var(--font-te); }
 .cer-ask { padding: var(--space-md); }
 .cer-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+/* star birthday (templates/star_birthday.html) */
+.sb-result { padding: var(--space-md); max-width: 44rem; }
+.sb-result h2 { font-size: var(--text-xl); margin: 0; }
+.sb-result h3 { margin-top: var(--space-md); }
+.sb-date { font: 800 var(--text-2xl)/1.2 var(--font-num); color: var(--red); margin-block: var(--space-2xs); }
+.sb-result .share { margin-top: var(--space-md); }
+.sb-form label { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
+.sb-form select { width: 100%; }

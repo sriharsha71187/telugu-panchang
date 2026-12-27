@@ -44,11 +44,11 @@
 {% if f %}<section class="section" id="different">
   <div class="section-head"><h2>Why this panchang is different</h2><a href="{{ root }}/about.html">About the site</a></div>
   {{ differentiators(f, base, year, cities) }}
-  <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on {{ ugadi|pretty }}.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.{% endif %}</p>
+  <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on <span data-new-year="{{ L.new_year[0] }}-{{ year }}">{{ ugadi|pretty }}</span>.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on <span data-new-year="ugadi-{{ year }}">{{ ugadi|pretty }}</span>.{% endif %}</p>
 </section>{% else %}<section class="section" id="different">
   <div class="section-head"><h2>How these dates are worked out</h2><a href="{{ root }}/methodology.html">Our method</a></div>
   <p class="prose">{{ L.about }}</p>
-  <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on {{ ugadi|pretty }}.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on {{ ugadi|pretty }}.{% endif %}</p>
+  <p class="hero-note">This {{ L.en }} calendar works out tithi, rahu kalam and festival dates for sunrise where you live, not in India. {% if L.new_year %}{{ L.new_year[1]|replace('{vs}', (year + 57)|string) }}, the new year, is on <span data-new-year="{{ L.new_year[0] }}-{{ year }}">{{ ugadi|pretty }}</span>.{% else %}{{ samvatsara }} nama samvatsaram begins with Ugadi on <span data-new-year="ugadi-{{ year }}">{{ ugadi|pretty }}</span>.{% endif %}</p>
 </section>{% endif %}
 {% if guides %}<section class="section" id="guides">
   <div class="section-head"><h2>Guides</h2><a href="{{ root }}/guides/">All guides</a></div>
