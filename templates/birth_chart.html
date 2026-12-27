@@ -15,7 +15,7 @@
   <p class="lead">See the sky as it stood when you were born, then watch it become your chart.</p>
 </div>
 <div class="kc">
-  <section class="kc-view" aria-label="The chart in 3D">
+  <section class="kc-view" id="kc-view" aria-label="The chart in 3D">
     <p class="kc-title" id="kc-title" aria-live="polite">The sky over your city now</p>
     <div class="kc-stage" id="kc-stage" tabindex="0" role="group" aria-label="3D view of the chart. Use the arrow keys to turn it."></div>
     <div class="kc-flat" id="kc-flat"></div>
@@ -24,6 +24,16 @@
       <button type="button" data-view="south" aria-pressed="false">South Indian</button>
       <button type="button" data-view="north" aria-pressed="false">North Indian</button>
     </div>
+    <div class="kc-lesson" id="kc-lesson" role="group" aria-label="How a kundli is made, step by step" hidden>
+      <div class="kc-l-nav">
+        <button type="button" id="kc-l-back">Back</button>
+        <span id="kc-l-count"></span>
+        <button type="button" id="kc-l-next">Next</button>
+      </div>
+      <div class="kc-l-text" id="kc-l-text" aria-live="polite"></div>
+      <p class="kc-l-more"><button type="button" id="kc-l-swap" hidden></button><button type="button" id="kc-l-leave">Leave the lesson</button></p>
+    </div>
+    <button type="button" class="kc-start" id="kc-start" data-lesson hidden>See how a kundli is made, step by step</button>
     <p class="kc-hint" id="kc-hint"></p>
     <p class="kc-pick" id="kc-pick" aria-live="polite"></p>
   </section>
@@ -90,6 +100,39 @@
   <p class="sub">If the button does nothing, press and hold the picture to save it.</p>
   <div class="share"><a class="btn btn--primary" id="kc-save" download="birth-chart.jpg">Save picture</a><button type="button" class="btn btn--quiet" id="kc-close">Close</button></div>
 </dialog>
+
+<section class="section no-print" aria-labelledby="kc-h3">
+  <h2 id="kc-h3">How a kundli is made</h2>
+  <p class="lead">Seven steps turn a moment into a chart.</p>
+  <ol class="kc-steps" id="kc-steps">
+    <li><h3>Note the moment and the place</h3><p>A kundli is a picture of the sky at one moment, seen from one place. It starts with the date, the clock time and the town of birth.</p></li>
+    <li><h3>Divide the zodiac into twelve rasis</h3><p>The Sun, the Moon and the planets keep close to one belt round the sky. It is divided into twelve equal rasis of 30° each, from Mesha to Meena.</p></li>
+    <li><h3>Find the lagna</h3><p>The rasi rising on the eastern horizon is the lagna. All twelve rise in a day, one about every two hours, so the lagna depends on the birth time.</p></li>
+    <li><h3>Place the nine grahas</h3><p>Note the rasi each graha stands in. Seven can be seen in the sky. Rahu and Ketu are the two points where the Moon’s path crosses the Sun’s.</p></li>
+    <li><h3>Draw the chart</h3><p>Each rasi becomes a box, and every graha goes into the box of its rasi. South Indian charts keep the rasis in fixed places; North Indian charts keep the houses fixed.</p></li>
+    <li><h3>Count the houses</h3><p>The box of the lagna is the first house. Count on from it in the order of the rasis, up to the twelfth. Every graha now has a house as well as a rasi.</p></li>
+    <li><h3>Read the birth star</h3><p>The zodiac is also divided into 27 nakshatras, with four padas in each. The one the Moon stands in is the janma nakshatra, and it decides which dasha comes first.</p></li>
+  </ol>
+  <p class="kc-again"><button type="button" class="btn btn--primary" data-lesson hidden>Watch the seven steps in 3D</button></p>
+  <div class="kc-sheet kc-houses">
+    <h3>What each house is about</h3>
+    <ol>
+      <li><b>1st</b><span>Body, looks and nature</span></li>
+      <li><b>2nd</b><span>Wealth, family and food</span></li>
+      <li><b>3rd</b><span>Courage, brothers and sisters</span></li>
+      <li><b>4th</b><span>Mother, home, land and happiness</span></li>
+      <li><b>5th</b><span>Children and learning</span></li>
+      <li><b>6th</b><span>Enemies and the mother’s brother</span></li>
+      <li><b>7th</b><span>Wife or husband, travel and trade</span></li>
+      <li><b>8th</b><span>Length of life</span></li>
+      <li><b>9th</b><span>Fortune, religion and visits to shrines</span></li>
+      <li><b>10th</b><span>Work, honour and father</span></li>
+      <li><b>11th</b><span>Income and prosperity</span></li>
+      <li><b>12th</b><span>Expenses</span></li>
+    </ol>
+    <p class="sub">Shortened from chapter 11 of the <a href="https://archive.org/details/ParasharaHoraSastra">Brihat Parashara Hora Shastra</a>, which lists more for each. Traditions differ, so ask your family’s priest or astrologer what a house means in your chart.</p>
+  </div>
+</section>
 
 <section class="section kc-two">
   <div class="prose">

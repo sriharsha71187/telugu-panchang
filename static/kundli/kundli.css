@@ -29,6 +29,7 @@
 .is-sky .kc-p.is-below { background: var(--ink-2); color: var(--leaf); }
 .kc-s { font: 500 var(--text-xs)/1.25 var(--font-te); color: var(--red-2); }
 [data-view="north"] .kc-s { font: 800 var(--text-md)/1 var(--font-num); }
+[data-view="north"] .kc-s.is-count { font-size: var(--text-xs); padding: 1px 5px; border-radius: 3px; background: var(--red); color: var(--leaf); }
 .is-sky .kc-s, .kc-c { color: var(--ink); }
 .is-sky.on-dark .kc-s, .is-sky.on-dark .kc-c { color: var(--leaf); }
 .kc-c { font: 800 var(--text-md)/1.1 var(--font-num); }
@@ -48,6 +49,37 @@
 .kc-views button[aria-pressed="true"] { background: var(--ink); color: var(--leaf); }
 .kc-hint, .kc-pick { padding: var(--space-sm) var(--space-md) 0; font-size: var(--text-sm); color: var(--ink-2); min-height: 3.6em; }
 .kc-pick { color: var(--ink); padding: var(--space-xs) var(--space-md) var(--space-md); }
+
+/* the lesson */
+.kc-start { display: block; width: 100%; min-height: 48px; padding: var(--space-xs) var(--space-md); border: 0; border-bottom: 1px solid var(--rule); background: var(--leaf); color: var(--red-2); font: 700 var(--text-md)/1.3 var(--font-te); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kc-start:hover { background: var(--leaf-2); }
+.kc-start[hidden], .kc-pick[hidden] { display: none; }
+.kc-teaching .kc-start, .kc-teaching .kc-views, .kc-teaching .kc-hint { display: none; }
+.kc-teaching .kc-stage { max-height: max(260px, calc(100svh - 20rem)); } /* the words stay in sight below it */
+.kc-l-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--leaf-2); border-bottom: 1px solid var(--rule); }
+.kc-l-nav span { font: 700 var(--text-sm)/1.2 var(--font-te); padding-inline: var(--space-sm); }
+.kc-l-nav button { min-height: 48px; padding: var(--space-xs) var(--space-md); border: 0; background: none; color: var(--ink); font: 700 var(--text-md)/1.2 var(--font-te); cursor: pointer; }
+.kc-l-nav button:hover:enabled { background: var(--rule); }
+.kc-l-nav button:disabled { color: var(--muted); cursor: default; }
+#kc-l-next { background: var(--red); color: var(--leaf); }
+#kc-l-next:hover { background: var(--red-2); }
+.kc-l-text { padding: var(--space-md) var(--space-md) 0; min-height: 12.5rem; }
+.kc-l-text h2 { font-size: var(--text-xl); margin: 0 0 var(--space-2xs); }
+.kc-l-own { margin-top: var(--space-xs); color: var(--ink-2); }
+.kc-l-more { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); padding: 0 var(--space-md) var(--space-xs); }
+.kc-l-more button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--red-2); font: 600 var(--text-sm)/1.2 var(--font-te); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kc-l-more button[hidden] { display: none; }
+@media (min-width: 60rem) { .kc-l-text { min-height: 9rem; } }
+.kc-steps { list-style: none; counter-reset: step; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-md) var(--space-xl); }
+@media (min-width: 48rem) { .kc-steps { grid-template-columns: 1fr 1fr; } }
+.kc-steps li { counter-increment: step; display: grid; align-content: start; grid-template-columns: 2.25rem minmax(0, 1fr); padding-top: var(--space-sm); border-top: 2px solid var(--ink); }
+.kc-steps li::before { content: counter(step); grid-row: 1 / 3; font: 800 var(--text-xl)/1.2 var(--font-num); color: var(--red-2); }
+.kc-steps h3 { margin: 0; }
+.kc-houses { margin-top: var(--space-xl); }
+.kc-houses ol { list-style: none; padding: 0; margin: var(--space-sm) 0; display: grid; gap: 0 var(--space-xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.kc-houses li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-block: var(--space-2xs); border-bottom: 1px solid var(--rule); }
+.kc-again { margin-top: var(--space-lg); }
+.kc-again .btn[hidden] { display: none; }
 
 /* the form */
 .kc-form { background: var(--leaf); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-lg); display: grid; gap: var(--space-md); }
@@ -118,7 +150,7 @@
 
 @media print {
   .kc { display: block; }
-  .kc-form, .kc-stage, .kc-views, .kc-hint, .kc-pick, .prose { display: none !important; }
+  .kc-form, .kc-stage, .kc-lesson, .kc-start, .kc-views, .kc-hint, .kc-pick, .prose { display: none !important; }
   .kc-flat { display: block; }
   .kc-flat svg { max-width: 110mm; }
 }
