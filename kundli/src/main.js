@@ -85,7 +85,7 @@ const STEPS = [
   { look: NORMAL, belt: 1, line: () => `This is how the belt ${was()} tilted over ${now.place.name}.` },
   { look: EAST, belt: 1, lagna: 1, east: 1, line: (c) => (c.lagna ? `${signName(c.lagna.sign)} ${was()} rising, ${dm(c.lagna.deg)} into the sign.` : "No birth time was given, so the lagna can’t be found.") },
   { look: NORMAL, belt: 1, lagna: 1, grahas: 1, line: (c) => c.grahas.map((g) => `${K.planets[g.id].en} in ${K.signsEn[g.sign]}`).join(", ") + "." },
-  { board: 1, belt: 1, lagna: 1, grahas: 1, line: (c) => { const m = c.by.moon.sign; return `The Moon is in ${signName(m)}, so it goes into the ${K.signsEn[m]} box${style === "north" ? `, marked ${m + 1}` : ""}.`; } },
+  { board: 1, belt: 1, lagna: 1, grahas: 1, drop: 1, line: (c) => { const m = c.by.moon.sign; return `The Moon is in ${signName(m)}, so it goes into the ${K.signsEn[m]} box${style === "north" ? `, marked ${m + 1}` : ""}.`; } },
   { board: 1, belt: 1, lagna: 1, grahas: 1, houses: 1, line: (c) => (c.lagna ? `${signName(c.lagna.sign)} is the 1st house, and the Moon is in the ${ORD[c.by.moon.house]}.${tags()}` : `Without a birth time, houses are counted from the Moon, so ${signName(c.by.moon.sign)} is the 1st.${tags()}`) },
   { board: 1, belt: 1, lagna: 1, grahas: 1, moon: 1, line: (c) => { const m = c.by.moon, lord = planetName(dashas(m.lon, c.date)[0].lord);
     return `The Moon is ${dm(m.deg)} into ${K.signsEn[m.sign]}, which is ${starName(m.nak)}, pada ${m.pada}. ` + (!now.birth ? `A child born now would begin in the ${lord} mahadasha.` : c.timeKnown ? `Life began in the ${lord} mahadasha.` : "This is for noon, because no birth time was given."); } },
@@ -94,13 +94,27 @@ const was = () => (now.birth ? "was" : "is");
 const tags = () => (style === "north" ? " The red tags number the houses." : "");
 const coord = (x, plus, minus) => `${Math.abs(x).toFixed(1)}° ${x < 0 ? minus : plus}`;
 
+/* One short line over the 3D view for whatever is moving: a rasi, a graha, a house, or the sky turning */
+function say({ sign, hours, graha, house }) {
+  const s = STEPS[step], g = graha && now.c.by[graha], name = graha && (native ? K.planets[graha].name : K.planets[graha].en);
+  if (graha) return s.board ? `${name} goes to ${K.signs[g.sign]}` : `${name} in ${K.signs[g.sign]}`;
+  if (house) return `${ORD[house]}: ${$("kc-houses").children[house - 1].lastElementChild.textContent}`;
+  if (s.east && sign != null) return `${clock(wallAt(+now.c.date + hours * 36e5, now.place.tz))}: ${K.signs[sign]} rising`;
+  if (step === 1) return sign != null ? `${sign + 1}. ${K.signs[sign]}` : "12 rasis × 30° = 360°";
+  return "";
+}
+function rising(hours) {
+  const lon = lagnaAt(new Date(+now.c.date + hours * 36e5), now.place.lat, now.place.lon);
+  return { lon, sign: signOf(lon) };
+}
+
 function teach(i) {
   const s = STEPS[i], li = $("kc-steps").children[i], last = i === STEPS.length - 1;
   step = i;
   document.body.classList.add("kc-teaching");
   pick(null);
   if (s.board ? view === "sky" : view !== "sky") setView(s.board ? style : "sky");
-  scene.teach({ ...s, view });
+  scene.teach({ ...s, view, say, rising });
   scene.pick(s.moon ? ["moon"] : []);
   $("kc-lesson").hidden = false;
   $("kc-l-count").textContent = `Step ${i + 1} of ${STEPS.length}`;
@@ -358,7 +372,7 @@ $("kc-close").addEventListener("click", () => dialog.close());
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone, off = (z) => offsetAt(Date.now(), z);
   const city = K.cities.find((c) => c[0] === slug) || K.cities.find((c) => c[4] === tz) || K.cities.find((c) => { try { return off(c[4]) === off(tz); } catch (e) { return false; } }) || K.cities[0];
   const date = new Date(), w = wallAt(+date, city[4]), c = chart(date, city[2], city[3]);
-  now = { c, place: { name: city[1], lat: city[2], lon: city[3] }, when: `${day(w)}, ${clock(w)}`, title: `The sky over ${city[1]} now, ${clock(w)}`, chartTitle: `The sky over ${city[1]} now, ${clock(w)}, as a chart`, middle: ["Now", `${day(w)}, ${clock(w)}`, city[1], K.naks[c.by.moon.nak]] };
+  now = { c, place: { name: city[1], lat: city[2], lon: city[3], tz: city[4] }, when: `${day(w)}, ${clock(w)}`, title: `The sky over ${city[1]} now, ${clock(w)}`, chartTitle: `The sky over ${city[1]} now, ${clock(w)}, as a chart`, middle: ["Now", `${day(w)}, ${clock(w)}`, city[1], K.naks[c.by.moon.nak]] };
   pick(null);
   setView("sky");
   drawFlat();
