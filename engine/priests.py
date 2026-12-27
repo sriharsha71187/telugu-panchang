@@ -81,6 +81,16 @@ def _website(raw: str) -> str:
     return raw if re.fullmatch(r"https?://[^\s/@]+\.[^\s/@]+(/\S*)?", raw, re.I) else ""
 
 
+def _about(raw: str, limit: int = 800) -> str:
+    """The priest's own words, on one line; a very long text ends after its last full sentence, or word, that fits."""
+    text = " ".join(raw.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(c + " ") for c in ".!?।")
+    return cut[:end + 1] if end > 0 else cut.rsplit(" ", 1)[0] + "…"
+
+
 def load(raw: bytes) -> list[dict]:
     """Every priest that can be listed: a name, a place and at least one public way to reach them.
 
@@ -109,7 +119,7 @@ def load(raw: bytes) -> list[dict]:
         code = DIAL[main.country] if main else DIAL["IN"] if re.search(r"\b(india|bharat)\b", r["location"], re.I) else ""
         phone, wa = _phone(r["phone"], code), _phone(r["whatsapp"], code)
         email = r["email"] if re.fullmatch(r"[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+", r["email"]) else ""
-        p = dict(name=r["name"], based_at=r["based_at"], about=r["about"][:300], city=main, place=main.name if main else r["location"],
+        p = dict(name=r["name"], based_at=r["based_at"], about=_about(r["about"]), city=main, place=main.name if main else r["location"],
                  online=online, online_only=online_only,
                  cities=cities, languages=_list(r["languages"]), services=_list(r["services"]),
                  phone=phone, phone_text=_show(phone) if phone else "", whatsapp=wa, email=email, website=_website(r["website"]))
