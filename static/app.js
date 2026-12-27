@@ -498,6 +498,7 @@ var PANCHANG = (function () {
     pick.onchange = function () { var r = cities[pick.value]; remember(pick.value, r[tzAt], r[0]); use(pick.value); };
   }
   return {
+    follow: follow,
     city: function (base, slug, tz, name, year, origin, offset) {
       remember(slug, tz, name);
       keep(); sw(base);
@@ -632,6 +633,10 @@ var PANCHANG = (function () {
           renderExtras(c, data, today, today);
           document.getElementById("up").innerHTML = cards(c, data, today);
           document.getElementById("year").innerHTML = yearCards(c, data);
+          [].forEach.call(document.querySelectorAll("[data-new-year]"), function (el) {
+            var slug = el.getAttribute("data-new-year"), d = data.filter(function (r) { return r.events.some(function (e) { return e.page === slug; }); })[0];
+            if (d) el.textContent = pretty(d.date);
+          });
           root.classList.remove("city-loading");
           shown = city;
           if (window.gtag) gtag("event", "home_city", { city: city.slug, how: how });

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_share.html" import share %}
+{# Star birthdays (engine/stardays.py), in English, Malayalam and Tamil. Behaviour: static/star-birthday.js. #}
+{% set own_native = {'ml': 'പിറന്നാൾ', 'ta': 'நட்சத்திர பிறந்தநாள்'}.get(L.code) %}
+{% set order = [4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3] if L.code == 'ml' else range(12) %}{# the Malayalam year begins in Chingam #}
+{% block title %}Star birthday {{ year }}: find your nakshatra birthday{% if L.code == 'ml' %} (pirannal){% elif L.code == 'ta' %} (Tamil birth star){% endif %} in your city | {{ site }}{% endblock %}
+{% block desc %}When is your star birthday in {{ year }}? Choose your birth star and {{ {'ml': 'Malayalam', 'ta': 'Tamil'}.get(L.code, 'Malayalam or Tamil') }} month to see the date where you live, which can differ from the date in India.{% endblock %}
+{% block body %}
+<div class="page-head">
+  <h1>{% if L.code == 'en' %}Find your star birthday{% else %}Find your star birthday <span class="te" lang="{{ L.code }}">{{ own_native }}</span>{% endif %}</h1>
+  <p class="lead">{% if L.code == 'ml' %}Your pirannal is the day your birth star returns in the Malayalam month you were born in.{% elif L.code == 'ta' %}Your star birthday is the day your birth star returns in the Tamil month you were born in.{% else %}Many Malayali and Tamil families keep a birthday on the day the birth star returns in the solar month they were born in.{% endif %} It moves every year, and abroad it can be a day away from India’s date.</p>
+</div>
+<form class="priest-filter sb-form" onsubmit="return false">
+  <label>Birth star <select id="sb-star"><option value="">Choose your star</option>{% for n in stars %}<option value="{{ loop.index0 }}">{% if own_en %}{{ own_en[loop.index0] }} · {{ L.nakshatra[loop.index0] }}{% else %}{{ n }}{% endif %}</option>{% endfor %}</select></label>
+  <label>{{ {'ml': 'Malayalam month of birth', 'ta': 'Tamil month of birth'}.get(L.code, 'Month of birth') }} <select id="sb-month"><option value="">Choose the month</option>{% for k in order %}<option value="{{ k }}">{% if L.code == 'en' %}{{ months_ml[k] }} / {{ months_ta[k] }}{% else %}{{ L.month_en[k] }} · {{ L.month[k] }}{% endif %}, {{ when[k] }}</option>{% endfor %}</select></label>
+  <p class="sub">Don’t know your star? <a href="{{ base }}/birth-chart.html" data-ev="index_click" data-kind="chart-from-star">Make your birth chart</a> and it will bring you back here. Nothing you choose is sent or saved.</p>
+</form>
+<section class="sheet sb-result" id="sb-result" aria-live="polite" hidden></section>
+<p class="sheet" id="sb-help" hidden>Now choose your city at the top of the page.</p>
+<noscript><p class="sheet">The dates are looked up in your browser, so this page needs JavaScript.</p></noscript>
+{{ ad('leader', 'star-birthday-mid') }}
+<section class="section prose">
+  <h2>Keeping it abroad</h2>
+  <p>Families do this in their own way. Common parts are a visit to the temple with an offering, giving food or something to charity, and sharing sweets. One Kerala family we read about serves lunch on banana leaves: one leaf is set by a lit lamp for Ganesha, and the birthday person is served before everyone else.</p>
+  <p>When you book a puja, the temple will ask for the name, the birth star and often the gotra. <span id="sb-temples"><a href="{{ root }}/{{ cities[0].slug }}/temples.html" data-city-page="temples.html" data-shared>Temples near <span data-city-name>{{ cities[0].name }}</span></a>.</span></p>
+
+  <h2>How the date is chosen</h2>
+  <ul>
+    <li><strong>The month</strong> is the solar month, which begins when the Sun enters a new sign. If the Sun enters late in the day, the month begins the next day: after about 60% of the daytime in Kerala, after sunset for Tamil families.</li>
+    <li><strong>The day</strong> is the one whose sunrise finds the Moon in your star. By the Kerala rule the star must last another 6 nazhika, which is 2 hours 24 minutes. If it ends sooner, the day before counts. For the Tamil date we ask for 8 minutes.</li>
+    <li><strong>Twice in a month:</strong> the star returns every 27 days, so it can come twice. The second one counts. By the Kerala rule the first counts if the Sun changes sign during the second.</li>
+    <li><strong>Your city:</strong> sunrise where you live decides, so the date can differ from the one your family has in India.</li>
+  </ul>
+  <p>Families and temples differ on these rules, and we show the other date when there is one. If your elders or priest give another day, keep theirs. For {{ year }} our dates agree with the Kerala government’s date for Sree Narayana Guru’s birthday and with 17 published dates for the birthdays of Tamil Vaishnava saints.</p>
+
+  <h2>Which month were you born in?</h2>
+  <p>Months change around the 14th to the 17th of the English month. If you were born near one of those days, check your horoscope or ask your parents.</p>
+  <div class="sheet sheet--inset"><table><thead><tr><th>Born</th>{% if L.code != 'ta' %}<th>Malayalam</th>{% endif %}{% if L.code != 'ml' %}<th>Tamil</th>{% endif %}</tr></thead><tbody>
+  {% for k in order %}<tr><td>M{{ when[k][1:] }}</td>{% if L.code != 'ta' %}<td>{{ months_ml[k] }}</td>{% endif %}{% if L.code != 'ml' %}<td>{{ months_ta[k] }}</td>{% endif %}</tr>{% endfor %}
+  </tbody></table></div>
+  <p>Telugu, Kannada, Marathi, Gujarati and Hindi-speaking families more often keep the lunar birthday: the same tithi in the same lunar month. This page doesn’t work that out yet.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Kerala rule: <a href="https://www.kalakaumudi.com/astrology/how-to-celebrate-your-birthday-12693675" rel="noopener">Kalakaumudi</a>, <a href="https://malayalam.webdunia.com/article/hindu-religion-malayalam/astrology-malayalam-prediction-121072600038_1.html" rel="noopener">Webdunia Malayalam</a></li>
+    <li>Tamil rule: <a href="https://jayasreesaranathan.blogspot.com/2009/04/how-to-celebrate-birthday.html" rel="noopener">Jayasree Saranathan</a></li>
+    <li>In a Kerala family: <a href="https://bhuvanablogs.wordpress.com/2018/04/10/celebrating-two-birthdays-the-date-of-birth-and-then-the-traditional-star-birthday-or-pirannal/" rel="noopener">Bhuvana’s blog</a></li>
+  </ul>
+</section>
+<div class="gap-md no-print">{{ share('Find your star birthday (nakshatra birthday) in ' ~ year ~ ' for your city', canonical, 'star-birthday') }}</div>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script src="{{ root }}/star-birthday.js?v={{ v }}"></script>
+<script>STAR_BIRTHDAY({{ city_rows|tojson }}, {{ {'root': root, 'url': canonical, 'year': year, 'temples': temple_cities|sort, 'cals': [L.code] if L.code != 'en' else ['ml', 'ta']}|tojson }});</script>
+{% endblock %}
