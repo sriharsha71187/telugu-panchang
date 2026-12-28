@@ -354,7 +354,7 @@ def main() -> None:
 
     # shared pages, written once at the root. A guide opens in the calendar it is about: Telugu unless guides.py says otherwise.
     EN = LANGS["en"]
-    facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"]), te_facts["guides"]
+    facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"], uttarayan=te_facts["uttarayan"]), te_facts["guides"]
     for gd in guides:
         page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
     page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
@@ -694,6 +694,20 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
         )
         te_facts.update(facts=facts, guides=guides)
+    if L["code"] == "gu":  # for templates/guides/uttarayan.html: each city's two days and the times on Uttarayan
+        on = {slug: {c.slug: e for c, e in by_festival[slug]} for slug, *_ in L["sankranti"]}
+        ref_uttarayan = next(e for e in ref_events if e["slug"] == "uttarayan" and e["date"].startswith(str(YEAR)))
+        clock = lambda e: e["note"].replace("Sun enters Makara at ", "")
+        cells = {}
+        for c in CITIES:
+            e = on["uttarayan"][c.slug]
+            day = next(d for d in city_days[c.slug] if d["date"] == e["date"])
+            first = date.fromisoformat(e["date"])
+            saturday = first + timedelta((5 - first.weekday()) % 7)
+            cells[c.slug] = [c.name, c.tz, pretty(first), pretty(date.fromisoformat(on["vasi-uttarayan"][c.slug]["date"])),
+                             clock(e), day["sunrise"], day["sunset"], f"{saturday:%b} {saturday.day} and {(saturday + timedelta(1)).day}"]
+        te_facts["uttarayan"] = dict(cities=cells, india=ref_uttarayan["date"], india_time=clock(ref_uttarayan),
+                                     answer=next(fp["answer"] for fp in fest_pages if fp["slug"] == "uttarayan"))
     if L["code"] == "ta":  # for templates/guides/pongal.html: each city's four days and the times on Thai Pongal
         on = {slug: {c.slug: e for c, e in by_festival[slug]} for slug, *_ in L["sankranti"]}
         ref_pongal = next(e for e in ref_events if e["slug"] == "thai-pongal" and e["date"].startswith(str(YEAR)))
