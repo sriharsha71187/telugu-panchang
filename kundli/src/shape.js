@@ -1,12 +1,8 @@
 /* The wheel behind "the shape of your chart": twelve rasis on a dark disc, the seven grahas from the Sun to Saturn at their
  * places, and a line joining them in zodiac order. The rasis they fill light up; their number names the shape. */
-const NS = "http://www.w3.org/2000/svg", C = 170, BAND = [132, 162], RING = 112;
-const svg = (tag, attrs, ...kids) => {
-  const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  e.append(...kids);
-  return e;
-};
+import { svg } from "./svg.js";
+
+const C = 170, BAND = [132, 162], RING = 112;
 /* Mesha starts at the left and the signs run anticlockwise */
 const at = (lon, r) => { const a = Math.PI + (lon * Math.PI) / 180; return [C + r * Math.cos(a), C - r * Math.sin(a)]; };
 const xy = (lon, r) => at(lon, r).map((n) => n.toFixed(1)).join(" ");

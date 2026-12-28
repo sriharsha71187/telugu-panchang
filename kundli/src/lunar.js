@@ -2,7 +2,8 @@
 import { mod, moonAt, signOf, sunAt } from "./astro.js";
 
 const DAY = 864e5;
-const elongation = (ms) => mod(moonAt(new Date(ms)) - sunAt(new Date(ms)), 360);
+/* degrees the Moon is ahead of the Sun */
+export const elongation = (ms) => mod(moonAt(new Date(ms)) - sunAt(new Date(ms)), 360);
 
 function newMoonBefore(ms) {
   let t = ms - (elongation(ms) / 12.19) * DAY;
