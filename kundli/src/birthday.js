@@ -2,7 +2,8 @@
  * Birth details stay in this page: nothing here sends or stores them. Dates: {city}/tithi-days.json (engine/tithidays.py)
  * and {city}/star-days.json (engine/stardays.py). Build with `npm run build:birthday`. */
 import { fromWall, moonAt, signOf, star, sunAt } from "./astro.js";
-import { lunarDay } from "./lunar.js";
+import { elongation, lunarDay } from "./lunar.js";
+import { moonFace, moonRing } from "./moonring.js";
 import { placeBox } from "./places.js";
 
 const $ = (id) => document.getElementById(id);
@@ -112,6 +113,40 @@ async function show() {
   box.replaceChildren(sheet);
 }
 
+/* ---------------------------------------------------------------- the Moon ring */
+const TH = (n) => n + (n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th");
+function phase(n) {
+  const en = n === 14 ? "Purnima" : n === 29 ? "Amavasya" : `${n < 15 ? "Shukla" : "Krishna"} ${K.tithiEn[n % 15]}`;
+  const own = !K.months ? "" : n === 14 ? K.purnima : n === 29 ? K.amavasya : `${n < 15 ? K.pk.Shukla : K.pk.Krishna} ${K.tithi[n % 15]}`;
+  return [en, own];
+}
+function drawMoon(lead, angle, tithis) { // tithis: only for a birth, which may have two when the time is unknown
+  const now = Math.floor(angle / 12), name = $("bd-moon-name");
+  $("bd-moon").replaceChildren(moonRing(angle, tithis || [now]));
+  $("bd-moon-face").replaceChildren(moonFace(angle, !!(born && born.south)));
+  $("bd-moon-lead").textContent = lead;
+  name.replaceChildren();
+  (tithis || [now]).forEach((n, i) => {
+    const [en, own] = phase(n);
+    name.append(i ? " or " : "", en);
+    if (own) { const s = el("span", "", own); s.lang = K.code; name.append(" ", s); }
+  });
+  $("bd-moon-text").textContent = `${tithis && tithis.length > 1 ? "At midday the" : "The"} Moon ${tithis ? "was" : "is"} ${Math.round(angle)}° ahead of the Sun, in the ${TH(now + 1)} of 30 steps. ${Math.round((1 - Math.cos((angle * Math.PI) / 180)) * 50)}% of its face ${tithis ? "was" : "is"} lit.`;
+  $("bd-moon-step").value = now + 1;
+  $("bd-moon-step").setAttribute("aria-valuetext", phase(now)[0]);
+}
+function moon() {
+  $("bd-moon-back").hidden = true;
+  if (born) drawMoon(born.tithis.length > 1 ? "The day you were born" : "When you were born", born.angle, born.tithis.map((t) => t.tithi));
+  else drawMoon("The sky right now", elongation(Date.now()));
+}
+$("bd-moon-step").addEventListener("input", (e) => {
+  drawMoon(`Tithi ${e.target.value} of 30`, e.target.value * 12 - 6);
+  $("bd-moon-back").textContent = born ? "Back to your birth" : "Back to the sky now";
+  $("bd-moon-back").hidden = false;
+});
+$("bd-moon-back").addEventListener("click", () => { moon(); $("bd-moon-step").focus(); });
+
 /* ---------------------------------------------------------------- the form */
 const FIELD = { date: "kc-y", time: "kc-t", place: "kc-place" };
 function fail(field, msg) {
@@ -139,9 +174,12 @@ $("kc-form").addEventListener("submit", (e) => {
   born = {
     tithis, stars: [...new Set(moments.map((ms) => star(moonAt(new Date(ms))).nak))],
     sign: signOf(sunAt(new Date(fromWall(y, mo, d, 13, 0, p.tz).ms))), // the solar month: the Sun's sign early that afternoon
+    angle: elongation(moments[known ? 0 : 2]), south: p.lat < 0,
     near: known && [-5, 5].some((m) => lunarDay(start + m * 6e4).tithi !== tithis[0].tithi),
   };
+  moon();
   show().then(() => $("bd-result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
   if (window.gtag) window.gtag("event", "hindu_birthday", { kind: K.code, time_known: known ? "yes" : "no" }); // never birth details
 });
+moon();
 window.PANCHANG.follow(K.cities, 1, () => { slug = $("citypick").value; show(); });

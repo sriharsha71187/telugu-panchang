@@ -37,6 +37,23 @@
     <p class="sub">Your birth details stay on this device. Nothing is sent or saved.</p>
 </form>
 <div class="bd-result" id="bd-result" aria-live="polite" hidden></div>
+<section class="section kc-shape no-print" id="moon" aria-labelledby="bd-h-moon">
+  <h2 id="bd-h-moon">What a tithi is</h2>
+  <p class="lead">Each time the Moon gets 12° further ahead of the Sun, a new tithi begins. Thirty of them make a lunar month.</p>
+  <div class="kc-shape-stage">
+    <div id="bd-moon"></div>
+    <div class="kc-shape-say">
+      <div id="bd-moon-face"></div>
+      <p id="bd-moon-lead"></p><p class="kc-shape-name" id="bd-moon-name"></p><p id="bd-moon-text"></p>
+    </div>
+    <div class="m-move">
+      <label for="bd-moon-step">Move the Moon through the month</label>
+      <input id="bd-moon-step" type="range" min="1" max="30" value="1">
+      <p class="m-ends" aria-hidden="true"><span>New Moon</span><span>Full Moon</span><span>New Moon</span></p>
+      <button type="button" class="kc-shape-back" id="bd-moon-back" hidden>Back</button>
+    </div>
+  </div>
+</section>
 <noscript><p class="sheet">Your tithi is worked out in your browser, so this page needs JavaScript.</p></noscript>
 {{ ad('leader', 'hindu-birthday-mid') }}
 <section class="section prose">
