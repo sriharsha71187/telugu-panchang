@@ -46,6 +46,11 @@ export function star(lon) {
   return { nak: n, pada: Math.floor((v - n) * 4) + 1, part: v - n };
 }
 
+/* How many rasis the seven grahas from the Sun to Saturn stand in, 1 to 7: the count behind the Sankhya yogas (engine/kundli.py SHAPES) */
+export function spread(date) {
+  const t = MakeTime(date), a = ayanamsa(t);
+  return new Set(PLANETS.slice(0, 7).map((p) => signOf(place(p, t).lon - a))).size;
+}
 export function lagnaAt(date, lat, lon) {
   const t = MakeTime(date);
   return mod(ascendant(t, lat, lon) - ayanamsa(t), 360);

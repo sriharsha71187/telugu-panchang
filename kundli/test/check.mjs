@@ -1,7 +1,7 @@
 /* Compares src/astro.js with 400 Swiss Ephemeris charts (reference.json, made by tools/birth_chart_reference.py)
  * and checks clock times, dashas and the packing of planets into houses. */
 import { readFileSync } from "node:fs";
-import { chart, dashas, fromWall, toSky, vara } from "../src/astro.js";
+import { chart, dashas, fromWall, spread, toSky, vara } from "../src/astro.js";
 import { houses, fit } from "../src/board.js";
 
 const rows = JSON.parse(readFileSync(new URL("./reference.json", import.meta.url)));
@@ -15,6 +15,8 @@ for (const r of rows) {
     worst[k] = Math.max(worst[k] || 0, diff(c.by[k].lon, lon));
     if (k !== "rahu" && c.by[k].retro !== retro) worst.retroMismatch = (worst.retroMismatch || 0) + 1;
   }
+  const signs = Object.entries(r.pos).filter(([k]) => k !== "rahu" && k !== "ketu").map(([, [lon]]) => lon / 30);
+  if (signs.every((x) => Math.abs(x - Math.round(x)) > 0.001)) ok(spread(new Date(r.ms)) === new Set(signs.map(Math.floor)).size, "number of rasis filled");
   worst.lagna = Math.max(worst.lagna || 0, diff(c.lagna.lon, r.asc));
   const [e, u, s] = toSky(c.sky, c.by.jupiter.tropical, c.by.jupiter.lat);
   worst.altitude = Math.max(worst.altitude || 0, Math.abs(Math.asin(u) * 180 / Math.PI - r.alt) * 3600);

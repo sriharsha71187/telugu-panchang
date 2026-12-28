@@ -161,3 +161,40 @@
   .kc-flat { display: block; }
   .kc-flat svg { max-width: 110mm; }
 }
+/* the shape of the chart (Sankhya yoga): kundli/src/shape.js draws the wheel */
+.kc-shape-stage { --night: #12241c; --thread: #f5c044; background: radial-gradient(circle at 50% 30%, #234a37, var(--night) 70%); color: var(--leaf); border-radius: var(--radius); padding: var(--space-md); display: grid; gap: var(--space-md); margin-bottom: var(--space-sm); }
+.kc-wheel { display: block; width: 100%; max-width: 460px; margin-inline: auto; }
+.w-disc { fill: rgb(0 0 0 / 0.25); }
+.w-sign { fill: rgb(255 252 243 / 0.08); }
+.w-sign.is-lit { fill: var(--thread); }
+.w-beam { fill: var(--thread); opacity: 0.13; }
+.w-name { font: 600 11px/1 var(--font-te); fill: rgb(255 252 243 / 0.75); text-anchor: middle; }
+.w-name.is-lit { fill: var(--ink); font-weight: 700; }
+.w-line { fill: rgb(245 192 68 / 0.1); stroke: var(--thread); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; animation: kc-draw 1.1s 0.5s ease-out both; }
+.w-graha { animation: kc-land 0.4s calc(var(--i) * 90ms) ease-out both; }
+.w-graha.g-mars { --g: #e8784f; } .w-graha.g-mercury { --g: #c9b8a4; }
+.w-dot { fill: var(--g); }
+.w-glow { fill: var(--g); opacity: 0.28; }
+.w-graha text { font: 700 12px/1 var(--font-te); fill: var(--leaf); text-anchor: middle; paint-order: stroke; stroke: var(--night); stroke-width: 3px; }
+@keyframes kc-land { from { opacity: 0; } }
+@keyframes kc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.kc-shape-say { text-align: center; }
+.kc-shape-name { font: 800 var(--text-2xl)/1.15 var(--font-num); color: var(--thread); margin-block: var(--space-2xs); }
+.kc-shape-name span { font-family: var(--font-te); font-size: 0.8em; }
+.kc-shape-back { margin-top: var(--space-sm); min-height: 44px; padding: 0 var(--space-md); background: none; color: inherit; border: 2px solid currentColor; border-radius: var(--radius); font: 600 var(--text-sm)/1.2 var(--font-te); cursor: pointer; }
+.kc-shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
+.kc-shapes button { display: grid; justify-items: center; gap: 2px; padding: var(--space-xs) 2px; min-height: 48px; border: 2px solid transparent; border-radius: var(--radius); background: rgb(255 252 243 / 0.08); color: inherit; font: 500 var(--text-sm)/1.2 var(--font-te); cursor: pointer; }
+.kc-shapes button:hover { background: rgb(255 252 243 / 0.16); }
+.kc-shapes button[aria-pressed="true"] { border-color: var(--thread); }
+.kc-shape-stage button:focus-visible { box-shadow: 0 0 0 3px var(--thread); }
+.kc-shapes small { font-size: var(--text-xs); color: var(--on-ink-muted); }
+.kc-shapes svg { width: 34px; height: 34px; }
+.kc-shapes path { fill: rgb(255 252 243 / 0.2); }
+.kc-shapes .is-lit { fill: var(--thread); }
+@media (min-width: 60rem) {
+  .kc-shape-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--space-xl); padding: var(--space-lg); }
+  #kc-wheel { grid-row: span 2; }
+  .kc-shape-say { align-self: end; text-align: left; }
+  .kc-shapes { align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .w-line, .w-graha { animation: none; } }

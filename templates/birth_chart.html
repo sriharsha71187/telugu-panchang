@@ -86,6 +86,7 @@
     <div class="kc-sheet">
       <h2>Where the planets stand</h2>
       <table class="kc-table"><thead><tr><th scope="col">Planet</th><th scope="col">Rasi</th><th scope="col">Nakshatra</th><th scope="col" id="kc-house">House</th></tr></thead><tbody id="kc-rows"></tbody></table>
+      <p class="no-print"><a class="more" id="kc-shape-go" href="#shape">Your chart’s shape</a></p>
     </div>
   </section>
   <section class="section" id="kc-dasha" aria-labelledby="kc-h2">
@@ -95,6 +96,19 @@
     <div class="kc-periods" id="kc-periods"></div>
   </section>
 </div>
+
+<section class="section kc-shape no-print" id="shape" aria-labelledby="kc-h-shape">
+  <h2 id="kc-h-shape">The shape of your chart</h2>
+  <div class="kc-shape-stage">
+    <div id="kc-wheel"></div>
+    <div class="kc-shape-say">
+      <div aria-live="polite"><p id="kc-shape-lead"></p><p class="kc-shape-name" id="kc-shape-name"></p><p id="kc-shape-text"></p></div>
+      <button type="button" class="kc-shape-back" id="kc-shape-back" hidden>Back</button>
+    </div>
+    <div class="kc-shapes" id="kc-shapes" role="group" aria-label="The seven shapes">{% for name, own, what, share in shapes %}<button type="button" aria-pressed="false"><b>{{ name }}</b><small>{{ loop.index }} rasi{{ 's' if loop.index > 1 }}</small></button>{% endfor %}</div>
+  </div>
+  <p class="sub">Count the rasis that the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn stand in, and the number gives the name. Jyotisha texts call these the Sankhya yogas and leave out Rahu and Ketu. When a chart also has another pattern of the same family (the Nabhasa yogas), astrologers read that one instead. The name describes a chart and predicts nothing by itself. “How common” is our own count of the sky from 1940 to 2026.</p>
+</section>
 
 <dialog class="kc-dialog" id="kc-dialog" aria-label="Picture of the chart">
   <img id="kc-img" alt="Your birth chart">

@@ -1,6 +1,7 @@
 /* The birth chart page: the form, the results, and the 3D stage (scene.js, loaded after the page is readable).
  * Birth details stay in this page: nothing here sends or stores them. */
-import { chart, dashas, fromWall, lagnaAt, moonAt, offsetAt, signOf, star, vara, wallAt } from "./astro.js";
+import { chart, dashas, fromWall, lagnaAt, moonAt, offsetAt, signOf, spread, star, vara, wallAt } from "./astro.js";
+import { ring, wheel } from "./shape.js";
 import { flat } from "./flat.js";
 
 const $ = (id) => document.getElementById(id);
@@ -292,9 +293,40 @@ function results() {
     tr.append(who, el("td", "", native ? own(K.signs[g.sign]) : K.signsEn[g.sign], el("small", "num", dm(g.deg) + (g.retro ? " R" : ""))), el("td", "", native ? own(K.naks[g.nak]) : K.naksEn[g.nak], el("small", "", "pada " + g.pada)), el("td", "num", String(g.house)));
     return tr;
   }));
+  shape();
   $("kc-house").textContent = c.timeKnown ? "House" : "From Moon";
   dashaView(c, b, at);
 }
+
+/* The Sankhya yoga: the classical name for the number of rasis the seven grahas fill. It starts with the sky now and changes to
+ * the visitor's chart; each of the seven buttons shows a real day with that shape. */
+const EXAMPLES = ["1962-02-05", "2022-03-03", "2026-10-25", "2026-12-28", "2026-12-27", "2026-12-21", "2026-09-16"];
+function drawShape(c, lead, ...after) {
+  const seven = c.grahas.filter((g) => K.shapeOf.includes(g.id)), n = new Set(seven.map((g) => g.sign)).size, s = K.shapes[n - 1];
+  $("kc-wheel").replaceChildren(wheel(seven.map((g) => ({ id: g.id, lon: g.lon, sign: g.sign, short: K.planets[g.id].short })), K.signs, K.code));
+  $("kc-shape-lead").textContent = lead;
+  $("kc-shape-name").replaceChildren(s[0], ...(s[1] ? [" ", own(s[1])] : []));
+  $("kc-shape-text").replaceChildren(el("b", "", `${s[2][0].toUpperCase()}${s[2].slice(1)}. `), `The seven grahas stand in ${n} ${n === 1 ? "rasi" : "rasis"}. How common: ${s[3]}.`, ...after);
+  document.querySelectorAll("#kc-shapes button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === n - 1)));
+}
+function shape() {
+  const b = now.birth, day0 = b && !b.known ? fromWall(b.y, b.mo, b.d, 0, 0, b.place.tz).ms : null;
+  const counts = day0 == null ? [] : [...new Set([0, 6, 12, 18, 23.98].map((h) => spread(new Date(day0 + h * 36e5))))];
+  drawShape(now.c, b ? "Your chart is a" : "The sky right now is a", counts.length > 1 ? ` A planet changed rasi that day, so it could also be ${counts.filter((n) => n !== spread(now.c.date)).map((n) => K.shapes[n - 1][0]).join(" or ")}. The birth time decides.` : "");
+  $("kc-shape-back").hidden = true;
+  if (b) $("kc-shape-go").textContent = `Your chart’s shape: ${$("kc-shape-name").textContent}`;
+}
+document.querySelectorAll("#kc-shapes button").forEach((button, i) => {
+  button.prepend(ring(i + 1));
+  button.addEventListener("click", () => {
+    const [y, m, d] = EXAMPLES[i].split("-").map(Number);
+    drawShape(chart(new Date(Date.UTC(y, m - 1, d, 12)), 0, 0, false), `The sky on ${day({ y, mo: m, d })} was a`);
+    $("kc-shape-back").hidden = false;
+    $("kc-shape-back").textContent = now.birth ? "Back to your chart" : "Back to the sky now";
+    ev("birth_chart_shape", { kind: K.shapes[i][0] });
+  });
+});
+$("kc-shape-back").addEventListener("click", shape);
 
 /* The link to the star birthday page takes the star and the solar month along in this tab only (static/star-birthday.js) */
 function starBirthday(nak) {
@@ -380,6 +412,7 @@ $("kc-close").addEventListener("click", () => dialog.close());
   pick(null);
   setView("sky");
   drawFlat();
+  shape();
   document.body.classList.add("kc-on");
   stage();
 })();
