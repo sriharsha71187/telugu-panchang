@@ -548,7 +548,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             r["events"] = [dict({"en": e["en"], "te": e["te"], "kind": e["kind"]},
                                 **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in major
                                    and e["date"].startswith(str(YEAR)) else {}),
-                                **({"pa": [e["parana"][k] for k in ("from", "to", "early") if e["parana"][k]]} if e.get("parana") else {}))
+                                **({"pa": [e["parana"][k] for k in ("from", "to", "early", "later")]} if e.get("parana") else {}))
                            for e in ev_by_date.get(d["date"], [])]
             if mu:  # sunrise, sunset and next sunrise, for Choghadiya or Nalla Neram in the browser
                 r["sm"] = sun_epochs(d)
@@ -855,7 +855,7 @@ def ics(city, events, name="Telugu festivals and Ekadashi", L=None) -> str:
         d = date.fromisoformat(e["date"])
         note, pa = e.get("note", ""), e.get("parana")
         if pa:
-            note += f". Break the fast {pretty(date.fromisoformat(pa['date']))}, {pa['from']} to {pa['to']}".replace(",", "\\,")
+            note += f". Break the fast {pretty(date.fromisoformat(pa['date']))}, {pa['from']} to {pa['to']}{', or after ' + pa['later'] if pa['later'] else ''}".replace(",", "\\,")
         lines += ["BEGIN:VEVENT", f"UID:{e['slug']}-{e['date']}-{city.slug}{'' if L['code'] == 'te' else '-' + L['code']}@telugu-panchang",
                   f"DTSTAMP:{date.today():%Y%m%d}T000000Z", f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                   f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}", f"SUMMARY:{e['en']}",

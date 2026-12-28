@@ -203,6 +203,22 @@
 .kc-shape-name { font: 800 var(--text-2xl)/1.15 var(--font-num); color: var(--thread); margin-block: var(--space-2xs); }
 .kc-shape-name span { font-family: var(--font-te); font-size: 0.8em; }
 .kc-shape-back { margin-top: var(--space-sm); min-height: 44px; padding: 0 var(--space-md); background: none; color: inherit; border: 2px solid currentColor; border-radius: var(--radius); font: 600 var(--text-sm)/1.2 var(--font-te); cursor: pointer; }
+.kc-lamp-stage { --night: #12241c; --thread: #f5c044; background: radial-gradient(circle at 50% 45%, #234a37, var(--night) 70%); color: var(--leaf); border-radius: var(--radius); padding: var(--space-md) var(--space-xs); margin-block: var(--space-md); display: grid; justify-items: center; }
+.kc-lamps { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; }
+.kc-lamps button { position: absolute; width: 32px; height: 32px; padding: 3px; translate: -50% -50%; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.kc-lamps svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.l-bowl { fill: #b0633a; }
+.l-flame { fill: rgb(255 252 243 / 0.18); }
+.kc-lamps button:hover .l-flame { fill: rgb(245 192 68 / 0.6); }
+.kc-lamps button[aria-pressed="true"] svg { scale: 1.6; border-radius: 50%; background: radial-gradient(circle, rgb(245 192 68 / 0.5), transparent 70%); }
+.kc-lamps [aria-pressed="true"] .l-flame { fill: #ffd766; transform-origin: 50% 40%; animation: kc-flicker 1.8s ease-in-out infinite; }
+.kc-lamps button:focus-visible { outline: 2px solid var(--thread); outline-offset: 0; }
+@keyframes kc-flicker { 50% { transform: scale(0.92, 1.08); } }
+#kc-lamp-say { position: absolute; inset: 19%; display: grid; align-content: center; gap: var(--space-2xs); text-align: center; }
+#kc-lamp-say p { margin: 0; }
+.l-lead, .l-en, .l-what { font-size: var(--text-sm); }
+.l-star { font: 800 var(--text-xl)/1.2 var(--font-te); color: var(--thread); }
+.l-deity { font: 700 var(--text-lg)/1.25 var(--font-te); }
 .kc-shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
 .kc-shapes button { display: grid; justify-items: center; gap: 2px; padding: var(--space-xs) 2px; min-height: 48px; border: 2px solid transparent; border-radius: var(--radius); background: rgb(255 252 243 / 0.08); color: inherit; font: 500 var(--text-sm)/1.2 var(--font-te); cursor: pointer; }
 .kc-shapes button:hover { background: rgb(255 252 243 / 0.16); }
@@ -218,4 +234,4 @@
   .kc-shape-say { align-self: end; text-align: left; }
   .kc-shapes, .m-move { align-self: start; }
 }
-@media (prefers-reduced-motion: reduce) { .w-line, .w-graha { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .w-line, .w-graha, .kc-lamps .l-flame { animation: none; } }

@@ -195,8 +195,8 @@ var PANCHANG = (function () {
       html += '<a class="ahead ahead--' + p[0] + '" href="' + href + '" data-ev="countdown_click" data-kind="' + p[0] + '">' +
         '<span class="ahead-n">' + when(x.days) + '</span><span class="ahead-t"><small>' + (x.over ? "After " + x.e.en : p[2]) + '</small>' +
         (p[0] === "festival" ? '<b lang="' + LC + '">' + x.e.te + '</b><span>' + (oth(x.e.en, x.e.te) ? x.e.en + ", " : "") + pretty(x.date) + '</span>'
-          : x.over ? "<b>Break the fast</b><span>" + parana(x.e.pa) + (x.e.pa[2] ? ". If you can’t wait, from " + solid(x.e.pa[2]) : "") + "</span>"
-          : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + (x.e.pa ? "<br>Break the fast next day, " + parana(x.e.pa) : "") + "</span>") + "</span></a>";
+          : x.over ? "<b>Break the fast</b><span>" + parana(x.e.pa) + (x.e.pa[2] ? ". If you can’t wait, from " + solid(x.e.pa[2]) : x.e.pa[3] ? ". If you miss it, after " + solid(x.e.pa[3]) : "") + "</span>"
+          : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + (x.e.pa ? "<br>Break the fast next day, " + parana(x.e.pa) + (x.e.pa[3] ? ", or after " + solid(x.e.pa[3]) : "") : "") + "</span>") + "</span></a>";
     });
     html += "</div>";
     var t = data[i + 1];

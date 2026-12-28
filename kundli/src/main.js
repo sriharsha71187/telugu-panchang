@@ -1,6 +1,7 @@
 /* The birth chart page: the form, the results, and the 3D stage (scene.js, loaded after the page is readable).
  * Birth details stay in this page: nothing here sends or stores them. */
 import { chart, dashas, fromWall, lagnaAt, moonAt, offsetAt, signOf, spread, star, vara, wallAt } from "./astro.js";
+import { lamps } from "./lamps.js";
 import { ring, wheel } from "./shape.js";
 import { flat } from "./flat.js";
 
@@ -279,6 +280,8 @@ function results() {
   const deity = rows[0][1].includes(" or ") ? null : K.deity[moon.nak];
   $("kc-deity").hidden = !deity;
   if (deity) $("kc-deity").firstElementChild.replaceChildren("The deity of ", el("b", "", starName(moon.nak)), " is ", el("b", "", deity[0]), `, ${deity[1]}. `);
+  lampOf = deity ? [moon.nak, "Your birth star"] : null;
+  burn();
   document.querySelectorAll("#kc-stars li").forEach((li, i) => li.classList.toggle("is-on", !!deity && i === moon.nak));
   const o = Math.abs(at.offset), zone = `UTC${at.offset < 0 ? "−" : "+"}${Math.floor(o / 60)}:${String(Math.floor(o % 60)).padStart(2, "0")}`;
   $("kc-used").textContent = `Worked out for ${p.name}, ${p.where}. Clocks there were at ${zone}${b.known ? "" : "; planets are shown for noon"}.`;
@@ -309,6 +312,20 @@ function drawShape(c, lead, ...after) {
   $("kc-shape-text").replaceChildren(el("b", "", `${s[2][0].toUpperCase()}${s[2].slice(1)}. `), `The seven grahas stand in ${n} ${n === 1 ? "rasi" : "rasis"}. How common: ${s[3]}.`, ...after);
   document.querySelectorAll("#kc-shapes button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === n - 1)));
 }
+/* the lamps of the 27 birth stars: the visitor's own star, or the one the Moon is with now */
+let lampOf = null;
+const light = lamps($("kc-lamps"), $("kc-lamp-say"), K.naksEn.map((name, i) => ({ name, native: native ? K.naks[i] : "", deity: K.deity[i] })), K.code, (n) => {
+  light(n, lampOf && lampOf[0] === n ? lampOf[1] : `Star ${n + 1} of 27`);
+  $("kc-lamp-back").textContent = lampOf ? "Back to your star" : "Back to the Moon’s star now";
+  $("kc-lamp-back").hidden = false;
+});
+function burn() {
+  const [n, lead] = lampOf || [star(moonAt(new Date())).nak, "The Moon is now with"];
+  light(n, lead);
+  $("kc-lamp-back").hidden = true;
+}
+$("kc-lamp-back").addEventListener("click", burn);
+
 function shape() {
   const b = now.birth, day0 = b && !b.known ? fromWall(b.y, b.mo, b.d, 0, 0, b.place.tz).ms : null;
   const counts = day0 == null ? [] : [...new Set([0, 6, 12, 18, 23.98].map((h) => spread(new Date(day0 + h * 36e5))))];
@@ -413,6 +430,7 @@ $("kc-close").addEventListener("click", () => dialog.close());
   setView("sky");
   drawFlat();
   shape();
+  burn();
   document.body.classList.add("kc-on");
   stage();
 })();
