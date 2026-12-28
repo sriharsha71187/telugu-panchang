@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_share.html" import share %}
+{# The nine grahas, one page per language. Facts and their sources: engine/navagraha.py. #}
+{% block title %}{% if ng_native %}{{ ng_native }}: {% endif %}the nine grahas (Navagraha), their days, grains and colours | {{ site }}{% endblock %}
+{% block desc %}The nine grahas at a glance: weekday, grain, colour, temple and what families do for each, with sources. Also the Shani Trayodashi dates for your city.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}/navagraha/navagraha.css?v={{ v }}">{% endblock %}
+{% block body %}
+<div class="page-head">
+  <h1>The nine grahas{% if ng_native %} <span class="te" lang="{{ L.code }}">{{ ng_native }}</span>{% endif %}</h1>
+  <p class="lead">Each graha has a day, a grain and a colour. This is how they sit on the altar at the temple, with Surya in the middle.</p>
+</div>
+<div class="ng-altar" id="ng-altar">
+  <p class="ng-side ng-n">North</p>
+  <ul>
+  {% for g in altar %}<li><a href="#{{ g.id }}" data-day="{{ g.day_en }}">
+    <img src="{{ root }}/navagraha/{{ g.id }}.webp" alt="" width="120" height="120">
+    <b{% if g.native %} lang="{{ L.code }}"{% endif %}>{{ g.native or g.sa }}</b>
+    <span>{{ g.en if g.native else (g.en if g.en != g.sa else 'North node of the Moon' if g.id == 'rahu' else 'South node of the Moon') }}</span>
+    <span class="ng-grain"><i style="background:{{ g.swatch }}"></i>{{ g.grain }}</span>
+    <span class="ng-day">{{ g.day_en or 'No day of its own' }}</span></a></li>
+  {% endfor %}</ul>
+  <p class="ng-side ng-s">South</p>
+</div>
+<p class="ng-today" id="ng-today" hidden></p>
+
+<section class="section" aria-labelledby="ng-h1">
+  <h2 id="ng-h1">What families do for each</h2>
+  <p class="lead">Customs differ by region and family. If your elders do it another way, keep theirs.</p>
+  <div class="ng-list">
+  {% for g in grahas.values() %}<article id="{{ g.id }}">
+    <img src="{{ root }}/navagraha/{{ g.id }}.webp" alt="" width="96" height="96" loading="lazy">
+    <div>
+      <h3>{% if g.native %}<span lang="{{ L.code }}">{{ g.native }}</span> {% endif %}{{ g.sa }}{% if g.en != g.sa %} <small>{{ g.en }}</small>{% endif %}</h3>
+      <p>{{ g.practice }}</p>
+      <dl>
+        {% if g.day %}<div><dt>Day</dt><dd>{% if g.native %}<span lang="{{ L.code }}">{{ g.day }}</span>, {% endif %}{{ g.day_en }}</dd></div>{% endif %}
+        <div><dt>Grain</dt><dd>{{ g.grain }}</dd></div>
+        <div><dt>Colour</dt><dd>{{ g.colour }}</dd></div>
+        <div><dt>Image made of</dt><dd>{{ g.metal }}</dd></div>
+        <div><dt>Mantra count</dt><dd>{{ '{:,}'.format(g.count) }}</dd></div>
+        <div class="ng-wide"><dt>Temple in Tamil Nadu</dt><dd>{{ g.temple }}{% if g.town != g.temple %}, {{ g.town }}{% endif %}</dd></div>
+      </dl>
+      {% if g.id == 'rahu' %}<p><a class="more" href="{{ base }}/{{ cities[0].slug }}/" data-city-page="" data-ev="index_click" data-kind="rahu-from-grahas">Rahu kalam today in <span data-city-name>{{ cities[0].name }}</span></a></p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}</div>
+</section>
+
+<section class="section kc-two ng-two">
+  <div class="prose">
+    <h2>Shani Trayodashi in <span data-city-name>{{ cities[0].name }}</span></h2>
+    <p>When Trayodashi falls on a Saturday evening, families worship Shiva and Shani together. The evening is reckoned at sunset where you live, so your dates can differ from India’s.</p>
+    <ul class="ng-dates" id="ng-dates" aria-live="polite"></ul>
+    <p class="sub" id="ng-india"></p>
+  </div>
+  <div class="prose">
+    <h2>At the temple</h2>
+    <ul>
+      <li>Most people walk nine times round the grahas, clockwise. Some temples do the last rounds for Rahu and Ketu the other way, so follow the local custom.</li>
+      <li>For a graha puja, the flowers and cloth are in the graha’s colour, and its grain is given away afterwards.</li>
+      <li>The nine grains together are called navadhanya. They are offered in Navagraha pujas, above all in South India.</li>
+    </ul>
+    <p>We don’t say which graha is good or bad for you, or promise that a practice will change anything. For that, ask your family’s priest.</p>
+    {% if priests_on %}<p><a class="more" href="{{ root }}/priests.html" data-ev="index_click" data-kind="priests-from-grahas">Find a priest near you or online</a></p>{% endif %}
+    <p><a class="more" href="{{ base }}/birth-chart.html" data-ev="index_click" data-kind="chart-from-grahas">See where the nine stood when you were born</a></p>
+  </div>
+</section>
+<section class="section prose">
+  <h2>Where this comes from</h2>
+  <ul>
+    <li>Places on the altar and colours: <a href="https://vedapath.app/en/matsya-purana/navagraha-sacrifice-for-planetary-pacification-and" rel="noopener">Matsya Purana, chapter 93</a>. Today many temples dress Budha in green.</li>
+    <li>Metals and mantra counts: <a href="https://archive.org/details/ParasharaHoraSastra" rel="noopener">Brihat Parashara Hora Shastra, chapter 84</a>. Other books give other counts, so ask your priest before you begin a japa.</li>
+    <li>Grains: <a href="https://hindutone.com/hinduism/navagraha-nine-planets-hindu-deities-explained/" rel="noopener">HinduTone</a> and <a href="https://en.wikipedia.org/wiki/Navadhanya" rel="noopener">Wikipedia</a>. Lists differ most for Mangala and Shukra.</li>
+    <li>Weekday customs: <a href="https://hindutone.com/hinduism/hindu-days-of-week-and-significance-of-each-day/" rel="noopener">HinduTone</a>. Lemon lamps: <a href="https://hindupad.com/lemon-diyas-durga-rahukaalam/" rel="noopener">HinduPad</a>.</li>
+    <li>Temples: <a href="https://en.wikipedia.org/wiki/Navagraha_temples_in_Tamil_Nadu" rel="noopener">the nine Navagraha temples near Kumbakonam</a>.</li>
+  </ul>
+</section>
+<div class="gap-md no-print">{{ share('The nine grahas: their days, grains and colours', canonical, 'navagraha') }}</div>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script>
+(function () {
+  var cities = {{ city_rows|tojson }}, dates = {{ shani|tojson }}, india = {{ shani_india|tojson }}, $ = function (id) { return document.getElementById(id); };
+  function say(iso) { return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" }); }
+  function today(tz) { return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+  function show(slug) {
+    var c = cities[slug], now = today(c[1]), list = dates[slug].filter(function (d) { return d >= now; }), day = new Date(now + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long" });
+    $("ng-dates").innerHTML = "";
+    list.forEach(function (d) { var li = document.createElement("li"); li.textContent = say(d); $("ng-dates").appendChild(li); });
+    if (!list.length) { var li = document.createElement("li"); li.textContent = "None left in the dates we have."; $("ng-dates").appendChild(li); }
+    var home = india.filter(function (d) { return d >= now; });
+    $("ng-india").textContent = home.join() === list.join() ? "India has the same dates." : "In India: " + home.map(function (d) { return say(d).replace(/^\w+, /, "").replace(/, \d+$/, ""); }).join(", ") + ".";
+    [].forEach.call(document.querySelectorAll("[data-day]"), function (a) {
+      var on = a.getAttribute("data-day") === day;
+      a.classList.toggle("is-today", on);
+      if (on) { $("ng-today").hidden = false; $("ng-today").textContent = "Today is " + day + ", the day of " + a.querySelector("b").textContent + "."; }
+    });
+  }
+  show("{{ cities[0].slug }}");
+  PANCHANG.follow(cities, 1, function (r) {
+    [].forEach.call(document.querySelectorAll("[data-city-name]"), function (e) { e.textContent = r[0].split(" (")[0]; });
+    if (window.PANCHANG_LINKS) PANCHANG_LINKS($("citypick").value);
+    show($("citypick").value);
+  });
+})();
+</script>
+{% endblock %}

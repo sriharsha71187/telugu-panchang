@@ -32,6 +32,7 @@ from engine.panchang import NAK_EN, compute_day, samvatsara_for, tithi_label
 from engine import ceremonies as cer
 from engine import insights as ins
 from engine import kundli
+from engine import navagraha as ng
 from engine import stardays as sd
 from engine import priests as pr
 from engine import temples as tp
@@ -314,10 +315,13 @@ def main() -> None:
     city_priests = pr.by_city(priests)
     shared.update(priests_on=bool(PRIESTS_FORM), priests_form=PRIESTS_FORM, city_priests=city_priests,
                   online_priests=[p for p in priests if p["online"]])
+    shani = {c.slug: ng.shani_trayodashi(city_days[c.slug], START) for c in CITIES}
     for L in LANGS.values():
         build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples, muhurats)
         page(L, "birth-chart.html", "birth_chart.html", **kundli.context(
             L, CITIES, f"{BASE_PATH}/kundli/", f"{BASE_URL}{BASE_PATH}{L['prefix']}/birth-chart.html", kundli_v))
+        page(L, "navagraha.html", "navagraha.html", **ng.context(L), city_rows={c.slug: [c.name, c.tz] for c in CITIES}, shani=shani,
+             shani_india=ng.shani_trayodashi(ref_days["hyderabad"], START))
 
     # star birthdays: one page in the languages whose families keep them by star and solar month, and one small file per city
     runs = sd.passages(ref_days["kochi"][0]["_jd"]["sr"] - 40, ref_days["kochi"][-1]["_jd"]["sr_next"])
@@ -403,6 +407,7 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "star-birthday.js", OUT / "star-birthday.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
     shutil.copytree(ROOT / "static" / "kundli", OUT / "kundli")
+    shutil.copytree(ROOT / "static" / "navagraha", OUT / "navagraha")
     shutil.copy(ROOT / "static" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
     shutil.copy(ROOT / "static" / "widget.js", OUT / "widget.js")
