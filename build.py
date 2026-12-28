@@ -542,7 +542,8 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             r = localize_day(d, L, smd)
             r["events"] = [dict({"en": e["en"], "te": e["te"], "kind": e["kind"]},
                                 **({"page": f"{e['slug']}-{YEAR}"} if e["kind"] == "festival" and e["slug"] in major
-                                   and e["date"].startswith(str(YEAR)) else {}))
+                                   and e["date"].startswith(str(YEAR)) else {}),
+                                **({"pa": [e["parana"][k] for k in ("from", "to", "early") if e["parana"][k]]} if e.get("parana") else {}))
                            for e in ev_by_date.get(d["date"], [])]
             if mu:  # sunrise, sunset and next sunrise, for Choghadiya or Nalla Neram in the browser
                 r["sm"] = sun_epochs(d)
@@ -822,7 +823,10 @@ def ahead(C: dict, public: list, i: int, city) -> dict:
                     return dict(e, date=public[k]["date"], days=k - i, href=href)
         return None
     d = public[i]
-    fest = nxt("festival")
+    fest, ek = nxt("festival"), nxt("ekadashi")
+    fast = next((e for e in public[i - 1]["events"] if e.get("pa")), None) if i else None
+    if fast:  # the day after an Ekadashi: when to break yesterday's fast comes before the next one
+        ek = dict(fast, date=d["date"], days=0, over=True, href=f"{C['base']}/{city.slug}/ekadashi-{YEAR}.html")
     url = f"{BASE_URL}{C['base']}/{city.slug}/"
     lines = [f"{C['L']['en']} panchangam for {city.name}, {pretty(date.fromisoformat(d['date']))}",
              f"Tithi: {d['tithi'][0]['en']} ({d['tithi'][0]['te']}) till {d['tithi'][0]['end']}",
@@ -833,7 +837,7 @@ def ahead(C: dict, public: list, i: int, city) -> dict:
         lines.append(f"Next festival: {fest['en']} " + ("today" if fest["days"] == 0 else "tomorrow" if fest["days"] == 1
                                                          else f"in {fest['days']} days"))
     text = "\n".join(lines)
-    return dict(slug=city.slug, tomorrow=public[i + 1] if i + 1 < len(public) else None, fest=fest, ek=nxt("ekadashi"),
+    return dict(slug=city.slug, tomorrow=public[i + 1] if i + 1 < len(public) else None, fest=fest, ek=ek,
                 share=text, url=url, wa=f"{text}\n{url}?utm_source=whatsapp&utm_medium=share")
 
 

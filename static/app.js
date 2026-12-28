@@ -168,6 +168,7 @@ var PANCHANG = (function () {
     return null;
   }
   function when(n) { return n === 0 ? "<b>Today</b>" : n === 1 ? "<b>1</b>day" : '<b class="num">' + n + "</b>days"; }
+  function parana(pa) { return solid(pa[0]) + " to " + solid(pa[1]); } // the time to break an Ekadashi fast
   function inDays(n) { return n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"; }
   function shareText(c, d, fest) {
     var t = d.tithi[0], lines = [
@@ -183,15 +184,19 @@ var PANCHANG = (function () {
   // c.home: the home page shows the festival above the leaf (nextFestival()), so it is left out here
   function extras(c, data, i, today) {
     var fest = nextOf(data, today, "festival"), ek = nextOf(data, today, "ekadashi"), html = '<div class="leaf-ahead">';
+    // the day after an Ekadashi: when to break yesterday's fast comes before the next one
+    var fast = today > 0 && data[today - 1].events.filter(function (e) { return e.pa; })[0];
+    if (fast) ek = { e: fast, date: data[today].date, days: 0, over: true };
     [["festival", fest, "Next festival"], ["ekadashi", ek, "Next Ekadashi"]].forEach(function (p) {
       var x = p[1];
       if (!x || (c.home && p[0] === "festival")) return;
       var href = p[0] === "ekadashi" ? c.base + "/" + c.slug + "/ekadashi-" + c.year + ".html"
         : x.e.page ? c.base + "/festivals/" + x.e.page + ".html" : c.base + "/#festivals";
       html += '<a class="ahead ahead--' + p[0] + '" href="' + href + '" data-ev="countdown_click" data-kind="' + p[0] + '">' +
-        '<span class="ahead-n">' + when(x.days) + '</span><span class="ahead-t"><small>' + p[2] + '</small>' +
+        '<span class="ahead-n">' + when(x.days) + '</span><span class="ahead-t"><small>' + (x.over ? "After " + x.e.en : p[2]) + '</small>' +
         (p[0] === "festival" ? '<b lang="' + LC + '">' + x.e.te + '</b><span>' + (oth(x.e.en, x.e.te) ? x.e.en + ", " : "") + pretty(x.date) + '</span>'
-          : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + "</span>") + "</span></a>";
+          : x.over ? "<b>Break the fast</b><span>" + parana(x.e.pa) + (x.e.pa[2] ? ". If you can’t wait, from " + solid(x.e.pa[2]) : "") + "</span>"
+          : "<b>" + x.e.en + "</b><span>" + pretty(x.date) + (x.e.pa ? "<br>Break the fast next day, " + parana(x.e.pa) : "") + "</span>") + "</span></a>";
     });
     html += "</div>";
     var t = data[i + 1];
