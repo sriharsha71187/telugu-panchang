@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "base.html" import ad with context %}
+{% from "_share.html" import share %}
+{# Birth tithi and the birthday by tithi, one page per language. Dates: engine/tithidays.py. Behaviour: kundli/src/birthday.js (bundled into static/birthday). #}
+{% set own = {'te': 'జన్మ తిథి', 'kn': 'ಜನ್ಮ ತಿಥಿ', 'ta': 'பிறந்த திதி', 'ml': 'ജന്മതിഥി', 'hi': 'जन्म तिथि', 'gu': 'જન્મ તિથિ'}.get(L.code) %}
+{% block title %}{% if L.code == 'en' %}Hindu birthday {{ year }}: find your birth tithi (janma tithi){% else %}{{ own }}: your birth tithi and Hindu birthday {{ year }}{% endif %} | {{ site }}{% endblock %}
+{% block desc %}Enter your birth date, time and place to find your birth tithi (janma tithi) and the day your Hindu birthday falls in {{ year }} in the city where you live now. Free, and nothing is saved.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}/kundli/kundli.css?v={{ kc_v }}">{% endblock %}
+{% block body %}
+<div class="page-head">
+  <h1>Find your Hindu birthday{% if own %} <span class="te" lang="{{ L.code }}">{{ own }}</span>{% endif %}</h1>
+  <p class="lead">By the Hindu calendar you were born on a tithi, a day of the Moon. It returns once a year, on a different English date each time. Find yours, and the next day it falls where you live.</p>
+</div>
+<form class="kc-form bd-form" id="kc-form" novalidate autocomplete="off">
+    <fieldset>
+      <legend>Date of birth</legend>
+      <div class="kc-date">
+        <label><span>Day</span><input id="kc-d" type="text" inputmode="numeric" maxlength="2" placeholder="14"></label>
+        <label><span>Month</span><select id="kc-m"><option value="">Month</option>{% for m in ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}<option value="{{ loop.index }}">{{ m }}</option>{% endfor %}</select></label>
+        <label><span>Year</span><input id="kc-y" type="text" inputmode="numeric" maxlength="4" placeholder="1988" aria-describedby="kc-e-date"></label>
+      </div>
+      <p class="kc-err" id="kc-e-date" role="alert"></p>
+    </fieldset>
+    <div>
+      <label for="kc-t">Time of birth, on the clock at the birthplace</label>
+      <input id="kc-t" type="time" aria-describedby="kc-e-time">
+      <p class="kc-err" id="kc-e-time" role="alert"></p>
+      <label class="kc-tick"><input id="kc-unknown" type="checkbox"> I don’t know the time</label>
+    </div>
+    <div class="kc-where">
+      <label for="kc-place">Place of birth</label>
+      <input id="kc-place" type="text" role="combobox" aria-expanded="false" aria-controls="kc-options" aria-autocomplete="list" aria-describedby="kc-e-place" placeholder="City or town" autocapitalize="words" spellcheck="false">
+      <ul id="kc-options" role="listbox" aria-label="Places" hidden></ul>
+      <p class="kc-err" id="kc-e-place" role="alert"></p>
+    </div>
+    <button class="btn btn--primary" type="submit">Find my birthday</button>
+    <p class="sub">Your birth details stay on this device. Nothing is sent or saved.</p>
+</form>
+<div class="bd-result" id="bd-result" aria-live="polite" hidden></div>
+<noscript><p class="sheet">Your tithi is worked out in your browser, so this page needs JavaScript.</p></noscript>
+{{ ad('leader', 'hindu-birthday-mid') }}
+<section class="section prose">
+  <h2>How to celebrate it</h2>
+  <p>Families do this in their own way, and none of it needs a priest or a temple nearby. Common parts are:</p>
+  <ul>
+    <li>an oil bath and new clothes in the morning</li>
+    <li>lighting a lamp and praying to the family deity, and to Markandeya for a long life</li>
+    <li>aarti for the birthday person, and the blessings of elders, by video call if they are far away</li>
+    <li>a sweet such as payasam or kheer, and giving food or money to someone who needs it</li>
+  </ul>
+  <p>With children, some families light a lamp instead of blowing out candles. If the day falls midweek, you can pray that morning and have the party at the weekend.</p>
+  <p>For a temple archana or puja you’ll be asked for your name, birth star and gotra. {% if L.code in ('en', 'ml', 'ta') %}Your star is shown with your result.{% else %}Your <a href="{{ base }}/birth-chart.html">birth chart</a> shows the star.{% endif %}</p>
+
+  <h2>How the date is chosen</h2>
+  <ul>
+    <li><strong>Your birth tithi</strong> is the one running at the moment you were born. A tithi lasts 19 to 26 hours and can change at any hour, so the birth time matters.</li>
+    <li><strong>Your birthday</strong> is the day with that tithi at sunrise, in the same lunar month. We use sunrise in the city where you live now, so it can differ from the date in India.</li>
+    <li><strong>Two sunrises:</strong> a long tithi can cover two. We give the first day and show the second. Some families choose the one that also has the birth star.</li>
+    <li><strong>No sunrise:</strong> a short tithi can begin after one sunrise and end before the next. Then we give the day it begins.</li>
+    <li><strong>Extra month:</strong> if you were born in an Adhika month, the birthday is kept in the regular month of the same name.</li>
+  </ul>
+  <p>Traditions differ, so if your elders or priest give another day, keep theirs. This page is for birthdays. The yearly shraddha for someone who has died follows other rules, so ask your priest for that date.</p>
+
+  <h2>Tithi or birth star?</h2>
+  <p>Telugu, Kannada, Marathi, Gujarati and Hindi-speaking families more often keep the tithi. Malayali and Tamil families usually keep the day the birth star returns: <a href="{{ base if L.code in ('ml', 'ta') else root }}/star-birthday.html">find a star birthday</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Choosing the day: <a href="https://panchangguru.com/calculators/janma-tithi" rel="noopener">Panchang Guru</a>, <a href="https://www.onlinejyotish.com/articles/hindu-traditional-birthday-celebration.php" rel="noopener">Online Jyotish</a></li>
+    <li>Celebrating with children: <a href="https://hinduparenting.substack.com/p/celebrating-indic-birthdays-janmatithis" rel="noopener">Hindu Parenting</a></li>
+    <li>How we checked the dates: <a href="{{ root }}/methodology.html#hindu-birthday">our method</a></li>
+  </ul>
+</section>
+<div class="gap-md no-print">{{ share('Find your birth tithi and your Hindu birthday in ' ~ year ~ ' for your city', canonical, 'hindu-birthday') }}</div>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script type="application/json" id="bd-data">{{ bd|tojson }}</script>
+<script type="module" src="{{ root }}/birthday/main.js?v={{ bd_v }}"></script>
+{% endblock %}

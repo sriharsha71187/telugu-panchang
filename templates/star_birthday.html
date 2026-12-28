@@ -14,7 +14,7 @@
 <form class="priest-filter sb-form" onsubmit="return false">
   <label>Birth star <select id="sb-star"><option value="">Choose your star</option>{% for n in stars %}<option value="{{ loop.index0 }}">{% if own_en %}{{ own_en[loop.index0] }} · {{ L.nakshatra[loop.index0] }}{% else %}{{ n }}{% endif %}</option>{% endfor %}</select></label>
   <label>{{ {'ml': 'Malayalam month of birth', 'ta': 'Tamil month of birth'}.get(L.code, 'Month of birth') }} <select id="sb-month"><option value="">Choose the month</option>{% for k in order %}<option value="{{ k }}">{% if L.code == 'en' %}{{ months_ml[k] }} / {{ months_ta[k] }}{% else %}{{ L.month_en[k] }} · {{ L.month[k] }}{% endif %}, {{ when[k] }}</option>{% endfor %}</select></label>
-  <p class="sub">Don’t know your star? <a href="{{ base }}/birth-chart.html" data-ev="index_click" data-kind="chart-from-star">Make your birth chart</a> and it will bring you back here. Nothing you choose is sent or saved.</p>
+  <p class="sub">Don’t know your star? <a href="{{ base }}/hindu-birthday.html" data-ev="index_click" data-kind="tithi-from-star">Find it from your birth date, time and place</a>. Nothing you choose is sent or saved.</p>
 </form>
 <section class="sheet sb-result" id="sb-result" aria-live="polite" hidden></section>
 <p class="sheet" id="sb-help" hidden>Now choose your city at the top of the page.</p>
@@ -39,7 +39,7 @@
   <div class="sheet sheet--inset"><table><thead><tr><th>Born</th>{% if L.code != 'ta' %}<th>Malayalam</th>{% endif %}{% if L.code != 'ml' %}<th>Tamil</th>{% endif %}</tr></thead><tbody>
   {% for k in order %}<tr><td>M{{ when[k][1:] }}</td>{% if L.code != 'ta' %}<td>{{ months_ml[k] }}</td>{% endif %}{% if L.code != 'ml' %}<td>{{ months_ta[k] }}</td>{% endif %}</tr>{% endfor %}
   </tbody></table></div>
-  <p>Telugu, Kannada, Marathi, Gujarati and Hindi-speaking families more often keep the lunar birthday: the same tithi in the same lunar month. This page doesn’t work that out yet.</p>
+  <p>Telugu, Kannada, Marathi, Gujarati and Hindi-speaking families more often keep the lunar birthday: the same tithi in the same lunar month. <a href="{{ base }}/hindu-birthday.html">Find a birthday by tithi</a>.</p>
 
   <h2>Sources</h2>
   <ul>

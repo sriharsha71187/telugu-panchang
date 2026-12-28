@@ -50,6 +50,10 @@ export function lagnaAt(date, lat, lon) {
   const t = MakeTime(date);
   return mod(ascendant(t, lat, lon) - ayanamsa(t), 360);
 }
+export function sunAt(date) {
+  const t = MakeTime(date);
+  return mod(place("sun", t).lon - ayanamsa(t), 360);
+}
 export function moonAt(date) {
   const t = MakeTime(date);
   return mod(place("moon", t).lon - ayanamsa(t), 360);

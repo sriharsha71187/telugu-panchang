@@ -1,0 +1,111 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% block byline %}Dates and times are calculated by this site’s own engine for each city. <a href="{{ root }}/methodology.html">How we calculate</a>. Customs vary by region and family, so your elders’ way comes first. Sources are at the end.{% endblock %}
+{% block lead %}In Gujarat the whole family spends Uttarayan on the roof with kites, undhiyu and jalebi. Abroad there may be no roof, no wind and a foot of snow. You can still keep the parts that matter: thank the Sun, give something away, eat together and get a kite up. {{ f.uttarayan.answer }}{% endblock %}
+{% block article %}
+{% set first = f.uttarayan.cities[cities[0].slug] %}
+<h2>Your city’s dates and times</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th data-cell="0">{{ first[0] }}</th><th class="num">{{ year }}</th></tr></thead><tbody>
+<tr><td><strong>Uttarayan</strong></td><td class="num"><strong data-cell="2">{{ first[2] }}</strong></td></tr>
+<tr><td>Vasi Uttarayan</td><td class="num" data-cell="3">{{ first[3] }}</td></tr>
+<tr><td>The Sun enters Makara</td><td class="num" data-cell="4">{{ first[4] }}</td></tr>
+<tr><td>Sunrise on Uttarayan</td><td class="num" data-cell="5">{{ first[5] }}</td></tr>
+<tr><td>Sunset on Uttarayan</td><td class="num" data-cell="6">{{ first[6] }}</td></tr>
+<tr><td>Kite weekend</td><td class="num" data-cell="7">{{ first[7] }}</td></tr>
+</tbody></table>
+</div>
+<p>Wrong city? Change it at the top of the page. <a href="{{ base }}/festivals/uttarayan-{{ year }}.html">See the date in all {{ cities|length }} cities</a>.</p>
+<p>Uttarayan is the day the Sun enters Makara (Capricorn). If it enters after sunset where you live, we give the next day. In Ahmedabad it enters at {{ f.uttarayan.india_time }}, so the panchang date there is {{ f.uttarayan.india|long }}. Some holiday lists in India give January 14 all the same. If your family or samaj has picked a day, go with them.</p>
+
+<h2>What the day means</h2>
+<ul>
+<li><strong>The Sun turns north.</strong> <span lang="gu">ઉત્તરાયણ</span> means the northward journey. North is held to be a sacred direction, so the half-year that begins now is thought a good one. In the Mahabharata, Bhishma waits for Uttarayan before he leaves his body.</li>
+<li><strong>Daan, giving.</strong> People give grain, food, clothes or money, to a temple or to someone who needs it. Giving on this day is believed to carry special merit.</li>
+<li><strong>Til and gol.</strong> Sesame and jaggery sweets are shared as a wish for good luck.</li>
+<li><strong>Vasi Uttarayan</strong> <span lang="gu">વાસી ઉત્તરાયણ</span> is the day after, for leftovers and more kites.</li>
+</ul>
+
+<h2>Keeping the day itself, even on a workday</h2>
+<ol>
+<li><strong>In the morning,</strong> bathe, light a diva and thank the Sun at a window or a door where the light comes in. A few words of your own are enough.</li>
+<li><strong>Give something.</strong> Set out rice, dal or tins for a food bank and let each child add one thing.</li>
+<li><strong>In the evening,</strong> eat til laddu or chikki, and undhiyu if you have the time. Call the family in Gujarat and ask to see their sky.</li>
+<li><strong>At the weekend,</strong> fly the kites with friends. In the USA the Monday after is Martin Luther King Jr. Day, and many community kite days are held around then, so ask your Gujarati samaj or temple.</li>
+</ol>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Flying kites in a cold January</h2>
+<ul>
+<li><strong>Pick the place first.</strong> You need an open park or beach without trees, roads or power lines. Some parks need a permit for groups.</li>
+<li><strong>Buy the kite early.</strong> Indian grocers in large Gujarati areas sometimes have patang and firki in January. Any light diamond kite from a toy shop works too.</li>
+<li><strong>Too cold, or no wind?</strong> Very light kites made for indoors need no wind. You walk slowly backwards and the kite follows, so a school gym or a community hall is enough.</li>
+<li><strong>With small children,</strong> make paper kites at the table. Tie on a short string and hang them across the room.</li>
+<li><strong>Snow already here?</strong> Some groups hold their kite day in spring or summer. One near Toronto flew in June.</li>
+</ul>
+
+<h2>Safe string, safe birds</h2>
+<ul>
+<li><strong>Use plain cotton string.</strong> Manja, the string coated with glass, cuts fingers, necks and wings. India’s National Green Tribunal banned nylon and other synthetic kite string in 2017, and the Gujarat High Court has held that all glass-coated string is banned there, cotton too.</li>
+<li><strong>Stay far from power lines.</strong> If the wind takes the kite towards one, let go of the string. Never try to get a kite back from a line. Call the power company.</li>
+<li><strong>Stay well away from airports.</strong> In the UK a kite may not go above 60 metres without permission.</li>
+<li><strong>Take the string home.</strong> Loose string traps birds. In Gujarat, people are asked not to fly before 9 AM or after 5 PM, when birds are on the move.</li>
+</ul>
+
+<h2>What to shout</h2>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>Word</th><th>What it means</th></tr></thead><tbody>
+<tr><td><strong>Kai po che!</strong> <span lang="gu">કાઈપો છે!</span></td><td>“I’ve cut it!”, when another kite’s string is cut</td></tr>
+<tr><td><strong>Lapet!</strong> <span lang="gu">લપેટ!</span></td><td>Wind the string in, fast</td></tr>
+<tr><td><strong>Patang</strong> <span lang="gu">પતંગ</span></td><td>The kite</td></tr>
+<tr><td><strong>Firki</strong> <span lang="gu">ફીરકી</span></td><td>The reel, usually held by whoever isn’t flying</td></tr>
+</tbody></table>
+</div>
+<p>With cotton string nobody gets cut, so make it a contest for the highest kite or the longest flight.</p>
+
+<h2>Undhiyu in one pot, for six</h2>
+<p>In Gujarat undhiyu cooks slowly in clay pots buried under a fire. This version uses what most shops sell in January.</p>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>What</th><th>How much</th></tr></thead><tbody>
+<tr><td>Potato, sweet potato and parsnip, in chunks</td><td>1 of each, medium to large</td></tr>
+<tr><td>Small aubergines (eggplants), slit</td><td>4</td></tr>
+<tr><td>Frozen tuvar lilva, broad beans or peas</td><td>2 handfuls</td></tr>
+<tr><td>Fresh coriander, chopped</td><td>40 g, a large handful</td></tr>
+<tr><td>Coconut, grated, fresh or frozen</td><td>70 g</td></tr>
+<tr><td>Ginger, garlic, green chilli</td><td>20 g, 2 cloves, 1 or 2</td></tr>
+<tr><td>Ground coriander, ground cumin, ajwain</td><td>2 tsp, 1¼ tsp, ¾ tsp</td></tr>
+<tr><td>Lemon juice, sugar, salt</td><td>4 tsp, 3 tsp, 1½ tsp</td></tr>
+<tr><td>Ground roasted peanuts</td><td>3 tsp</td></tr>
+<tr><td>Oil, mustard seeds, hing</td><td>5 tbsp, 1 tsp, a pinch</td></tr>
+</tbody></table>
+</div>
+<ol>
+<li>Blend the ginger, garlic, chilli and lemon juice. Pulse in the coriander, then stir in the coconut, peanuts, ground spices, ajwain, sugar and salt.</li>
+<li>Heat the oil in a wide, heavy pot. Add the hing and mustard seeds. When they pop, add the paste.</li>
+<li>Turn the vegetables in the paste for a few minutes, but keep the beans or peas back. Add 200 ml of water, cover, and cook on low for 20 to 25 minutes. Shake the pot instead of stirring.</li>
+<li>Add the beans or peas for the last 3 minutes. Serve with puri and jalebi.</li>
+</ol>
+<p>If your Indian grocer has frozen surti papdi, purple yam or ready-made methi muthiya, add them with the vegetables. Leave out the garlic if your family doesn’t eat it.</p>
+
+<h2>Til laddu, about ten</h2>
+<ol>
+<li>Dry roast 50 g of white sesame seeds on low heat for 2 or 3 minutes, until they pop. Roast and crush ¼ cup of peanuts, and lightly toast ¼ cup of desiccated coconut. Mix them with a pinch of cardamom.</li>
+<li>Melt 100 g of jaggery in 3 tablespoons of water. Simmer until a drop in cold water makes a soft ball.</li>
+<li>Take it off the heat, stir everything in quickly, and roll into balls with oiled hands while it is warm. Adults should do this part, because the syrup burns.</li>
+</ol>
+
+<h2>Sharing it at school or work</h2>
+<p>One sentence does it: “We thank the Sun as it starts its journey north, and in Gujarat whole families go up on the roof to fly kites.” Bring paper kites to decorate. Ask about allergies before you bring food, because undhiyu, chikki and laddu contain peanuts or sesame.</p>
+<p>Tamil families keep the same turn of the Sun as <a href="{{ root }}/guides/pongal-{{ year }}-abroad.html">Pongal</a>, and Telugu families as <a href="{{ root }}/guides/sankranti-{{ year }}.html">Sankranti</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Meaning and giving: <a href="https://www.baps.org/cultureandheritage/Traditions/AnnualCelebrationsandFestivals/Uttarayan.aspx" rel="noopener">BAPS Swaminarayan Sanstha</a>; <a href="https://www.jkyog.org/blog/bhisma-ashtami-2026-why-the-grandsire-waited-for-uttarayan-to-leave-his-body" rel="noopener">JKYog, on Bhishma</a></li>
+<li>Customs, string rules and birds: <a href="https://hindutone.com/festivals/uttarayan-gujarat/" rel="noopener">HinduTone</a>; <a href="https://thebetterindia.com/culture/makar-sankranti-cotton-vs-chinese-manjha-10992737/amp" rel="noopener">The Better India</a></li>
+<li>In America and Canada: <a href="https://indiapulse.sulekha.com/culture/kai-po-che-celebrating-uttarayan-gujarat-s-kite-festival-in-america_post_28311" rel="noopener">Sulekha</a>; <a href="https://www.todocanada.ca/city/toronto/event/uttarayan-kite-flying-event/" rel="noopener">To Do Canada</a></li>
+<li>Kite safety: <a href="https://energized.edison.com/stories/fly-kites-far-away-from-power-lines" rel="noopener">Southern California Edison</a>; <a href="https://www.caa.co.uk/general-aviation/ga-airspace/airspace-notification-of-kites/" rel="noopener">UK Civil Aviation Authority</a></li>
+<li>Indoor kites: <a href="https://en.wikipedia.org/wiki/Indoor_kite" rel="noopener">Wikipedia</a></li>
+<li>Recipe amounts: <a href="https://www.sbs.com.au/food/recipes/gujarati-undhiyo" rel="noopener">SBS Food</a> for undhiyu, <a href="https://www.vegrecipesofindia.com/til-ladoo-recipe-sesame-seeds-laddu/" rel="noopener">Dassana’s Veg Recipes</a> for the laddu</li>
+</ul>
+<script src="{{ root }}/app.js?v={{ v }}"></script>
+<script>PANCHANG.cityCells({{ f.uttarayan.cities|tojson }});</script>
+{% endblock %}
