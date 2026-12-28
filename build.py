@@ -28,11 +28,12 @@ from engine.daily import day_periods, lagna_rows, timings
 from engine.festivals import all_events, solar_months
 from engine.lang import LANGS, client_labels, localize_day, masam
 from engine.muhurta import config as mu_config, periods, sun_epochs
-from engine.panchang import NAK_EN, compute_day, samvatsara_for, tithi_label
+from engine.panchang import MONTH_EN, NAK_EN, TITHI_EN, compute_day, samvatsara_for, tithi_label
 from engine import ceremonies as cer
 from engine import insights as ins
 from engine import kundli
 from engine import stardays as sd
+from engine import tithidays as td
 from engine import priests as pr
 from engine import temples as tp
 from engine import weekends as wkd
@@ -332,9 +333,28 @@ def main() -> None:
              own_en={"ml": sd.ML_EN, "ta": sd.TA_EN}.get(code),
              city_rows={c.slug: [c.name, c.tz] for c in CITIES})
 
+    # birthdays by tithi, in every language: the visitor's browser works out the birth tithi (kundli/src/birthday.js)
+    lunar = td.tithis(ref_days["kochi"][0]["_jd"]["sr"] - 3, ref_days["kochi"][-1]["_jd"]["sr_next"])
+    for c in CITIES:
+        write(f"{c.slug}/tithi-days.json", json.dumps(
+            dict(start=START.isoformat(), days=td.tithi_dates(city_days[c.slug], lunar)), separators=(",", ":")))
+    bd_v = hashlib.sha1((ROOT / "static" / "birthday" / "main.js").read_bytes()).hexdigest()[:8]
+    for L in LANGS.values():
+        ref = REF_CITIES[L["ref_city"]]
+        page(L, "hindu-birthday.html", "hindu_birthday.html", kc_v=kundli_v, bd_v=bd_v, bd=dict(
+            code=L["code"], root=BASE_PATH, places=f"{BASE_PATH}/kundli/places.json?v={kundli_v}", year=YEAR,
+            url=f"{BASE_URL}{BASE_PATH}{L['prefix']}/hindu-birthday.html", india=ref.name,
+            indiaDays=td.tithi_dates(ref_days[L["ref_city"]], lunar), purnimanta=bool(L.get("purnimanta")),
+            months=L["month"] if L["calendar"] == "lunar" and L["code"] != "en" else None, monthsEn=MONTH_EN,
+            tithi=L["tithi"], tithiEn=TITHI_EN, purnima=L["purnima"], amavasya=L["amavasya"], pk=L["pk"], adhika=L["adhika"],
+            stars=[sd.star_name(n) for n in range(27)] if L["code"] == "en" else
+                  [f"{own} ({n})" for own, n in zip(L["nakshatra"], {"ml": sd.ML_EN, "ta": sd.TA_EN}.get(L["code"], NAK_EN))],
+            starCals={"en": ["ml", "ta"], "ml": ["ml"], "ta": ["ta"]}.get(L["code"], []),
+            cities={c.slug: [c.name, c.tz] for c in CITIES}))
+
     # shared pages, written once at the root. A guide opens in the calendar it is about: Telugu unless guides.py says otherwise.
     EN = LANGS["en"]
-    facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"]), te_facts["guides"]
+    facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"], uttarayan=te_facts["uttarayan"]), te_facts["guides"]
     for gd in guides:
         page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
     page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
@@ -403,6 +423,7 @@ def main() -> None:
     shutil.copy(ROOT / "static" / "star-birthday.js", OUT / "star-birthday.js")
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
     shutil.copytree(ROOT / "static" / "kundli", OUT / "kundli")
+    shutil.copytree(ROOT / "static" / "birthday", OUT / "birthday")
     shutil.copy(ROOT / "static" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
     shutil.copy(ROOT / "static" / "widget.js", OUT / "widget.js")
@@ -673,6 +694,20 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
             dallas_day={d["date"]: d for d in city_days["dallas-tx"]},
         )
         te_facts.update(facts=facts, guides=guides)
+    if L["code"] == "gu":  # for templates/guides/uttarayan.html: each city's two days and the times on Uttarayan
+        on = {slug: {c.slug: e for c, e in by_festival[slug]} for slug, *_ in L["sankranti"]}
+        ref_uttarayan = next(e for e in ref_events if e["slug"] == "uttarayan" and e["date"].startswith(str(YEAR)))
+        clock = lambda e: e["note"].replace("Sun enters Makara at ", "")
+        cells = {}
+        for c in CITIES:
+            e = on["uttarayan"][c.slug]
+            day = next(d for d in city_days[c.slug] if d["date"] == e["date"])
+            first = date.fromisoformat(e["date"])
+            saturday = first + timedelta((5 - first.weekday()) % 7)
+            cells[c.slug] = [c.name, c.tz, pretty(first), pretty(date.fromisoformat(on["vasi-uttarayan"][c.slug]["date"])),
+                             clock(e), day["sunrise"], day["sunset"], f"{saturday:%b} {saturday.day} and {(saturday + timedelta(1)).day}"]
+        te_facts["uttarayan"] = dict(cities=cells, india=ref_uttarayan["date"], india_time=clock(ref_uttarayan),
+                                     answer=next(fp["answer"] for fp in fest_pages if fp["slug"] == "uttarayan"))
     if L["code"] == "ta":  # for templates/guides/pongal.html: each city's four days and the times on Thai Pongal
         on = {slug: {c.slug: e for c, e in by_festival[slug]} for slug, *_ in L["sankranti"]}
         ref_pongal = next(e for e in ref_events if e["slug"] == "thai-pongal" and e["date"].startswith(str(YEAR)))
