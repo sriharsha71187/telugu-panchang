@@ -72,6 +72,7 @@
       <h2 id="kc-h1">What a priest will ask for</h2>
       <dl class="kc-facts" id="kc-facts"></dl>
       <ul class="kc-warn" id="kc-warn" hidden></ul>
+      <p id="kc-deity" class="kc-deity" hidden><span></span><a href="#kc-stars-h">See all 27 stars</a></p>
       <p class="sub">They will also ask for your gotra, which comes from your family. <span id="kc-used"></span></p>
       <div class="share no-print">
         <a class="btn btn--wa" id="kc-wa" href="https://wa.me/" target="_blank" rel="noopener" data-ev="share_whatsapp" data-kind="birth-chart">{{ wa_icon() }}<span>Send on WhatsApp</span></a>
@@ -132,6 +133,17 @@
     </ol>
     <p class="sub">Shortened from chapter 11 of the <a href="https://archive.org/details/ParasharaHoraSastra">Brihat Parashara Hora Shastra</a>, which lists more for each. Traditions differ, so ask your family’s priest or astrologer what a house means in your chart.</p>
   </div>
+</section>
+
+<section class="section no-print" aria-labelledby="kc-stars-h">
+  <div class="kc-sheet kc-houses">
+    <h2 id="kc-stars-h">The 27 birth stars and their deities</h2>
+    <ol id="kc-stars">
+{% for s in stars %}      <li><b>{% if s.native %}<span lang="{{ L.code }}">{{ s.native }}</span> {% endif %}{{ s.name }}</b><span>{{ s.deity[0]|upper }}{{ s.deity[1:] }}<small>{{ s.what }}</small></span></li>
+{% endfor %}    </ol>
+    <p class="sub">From the <a href="https://archive.org/details/ParasharaHoraSastra">Brihat Parashara Hora Shastra</a>, which lists the deities of the 27 stars. The older <a href="https://vedicmarga.com/nakshatra-deities/">Nakshatra Suktam</a> gives Aryaman to Purva Phalguni and Bhaga to Uttara Phalguni. A star’s deity is not the same as your family’s own deity (kula devata), and it says nothing about your character or future.</p>
+  </div>
+  <p class="kc-again"><a class="more" href="{{ base }}/navagraha.html" data-ev="index_click" data-kind="grahas-from-chart">The nine grahas, their days and grains</a></p>
 </section>
 
 <section class="section kc-two">

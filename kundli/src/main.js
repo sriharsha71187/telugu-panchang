@@ -275,6 +275,10 @@ function results() {
   $("kc-warn").replaceChildren(...warn.map((w) => el("li", "", w)));
   $("kc-warn").hidden = !warn.length;
   starBirthday(rows[0][1].includes(" or ") ? null : moon.nak);
+  const deity = rows[0][1].includes(" or ") ? null : K.deity[moon.nak];
+  $("kc-deity").hidden = !deity;
+  if (deity) $("kc-deity").firstElementChild.replaceChildren("The deity of ", el("b", "", starName(moon.nak)), " is ", el("b", "", deity[0]), `, ${deity[1]}. `);
+  document.querySelectorAll("#kc-stars li").forEach((li, i) => li.classList.toggle("is-on", !!deity && i === moon.nak));
   const o = Math.abs(at.offset), zone = `UTC${at.offset < 0 ? "−" : "+"}${Math.floor(o / 60)}:${String(Math.floor(o % 60)).padStart(2, "0")}`;
   $("kc-used").textContent = `Worked out for ${p.name}, ${p.where}. Clocks there were at ${zone}${b.known ? "" : "; planets are shown for noon"}.`;
   now.text = [`Birth details${b.known ? "" : " (birth time not known)"}: ${day(b)}${b.known ? ", " + clock(b) : ""}, ${p.name}, ${p.where}`, ...rows.filter(([, v]) => v !== "Needs the birth time").map(([k, v]) => `${k}: ${v}`)].join("\n");

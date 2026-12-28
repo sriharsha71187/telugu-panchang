@@ -38,6 +38,20 @@ PAGE = {
     "gu": ("Janma Kundli", "જન્મ કુંડળી", "north"),
 }
 
+# the deity of each birth star: Brihat Parashara Hora Shastra, on the Saptavimshamsha (verses 24-26)
+STAR_DEITY = [
+    ("the Ashvini Kumaras", "twin physicians of the gods"), ("Yama", "lord of dharma and of the departed"), ("Agni", "god of fire"),
+    ("Brahma (Prajapati)", "the creator"), ("Soma (Chandra)", "the Moon"), ("Rudra", "a form of Shiva"), ("Aditi", "mother of the gods"),
+    ("Brihaspati", "teacher of the gods"), ("the Nagas", "the serpents"), ("the Pitris", "the ancestors"), ("Bhaga", "an Aditya, giver of good fortune"),
+    ("Aryaman", "an Aditya, of marriage and kinship"), ("Savitr (Surya)", "the Sun who stirs the world to life"),
+    ("Tvashtr (Vishvakarma)", "craftsman of the gods"), ("Vayu", "the wind"), ("Indra and Agni", "the king of the gods and fire, together"),
+    ("Mitra", "an Aditya, of friendship"), ("Indra", "king of the gods"), ("Nirriti", "goddess of endings"), ("Apas", "the waters"),
+    ("the Vishvedevas", "all the gods together"), ("Vishnu", "the preserver"), ("the eight Vasus", "gods of the elements"),
+    ("Varuna", "lord of the waters"), ("Aja Ekapada", "a form of Rudra"), ("Ahirbudhnya", "the serpent of the deep"),
+    ("Pushan", "an Aditya, guardian of travellers and herds"),
+]
+assert len(STAR_DEITY) == len(NAK_EN)
+
 
 def context(L: dict, cities, base: str, url: str, version: str) -> dict:
     code = L["code"]
@@ -50,4 +64,6 @@ def context(L: dict, cities, base: str, url: str, version: str) -> dict:
         signs=L["rashi"], signsEn=SIGNS, signsWest=SIGNS_WESTERN, naks=L["nakshatra"], naksEn=NAK_EN,
         tithi=L["tithi"], purnima=L["purnima"], amavasya=L["amavasya"], vara=L["vara"], pk=L["pk"],
         cities=[[c.slug, c.name, c.lat, c.lon, c.tz] for c in cities])
-    return dict(kc=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), kc_name=name, kc_native=native, kc_v=version)
+    data["deity"] = [list(d) for d in STAR_DEITY]
+    return dict(stars=[dict(name=n, native="" if code == "en" else L["nakshatra"][i], deity=d, what=w) for i, (n, (d, w)) in enumerate(zip(NAK_EN, STAR_DEITY))],
+                kc=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), kc_name=name, kc_native=native, kc_v=version)

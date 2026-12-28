@@ -80,6 +80,11 @@
 .kc-houses { margin-top: var(--space-xl); }
 .kc-houses ol { list-style: none; padding: 0; margin: var(--space-sm) 0; display: grid; gap: 0 var(--space-xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .kc-houses li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-block: var(--space-2xs); border-bottom: 1px solid var(--rule); }
+.kc-deity { margin-top: var(--space-md); }
+#kc-stars { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+#kc-stars li { grid-template-columns: 2fr 3fr; gap: var(--space-sm); }
+#kc-stars small { display: block; color: var(--muted); font-size: var(--text-xs); }
+#kc-stars .is-on { background: #f4c247; box-shadow: 0 0 0 6px #f4c247; }
 .kc-again { margin-top: var(--space-lg); }
 .kc-again .btn[hidden] { display: none; }
 
