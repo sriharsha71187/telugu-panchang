@@ -5,7 +5,7 @@
   {% for kind, e, label in [('festival', x.fest, 'Next festival'), ('ekadashi', x.ek, 'Next Ekadashi')] if e and not (home and kind == 'festival') %}
   <a class="ahead ahead--{{ kind }}" href="{{ e.href }}" data-ev="countdown_click" data-kind="{{ kind }}">
     <span class="ahead-n">{{ when(e.days) }}</span>
-    <span class="ahead-t"><small>{{ "After " ~ e.en if e.over else label }}</small>{% if kind == 'festival' %}<b lang="{{ L.code }}">{{ e.te }}</b><span>{% if e.en != e.te %}{{ e.en }}, {% endif %}{{ e.date|pretty }}</span>{% elif e.over %}<b>Break the fast</b><span>{{ e.pa[0]|solid }} to {{ e.pa[1]|solid }}{% if e.pa[2] %}. If you can’t wait, from {{ e.pa[2]|solid }}{% endif %}</span>{% else %}<b>{{ e.en }}</b><span>{{ e.date|pretty }}{% if e.pa %}<br>Break the fast next day, {{ e.pa[0]|solid }} to {{ e.pa[1]|solid }}{% endif %}</span>{% endif %}</span>
+    <span class="ahead-t"><small>{{ "After " ~ e.en if e.over else label }}</small>{% if kind == 'festival' %}<b lang="{{ L.code }}">{{ e.te }}</b><span>{% if e.en != e.te %}{{ e.en }}, {% endif %}{{ e.date|pretty }}</span>{% elif e.over %}<b>Break the fast</b><span>{{ e.pa[0]|solid }} to {{ e.pa[1]|solid }}{% if e.pa[2] %}. If you can’t wait, from {{ e.pa[2]|solid }}{% elif e.pa[3] %}. If you miss it, after {{ e.pa[3]|solid }}{% endif %}</span>{% else %}<b>{{ e.en }}</b><span>{{ e.date|pretty }}{% if e.pa %}<br>Break the fast next day, {{ e.pa[0]|solid }} to {{ e.pa[1]|solid }}{% if e.pa[3] %}, or after {{ e.pa[3]|solid }}{% endif %}{% endif %}</span>{% endif %}</span>
   </a>
   {% endfor %}
 </div>

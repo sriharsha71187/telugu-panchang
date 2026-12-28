@@ -152,6 +152,11 @@
 <section class="section no-print" aria-labelledby="kc-stars-h">
   <div class="kc-sheet kc-houses">
     <h2 id="kc-stars-h">The 27 birth stars and their deities</h2>
+    <p>The Moon stays about a day with each star. The one it was with when you were born is your birth star (janma nakshatra). Tap a lamp to meet its deity.</p>
+    <div class="kc-lamp-stage">
+      <div class="kc-lamps" id="kc-lamps" role="group" aria-label="The 27 birth stars"><div id="kc-lamp-say" aria-live="polite"></div></div>
+      <button type="button" class="kc-shape-back" id="kc-lamp-back" hidden>Back</button>
+    </div>
     <ol id="kc-stars">
 {% for s in stars %}      <li><b>{% if s.native %}<span lang="{{ L.code }}">{{ s.native }}</span> {% endif %}{{ s.name }}</b><span>{{ s.deity[0]|upper }}{{ s.deity[1:] }}<small>{{ s.what }}</small></span></li>
 {% endfor %}    </ol>
