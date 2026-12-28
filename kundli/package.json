@@ -5,7 +5,8 @@
   "description": "Source of static/kundli/*.js, the birth chart page. Run `npm install && npm run build` after a change and commit the result; the site build itself needs no Node.",
   "scripts": {
     "build": "rm -f ../static/kundli/*.js && esbuild src/main.js --bundle --splitting --minify --format=esm --target=es2020 --legal-comments=eof --outdir=../static/kundli --chunk-names=[name]-[hash]",
-    "test": "node test/check.mjs"
+    "build:birthday": "esbuild src/birthday.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../static/birthday/main.js",
+    "test": "node test/check.mjs && node test/birthday.mjs"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19",

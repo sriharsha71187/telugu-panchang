@@ -31,6 +31,7 @@
         <li data-has-temples{% if not tw %} hidden{% endif %}><a href="{{ root }}/{{ week_city.slug }}/temples.html" data-city-page="temples.html" data-shared data-ev="index_click" data-kind="temples"><b>Temples and events</b><span>Addresses, websites and what is on</span></a></li>
         {% if priests_on %}<li><a href="{{ root }}/priests.html" data-ev="index_click" data-kind="priests"><b>Priests</b><span>Find or list one, near you or online</span></a></li>
         {% endif %}<li><a href="{{ base }}/birth-chart.html" data-ev="index_click" data-kind="birth-chart"><b>Birth chart</b><span>Nakshatra, rasi and lagna, in 3D</span></a></li>
+        <li><a href="{{ base }}/hindu-birthday.html" data-ev="index_click" data-kind="hindu-birthday"><b>Hindu birthday</b><span>Your birth tithi, and the day it returns this year</span></a></li>
         {% if L.code in ('en', 'ml', 'ta') %}<li><a href="{{ base }}/star-birthday.html" data-ev="index_click" data-kind="star-birthday"><b>Star birthday</b><span>Your nakshatra birthday this year, where you live</span></a></li>
         {% endif %}{{ row('#remind', 'Reminders', 'Ekadashi and festivals in your phone’s calendar') }}
         <li><a href="{{ root }}/guides/" data-ev="index_click" data-kind="guides"><b>Guides</b><span>Pongal at home, housewarming puja, why dates differ</span></a></li>

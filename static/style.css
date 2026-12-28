@@ -609,3 +609,10 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .sb-result .share { margin-top: var(--space-md); }
 .sb-form label { grid-template-columns: minmax(0, 1fr); max-width: 100%; }
 .sb-form select { width: 100%; }
+/* Hindu birthday (templates/hindu_birthday.html); the form's own styles are in static/kundli/kundli.css */
+.bd-form { max-width: 30rem; }
+.bd-result { display: grid; gap: var(--space-md); margin-top: var(--space-lg); scroll-margin-top: var(--space-lg); }
+.bd-result[hidden] { display: none; }
+.bd-tithi { font: 700 var(--text-lg)/1.35 var(--font-te); margin-top: var(--space-sm); }
+.bd-tithi small { display: block; font: 500 var(--text-sm)/1.4 var(--font-te); color: var(--ink-2); }
+.bd-next { font-weight: 700; margin-top: var(--space-sm); }
