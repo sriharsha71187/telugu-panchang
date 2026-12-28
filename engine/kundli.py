@@ -52,6 +52,19 @@ STAR_DEITY = [
 ]
 assert len(STAR_DEITY) == len(NAK_EN)
 
+# the Sankhya yogas (Nabhasa group), by the number of rasis the seven grahas from the Sun to Saturn stand in, from 1.
+# The share is of all moments from 1940 to 2026, taken every 6 hours with kundli/src/astro.js spread().
+SHAPES = [("Gola", "a ball", "a few days in 87 years"), ("Yuga", "a yoke or a pair", "about 1 in 400"), ("Shula", "a spear or trident", "about 1 in 18"), ("Kedara", "a field", "about 27 in 100"),
+          ("Pasha", "a looped cord", "about 43 in 100"), ("Dama", "a garland", "about 21 in 100"), ("Veena", "the instrument Saraswati plays", "about 1 in 43")]
+SHAPES_NATIVE = {
+    "te": ["గోళ", "యుగ", "శూల", "కేదార", "పాశ", "దామ", "వీణ"],
+    "kn": ["ಗೋಳ", "ಯುಗ", "ಶೂಲ", "ಕೇದಾರ", "ಪಾಶ", "ದಾಮ", "ವೀಣಾ"],
+    "ta": ["கோள", "யுக", "சூல", "கேதார", "பாச", "தாம", "வீணை"],
+    "ml": ["ഗോള", "യുഗ", "ശൂല", "കേദാര", "പാശ", "ദാമ", "വീണ"],
+    "hi": ["गोल", "युग", "शूल", "केदार", "पाश", "दाम", "वीणा"],
+    "gu": ["ગોલ", "યુગ", "શૂલ", "કેદાર", "પાશ", "દામ", "વીણા"],
+}
+
 
 def context(L: dict, cities, base: str, url: str, version: str) -> dict:
     code = L["code"]
@@ -64,6 +77,8 @@ def context(L: dict, cities, base: str, url: str, version: str) -> dict:
         signs=L["rashi"], signsEn=SIGNS, signsWest=SIGNS_WESTERN, naks=L["nakshatra"], naksEn=NAK_EN,
         tithi=L["tithi"], purnima=L["purnima"], amavasya=L["amavasya"], vara=L["vara"], pk=L["pk"],
         cities=[[c.slug, c.name, c.lat, c.lon, c.tz] for c in cities])
+    shapes = [(n, own, what, share) for (n, what, share), own in zip(SHAPES, SHAPES_NATIVE.get(code, [""] * 7))]
+    data["shapes"], data["shapeOf"] = shapes, IDS[:7]
     data["deity"] = [list(d) for d in STAR_DEITY]
-    return dict(stars=[dict(name=n, native="" if code == "en" else L["nakshatra"][i], deity=d, what=w) for i, (n, (d, w)) in enumerate(zip(NAK_EN, STAR_DEITY))],
+    return dict(shapes=shapes, stars=[dict(name=n, native="" if code == "en" else L["nakshatra"][i], deity=d, what=w) for i, (n, (d, w)) in enumerate(zip(NAK_EN, STAR_DEITY))],
                 kc=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), kc_name=name, kc_native=native, kc_v=version)
