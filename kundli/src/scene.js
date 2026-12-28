@@ -6,7 +6,7 @@
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry, DirectionalLight,
   DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
-  PlaneGeometry, Points, PointsMaterial, RingGeometry, Scene, ShadowMaterial, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader,
+  PlaneGeometry, Points, PointsMaterial, Quaternion, RingGeometry, Scene, ShadowMaterial, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader,
   TorusGeometry, Vector3, WebGLRenderer,
 } from "three";
 import { toSky } from "./astro.js";
@@ -16,12 +16,13 @@ const R = 1.75;             // radius of the zodiac belt
 const BELT = 4.5;             // half its width, in degrees
 const U = 10, V = 2;        // points along and across a piece of the belt
 const SIZE = { sun: 1.08, moon: 0.84, mars: 0.74, mercury: 0.64, jupiter: 1, venus: 0.8, saturn: 0.62, rahu: 0.74, ketu: 0.7 };
-const TABLE = "#1d5a39", PAPER = ["#fffcf3", "#f7efdc"], LAGNA = "#f6cdb6";
+const TABLE = "#1d5a39", PAPER = ["#fffcf3", "#f7efdc"], LAGNA = "#f6cdb6", COUNT = "#f4c247";
 const SKY = [[-16, "#191b36"], [-7, "#4d3f63"], [-1, "#d9824f"], [6, "#eeb878"], [14, "#8fc4dd"]]; // by the Sun's height in degrees
 
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
+const toward = (x, to, step) => (x < to ? Math.min(to, x + step) : Math.max(to, x - step * 4));
 
 function skyColor(alt) {
   let i = 0;
@@ -132,7 +133,8 @@ export function create(stage, opts) {
   ground.receiveShadow = true;
   const rim = new Mesh(new TorusGeometry(1.42, 0.012, 6, 96), new MeshLambertMaterial({ color: "#7d4a22" }));
   rim.rotation.x = Math.PI / 2;
-  land.add(ground, rim, temple());
+  const shrine = temple();
+  land.add(ground, rim, shrine);
   scene.add(land);
   const starGeo = new BufferGeometry(), starMat = new PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false });
   const starField = new Points(starGeo, starMat);
@@ -176,7 +178,7 @@ export function create(stage, opts) {
 
   const planets = Object.keys(SIZE).map((id) => {
     const g = planet(id, load);
-    Object.assign(g.userData, { from: new Vector3(), to: new Vector3(), r0: 0.1, r1: 0.1 });
+    Object.assign(g.userData, { from: new Vector3(), to: new Vector3(), hover: new Vector3(), r0: 0.1, r1: 0.1, size: 0.1 });
     scene.add(g);
     return g;
   });
@@ -195,11 +197,29 @@ export function create(stage, opts) {
   const compass = [["E", 1, 0], ["S", 0, 1], ["W", -1, 0], ["N", 0, -1]].map(([t, x, z]) => { const el = make("kc-c"); el.textContent = t; return { el, pos: new Vector3(x * 1.27, 0.02, z * 1.27), w: 14, h: 18 }; });
   const rising = { el: make("kc-l"), pos: new Vector3(), w: 0, h: 0 };
   const heart = make("kc-mid");
+  const caption = document.createElement("p");
+  caption.className = "kc-say";
+  caption.setAttribute("aria-hidden", "true"); // the words below the stage say the same
+  stage.append(caption);
 
   /* ---- state */
   let chart = null, text = null, mode = "sky", k0 = 0, k1 = 0, k = 0; // k: 0 in the sky view, 1 on the board
   let clock = 1, span = 1, then = null, wait = 0, layout = [], picked = [];
   const cam = { az: -1.2, el: 0.36, from: [-1.2, 0.36], to: [-1.2, 0.36] };
+  /* The lesson hides parts of the sky and brings them in one after another. Outside it everything is shown. */
+  let lesson = null, glide = null;
+  const shown = { belt: 1, grahas: 1, houses: 1, turn: 1, drop: 1 }; // how far each part has come in
+  const PACE = { belt: 5, grahas: 8, houses: 11, turn: 7, drop: 8 }; // seconds
+  const REWIND = 6; // hours the sky is turned back before the lagna is shown rising
+  let hours = 0, risen = null, lit = null; // sky time against the birth time, the sign rising then, the sign lit up
+  const spinSky = new Quaternion(), pole = new Vector3();
+  const wants = (part) => (!lesson || lesson[part] ? 1 : 0);
+  const here = (part, i, n) => clamp(shown[part] * n - i, 0, 1); // the i-th of n pieces
+  const at = (part, n) => (shown[part] > 0 && shown[part] < 1 ? Math.min(n - 1, Math.floor(shown[part] * n)) : null); // the piece now coming in
+  const arrived = () => !glide && !hours && shown.turn === 1 && shown.drop === 1 && shown.belt === wants("belt") && shown.grahas === wants("grahas") && shown.houses === 1 && low === (lesson?.east ? 1 : 0);
+  const houseOf = (sign) => (sign - chart.first + 12) % 12 + 1;
+  const paper = PAPER.map((c) => new Color(c)), lagnaPaper = new Color(LAGNA), countPaper = new Color(COUNT);
+  let low = 0; // 1 while the lesson looks east: the temple steps down and the rising sign lights up
   let sunAlt = 30, width = 1, height = 1, spin = 0;
 
   const beltPoint = (lonSid, lat, r = R) => { const p = toSky(chart.sky, lonSid + chart.sky.ay, lat); return new Vector3(p[0] * r, p[1] * r, p[2] * r); };
@@ -265,6 +285,8 @@ export function create(stage, opts) {
   }
 
   function go(m, seconds = 1.9) {
+    glide = null;
+    shown.drop = 1;
     aim(m);
     clock = 0;
     span = still ? 0.001 : seconds;
@@ -288,10 +310,10 @@ export function create(stage, opts) {
       n.w = 0;
     });
     signs.forEach((s, i) => {
-      s.el.textContent = mode === "north" ? i + 1 : text.signs[i];
+      s.el.classList.toggle("is-count", !!lesson?.houses && mode === "north");
+      s.el.textContent = lesson?.houses ? (mode === "north" ? houseOf(i) : text.houses[houseOf(i)]) : mode === "north" ? i + 1 : text.signs[i];
       s.w = 0;
     });
-    tiles.forEach((t, i) => t.material.color.set(chart.lagna && i === chart.lagna.sign ? LAGNA : PAPER[i % 2]));
     rising.el.textContent = text.lagna;
     rising.w = 0;
     heart.innerHTML = "";
@@ -326,15 +348,53 @@ export function create(stage, opts) {
       });
       planets.forEach((p, i) => {
         const d = p.userData, s = ease(clamp(clock * 1.35 - (i / 9) * 0.35, 0, 1));
-        p.position.lerpVectors(d.from, d.to, s);
+        if (shown.drop < 1) d.hover.set(d.from.x, 0.75, d.from.z).multiplyScalar(0.85);
+        p.position.lerpVectors(d.from, shown.drop < 1 ? d.hover : d.to, s);
         p.position.y += Math.sin(s * Math.PI) * 0.5 * (k0 === k1 ? 0.6 : 1);
-        p.scale.setScalar(mix(d.r0, d.r1, s));
+        d.size = shown.drop < 1 ? d.r0 : mix(d.r0, d.r1, s);
       });
       if (clock === 1 && then) { wait = still ? 0 : then.wait; }
     } else if (then) {
       wait -= dt;
       if (wait <= 0) { const f = then.fn; then = null; f(); }
     }
+    if (glide) {
+      glide.t = still ? 1 : Math.min(1, glide.t + dt / 1.5);
+      [cam.az, cam.el] = [0, 1].map((i) => mix(glide.from[i], glide.to[i], ease(glide.t)));
+      if (glide.t === 1 && clock === 1) glide = null;
+    }
+    const step = (part, to, quick) => { shown[part] = toward(shown[part], to, still ? 1 : dt / (quick ? 0.8 : PACE[part])); };
+    const rest = !glide && clock === 1; // each part waits until the camera has come to rest
+    ["belt", "grahas"].forEach((part) => { if (rest || !wants(part)) step(part, wants(part), !lesson); });
+    if (rest) {
+      step("houses", 1, !lesson?.houses);
+      step("turn", 1, !lesson?.east);
+      if (shown.drop < 1) {
+        step("drop", 1, !lesson?.drop);
+        planets.forEach((p, i) => {
+          const d = p.userData, s = ease(here("drop", i, 9));
+          p.position.lerpVectors(d.hover, d.to, s);
+          p.position.y += Math.sin(s * Math.PI) * 0.35;
+          d.size = mix(d.r0, d.r1, s);
+        });
+      }
+    }
+    // the sky turns back while the camera swings east, then runs on to the birth time
+    if (lesson?.east && chart.lagna && !still) hours = -REWIND * (glide ? Math.max(ease(glide.t), -hours / REWIND) : 1 - shown.turn);
+    else hours = Math.abs(hours) < 0.02 || still ? 0 : hours * Math.exp(-dt * 7);
+    if (chart) spinSky.setFromAxisAngle(pole.set(0, Math.sin(chart.lat * Math.PI / 180), -Math.cos(chart.lat * Math.PI / 180)), -hours * 15.041 * Math.PI / 180);
+    tiles.forEach((t) => t.quaternion.copy(spinSky));
+    starField.quaternion.copy(spinSky);
+    risen = chart?.lagna && wants("lagna") ? (lesson?.east && hours ? lesson.rising(hours) : chart.lagna) : null;
+    const now = { belt: at("belt", 12), grahas: at("grahas", 9), houses: at("houses", 12), drop: at("drop", 9) }, graha = now.grahas ?? now.drop;
+    lit = !lesson || glide || clock < 1 ? null : lesson.houses ? (now.houses == null ? null : (chart.first + now.houses) % 12)
+      : graha != null ? chart.by[planets[graha].userData.id].sign : lesson.grahas ? null : now.belt ?? (lesson.east && risen ? risen.sign : null);
+    const words = !lesson || glide || clock < 1 ? "" : lesson.houses ? lesson.say({ house: now.houses == null ? null : now.houses + 1 })
+      : graha != null ? lesson.say({ graha: planets[graha].userData.id }) : lesson.say({ sign: lit, hours });
+    if (caption.textContent !== words) caption.textContent = words;
+    low = toward(low, lesson?.east ? 1 : 0, still ? 1 : dt / 1.5);
+    shrine.scale.setScalar(mix(1, 0.4, ease(low)));
+    planets.forEach((p, i) => { const s = ease(here("grahas", i, 9)); p.visible = s > 0; p.scale.setScalar(Math.max(p.userData.size * s, 1e-4)); });
     if (!still) spin += dt;
     planets.forEach((p, i) => { p.userData.ball.rotation.set(mix(0.25, 1.15, k), spin * 0.22 + i, 0.12); // on the board, tilted to face the reader
       if (p.userData.ring) p.userData.ring.rotation.x = mix(-1.15, -1.25, k); });
@@ -349,23 +409,30 @@ export function create(stage, opts) {
     scene.background.copy(skyColor(sunAlt)).lerp(new Color(TABLE), k);
     // in the sky the belt is a thin veil, so nothing behind it is lost; on the board it is solid paper
     const solid = clamp(k * 2.2 - 0.6, 0, 1);
-    tiles.forEach((t) => { t.material.opacity = mix(mix(0.34, 0.6, day), 1, solid); t.material.depthWrite = solid === 1; t.renderOrder = solid === 1 ? 0 : 1; });
+    tiles.forEach((t, i) => {
+      const s = here("belt", i, 12), rises = risen?.sign === i, on = lit === i;
+      t.visible = s > 0;
+      t.material.color.copy(rises ? lagnaPaper : paper[i % 2]);
+      if (on) t.material.color.copy(countPaper);
+      t.material.opacity = s * mix((rises || on) && lesson ? 0.92 : mix(0.34, 0.6, day), 1, solid);
+      t.material.depthWrite = solid === 1; t.renderOrder = solid === 1 ? 0 : 1;
+    });
     starMat.opacity = (1 - clamp((sunAlt + 14) / 10, 0, 1)) * (1 - k);
     starField.visible = starMat.opacity > 0.01;
     const away = clamp(1 - k * 1.6, 0, 1);
     land.visible = away > 0.01;
     land.scale.setScalar(Math.max(away, 0.01));
     land.position.y = -(1 - away) * 0.6;
-    const here = clamp(k * 1.7 - 0.7, 0, 1);
-    board.visible = here > 0.01;
-    board.scale.set(Math.max(here, 0.01), 1, Math.max(here, 0.01));
+    const flat = clamp(k * 1.7 - 0.7, 0, 1);
+    board.visible = flat > 0.01;
+    board.scale.set(Math.max(flat, 0.01), 1, Math.max(flat, 0.01));
     board.position.y = -0.004;
-    middle.visible = mode === "south" && here > 0.9;
+    middle.visible = mode === "south" && flat > 0.9;
     middle.position.y = 0.002;
-    shade.visible = here > 0.98;
+    shade.visible = flat > 0.98;
     marks.forEach((m, i) => {
       const p = planets[i];
-      m.visible = picked.includes(p.userData.id);
+      m.visible = p.visible && picked.includes(p.userData.id);
       if (m.visible) {
         m.position.copy(p.position);
         m.scale.setScalar(p.scale.x);
@@ -382,16 +449,16 @@ export function create(stage, opts) {
 
   function label() {
     if (!chart) return;
-    const u = unit(), steady = clock === 1, sky = mode === "sky";
+    const u = unit(), steady = clock === 1 && !glide, sky = mode === "sky";
     layer.classList.toggle("moving", !steady);
     if (!steady) return;
     const boxes = [];
     const free = (x, y, w, h) => x > 2 && y > 2 && x + w < width - 2 && y + h < height - 2 && !boxes.some((b) => x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]);
-    if (sky) planets.forEach((p) => { const [x, y] = project(p.position), r = p.scale.x * u * 0.8; boxes.push([x - r, y - r, r * 2, r * 2]); });
-    if (chart.lagna) {
+    if (sky) planets.forEach((p) => { if (!p.visible) return; const [x, y] = project(p.position), r = p.scale.x * u * 0.8; boxes.push([x - r, y - r, r * 2, r * 2]); });
+    if (chart.lagna && wants("lagna")) {
       measure(rising);
       if (sky) {
-        const [x, y] = project(beltPoint(chart.lagna.lon, BELT + 5, R));
+        const [x, y] = project(beltPoint((risen ?? chart.lagna).lon, BELT + 5, R).applyQuaternion(spinSky));
         const px = clamp(x - rising.w / 2, 2, width - rising.w - 2), spot = [1, 2, 0, 3, 4, -1, 5].map((q) => y - rising.h * q).find((yy) => free(px, yy, rising.w, rising.h)) ?? y - rising.h;
         put(rising, px, spot);
         boxes.push([px, spot, rising.w, rising.h]);
@@ -401,7 +468,8 @@ export function create(stage, opts) {
         else { const [x, y] = project(new Vector3(0, 0, -2.08)); put(rising, x - rising.w / 2, y - rising.h - 3); }
       }
     } else put(rising, 0, 0, false);
-    names.forEach((n) => {
+    names.forEach((n, i) => {
+      if (here("grahas", i, 9) < 1 || here("drop", i, 9) < 1) { put(n, 0, 0, false); return; }
       measure(n);
       const p = byId[n.id];
       if (sky) {
@@ -421,8 +489,10 @@ export function create(stage, opts) {
       }
     });
     signs.forEach((s, i) => {
+      if (here("belt", i, 12) < 1 || (lesson?.houses && here("houses", houseOf(i) - 1, 12) === 0)) { put(s, 0, 0, false); return; }
       measure(s);
-      const [x, y] = project(tiles[i].userData.label), a = x - s.w / 2, b = y - s.h / 2, show = !sky || free(a, b, s.w, s.h);
+      const spot = tiles[i].userData.label, tag = lesson?.houses && mode === "north" && layout[i].edge.length === 4; // the four middle tags sit further into their houses, clear of each other
+      const [x, y] = project(tag ? new Vector3(mix(spot.x, layout[i].centre[0], 0.2), 0, mix(spot.z, layout[i].centre[1], 0.2)) : sky ? spot.clone().applyQuaternion(spinSky) : spot), a = x - s.w / 2, b = y - s.h / 2, show = !sky || free(a, b, s.w, s.h);
       if (sky && show) boxes.push([a, b, s.w, s.h]);
       put(s, a, b, show);
     });
@@ -447,7 +517,7 @@ export function create(stage, opts) {
     raf = requestAnimationFrame(tick);
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (still && !dirty && clock === 1 && !then) return;
+    if (still && !dirty && clock === 1 && !then && arrived()) return;
     dirty = false;
     frame(dt);
   }
@@ -472,6 +542,7 @@ export function create(stage, opts) {
   /* ---- turning it by hand: sideways on touch so the page still scrolls, any way with a mouse, arrow keys too */
   function turn(dx, dy) {
     if (clock < 1) return;
+    glide = null;
     cam.az -= dx;
     cam.el += dy;
     if (mode === "sky") cam.el = clamp(cam.el, 0.03, 1.2);
@@ -492,8 +563,8 @@ export function create(stage, opts) {
     if (!hold) return;
     if (hold.moved <= 5 && e.type === "pointerup" && !e.target.closest?.("button")) {
       const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
-      const near = planets.map((p) => { const [px, py] = project(p.position); return [Math.hypot(px - x, py - y) - p.scale.x * unit(), p.userData.id]; }).sort((a, b) => a[0] - b[0])[0];
-      onPick(near[0] < 12 ? near[1] : null);
+      const near = planets.filter((p) => p.visible).map((p) => { const [px, py] = project(p.position); return [Math.hypot(px - x, py - y) - p.scale.x * unit(), p.userData.id]; }).sort((a, b) => a[0] - b[0])[0];
+      onPick(near && near[0] < 12 ? near[1] : null);
     }
     hold = null;
     stage.classList.remove("is-held");
@@ -531,6 +602,24 @@ export function create(stage, opts) {
       write();
     },
     view(m) { then = null; if (m !== mode) go(m, m !== "sky" && mode !== "sky" ? 1.1 : 1.9); },
+    /* One step of the lesson: which parts are there, which arrangement, and where to look from. null ends it. */
+    teach(t) {
+      const before = lesson, folds = t?.drop && mode === "sky" && !still;
+      lesson = t;
+      then = null;
+      shown.houses = t?.houses && !before?.houses ? 0 : 1;
+      shown.turn = t?.east && !before?.east && chart.lagna ? 0 : 1;
+      if (t && t.view !== mode) {
+        go(t.view);
+        if (folds) shown.drop = 0; // the belt folds first, then the grahas go to their boxes one by one
+        if (t.look) cam.to = t.look;
+      } else if (t?.look) {
+        const full = 2 * Math.PI, az = t.look[0] + full * Math.round((cam.az - t.look[0]) / full);
+        glide = { from: [cam.az, cam.el], to: [az, t.look[1]], t: 0 };
+        cam.to = glide.to;
+      }
+      write();
+    },
     pick(ids) { picked = ids; names.forEach((n) => n.el.classList.toggle("is-on", ids.includes(n.id))); dirty = true; },
     /* A square picture of the current view with its labels, for saving and sharing */
     picture(size) {
@@ -574,6 +663,6 @@ export function create(stage, opts) {
     pause() { running = false; run(); },
     step: frame,
     turn,
-    dispose() { running = false; run(); renderer.dispose(); canvas.remove(); layer.remove(); },
+    dispose() { running = false; run(); renderer.dispose(); canvas.remove(); layer.remove(); caption.remove(); },
   };
 }
