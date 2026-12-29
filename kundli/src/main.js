@@ -280,6 +280,10 @@ function results() {
   const deity = rows[0][1].includes(" or ") ? null : K.deity[moon.nak];
   $("kc-deity").hidden = !deity;
   if (deity) $("kc-deity").firstElementChild.replaceChildren("The deity of ", el("b", "", starName(moon.nak)), " is ", el("b", "", deity[0]), `, ${deity[1]}. `);
+  /* the first sound of a name goes by the pada, so it needs the birth time */
+  const sounds = b.known ? [...new Set([-5, 0, 5].map((n) => star(moonAt(new Date(at.ms + n * 6e4)))).map((s) => K.syllable[s.nak][s.pada - 1]))] : [];
+  $("kc-syllable").hidden = !sounds.length;
+  if (sounds.length) $("kc-syllable").firstElementChild.replaceChildren("By custom, a name for this star and pada begins with ", el("b", "", sounds.join(" or ")), ". ");
   lampOf = deity ? [moon.nak, "Your birth star"] : null;
   burn();
   document.querySelectorAll("#kc-stars li").forEach((li, i) => li.classList.toggle("is-on", !!deity && i === moon.nak));

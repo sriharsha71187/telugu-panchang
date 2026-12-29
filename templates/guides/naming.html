@@ -1,0 +1,88 @@
+{% extends "guide.html" %}
+{% from "base.html" import ad with context %}
+{% block byline %}Customs vary by region, family and temple. This guide describes what is common, with its sources at the end. Your elders’ and priest’s word comes first.{% endblock %}
+{% block lead %}A naming ceremony, namkaran in the North and namakaranam in the South, welcomes a baby into the family and says the name aloud for the first time. At its heart are three things: a lamp, the name whispered in the baby’s ear, and the elders’ blessing. All three fit in a living room.{% endblock %}
+{% block article %}
+<h2>What usually happens</h2>
+<ol>
+<li><strong>A bath and new clothes</strong> for the baby. The parents light a lamp and pray to Ganesha.</li>
+<li><strong>A short puja.</strong> The priest, or an elder, says who the family is and what the day is for. Some families add a havan.</li>
+<li><strong>The name is written</strong> with a finger in a plate of rice.</li>
+<li><strong>The name is whispered</strong> in the baby’s right ear, often three times. In many families the father does it. In others it is the grandfather or the father’s sister.</li>
+<li><strong>The name is said aloud,</strong> everyone repeats it, and the elders bless the baby with rice and flowers.</li>
+<li><strong>The cradle.</strong> In many homes the baby is then laid in a decorated cradle or a cloth swing while the women sing.</li>
+<li><strong>Prasad and a meal.</strong></li>
+</ol>
+
+<h2>How it differs by community</h2>
+<ul>
+<li><strong>Telugu:</strong> Barasala, often the 11th day, or the 21st or 29th. Cradle and songs; the name is written in rice.</li>
+<li><strong>Kerala:</strong> Noolukettu, the 28th day, when the birth star returns. A thread, the aranjanam, is tied round the waist; the name is whispered with a betel leaf over the other ear.</li>
+<li><strong>Tamil:</strong> Namakaranam, on the day of the punyahavachanam or another good day. The name is written in rice or paddy, then whispered three times.</li>
+<li><strong>Gujarati:</strong> Chhathi, the 6th day, in many families. A pen and paper are left near the cradle for Vidhata, who writes the child’s fate. In some families the father’s sister gives the name.</li>
+<li><strong>Marathi:</strong> Barsa, the 12th day, or after 40 days. The father’s sister gives the name.</li>
+<li><strong>North Indian:</strong> Namkaran, about the 11th or 12th day. Puja, sometimes with a havan.</li>
+</ul>
+
+<h2>Which letter should the name begin with?</h2>
+<p>Many families take the first sound of the name from the baby’s birth star. Each of the 27 stars has four quarters, called padas, and each pada has its own sound. You need the birth date, time and place: our <a href="{{ base }}/birth-chart.html">birth chart</a> gives the star, the pada and the sound, and nothing you enter leaves your device.</p>
+<div class="sheet sheet--inset">
+<table class="syllables"><thead><tr><th>Birth star</th><th>Pada 1</th><th>Pada 2</th><th>Pada 3</th><th>Pada 4</th></tr></thead><tbody>
+{% for name, row in syllables %}<tr><td>{{ name }}</td>{% for deva, en in row %}<td>{{ en }}<br><span lang="hi">{{ deva }}</span></td>{% endfor %}</tr>
+{% endfor %}</tbody></table>
+</div>
+<ul>
+<li><strong>Vowels are flexible.</strong> Lists differ on long and short vowels, so La also covers Laa.</li>
+<li><strong>Some lists differ on letters.</strong> For Shravana, other books give Ju, Je, Jo and Gha. For Mula and Purva Ashadha, some give Ba where this one has Bha.</li>
+<li><strong>Hard sounds:</strong> few names begin with Nga or Nya. One Hindu guide suggests using a similar sound, or one from another pada of the same star.</li>
+<li><strong>It’s a custom, not a rule.</strong> Plenty of families name a child after a grandparent or a deity instead. You could also ask your elders about keeping the star’s name for pujas and another for every day.</li>
+</ul>
+<p>When you live abroad, say the name aloud in the accent your child’s teachers will have, and check how you’ll spell it before you put it on a form.</p>
+{{ ad('rect', 'guide-mid', 'ad--phone-only') }}
+<h2>Picking the day</h2>
+<p>The old texts name the 10th to the 12th day after birth, and many families keep the 11th or 12th. No muhurat is looked for then. Families count differently, so ask whether the day of birth is day one.</p>
+<p>If mother or baby needs more time, or grandparents are still waiting for a visa, later is fine. Some authorities allow it up to the first birthday. Then choose from our <a href="{{ base }}/{{ cities[0].slug }}/muhurat-{{ year }}.html#naming" data-city-page="muhurat-{{ year }}.html#naming">naming dates for your city</a> and check the choice with your priest.</p>
+
+<h2>The birth certificate won’t wait</h2>
+<p>Abroad, the official name may be due before the ceremony. Settle the spelling early.</p>
+<div class="sheet sheet--inset">
+<table><thead><tr><th>Where</th><th>What to know</th></tr></thead><tbody>
+<tr><td>USA</td><td>Hospitals collect the birth certificate details, and you can ask for a Social Security number on the same form. Rules for adding or changing a name later differ by state, so ask the hospital before you go home.</td></tr>
+<tr><td>Ontario, Canada</td><td>Register within 30 days. Online registration stays free for up to 12 months.</td></tr>
+<tr><td>England, Wales and Northern Ireland</td><td>Register within 42 days. In England, a first name can be changed on the record if the new one was in use within 12 months of registration. One council charges £44.</td></tr>
+<tr><td>Scotland</td><td>Register within 21 days.</td></tr>
+</tbody></table>
+</div>
+<p>Elsewhere, ask the hospital or your local registry. You can hold the ceremony after the name is registered; it takes nothing away from the day.</p>
+
+<h2>Keeping a newborn safe on the day</h2>
+<ul>
+<li><strong>No honey.</strong> Some families put honey on the baby’s tongue. The NHS says not to give honey before the age of one, because it can cause infant botulism, a very serious illness. Ask the priest to touch it to the baby’s hand or offer it to the deity instead, and ask your doctor or midwife before giving anything else.</li>
+<li><strong>Smoke:</strong> if there is a havan or incense, do that part in another room or outdoors, and bring the baby in for the name.</li>
+<li><strong>The cradle:</strong> take out flowers, cloth and pillows before the baby sleeps in it. The NHS advises keeping pillows, loose bedding and toys out of the cot.</li>
+<li><strong>Threads and chains:</strong> ask your doctor or midwife before you leave one on while the baby sleeps.</li>
+</ul>
+
+<h2>What to buy</h2>
+<p>If a priest is coming, use their list, because amounts differ: one New Jersey temple asks for two coconuts, one in Atlanta for five. Most lists include:</p>
+<ul>
+<li>turmeric, kumkum, sandalwood, incense, a lamp, oil and wicks</li>
+<li>rice, and a wide plate to write the name in</li>
+<li>coconuts, fruit, flowers, betel leaves and nuts</li>
+<li>a kalash, a cloth or blouse piece, and coins</li>
+<li>milk and something sweet for prasad</li>
+</ul>
+
+<h2>Without a priest</h2>
+<p>You can keep it simple. Light a lamp, pray to Ganesha, write the name in rice, whisper it to the baby, and let the elders give their blessing. Grandparents in India can join by video: pick an hour that suits both ends. {% if priests_on %}If you’d like a priest in the room or online, see the <a href="{{ root }}/priests.html">priest listing</a>, which is new and still filling up, or ask <a href="{{ base }}/#temples">a temple near you</a>.{% else %}<a href="{{ base }}/#temples">Temples near you</a> may also send a priest.{% endif %}</p>
+
+<h2>Sources</h2>
+<ul>
+<li>The ceremony and its day: <a href="https://en.wikipedia.org/wiki/N%C4%81makara%E1%B9%87a" rel="noopener">Wikipedia, Namakarana</a>; <a href="https://iskconeducationalservices.org/HoH/further-information-and-teaching-resources-secondary/fact-sheets/hindu-birth-and-childhood-ceremonies/" rel="noopener">ISKCON Educational Services</a>; <a href="https://hindutone.com/spirituality/namakaranam-baby-naming-ceremony-nri-guide/" rel="noopener">HinduTone</a></li>
+<li>By community: <a href="https://indianhindubaby.blogspot.com/2020/06/baby-naming-ceremony-in-different.html" rel="noopener">Indian Hindu Baby</a> (Telugu, Marathi); <a href="https://en.wikipedia.org/wiki/Aranjanam" rel="noopener">Aranjanam</a> (Kerala); <a href="https://smt.org.sg/Services/TempleService/Namakaranam-(Child-naming-ceremony)" rel="noopener">Sri Mariamman Temple, Singapore</a> (Tamil); <a href="https://indiaroyalfamilies.com/chhathi-viddhi-ceremony-a-sacred-tradition" rel="noopener">Chhathi</a>; <a href="https://en.wikipedia.org/wiki/Naming_ceremony" rel="noopener">Naming ceremony</a> (father’s sister)</li>
+<li>First letters: <a href="https://en.wikipedia.org/wiki/List_of_Nakshatras" rel="noopener">Wikipedia</a> and <a href="https://www.onlinejyotish.com/free-astrology/astrology-lessons/nakshatra-naming-syllables.php" rel="noopener">Online Jyotish</a>, which agree; the advice on hard sounds is from the <a href="https://himalayanacademy.com/media/books/how-to-become-a-hindu/web/ch08_sec04.html" rel="noopener">Himalayan Academy</a></li>
+<li>Registering a birth: <a href="https://www.ssa.gov/pubs/EN-05-10023.pdf" rel="noopener">US Social Security</a>, <a href="https://www.ontario.ca/page/register-birth-new-baby" rel="noopener">Ontario</a>, <a href="https://www.gov.uk/register-birth" rel="noopener">GOV.UK</a>, <a href="https://www.lincolnshire.gov.uk/births/change-childs-forename" rel="noopener">Lincolnshire council</a> (changing a first name), <a href="https://www.mygov.scot/register-birth" rel="noopener">mygov.scot</a>. Checked in December 2026.</li>
+<li>Safety: NHS on <a href="https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/" rel="noopener">honey</a> and <a href="https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/safe-sleep-advice-for-babies/" rel="noopener">safe sleep</a></li>
+<li>Item lists: <a href="https://htcsusa.org/?p=1584" rel="noopener">Sri Venkateswara Temple, New Jersey</a>; <a href="https://hindutempleofatlanta.org/pages/namakaranam" rel="noopener">Hindu Temple of Atlanta</a></li>
+</ul>
+{% endblock %}

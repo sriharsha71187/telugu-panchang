@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 from .daily import SIGNS, SIGNS_WESTERN
+from . import syllables
 from .panchang import NAK_EN
 
 IDS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"]
@@ -79,6 +80,7 @@ def context(L: dict, cities, base: str, url: str, version: str) -> dict:
         cities=[[c.slug, c.name, c.lat, c.lon, c.tz] for c in cities])
     shapes = [(n, own, what, share) for (n, what, share), own in zip(SHAPES, SHAPES_NATIVE.get(code, [""] * 7))]
     data["shapes"], data["shapeOf"] = shapes, IDS[:7]
+    data["syllable"] = [[f"{o} ({e})" for o, e in zip(a, b)] for a, b in zip(syllables.own(code), syllables.EN)]
     data["deity"] = [list(d) for d in STAR_DEITY]
     return dict(shapes=shapes, stars=[dict(name=n, native="" if code == "en" else L["nakshatra"][i], deity=d, what=w) for i, (n, (d, w)) in enumerate(zip(NAK_EN, STAR_DEITY))],
                 kc=json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), kc_name=name, kc_native=native, kc_v=version)

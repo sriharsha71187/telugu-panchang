@@ -36,7 +36,7 @@
     {% for key, n in names.items() %}
     <section class="cer{% if loop.first %} is-on{% endif %}" id="{{ key }}" aria-labelledby="h-{{ key }}">
       <h2 id="h-{{ key }}">{{ n.en }}{% if L.code != 'en' %} <span class="te" lang="{{ L.code }}">{{ n[L.code] }}</span>{% endif %} <small>{{ also[key] }}</small></h2>
-      <p class="sub">{{ star[key] }}</p>
+      <p class="sub">{{ star[key] }}{% set g = {'home': ('housewarming-puja-griha-pravesh-abroad', 'How to hold the puja'), 'naming': ('naming-ceremony-namkaran-abroad', 'How to hold it, and the first letter by birth star')}.get(key) %}{% if g %} <a href="{{ root }}/guides/{{ g[0] }}.html">{{ g[1] }}</a>{% endif %}</p>
       {% for month, rows in good[key]|groupby('month') %}
       <div class="cer-month">
         <h3>{{ rows[0].date|monthyear }}</h3>

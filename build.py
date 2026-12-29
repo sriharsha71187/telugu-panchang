@@ -37,6 +37,7 @@ from engine import stardays as sd
 from engine import tithidays as td
 from engine import priests as pr
 from engine import temples as tp
+from engine import syllables
 from engine import weekends as wkd
 from engine.insights import REF_CITIES
 from guides import GUIDES
@@ -360,7 +361,8 @@ def main() -> None:
     EN = LANGS["en"]
     facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"], uttarayan=te_facts["uttarayan"]), te_facts["guides"]
     for gd in guides:
-        page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True)
+        page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True,
+             syllables=syllables.table())
     page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
     page(EN, "about.html", "about.html", f=facts, shared_page=True)
     page(EN, "widget.html", "widget.html", shared_page=True,
