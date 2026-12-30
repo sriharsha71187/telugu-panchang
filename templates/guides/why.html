@@ -1,0 +1,16 @@
+{% extends "guide.html" %}
+{% from "_dive.html" import icon with context %}
+{% block byline %}Customs and stories vary by region and family. Each festival’s page lists its sources.{% endblock %}
+{% block lead %}“Why do we do this?” Here is a short answer for each festival, for when a child asks, or when you’d like to know yourself. Tap one to dive in: what you see is on top, and what it means is underneath.{% endblock %}
+{% block article %}
+<h2>From Bhogi to Ugadi</h2>
+<ul class="why-list">
+{% for d in dives if d.name != 'Ugadi' %}<li><a href="{{ root }}/{{ d.home[0] }}festivals/{{ d.home[1] }}-{{ year }}.html#meaning" data-ev="index_click" data-kind="meaning">{{ icon(d.icon) }}<span><b>{{ d.name }}</b><span>{{ d.why }}</span></span></a></li>
+{% endfor %}</ul>
+<h2>Three ways to use this at home</h2>
+<ul>
+<li><strong>One question at dinner.</strong> Each festival page ends with a question for the table. Let the oldest and the youngest answer first.</li>
+<li><strong>Give a child a job.</strong> Ask them to read one layer aloud before the puja.</li>
+<li><strong>Call home.</strong> Ask a grandparent how their village kept the day, and write it down.</li>
+</ul>
+{% endblock %}
