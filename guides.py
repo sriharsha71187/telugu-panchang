@@ -16,7 +16,7 @@ GUIDES = [
     {"slug": "why-we-celebrate", "tpl": "why", "group": "celebrate", "lang": "en",
      "title": "Why we celebrate: what each festival means",
      "short": "What each festival means",
-     "desc": "The meaning behind Sankranti, Pongal, Lohri, Shivaratri, Holi, Ugadi and more, in a minute each, with a question to ask at dinner."},
+     "desc": "The meaning behind Sankranti, Pongal, Lohri, Holi, Ugadi, Ganesh Chaturthi, Onam, Navratri, Diwali and more, in a minute each, with a question to ask at dinner."},
     {"slug": "pongal-{year}-abroad", "tpl": "pongal", "group": "celebrate", "lang": "ta",
      "pages": {"ta": ("thai-pongal", "bhogi", "mattu-pongal", "kaanum-pongal"), "en": ("makar-sankranti",)},
      "title": "Pongal {year} abroad: when, why and how to celebrate at home",

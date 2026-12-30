@@ -620,7 +620,7 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 /* the meaning of a festival as an iceberg (templates/_dive.html): sky, waterline, then deeper and darker water */
 .dive { margin-top: var(--space-lg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); color: var(--ink); }
 .dive-sky { position: relative; padding: var(--space-lg) var(--space-md) 0; background: linear-gradient(#f9b574, #fde9c4 85%); }
-.dive-sky h2 { position: relative; max-width: 13ch; margin: 0; font-size: var(--text-2xl); }
+.dive-sky h2 { position: relative; max-width: 13ch; min-width: min-content; margin: 0; font-size: var(--text-2xl); }
 .dive-sun { position: absolute; right: 9%; top: 24px; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(#fff6c4, #ffcf3f 70%); box-shadow: 0 0 44px 14px rgb(255 214 92 / .55); }
 .dive-tip { width: 72%; margin: var(--space-sm) auto 0; }
 .dive-peak { display: block; width: 100%; height: 104px; }
