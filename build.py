@@ -37,7 +37,7 @@ from engine import stardays as sd
 from engine import tithidays as td
 from engine import priests as pr
 from engine import temples as tp
-from engine import syllables
+from engine import meanings, syllables
 from engine import weekends as wkd
 from engine.insights import REF_CITIES
 from guides import GUIDES
@@ -362,7 +362,7 @@ def main() -> None:
     facts, guides = dict(te_facts["facts"], pongal=te_facts["pongal"], uttarayan=te_facts["uttarayan"]), te_facts["guides"]
     for gd in guides:
         page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True,
-             syllables=syllables.table())
+             syllables=syllables.table(), dives=meanings.DIVES, icons=meanings.ICONS)
     page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
     page(EN, "about.html", "about.html", f=facts, shared_page=True)
     page(EN, "widget.html", "widget.html", shared_page=True,
@@ -670,7 +670,7 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
     first = [{c.slug: e["date"] for c, e in reversed(fp["rows"])} for fp in fest_pages]
     for k, fp in enumerate(fest_pages):
         page(L, f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
-             guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
+             dive=meanings.BY_SLUG.get(fp["slug"]), icons=meanings.ICONS, guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
              answer=fp["answer"], native_answer=fp["native_answer"], page_title=fp["page_title"],
              fest_cities={c.slug: [c.name, first[k][c.slug], first[k - 1].get(c.slug) if k else None,
                                    first[k + 1].get(c.slug) if k + 1 < len(first) else None, c.tz] for c in CITIES if c.slug in first[k]},

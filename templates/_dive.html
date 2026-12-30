@@ -1,0 +1,19 @@
+{# the meaning of a festival as an iceberg: what you see above the water, what it means below (engine/meanings.py) #}
+{% macro icon(name) %}<svg class="dive-i" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">{{ icons[name]|safe }}</svg>{% endmacro %}
+{% macro dive(d, name) %}
+<section class="dive" id="meaning" aria-labelledby="dive-h">
+  <div class="dive-sky">
+    <span class="dive-sun" aria-hidden="true"></span>
+    <h2 id="dive-h">What you see at {{ name }} is just the tip</h2>
+    <div class="dive-tip"><svg class="dive-peak" viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130 58 62 92 84 146 6 196 66 224 42 300 130z" fill="#fbfeff"/><path d="M146 6 196 66 224 42 300 130H176L160 74z" fill="#d6eef6"/></svg></div>
+    <div class="dive-see">{{ icon(d.icon) }}<p><small>What you see</small>{{ d.see }}</p></div>
+  </div>
+  <div class="dive-sea">
+    <ol>
+    {% for ic, h, t in d.layers %}<li>{{ icon(ic) }}<div><h3>{{ h }}</h3><p>{{ t }}</p></div></li>
+    {% endfor %}</ol>
+    <dl class="dive-floor"><div><dt>Try it at home</dt><dd>{{ d.do }}</dd></div><div><dt>Ask at dinner</dt><dd>{{ d.ask }}</dd></div></dl>
+  </div>
+</section>
+<p class="note">Customs and stories vary by region and family. Sources: {% for n, u in d.src %}<a href="{{ u }}" rel="noopener">{{ n }}</a>{{ ', ' if not loop.last }}{% endfor %}. <a href="{{ root }}/guides/why-we-celebrate.html">The meaning of more festivals</a></p>
+{% endmacro %}
