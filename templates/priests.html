@@ -23,6 +23,7 @@
 <ul class="priest-list">{% for p in far %}{{ priest(p, city) }}{% endfor %}</ul>
 {% endif %}{% endif %}
 <p class="sub gap-md">We read each sign-up before it appears, but we do not check training or references, so ask as you would for anyone new. Is something wrong with a listing? <a href="{{ root }}/contact.html">Tell us</a>.</p>
+<p class="sub gap-md">Has someone in the family died? <a href="{{ root }}/guides/hindu-funeral-last-rites-abroad.html">Who to call first, and what to ask</a>.</p>
 {% if city %}<p class="gap-md"><a class="more" href="{{ root }}/priests.html">Priests in all cities</a></p>{% endif %}
 {{ share('Hindu priests ' ~ ('in ' ~ city.name if city else 'for families outside India, near you or online'), canonical, 'priests') }}
 {% endif %}

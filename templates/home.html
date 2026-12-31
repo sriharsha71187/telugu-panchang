@@ -53,7 +53,7 @@
 {% if guides %}<section class="section" id="guides">
   <div class="section-head"><h2>Guides</h2><a href="{{ root }}/guides/">All guides</a></div>
   <ul class="guide-list guide-list--cols">
-  {% for g in guides if g.group != 'festivals' %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
+  {% for g in guides if g.group != 'festivals' and not g.quiet %}<li><a href="{{ root }}/guides/{{ g.slug }}.html">{{ g.title }}</a><p class="meta">{{ g.desc }}</p></li>{% endfor %}
   </ul>
 </section>{% endif %}
 {# plain links to every city's page, for search engines and browsing; the picker in the headline is how a visitor sets their city #}
