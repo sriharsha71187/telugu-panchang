@@ -10,15 +10,15 @@
     <h1 class="page-title page-title--s">{{ guide.title }}</h1>
     <p class="lead gap-md">{% block lead %}{% endblock %}</p>
     <p class="byline">{% block byline %}Dates and times in this guide are calculated by this site’s own engine for each city. <a href="{{ root }}/methodology.html">How we calculate</a>.{% endblock %}</p>
-    {{ share(guide.title ~ '\n' ~ guide.desc, canonical, 'guide') }}
+    {% if not guide.quiet %}{{ share(guide.title ~ '\n' ~ guide.desc, canonical, 'guide') }}{% endif %}
     <div class="prose">
 {% block article %}{% endblock %}
     </div>
     {{ share(guide.title ~ '\n' ~ guide.desc, canonical, 'guide_end') }}
-    <section class="section">
+    {% if not guide.quiet %}<section class="section">
       <h2>Today’s panchangam in your city</h2>
       <div class="chips">{% for c in cities %}<a href="{{ base }}/{{ c.slug }}/">{{ c.name }}</a>{% endfor %}</div>
-    </section>
+    </section>{% endif %}
     <section class="section">
       <div class="section-head"><h2>More guides</h2><a href="{{ root }}/guides/">All guides</a></div>
       <ul class="directory directory--two">
@@ -26,6 +26,6 @@
       </ul>
     </section>
   </article>
-  <div class="rail">{{ ad('rail', 'guide-rail') }}</div>
+  <div class="rail">{% if not guide.quiet %}{{ ad('rail', 'guide-rail') }}{% endif %}</div>
 </div>
 {% endblock %}
