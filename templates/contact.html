@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Contact | {{ site }}{% endblock %}
-{% block desc %}How to report a wrong date, suggest a city or custom, or ask a question about NRI Panchang.{% endblock %}
+{% block desc %}How to report a wrong date, suggest a city or custom, list a temple or ask a question about NRI Panchang.{% endblock %}
 {% block body %}
 <h1 class="page-title page-title--s">Contact</h1>
 <div class="prose gap-lg">
-<p class="lead">We read every message. The quickest way to reach us is to open an issue on the site’s public GitHub page; you need a free GitHub account.</p>
-<p><a class="btn btn--primary" href="https://github.com/sriharsha71187/telugu-panchang/issues/new">Send a message on GitHub</a></p>
+<p class="lead">We read every message. Write to <a href="mailto:nripanchang@gmail.com">nripanchang@gmail.com</a>, in English or your own language.</p>
+<p class="cer-actions"><a class="btn btn--primary" href="mailto:nripanchang@gmail.com?subject=NRI%20Panchang">Send an email</a> <a class="btn btn--quiet" href="https://github.com/sriharsha71187/telugu-panchang/issues/new">Open a GitHub issue</a></p>
+<p>GitHub issues are public and need a free account. Please don’t put phone numbers or birth details in one.</p>
+<h2>Temples and priests</h2>
+<p>Tell us the temple’s name, its city, and the web page where you publish events. Tell us too if something in a listing is wrong. Priests can {% if priests_on %}<a href="{{ root }}/priests.html#join">add a free listing</a>{% else %}ask for a listing by email{% endif %}.</p>
 <h2>Reporting a wrong date or time</h2>
 <p>Please include:</p>
 <ul>
