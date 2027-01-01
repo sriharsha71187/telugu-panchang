@@ -34,6 +34,7 @@ from engine.panchang import MONTH_EN, NAK_EN, TITHI_EN, compute_day, samvatsara_
 from engine import ceremonies as cer
 from engine import insights as ins
 from engine import kundli
+from engine import greetings
 from engine import navagraha as ng
 from engine import stardays as sd
 from engine import tithidays as td
@@ -274,7 +275,7 @@ def main() -> None:
     env.filters["india_differs"] = lambda e, india: "" if india_line(e, india).startswith("Same") else india_line(e, india)
     env.filters["long"] = lambda s: date.fromisoformat(s).strftime("%A, %B ") + str(date.fromisoformat(s).day) + date.fromisoformat(s).strftime(", %Y")
     # cache-busting version for style.css, app.js and track.js: a browser holding an older copy would pair it with new HTML
-    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js", "muhurat.js", "star-birthday.js", "navagraha/navagraha.css"))).hexdigest()[:8]
+    v = hashlib.sha1(b"".join((ROOT / "static" / n).read_bytes() for n in ("style.css", "app.js", "track.js", "share.js", "muhurat.js", "star-birthday.js", "navagraha/navagraha.css", "cards/cards.js"))).hexdigest()[:8]
     kundli_files = sorted((ROOT / "static" / "kundli").iterdir())
     kundli_v = hashlib.sha1(b"".join(p.read_bytes() for p in kundli_files)).hexdigest()[:8]
     shared = dict(v=v, root=BASE_PATH, base_url=BASE_URL, year=YEAR, langs=list(LANGS.values()),
@@ -377,6 +378,8 @@ def main() -> None:
         page(LANGS[gd.get("lang", "te")], f"guides/{gd['slug']}.html", f"guides/{gd['tpl']}.html", guide=gd, guides=guides, f=facts, shared_page=True,
              syllables=syllables.table(), dives=meanings.DIVES, icons=meanings.ICONS)
     page(EN, "guides/index.html", "guides_index.html", guides=guides, shared_page=True)
+    page(EN, "greeting-cards.html", "greeting_cards.html", shared_page=True, fonts=["Anek Latin"] + sorted(set(greetings.FONTS.values()) - {"Fraunces"}),
+         cards_json=json.dumps(greetings.data(), ensure_ascii=False))
     page(EN, "about.html", "about.html", f=facts, shared_page=True)
     page(EN, "widget.html", "widget.html", shared_page=True,
          city_opts=json.dumps([[c.slug, c.name] for c in CITIES], ensure_ascii=False),
@@ -450,6 +453,7 @@ def main() -> None:
     shutil.copytree(ROOT / "static" / "icons", OUT / "icons")
     shutil.copytree(ROOT / "static" / "kundli", OUT / "kundli")
     shutil.copytree(ROOT / "static" / "navagraha", OUT / "navagraha")
+    shutil.copytree(ROOT / "static" / "cards", OUT / "cards")
     shutil.copytree(ROOT / "static" / "birthday", OUT / "birthday")
     shutil.copy(ROOT / "static" / "favicon.ico", OUT / "favicon.ico")
     shutil.copy(ROOT / "static" / "sw.js", OUT / "sw.js")
@@ -705,7 +709,7 @@ def build_language(L, page, write, city_days, city_events, ref_events, zone_memb
     first = [{c.slug: e["date"] for c, e in reversed(fp["rows"])} for fp in fest_pages]
     for k, fp in enumerate(fest_pages):
         page(L, f"festivals/{fp['slug']}-{YEAR}.html", "festival.html", slug=fp["slug"], en=fp["en"], te=fp["te"],
-             dive=meanings.BY_SLUG.get(fp["slug"]), icons=meanings.ICONS, guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
+             dive=meanings.BY_SLUG.get(fp["slug"]), card=greetings.ON.get(fp["slug"]), icons=meanings.ICONS, guide=fp["guide"], info=info.get(fp["slug"], ""), rows=fp["rows"], groups=fp["groups"], differs=fp["differs"],
              answer=fp["answer"], native_answer=fp["native_answer"], page_title=fp["page_title"],
              fest_cities={c.slug: [c.name, first[k][c.slug], first[k - 1].get(c.slug) if k else None,
                                    first[k + 1].get(c.slug) if k + 1 < len(first) else None, c.tz] for c in CITIES if c.slug in first[k]},
