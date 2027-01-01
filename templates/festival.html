@@ -24,6 +24,7 @@
     {{ share((te ~ '\n' if te != en else '') ~ answer ~ ('\n' ~ native_answer if native_answer else ''), canonical, 'festival') }}
     {% if not one_date %}<p class="note">The date depends on where you live{% if differs %}, and this year it differs even between cities in the same country{% endif %}. Check yours below.</p>{% endif %}
     {% if guide %}<p class="gap-md"><a href="{{ root }}/guides/{{ guide.slug }}.html">Read the guide: {{ guide.title }}</a></p>{% endif %}
+    {% if card %}<p class="gap-md"><a class="btn btn--primary" href="{{ root }}/greeting-cards.html#{{ card }}-{{ L.code }}" data-ev="card_open" data-kind="{{ card }}">Make a card with your family’s name</a></p>{% endif %}
     {% if dive %}{{ meaning(dive, dive.name if slug == dive.home[1] else en.split(' (')[0]|replace(' begins', '')) }}{% endif %}
     {% for label, zrows in groups %}
     <h2 class="zone-h gap-lg">{{ label }}</h2>

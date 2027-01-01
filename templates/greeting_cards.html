@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_share.html" import share %}
+{# Greeting cards drawn in the browser. Words: engine/greetings.py. Pictures: static/cards/cards.js. #}
+{% block title %}Pongal and Sankranti greeting cards: make one with your family’s name | {{ site }}{% endblock %}
+{% block desc %}Free Pongal, Sankranti, Uttarayan, Lohri and Bhogi cards in Tamil, Telugu, Kannada, Hindi, Gujarati, Marathi, Malayalam, Punjabi and English. Add your family’s name and send it on WhatsApp.{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{% for f in fonts %}family={{ f|replace(' ', '+') }}:wght@500;600;700;800&{% endfor %}display=swap">{% endblock %}
+{% block body %}
+<div class="page-head">
+  <h1>Send a festival card</h1>
+  <p class="lead">Pick a festival, choose the language, add your family’s name, and send it on WhatsApp.</p>
+</div>
+<div class="gc">
+  <div class="gc-pic"><canvas id="gc-canvas" width="1080" height="1350" role="img" aria-label="Your card"></canvas></div>
+  <div class="gc-form sheet">
+    <h2 id="gc-h1">Festival</h2><div class="gc-opts" id="gc-cards" role="group" aria-labelledby="gc-h1"></div>
+    <h2 id="gc-h2">Language</h2><div class="gc-opts" id="gc-langs" role="group" aria-labelledby="gc-h2"></div>
+    <h2 id="gc-h3">Picture</h2><div class="gc-opts" id="gc-art" role="group" aria-labelledby="gc-h3"></div>
+    <label for="gc-from">From</label><input id="gc-from" type="text" maxlength="48" autocomplete="off" placeholder="the Iyer family, Toronto">
+    <label for="gc-line">Your message</label><input id="gc-line" type="text" maxlength="90" autocomplete="off">
+    <p class="gc-actions"><button type="button" class="btn btn--primary" id="gc-send" hidden data-ev="card_send">Send the card</button>
+    <button type="button" class="btn btn--quiet" id="gc-save" data-ev="card_save">Save the picture</button></p>
+    <p class="sub" id="gc-msg" role="status"></p>
+    <p class="sub">The card is made on your device. We don’t see your name or message.</p>
+  </div>
+</div>
+<section class="section">
+  <h2>When, and why</h2>
+  <p class="prose-line">Lohri and Bhogi come the evening or day before, and Sankranti, Pongal and Uttarayan mark the Sun’s turn north. See <a href="{{ root }}/guides/why-we-celebrate.html">what each festival means</a>, how to <a href="{{ root }}/guides/pongal-{{ year }}-abroad.html">cook Pongal at home</a>, or the <a href="{{ base }}/#festivals">dates for your city</a>.</p>
+  {{ share('Make a Pongal or Sankranti card with your family’s name, in your language', canonical, 'cards') }}
+</section>
+<script>window.CARDS={{ cards_json|safe }};</script>
+<script src="{{ root }}/cards/cards.js?v={{ v }}"></script>
+{% endblock %}

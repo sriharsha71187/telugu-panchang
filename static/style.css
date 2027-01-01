@@ -648,3 +648,20 @@ a.ahead:hover { color: inherit; outline: 2px solid var(--ink); }
 .why-list b { display: block; font: 700 var(--text-lg)/1.3 var(--font-te); }
 .why-list span span { display: block; line-height: 1.4; }
 .why-list a:hover b { text-decoration: underline; }
+
+/* greeting cards (templates/greeting_cards.html) */
+.gc { display: grid; gap: var(--space-lg); margin-top: var(--space-lg); }
+.gc-pic canvas { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; box-shadow: var(--shadow); border-radius: var(--radius); }
+.gc-form { padding: var(--space-lg); }
+.gc-form h2, .gc-form label { display: block; font: 700 var(--text-md)/1.3 var(--font-te); margin: var(--space-md) 0 var(--space-xs); }
+.gc-form h2:first-child { margin-top: 0; }
+.gc-opts { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.gc-opts button { font: 500 var(--text-md)/1.2 var(--font-te), "Anek Gurmukhi", sans-serif; color: var(--ink); background: transparent; border: 2px solid var(--rule); border-radius: var(--radius-chip); padding: var(--space-xs) var(--space-md); min-height: 44px; cursor: pointer; }
+.gc-opts button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--leaf); }
+.gc-form input { width: 100%; font: 500 var(--text-md) var(--font-te); color: var(--ink); background: var(--leaf); border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--space-xs) var(--space-sm); min-height: 44px; }
+.gc-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+.gc-actions .btn { font: 700 var(--text-md)/1.2 var(--font-te); }
+.gc-actions [hidden] { display: none; }
+.gc-form .sub { margin-top: var(--space-sm); }
+@media (min-width: 60rem) { .gc { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); align-items: start; } }
+.gc-form #gc-img { display: block; width: 100%; max-width: 320px; height: auto; margin-top: var(--space-sm); }
