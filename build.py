@@ -6,10 +6,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import multiprocessing
 import os
 import re
 import shutil
 from calendar import Calendar
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -300,15 +302,25 @@ def main() -> None:
         jobs.append((L, rel, full, tpl, ctx))
 
     n_days = (END - START).days + 1
-    city_days = {c.slug: [compute_day(c, START + timedelta(n)) for n in range(n_days)] for c in CITIES}
-    for c in CITIES:
-        for d in city_days[c.slug]:
+    sk = cer.sky(START, END)
+
+    def city_work(c):
+        """One city's days, its festivals in every language and its muhurat dates."""
+        days = [compute_day(c, START + timedelta(n)) for n in range(n_days)]
+        for d in days:
             d.update(timings(d, c))
-    ref_days = {k: [compute_day(c, START + timedelta(n)) for n in range(n_days)] for k, c in REF_CITIES.items()}
+        return days, {code: all_events(days, c.tz, L) for code, L in LANGS.items()}, city_muhurats(c, days, sk)
+
+    def ref_work(k):
+        c = REF_CITIES[k]
+        days = [compute_day(c, START + timedelta(n)) for n in range(n_days)]
+        return days, {code: all_events(days, c.tz, L) for code, L in LANGS.items() if L["ref_city"] == k}
+
+    city_days, city_events, muhurats = ({c.slug: x for c, x in zip(CITIES, col)} for col in zip(*spread(city_work, CITIES)))
+    ref_days, ref_events = (dict(zip(REF_CITIES, col)) for col in zip(*spread(ref_work, list(REF_CITIES))))
     zone_members: dict[str, list] = {}
     for c in CITIES:
         zone_members.setdefault(split_zone(c), []).append(c)
-    muhurats = city_muhurats(city_days)
     te_facts, en_events = {}, {}
     temples = tp.load()
     shared["temple_cities"] = set(temples)
@@ -319,7 +331,8 @@ def main() -> None:
                   online_priests=[p for p in priests if p["online"]])
     shani = {c.slug: ng.shani_trayodashi(city_days[c.slug], START) for c in CITIES}
     for L in LANGS.values():
-        build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples, muhurats)
+        build_language(L, page, write, city_days, {slug: ev[L["code"]] for slug, ev in city_events.items()},
+                       ref_events[L["ref_city"]][L["code"]], zone_members, te_facts, en_events, temples, muhurats)
         page(L, "birth-chart.html", "birth_chart.html", **kundli.context(
             L, CITIES, f"{BASE_PATH}/kundli/", f"{BASE_URL}{BASE_PATH}{L['prefix']}/birth-chart.html", kundli_v))
         page(L, "navagraha.html", "navagraha.html", **ng.context(L), city_rows={c.slug: [c.name, c.tz] for c in CITIES}, shani=shani,
@@ -393,10 +406,12 @@ def main() -> None:
              later=tp.by_day(t["later"]), obs=obs,
              ld=json.dumps(tp.event_ld(city, t["week"] + t["later"]), ensure_ascii=False).replace("</", "<\\/"))
 
-    urls: list[str] = []
     live = {full for _, _, full, *_ in jobs}
     kept = kept_addresses(made["te"], live)
-    for L, rel, full, tpl, ctx in jobs:
+
+    def render(job):
+        """Write one page; gives its address for the sitemap."""
+        L, rel, full, tpl, ctx = job
         base = BASE_PATH + L["prefix"]
         if ctx.get("shared_page"):
             alt = {code: LANGS[code]["prefix"] + "/" for code in LANGS}
@@ -420,8 +435,9 @@ def main() -> None:
         write(full, html)
         if keep:
             write(rel, html)
-        if not full.startswith("404"):
-            urls.append(canonical)
+        return None if full.startswith("404") else canonical
+
+    urls = [u for u in spread(render, jobs, chunk=40) if u]
 
     write_redirects(write, made, live | kept)
 
@@ -459,16 +475,33 @@ def main() -> None:
     print(f"Built {len(urls)} pages into {OUT}")
 
 
-def city_muhurats(city_days: dict) -> dict:
-    """Muhurat dates per city from today on, with weddings by solar month and by lunar month (engine/ceremonies.py)."""
-    sk, today = cer.sky(START, END), date.today().isoformat()
-    out = {}
-    for c in CITIES:
-        every = {k: cer.by_calendar(rows, c.tz, today) for k, rows in cer.dates(c, city_days[c.slug], sk).items()}
-        lunar = cer.dates(c, city_days[c.slug], sk, cer.LUNAR_WEDDING_LANGS[0])["wedding"]
-        out[c.slug] = {"all": every, "lunar": dict(every, wedding=cer.by_calendar(lunar, c.tz, today)),
-                       "moudhyam": cer.moudhyam(sk, c.tz, date.today(), END)}
-    return out
+_task: tuple = ()
+
+
+def _run(k: int):
+    work, items = _task
+    return work(items[k])
+
+
+def spread(work, items: list, chunk: int = 1) -> list:
+    """[work(x) for x in items], shared between the processor's cores. The workers are forks of this process, so they
+    see everything it has built so far; only what work() returns is sent back."""
+    global _task
+    cores = os.cpu_count() or 1
+    if cores == 1 or "fork" not in multiprocessing.get_all_start_methods():
+        return [work(x) for x in items]
+    _task = (work, items)
+    with ProcessPoolExecutor(cores, mp_context=multiprocessing.get_context("fork")) as pool:
+        return list(pool.map(_run, range(len(items)), chunksize=chunk))
+
+
+def city_muhurats(c, days: list[dict], sk: dict) -> dict:
+    """A city's muhurat dates from today on, with weddings by solar month and by lunar month (engine/ceremonies.py)."""
+    today = date.today().isoformat()
+    every = {k: cer.by_calendar(rows, c.tz, today) for k, rows in cer.dates(c, days, sk).items()}
+    lunar = cer.dates(c, days, sk, cer.LUNAR_WEDDING_LANGS[0])["wedding"]
+    return {"all": every, "lunar": dict(every, wedding=cer.by_calendar(lunar, c.tz, today)),
+            "moudhyam": cer.moudhyam(sk, c.tz, date.today(), END)}
 
 
 def kept_addresses(telugu: set, live: set) -> set:
@@ -520,7 +553,7 @@ def write_widget_data(write, L, city, public, events) -> None:
             ensure_ascii=False, separators=(",", ":")))
 
 
-def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, en_events, temples, muhurats) -> None:
+def build_language(L, page, write, city_days, city_events, ref_events, zone_members, te_facts, en_events, temples, muhurats) -> None:
     """Every city, festival and calendar page of one language."""
     base = BASE_PATH + L["prefix"]
     pre = L["prefix"].strip("/")
@@ -532,11 +565,9 @@ def build_language(L, page, write, city_days, ref_days, zone_members, te_facts, 
     mu = mu_config(L["code"])
     C = dict(base=base, major=major, L=L)
     by_festival: dict[str, list] = {}
-    city_events = {c.slug: all_events(city_days[c.slug], c.tz, L) for c in CITIES}
     if L["code"] == "en":
         en_events.update(city_events)
     ref = REF_CITIES[L["ref_city"]]
-    ref_events = all_events(ref_days[L["ref_city"]], ref.tz, L)
     zone_splits = {z: ins.city_splits(cs, city_events, YEAR) for z, cs in zone_members.items()}
     week_city, ugadi = CITIES[0], f"{YEAR}-04-01"
     for city in CITIES:
