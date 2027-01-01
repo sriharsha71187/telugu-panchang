@@ -63,9 +63,9 @@ gtag("js",new Date());gtag("config","{{ ga_id }}");
     <div class="menu menu--main"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-main">Menu<svg class="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></button>
     <nav class="menu-box" id="menu-main" aria-label="Main"><a href="{{ base }}/#festivals">Festivals {{ year }}</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/ekadashi-{{ year }}.html" data-city-page="ekadashi-{{ year }}.html">Ekadashi</a><a href="{{ base }}/{{ (city or cities[0]).slug }}/muhurat-{{ year }}.html" data-city-page="muhurat-{{ year }}.html">Muhurat</a><a href="{% if city and city.slug in temple_cities %}{{ root }}/{{ city.slug }}/temples.html{% else %}{{ base }}/#temples{% endif %}">Temples</a><a class="menu-extra" href="{{ base }}/birth-chart.html">Birth chart</a><a href="{{ root }}/guides/">Guides</a><a href="{{ root }}/about.html">About</a></nav></div>
     {% if not home %}<label class="sr-only" for="citypick">Your city</label>
-    <select class="citypick" id="citypick" onchange="location.href='{{ base }}/'+this.value+'/'">
+    <select class="citypick" id="citypick" onchange="location.href='{{ base }}/'+this.value+'/'{% if same_page %}+(this.selectedOptions[0].hasAttribute('data-main')?'':'{{ same_page }}'){% endif %}">
       {% if not city %}<option value="" selected disabled>Choose your city</option>{% endif %}
-      {% for label, cs in zones %}<optgroup label="{{ label }}">{% for c in cs %}<option value="{{ c.slug }}"{% if city and c.slug == city.slug %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}
+      {% for label, cs in zones %}<optgroup label="{{ label }}">{% for c in cs %}<option value="{{ c.slug }}"{% if city and c.slug == city.slug %} selected{% endif %}{% if c.slug in no_same_page %} data-main{% endif %}>{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}
     </select>{% endif %}
   </div>
 </header>
