@@ -409,9 +409,13 @@ def main() -> None:
             hreflang["te"] = f"{BASE_PATH}/{rel}"
         keep = L["code"] == "te" and rel in kept and not ctx.get("shared_page")
         canonical = f"{BASE_URL}{BASE_PATH}/{rel if keep else full}".replace("index.html", "")
+        # the city menu keeps the visitor on the same kind of page; cities without one open their main page
+        same_page = rel.split("/", 1)[1].replace("index.html", "") if ctx.get("city") else ""
+        no_same_page = {c.slug for c in CITIES if f"{c.slug}/{same_page}" not in made[L["code"]]} if same_page else set()
         g = dict(shared, L=L, lj=json.dumps(client_labels(L), ensure_ascii=False), base=base,
                  site=SITE,
-                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, hreflang=hreflang, mu=mu_config(L["code"]))
+                 pk=L["pk"], samvatsara=samvatsara_for(YEAR), alt=alt, hreflang=hreflang, same_page=same_page,
+                 no_same_page=no_same_page, mu=mu_config(L["code"]))
         html = env.get_template(tpl).render(**g, canonical=canonical, **ctx)
         write(full, html)
         if keep:
