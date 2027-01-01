@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 import swisseph as swe
@@ -52,10 +53,13 @@ def elongation(jd: float) -> float:
     return (moon_lon(jd) - sun_lon(jd)) % 360.0
 
 
+# the festival rules of every language ask for the same moments of a city, so recent answers are kept
+@lru_cache(maxsize=2**18)
 def tithi_value(jd: float) -> float:  # 0..30
     return elongation(jd) / 12.0
 
 
+@lru_cache(maxsize=2**17)
 def nakshatra_value(jd: float) -> float:  # 0..27
     return moon_lon(jd, True) / NAK_SPAN
 
@@ -84,6 +88,8 @@ def find_end(func, jd: float, modulus: float, step: float = 0.05) -> float:
         lo, hi = hi, hi + step
     for _ in range(40):
         mid = (lo + hi) / 2
+        if mid in (lo, hi):  # no number lies between them: more halving changes nothing
+            break
         if progress(mid) < target:
             lo = mid
         else:
@@ -177,6 +183,7 @@ def tithi_label(idx: int) -> dict:  # idx 0..29
 
 
 # ---------------------------------------------------------------- lunar month
+@lru_cache(maxsize=2**12)
 def lunar_month_at(jd: float) -> tuple[int, bool]:
     """(month index 0=Chaitra, is_adhika) of the amanta month containing jd."""
     nm1 = new_moon_before(jd)

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import math
 from datetime import date, datetime
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 import swisseph as swe
@@ -71,6 +72,7 @@ def nakshatra_periods(sr: float, sr_next: float) -> tuple[list, list]:
     return varjyam, amrita
 
 
+@lru_cache(maxsize=64)  # lagnas() steps through the day and asks for each moment up to four times
 def ascendant(jd: float, lat: float, lon: float) -> float:
     return swe.houses_ex(jd, lat, lon, b"W", swe.FLG_SIDEREAL)[1][0]
 
